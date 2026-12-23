@@ -1342,10 +1342,10 @@ function rndEv(ch){const c=D.chapters[ch],p=c.random||[];if(!p.length)return[];S
 function evs(ch){const a=[...D.chapters[ch].events,...rndEv(ch)];return a.every(e=>e.month)?a.sort((x,y)=>x.month-y.month):a}
 function seq(ch){const c=D.chapters[ch],L=[...evs(ch).map(e=>({t:'ev',e})),...Array(c.freeActions??D.freeActions??2).fill(0).map(()=>({t:'free'})),{t:'stage'},...(c.spotLast?[]:[{t:'spot'}]),...(c.after||[]).map(e=>({t:'ev',e})),...(c.spotLast?[{t:'spot'}]:[]),{t:'sum'}];if(ch===0)L.splice(1,0,{t:'pro'});return L}
 // 戀愛度：交往後才有。太低會先冷淡、再分手；分手一年後、親密度夠高，有一次復合的機會
-const LOVE_STEP=8;
+const lover=(not)=>IDS.find(i=>i!==not&&S.route[i]==='love');
 function loveCheck(){if(!S||!S.love)return;S.lq=S.lq||[];const has=(id,t)=>S.lq.some(x=>x.id===id&&x.t===t);
  IDS.forEach(i=>{if(S.route[i]==='love'){const v=S.love[i]??50;if(v<=10&&!has(i,'break'))S.lq.push({id:i,t:'break'});else if(v<30&&!S.warn[i]&&!has(i,'cold')){S.warn[i]=1;S.lq.push({id:i,t:'cold'})}else if(v>=50)S.warn[i]=0}
-  else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i))S.lq.push({id:i,t:'back'})})}
+  else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i)&&!lover(i))S.lq.push({id:i,t:'back'})})}
 function loveEv(q){const id=q.id,c=C[id],R=c.romance||{},nm='{'+id+'}';
  if(q.t==='cold')return{title:c.name+'的沉默',lines:[{s:'n',t:nm+'最近話變少了。'},...(R.cold||[{s:id,t:'……我們好像好久沒有好好說話了。'}])],choices:[
   {text:'「對不起，最近忽略你了。」',eff:{['love.'+id]:14},reply:[{s:id,t:'……嗯。你有發現就好。'}]},
@@ -1360,8 +1360,8 @@ function go(){
  if(S.lq&&S.lq.length){const q=S.lq.shift();if(q.t==='back'){S.ex[q.id]=2}if(q.t!=='back'&&S.route[q.id]!=='love')return go();U={m:'ev',br:q.id,li:0,e:loveEv(q)};return draw()}
  const pid=S.pending.find(i=>S.mode==='career'||loveOk(i));
  if(pid){const id=pid,b=C[id].branch,R=C[id].romance;
-  if(R&&R.her&&S.mode!=='career'&&loveOk(id)&&(SIM?Math.random():Math.random())<.5){U={m:'ev',br:id,li:0,e:{title:C[id].name+'的告白',lines:R.her,choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:R.accept||[{s:id,t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:id,t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]},{text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]}]}};return draw()}
-  const chs=[{text:b.friend,route:'friend',reply:b.friendReply}];if(S.mode!=='career'&&loveOk(id))chs.push({text:b.love,route:'love',reply:b.loveReply});chs.push({text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]});U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:b.lines,choices:chs}};return draw()}
+  if(R&&R.her&&S.mode!=='career'&&loveOk(id)&&!lover(id)&&(SIM?Math.random():Math.random())<.5){U={m:'ev',br:id,li:0,e:{title:C[id].name+'的告白',lines:R.her,choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:R.accept||[{s:id,t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:id,t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]},{text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]}]}};return draw()}
+  const chs=[{text:b.friend,route:'friend',reply:b.friendReply}];if(S.mode!=='career'&&loveOk(id)&&!lover(id))chs.push({text:b.love,route:'love',reply:b.loveReply});chs.push({text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]});U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:b.lines,choices:chs}};return draw()}
  const s=seq(S.ch)[S.step];
  if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me))},li:0}}
  else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{title:'累倒了',lines:[{s:'n',t:'體力耗盡……你在宿舍睡了一整天，錯過這次自由行動。'}],eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
@@ -1389,7 +1389,7 @@ function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.tex
 function choose(i){
  if(U.picked!=null)return;const c=U.e.choices[i];if(!c||(!U.br&&!shown(c))||!meets(c.cond))return;
  const out=apply(c.eff,U.e.pre);FX=[];
- if(c.route==='love'&&!loveOk(U.br))return;
+ if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)))return;
  if(c.route==='love'){S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br}
  if(c.route&&c.route!=='love'&&S.ex[U.br]===2)delete S.love[U.br];
  if(c.brk){S.route[U.br]='friend';delete S.love[U.br];S.ex[U.br]=1;S.exAt=S.exAt||{};S.exAt[U.br]=S.ch;S.lq=S.lq.filter(x=>x.id!==U.br)}
@@ -1711,7 +1711,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.10.0',SCHEMA=1;
+const ENGINE='1.10.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
