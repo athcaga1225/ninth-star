@@ -187,6 +187,9 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{max-width:100%;overscroll
 body{touch-action:pan-y pinch-zoom}
 #app{overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body.talk #app{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+.memli{display:grid;gap:8px}.mem{display:flex;justify-content:space-between;align-items:center;text-align:left}.mem small{color:var(--mute,#9a5b78);font-weight:700}.mline{margin:0 0 10px;line-height:1.6}.mline b{display:block;font-size:13px;color:#b0306a}.mline.nar{color:#75304f;font-size:15px;text-align:center}.mline.me{text-align:right}
+.snd{display:flex;justify-content:center;gap:8px}.snd .btn{min-height:38px;font-size:14px}.snd .btn[aria-pressed=false]{opacity:.6}
+.datet{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#ff4f9a;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:4px}
 .dock::before{content:'';position:absolute;left:-16px;right:-16px;top:-22px;bottom:-14px;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--cream) 22px);z-index:-1;pointer-events:none}
 body.talk{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
@@ -223,7 +226,7 @@ body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-heig
    戀愛線只限原創成年角色，請勿替換成真實人物。
    ============================================================ */
 window.GAME_DATA={
-meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.8.0',schema:1,author:'第九顆星'},
+meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.9.0',schema:1,author:'第九顆星'},
 gameTitle:'第九顆星',
 intro:'回到 2015 年，生存節目開錄前一個月。從九人女團 LUMI 裡選一位，成為她。你知道 2026 年的續約日，九個人會各自離開。這一次，你能改寫結局嗎？',
 notice:'原創虛構故事，所有角色從 2015 年開場時就已成年，與任何真實人物或團體無關。',
@@ -595,6 +598,8 @@ setup:{
  ],
  favBonus:8
 },
+loveCrises:[{"id": "photo", "title": "被拍到了", "lines": [{"s": "n", "t": "經紀人把手機丟在桌上。照片有點模糊，但看得出是你和{L}，在便利商店門口。"}, {"s": "n", "t": "標題寫著：「LUMI 成員深夜密會？」"}, {"s": "L", "t": "……對不起，是我說想吃冰的。"}], "choices": [{"text": "說是隊友一起去買宵夜，保護她", "say": "我們只是去買宵夜。這是事實。", "eff": {"love": 6, "pop": -2}, "res": "公司發了聲明。{L}那天晚上傳來一句：「謝謝你站在我前面。」"}, {"text": "交給公司處理，這陣子先少見面", "say": "……這陣子，我們先不要單獨出門吧。", "eff": {"love": -8, "pop": 2}, "res": "風波很快就過去了。可是{L}好幾天都沒有再傳訊息來。"}, {"text": "跟她說：不管怎樣，我都不會躲", "say": "被拍到也沒關係。我不想假裝不認識你。", "need": "pub", "eff": {"love": 12, "pop": -5, "fate": 2}, "res": "{L}愣了很久，然後笑了：「你很笨耶。……可是我好開心。」"}]}, {"id": "clash", "title": "撞期", "lines": [{"s": "n", "t": "{L}的生日那天，你剛好排到一個很重要的單人通告。"}, {"s": "L", "t": "沒關係啦，工作要緊。我、我真的沒關係。"}, {"s": "n", "t": "她說了兩次「沒關係」。"}], "choices": [{"text": "跟經紀人商量，把通告改期", "say": "我去拜託經紀人。那天我想陪你。", "eff": {"love": 10, "pop": -3}, "res": "經紀人嘆了好長一口氣。那天晚上，{L}吹蠟燭吹了三次才吹熄，因為一直在笑。"}, {"text": "去上通告，結束後再趕回來", "say": "我收工就馬上回來，等我。", "eff": {"love": 3, "skill": 2, "stamina": -10}, "res": "你趕回宿舍時已經十一點五十分。{L}坐在門口，蛋糕上的蠟燭還沒點。"}, {"text": "工作優先，改天再補過", "say": "對不起……我們改天再補過，好嗎？", "eff": {"love": -8, "skill": 4, "pop": 2}, "res": "「嗯，改天。」{L}說。那個改天，後來一直沒有來。"}]}, {"id": "found", "title": "被團員發現", "need": "secret", "lines": [{"s": "n", "t": "你和{L}在廚房，手才剛牽上，{o}就走了進來。"}, {"s": "o", "t": "……喔。喔——原來是這樣。"}, {"s": "o", "t": "你們瞞了多久？"}], "choices": [{"text": "老實說出來，跟大家道歉", "say": "對不起，我們不是故意瞞著大家的。", "eff": {"love": 4, "bonds": 2}, "pub": 1, "res": "那天晚上，八個人在客廳把你們圍住，問了三個小時的問題。沒有人生氣，只有人吃醋。"}, {"text": "請她先幫忙保密", "say": "拜託你，先不要跟別人說好不好？", "eff": {"love": -2, "bonds": -3}, "res": "{o}答應了。只是之後每次看到你們，表情都有點複雜。"}]}, {"id": "fight", "title": "第一次吵架", "lines": [{"s": "n", "t": "連續兩週的行程，你回宿舍倒頭就睡。"}, {"s": "L", "t": "你最近跟我說的話，比跟經紀人說的還少。"}, {"s": "L", "t": "……我不是要你陪我，我只是想知道，你累的時候會不會想到我。"}], "choices": [{"text": "先道歉，抱抱她", "say": "對不起。我太累了，可是我不該讓你一個人等。", "eff": {"love": 8}, "res": "{L}把臉埋在你肩膀上，悶悶地說：「下次累了，要先跟我說。」"}, {"text": "說出自己的壓力", "say": "我真的好累……我怕跟你說了，你會擔心。", "eff": {"love": 5, "aff": 3}, "res": "{L}聽完，把你的頭按到她腿上：「擔心是我的工作。你的工作是休息。」"}, {"text": "說現在不想談", "say": "我現在真的沒力氣吵架。", "eff": {"love": -10}, "res": "{L}沒有再說話。那天晚上，她的房門一直關著。"}]}, {"id": "rumor", "title": "網路上的謠言", "lines": [{"s": "n", "t": "網路上開始有人說，{L}最近表現變差，是因為「談戀愛分心」。"}, {"s": "L", "t": "……我是不是真的變差了？"}], "choices": [{"text": "陪她一起加練，用舞台證明", "say": "那我們就練到沒有人能說話。", "eff": {"love": 5, "skill": 3, "stamina": -10}, "res": "下一次舞台，{L}的直拍上了熱門。留言區沒有人再提那件事。"}, {"text": "叫她不要看留言", "say": "不要看那些。你知道自己有多努力就好。", "eff": {"love": 3, "aff": 2}, "res": "你把她的手機收進自己口袋。{L}說：「那你要負責每天告訴我，我今天很好。」"}]}],
+dates:{"studio": [{"lines": [{"s": "n", "t": "{o}看了你們一眼，拿起毛巾：「我先去洗澡，你們慢慢練。」"}, {"s": "L", "t": "……她是不是發現什麼了？"}, {"s": "L", "t": "算了。來，這段雙人舞，我們再對一次。"}], "choices": [{"text": "跳到她的位置，跟她換邊", "say": "換我跳你的部分，你跳我的。", "eff": {"love": 6, "skill": 2}, "res": "你們跳得亂七八糟，笑到坐在地上。鏡子裡的兩個人，看起來很幸福。"}, {"text": "關掉音樂，只是跟她慢慢晃", "say": "不要練了，就這樣晃一下。", "eff": {"love": 8, "stamina": 5}, "res": "沒有音樂的練習室裡，只聽得到兩個人的呼吸聲。"}]}, {"lines": [{"s": "n", "t": "{o}說要去買飲料，出門前對你眨了一下眼。"}, {"s": "L", "t": "我腳好像有點扭到……你幫我看一下？"}], "choices": [{"text": "蹲下來幫她冰敷", "say": "坐好，我去拿冰袋。", "eff": {"love": 7}, "res": "你冰敷到一半，{L}小聲說：「其實……沒有很痛。只是想讓你蹲在這裡。」"}, {"text": "揹她回宿舍", "say": "上來，我揹你。", "eff": {"love": 6, "stamina": -5}, "res": "一路上{L}一直在你耳邊說：「好重喔，放我下來。」可是手抱得很緊。"}]}], "living": [{"lines": [{"s": "n", "t": "{o}打了個呵欠：「我回房間了，電視給你們。」"}, {"s": "L", "t": "那……我們來看那部你說很恐怖的電影？"}], "choices": [{"text": "答應，然後被嚇得比她還慘", "say": "好啊，誰怕誰。", "eff": {"love": 7}, "res": "看到一半，是{L}在摀你的眼睛。"}, {"text": "提議看你們出道時的影片", "say": "不要恐怖片，我們看出道舞台好不好？", "eff": {"love": 5, "bonds": 1}, "res": "螢幕裡的你們好青澀。{L}說：「那時候我就偷偷在看你了。」"}]}, {"lines": [{"s": "n", "t": "{o}被經紀人叫走了。客廳只剩下你和{L}。"}, {"s": "L", "t": "欸，你的頭髮可以借我綁一下嗎？我想練習編髮。"}], "choices": [{"text": "乖乖坐好讓她綁", "say": "好啊，綁好看一點喔。", "eff": {"love": 6}, "res": "十分鐘後，你頭上有九根辮子。{L}拍了照，設成手機桌布。"}, {"text": "反過來幫她綁", "say": "換我幫你綁，我也會。", "eff": {"love": 6, "aff": 2}, "res": "你綁得歪歪的。{L}照了鏡子，決定明天就這樣去行程。"}]}], "kitchen": [{"lines": [{"s": "n", "t": "{o}嘗了一口湯，說「太鹹了」，就逃走了。"}, {"s": "L", "t": "……真的很鹹嗎？這是我第一次煮給你喝耶。"}], "choices": [{"text": "全部喝完", "say": "很好喝。我全部喝完。", "eff": {"love": 8, "stamina": -3}, "res": "你喝了三碗水。{L}看著你，笑到眼睛都彎了。"}, {"text": "一起重煮一鍋", "say": "我們一起再煮一次吧，這次我幫你。", "eff": {"love": 6, "stamina": 5}, "res": "第二鍋還是有點鹹。但你們一起吃完了。"}]}, {"lines": [{"s": "n", "t": "{o}拿了一盒草莓，看了看你們，又放回冰箱：「……你們吃吧。」"}, {"s": "L", "t": "半夜吃東西會胖……可是跟你一起吃，就不算。"}], "choices": [{"text": "餵她吃一顆", "say": "來，啊——", "eff": {"love": 7}, "res": "{L}臉紅到跟草莓一樣，可是還是張開了嘴。"}, {"text": "把最大顆的留給她", "say": "最大的給你。", "eff": {"love": 5, "aff": 2}, "res": "{L}把那顆草莓咬一半，另一半塞進你嘴裡。"}]}], "rooftop": [{"lines": [{"s": "n", "t": "{o}說樓下好像有人叫她，就先下去了。頂樓只剩下你們兩個。"}, {"s": "L", "t": "今天的星星好多喔。……你看，那顆好亮。"}], "choices": [{"text": "說：那顆是你", "say": "那顆最亮的，是你。", "eff": {"love": 8}, "res": "「好肉麻。」{L}說，然後把頭靠在你肩上，很久都沒有移開。"}, {"text": "把外套披在她身上", "say": "風很大，外套給你。", "eff": {"love": 6, "stamina": -3}, "res": "{L}拉著外套的兩邊，把你也一起包了進去。"}]}, {"lines": [{"s": "n", "t": "{o}識相地說要去打電話，走到頂樓另一頭。"}, {"s": "L", "t": "欸……如果有一天我們不當偶像了，你想做什麼？"}], "choices": [{"text": "說：想跟你開一家小店", "say": "想跟你一起開一家小店。", "eff": {"love": 8, "fate": 1}, "res": "{L}認真地開始規劃菜單，規劃到天亮。"}, {"text": "說：還沒想過，但會跟你一起想", "say": "還沒想過。可是我想跟你一起想。", "eff": {"love": 6, "aff": 2}, "res": "「那說好了。」{L}勾住你的小指，「以後的事，都一起想。」"}]}]},
 locations:[
 {id:'studio',name:'練習室',act:'practice',cost:{skill:5,stamina:-15},desc:'體力 -15・實力 +5',intro:'你推開練習室的門，{a}和{b}已經在裡面了。',scenes:[
  {lines:[{s:'a',t:'這段一直卡拍，再一次。'},{s:'b',t:'你已經第二十次了……好啦，我幫你數。'}],choices:[{text:'加入一起跳',say:'加我一個！三個人一起錯比較不丟臉。',eff:{skill:2},res:'三個人跳到鏡子都起霧了。'},{text:'幫她們錄影檢查動作',say:'我幫你們錄，看影片最準。',eff:{bond:3},res:'看完影片，{a}終於找到卡拍的原因，抱著{b}跳了起來。'}]},
@@ -639,6 +644,7 @@ chapters:[
   {s:'hana',t:'我剛睡醒的樣子也會播嗎？'},
   {s:'kai',t:'……我決定從現在開始不說話。'}],
   choices:[
+   {text:'（想起上一次）把下一集的題目偷偷告訴大家',say:'……相信我，下一集一定會考團體舞。我們現在就開始練。',cond:{ng:'>=1'},eff:{skill:3,bonds:4,fate:3,stamina:-8},reply:[{s:'an',t:'你怎麼知道？……算了，你的表情不像在開玩笑。'},{s:'n',t:'一週後，題目公布：團體舞。全場只有你們九個人沒有慌。'}]},
   {text:'第一集就拿出最難的舞',say:'第一印象只有一次。我要跳最難的那支。',eff:{skill:5,pop:4,stamina:-12},reply:[{s:'n',t:'評審抬起頭，第一次在紙上寫了超過三個字。那天，觀眾記住了你的名字。'}]},
   {text:'跟每一台攝影機打招呼',say:'大家好！冰箱的觀眾也好！',eff:{pop:8},reply:[{s:'mio',t:'欸，那是我的梗！'},{s:'n',t:'你們兩個跟冰箱說話的片段，成了第一集最多人看的畫面。'}]},
   {text:'提議在鏡頭外互相打分數',say:'評審看不到的地方，我們自己看。每晚十分鐘。',eff:{bonds:3,skill:3},reply:[{s:'an',t:'表格做好了。'},{s:'n',t:'每天熄燈前的十分鐘，是整棟宿舍唯一沒有攝影機的時間。'}]}]},
@@ -928,6 +934,7 @@ chapters:[
   {s:'hana',t:'我們有客廳的遙控器嗎？我從來沒看過電視。'},
   {s:'qiao',t:'有，在冰箱裡。我放的。'}],
   choices:[
+   {text:'（想起上一次）趁這段時間，把大家的心裡話錄下來',say:'這段時間很難得。我們每個人錄一段話，給五年後的自己。',cond:{ng:'>=1'},eff:{fate:5,bonds:3},reply:[{s:'n',t:'你知道，五年後的某一天，這些影片會救回某個想放棄的人。'}]},
   {text:'排一張「宿舍行程表」，照樣過日子',say:'那我們自己排行程啊。第一項：起床。',eff:{'aff.an':5,bonds:3},reply:[{s:'n',t:'早上十點：做體操。下午三點：發呆。{an}把發呆也排得很精準。'}]},
   {text:'開直播，陪在家的粉絲聊天',say:'大家都在家，那我們開直播陪他們。',eff:{pop:7,'aff.mio':3},reply:[{s:'n',t:'原本說好播十分鐘，結果播了四小時。其中兩個小時，是{mio}在幫大家配音窗外的鴿子。'}]},
   {text:'什麼都不做，好好休息',say:'難得耶……我們就什麼都不要做吧。',eff:{stamina:30},reply:[{s:'n',t:'第三天，{lu}開始在走廊練倒立。第五天，全部人都在練倒立。'}]}]},
@@ -970,7 +977,8 @@ chapters:[
   {text:'投{yuna}',say:'我選抒情那首。我想聽大家安靜下來的樣子。',eff:{'aff.yuna':6,'aff.kai':-2},reply:[{s:'n',t:'{kai}當晚傳來一段 rap：「這段給第二段副歌用。別說是我寫的。」'}]},
   {text:'投{kai}',say:'我選嘻哈那首。這次換我們嚇大家一跳。',eff:{'aff.kai':6,'aff.yuna':-2},reply:[{s:'n',t:'{yuna}笑著鼓掌，回房間後，幫那首歌加了整首的和聲。'}]},
   {text:'把票吃掉',say:'（嚼嚼嚼）……沒有票了，重投。',eff:{'bond.yuna-kai':10,'aff.mio':3},reply:[{s:'n',t:'會議中斷二十分鐘。最後兩首並列主打，紙的味道你記了很久。'}]}]},
- {title:'重新打開的門',month:12,lines:[
+ {title:'螢幕裡的簽售會',month:9,place:'fansign',lines:[{s:'n',t:'還不能辦實體簽售。公司架了九台平板，改成視訊簽售。'},{s:'mio',t:'我第一次對著螢幕比愛心，比到手抽筋。'},{s:'n',t:'下一位粉絲接通了。畫面那頭是一個戴著口罩的人，房間牆上貼滿了你們的海報。'},{s:'man',t:'……他一直在看我們，但是一句話都不說。'},{s:'n',t:'過了很久，對方才小聲說：「我只是想確定，你們都還在。」'}],choices:[{text:'把九台平板轉過來，讓九個人一起跟他打招呼',say:'大家都過來！我們九個都在喔。',eff:{bonds:3,pop:4},reply:[{s:'n',t:'九張臉擠在小小的螢幕前。對方的口罩濕了一大片。'}]},{text:'跟他約好：等可以見面，一定要來現場',say:'我們都在。等可以見面的那天，你一定要來。',eff:{fate:2,pop:3},reply:[{s:'n',t:'「好。」他說，「我會舉一張牌子，寫『我來了』。」'}]}]},
+{title:'重新打開的門',month:12,lines:[
   {s:'n',t:'年底，會場終於可以有觀眾了。規定不能歡呼，只能拍手。'},
   {s:'hana',t:'一年多沒見了，他們還會來嗎？'},
   {s:'n',t:'布幕拉開。A 區 12 排 8 號，坐著一個人，舉著寫了「我來了」的牌子。'}],
@@ -984,6 +992,7 @@ chapters:[
   {s:'rin',t:'我收到別家公司的邀請了。我還沒決定。'},
   {s:'n',t:'你記得，原本的歷史裡，她勉強留了下來，但大家從這一年開始漸行漸遠。'}],
   choices:[
+   {text:'（想起上一次）說出你「記得」的那個結局',say:'我做過一個夢。夢裡續約日那天，我們九個人各自走了。我不想再看一次。',cond:{ng:'>=1'},eff:{fate:12,bonds:4,stamina:-10},reply:[{s:'rin',t:'……為什麼你說的時候，我也覺得好像真的發生過？'},{s:'n',t:'那天晚上，沒有人笑你。'}]},
   {text:'召開深夜宿舍會議，把話說開',say:'今晚全部到客廳集合。不准用「還好」回答。',eff:{fate:10,bonds:5,stamina:-15},reply:[{s:'n',t:'那一晚說了很多話，也哭了很多次。天亮時，九個人擠在客廳地板上睡著了。'}]},
   {text:'私下找{rin}談',say:'先不管團體。你自己，想要什麼？',eff:{'aff.rin':8,fate:4},reply:[{s:'rin',t:'你是第一個問我「你想要什麼」的人。'}]},
   {text:'假裝沒聽到',say:'……',eff:{fate:-5},reply:[{s:'n',t:'沒有人再提起這件事。那天的晚餐，九個人吃得特別安靜，只聽得到筷子的聲音。'}]}]},
@@ -1091,6 +1100,7 @@ chapters:[
   {s:'n',t:'2026 年的續約日到了。會議室的桌上放著九份合約，筆就擺在旁邊。'},
   {s:'n',t:'你知道，這一刻會決定一切。'}],
   choices:[
+   {text:'（想起所有的上一次）把每一輪的回憶都說出來',say:'我已經看過好多次這一天了。每一次，我都想跟你們再走下去。',cond:{ng:'>=2'},eff:{fate:12,bonds:6},reply:[{s:'qiao',t:'……我好像也夢過。夢裡，你一直在這裡。'},{s:'n',t:'會議室裡，沒有人再拿起筆。大家都在等你說完。'}]},
   {text:'先簽下自己的名字，然後看著大家',say:'我先簽。你們慢慢想，我不急。',eff:{fate:5},reply:[{s:'n',t:'筆尖劃過紙面的聲音，在安靜的會議室裡特別清楚。你抬起頭，{top}正看著你。'}]},
   {text:'說出這些年來最想對大家說的話',say:'如果可以重來一次，我還是會選這間宿舍、這八個人。',cond:{fate:'>=50'},eff:{fate:10,bonds:5},reply:[{s:'rin',t:'……被你說成這樣，誰還走得了啊。'},{s:'man',t:'姐姐，你害我哭了啦。'}]}]},
  {title:'最後的彩排',month:10,lines:[
@@ -1162,7 +1172,7 @@ function upg(v){
  if(o.v!==4&&o.v!==3)o.ch=[0,1,2,3,4,9,13][o.ch]??0;o.me=o.me||'qiao';
  o.ch=Math.max(0,o.ch-2);o.step=0;o.used={};o.rnd={};o.v=5;cast(o.me);o.snap=snapOf(o);v.redo=1;return v}
 // 讀檔時把缺少的欄位補齊，避免舊版或不完整的存檔讓畫面當掉
-function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
+function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn','pub'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
  IDS.forEach(i=>{if(typeof o.aff[i]!=='number')o.aff[i]=D.startAff});PAIRS.forEach(p=>{if(typeof o.bond[p]!=='number'){const[x,y]=p.split('-');o.bond[p]=typeof o.bond[y+'-'+x]==='number'?o.bond[y+'-'+x]:D.startBond}});
  delete o.aff[o.me];o.pending=(Array.isArray(o.pending)?o.pending:[]).filter(i=>IDS.includes(i));o.ch=Math.max(0,Math.min(D.chapters.length-1,+o.ch||0));o.step=Math.max(0,+o.step||0);
  if(!o.snap||!o.snap.st)o.snap=snapOf(o);o.name=o.name||C[o.me].name;return o}
@@ -1171,7 +1181,7 @@ const rndCfg=name=>{const me=rnd(ALL);return{name,me,bg:rnd(D.setup.bg).id,trait
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // 公平洗牌（Fisher–Yates）。不要用 sort(()=>Math.random()-.5)：瀏覽器裡偏差很大，名單後面的成員幾乎抽不到
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},lq:[]};IDS.forEach(i=>s.aff[i]=D.startAff);PAIRS.forEach(p=>s.bond[p]=D.startBond);s.snap=snapOf(s);return s}
+function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},pub:{},lq:[]};IDS.forEach(i=>s.aff[i]=D.startAff);PAIRS.forEach(p=>s.bond[p]=D.startBond);s.snap=snapOf(s);return s}
 // 顯示順序：角色的 displayOrder 越小越前面；沒寫的照原本順序排在後面。只影響畫面，不影響 id、羈絆和存檔
 const ORD=()=>ALL.map((id,i)=>[id,Number.isFinite(C[id].displayOrder)?C[id].displayOrder:1e6+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),ORDI=()=>ORD().filter(i=>IDS.includes(i));
 const gameName=()=>D.gameTitle||'第九顆星',endYear=()=>D.startYear+D.chapters.length-1;
@@ -1191,13 +1201,13 @@ function top(){return IDS.reduce((a,b)=>S.aff[b]>S.aff[a]?b:a)}
 function tpl(t,nar){return esc(t||'').replace(/\{(\w+)\}/g,(m,k)=>S&&k===S.me?(nar?'你':esc(S.name)):k==='me'?esc(S.name):k==='top'?esc(C[top()].name):C[k]?esc(C[k].name):m)}
 function pairKey(p){if(PAIRS.includes(p))return p;const[x,y]=p.split('-');return y+'-'+x}
 function ref(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(a==='aff')return[S.aff,b];if(a==='bond')return[S.bond,pairKey(b)];if(a==='flag')return[S.flags,b];return[S.st,a]}
-function val(k){k=mine(k);if(!k)return 100;const[o,f]=ref(k);return o[f]||0}
+function val(k){if(k==='ng')return S.ng||0;k=mine(k);if(!k)return 100;const[o,f]=ref(k);return o[f]||0}
 // 數值牽涉到被取代的成員時：她的親密度不計，她和別人的羈絆變成那個人對你的親密度
 function mine(k){if(k==='aff.'+S.me)return null;if(k.startsWith('bond.')){const q=k.slice(5).split('-');if(q.includes(S.me))return 'aff.'+q.find(x=>x!==S.me)}return k}
 // B0：從哪個時間點開始算變化（自由行動用來把拜訪和選擇的變化合在一起）
 function apply(e,B0){
  if(!e)return[];const B=B0||snapOf(S);const LV={...(S.love||{})},RAW={};
- for(const k0 in e){const v=e[k0],k=mine(k0);if(!k)continue;
+ for(const k0 in e){let v=e[k0];const k=mine(k0);if(!k)continue;if(S.easy&&k==='stamina'&&v<0)v=Math.round(v*.7);
   if(k.startsWith('love.')){const id=k.slice(5);if(S.route[id]==='love'){S.love[id]=cl((S.love[id]??50)+v)}continue}
   if(k==='affs')IDS.forEach(i=>RAW[i]=(RAW[i]||0)+v);else if(k.startsWith('aff.'))RAW[k.slice(4)]=(RAW[k.slice(4)]||0)+v;
   if(k==='bonds')PAIRS.forEach(p=>S.bond[p]=cl(S.bond[p]+v));
@@ -1225,7 +1235,7 @@ function showFx(){
   else setTimeout(()=>el.remove(),2300)});
  if(g)g.fromTo(app.querySelectorAll('.hs.on b'),{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
 }
-const tagK=k=>k==='bg'||k==='trait'||k==='me'||k.startsWith('route.')||k.startsWith('flag.');
+const tagK=k=>k==='ng'||k==='bg'||k==='trait'||k==='me'||k.startsWith('route.')||k.startsWith('flag.');
 // me 條件："lu" 只有取代白露時、"!lu" 取代白露時不出現、"!yuna,!kai" 兩位都不行
 const meOk=(r,me)=>{const q=String(r).split(',').map(x=>x.trim());return q[0][0]==='!'?q.every(x=>x.slice(1)!==me):q.includes(me)};
 const refMe=(t,me)=>!!me&&String(t).includes('{'+me+'}');
@@ -1343,10 +1353,22 @@ function evs(ch){const a=[...D.chapters[ch].events,...rndEv(ch)];return a.every(
 function seq(ch){const c=D.chapters[ch],L=[...evs(ch).map(e=>({t:'ev',e})),...Array(c.freeActions??D.freeActions??2).fill(0).map(()=>({t:'free'})),{t:'stage'},...(c.spotLast?[]:[{t:'spot'}]),...(c.after||[]).map(e=>({t:'ev',e})),...(c.spotLast?[{t:'spot'}]:[]),{t:'sum'}];if(ch===0)L.splice(1,0,{t:'pro'});return L}
 // 戀愛度：交往後才有。太低會先冷淡、再分手；分手一年後、親密度夠高，有一次復合的機會
 const lover=(not)=>IDS.find(i=>i!==not&&S.route[i]==='love');
+// 戀愛事件裡的 love／aff 指交往對象；{L} 是她，{o} 是另一位成員
+const lEff=(e,L)=>{const o={};for(const k in e||{}){if(k==='love')o['love.'+L]=e[k];else if(k==='aff')o['aff.'+L]=e[k];else o[k]=e[k]}return o};
+const lTxt=(t,L,o)=>String(t).replace(/\{L\}/g,'{'+L+'}').replace(/\{o\}/g,'{'+o+'}');
+const lLines=(L0,L,o)=>L0.map(x=>({s:x.s==='L'?L:x.s==='o'?o:x.s,t:lTxt(x.t,L,o)}));
+function crisisRoll(){const L=lover();if(!L||!(D.loveCrises||[]).length||Math.random()>=.5)return;
+ const ok=D.loveCrises.map((c,i)=>i).filter(i=>{const c=D.loveCrises[i];return !(c.need==='secret'&&S.pub[L])&&!(c.need==='pub'&&!S.pub[L])&&!(S.cr||[]).includes(i)});
+ if(!ok.length){S.cr=[];return}const k=ok[Math.floor(Math.random()*ok.length)];S.cr=[...(S.cr||[]),k].slice(-3);
+ const others=IDS.filter(i=>i!==L);S.lq.push({id:L,t:'crisis',k,o:others[Math.floor(Math.random()*others.length)]})}
+function pubEv(id){return{title:C[id].name+'的心意',lines:[{s:'n',t:'回宿舍的路上，{'+id+'}突然停下腳步。'},{s:id,t:'……那個，我們的事，要跟大家說嗎？'}],choices:[
+ {text:'「我想讓大家知道。」',pubSet:1,eff:{bonds:2,['love.'+id]:3},reply:[{s:id,t:'……嗯。那明天早餐的時候說。我會緊張到吃不下。'}]},
+ {text:'「先不要說，這是我們兩個的秘密。」',pubSet:0,eff:{['love.'+id]:2},reply:[{s:id,t:'秘密……聽起來好像有點好玩。好，先不說。'}]}]}}
 function loveCheck(){if(!S||!S.love)return;S.lq=S.lq||[];const has=(id,t)=>S.lq.some(x=>x.id===id&&x.t===t);
  IDS.forEach(i=>{if(S.route[i]==='love'){const v=S.love[i]??50;if(v<=10&&!has(i,'break'))S.lq.push({id:i,t:'break'});else if(v<30&&!S.warn[i]&&!has(i,'cold')){S.warn[i]=1;S.lq.push({id:i,t:'cold'})}else if(v>=50)S.warn[i]=0}
   else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i)&&!lover(i))S.lq.push({id:i,t:'back'})})}
 function loveEv(q){const id=q.id,c=C[id],R=c.romance||{},nm='{'+id+'}';
+ if(q.t==='crisis'){const c=D.loveCrises[q.k],L=id,o=q.o;return{title:c.title,lines:lLines(c.lines,L,o),choices:c.choices.filter(x=>!(x.need==='pub'&&!S.pub[L])).map(x=>({text:x.text,say:x.say,eff:lEff(x.eff,L),pubSet:x.pub,reply:[{s:'n',t:lTxt(x.res,L,o)}]}))}}
  if(q.t==='cold')return{title:c.name+'的沉默',lines:[{s:'n',t:nm+'最近話變少了。'},...(R.cold||[{s:id,t:'……我們好像好久沒有好好說話了。'}])],choices:[
   {text:'「對不起，最近忽略你了。」',eff:{['love.'+id]:14},reply:[{s:id,t:'……嗯。你有發現就好。'}]},
   {text:'「大家都很忙，沒辦法啊。」',eff:{['love.'+id]:-4},reply:[{s:'n',t:nm+'點點頭，沒有再說什麼。'}]}]};
@@ -1366,14 +1388,14 @@ function go(){
  if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me))},li:0}}
  else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{title:'累倒了',lines:[{s:'n',t:'體力耗盡……你在宿舍睡了一整天，錯過這次自由行動。'}],eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
  else if(s.t==='stage')U={m:'stage',r:stage()};
- else if(s.t==='pro'){const c=C[S.me];U={m:'ev',li:0,e:{title:c.since?`序章・${c.since} 年進公司`:'序章',month:3,place:'studio',lines:c.prologue||[{s:'n',t:'序章。'}]}}}
+ else if(s.t==='pro'){const c=C[S.me];U={m:'ev',li:0,e:{title:c.since?`序章・${c.since} 年進公司`:'序章',month:3,place:'studio',lines:[...(c.prologue||[{s:'n',t:'序章。'}]),...(S.ng?[{s:'n',t:S.ng>1?'……又是這裡。你已經記不清，這是第幾次回到 2015 年了。這一次，你記得更多。':'……奇怪。這一幕，你好像看過。不只是「知道」，是真的看過。'}]:[])]}}}
  else if(s.t==='spot'){const t=top();U={m:'ev',li:0,e:{title:'夜晚的頂樓',lines:[{s:'n',t:'夜深了，頂樓的風有點涼。{'+t+'}拿著兩罐飲料走了過來。'},...C[t].story[S.ch]],eff:{['aff.'+t]:3},note:C[t].name+' 親密度 +3'}}}
  else{if(S.fb!==S.ch){S.fb=S.ch;const n=fateGain();S.fbN=n;if(n)apply({fate:n})}U={m:'sum'}}
  draw();
 }
 // 年底結算時，成員對你的平均親密度每超過門檻 step 點，命運改寫度 +1，最多 max。劇本包沒寫 fateRule 就沒有這項加分
 function fateGain(){const f=D.fateRule;if(!f||!IDS.length)return 0;const av=IDS.reduce((x,i)=>x+S.aff[i],0)/IDS.length,a=f.topGap==null?av:Math.max(av,Math.max(...IDS.map(i=>S.aff[i]))-f.topGap);return Math.max(0,Math.min(f.max??2,Math.floor((a-(f.affAvg??30))/(f.step||10))))}
-function next(){S.step++;if(S.step>=seq(S.ch).length){S.ch++;S.step=0;S.used={};IDS.forEach(i=>{if(S.route[i]==='love')S.love[i]=cl((S.love[i]??50)-(S.met&&S.met[i]?6:18))});S.met={};if(S.ch>=D.chapters.length)return finish();loveCheck();S.snap=snapOf(S);apply(D.yearly);FX=[]}go()}
+function next(){S.step++;if(S.step>=seq(S.ch).length){S.ch++;S.step=0;S.used={};IDS.forEach(i=>{if(S.route[i]==='love')S.love[i]=cl((S.love[i]??50)-(S.met&&S.met[i]?6:18)*(S.easy?.5:1))});S.met={};if(S.ch>=D.chapters.length)return finish();loveCheck();crisisRoll();S.snap=snapOf(S);apply(D.yearly);FX=[]}go()}
 // 已讀紀錄：每個劇本包分開存。看完整段的事件記為已讀，下次可以按「快轉」直接跳到選項
 const readK=()=>D.meta.id===DEFAULT.meta.id?'ninthstar-read':'ninthstar-read@'+D.meta.id;let READ=null;
 const readSet=()=>READ&&READ.k===readK()?READ:(READ={k:readK(),v:new Set(LS.get(readK(),[]))});
@@ -1383,25 +1405,27 @@ function markRead(){if(!S||S.test||SIM||!U.e)return;const r=readSet(),k=evKey(U.
 function skip(){const L=U.e.lines||[];if(U.li<L.length-1){U.li=L.length-1;draw()}}
 function adv(){const L=U.e.lines||[];if(U.li<L.length-1){U.li++;draw()}else if(!(U.e.choices||[]).length)endEv()}
 function endEv(){apply(U.e.eff);fin()}
-function fin(){if(U.follow){const id=U.follow,M=C[id].romance.more;U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:[{s:'n',t:'{'+id+'}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{['love.'+id]:6},reply:M[0]},{text:'「……我們慢慢來，好嗎？」',eff:{['love.'+id]:3,['aff.'+id]:2},reply:M[1]}]}};return draw()}if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br)go();else next()}
+function fin(){if(U.pubAsk){const id=U.pubAsk;U={m:'ev',br:id,li:0,e:pubEv(id)};return draw()}if(U.follow){const id=U.follow,M=C[id].romance.more;U={m:'ev',br:id,li:0,pubAsk:id,e:{title:C[id].name+'的心意',lines:[{s:'n',t:'{'+id+'}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{['love.'+id]:6},reply:M[0]},{text:'「……我們慢慢來，好嗎？」',eff:{['love.'+id]:3,['aff.'+id]:2},reply:M[1]}]}};return draw()}if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br)go();else next()}
 // 玩家說的話：優先用 say；沒寫就取選項裡的引號內容；再沒有就把選項當成動作
 function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.text).match(/(?:^|：|說)「(.+?)」$/);return m?m[1]:'（'+c.text+'）'}
 function choose(i){
  if(U.picked!=null)return;const c=U.e.choices[i];if(!c||(!U.br&&!shown(c))||!meets(c.cond))return;
  const out=apply(c.eff,U.e.pre);FX=[];
  if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)))return;
- if(c.route==='love'){S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br}
+ if(c.route==='love'){setTimeout(()=>sfx('love'),200);S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br;else U.pubAsk=U.br}
+ if(c.pubSet!=null)S.pub[U.br]=c.pubSet;
  if(c.route&&c.route!=='love'&&S.ex[U.br]===2)delete S.love[U.br];
  if(c.brk){S.route[U.br]='friend';delete S.love[U.br];S.ex[U.br]=1;S.exAt=S.exAt||{};S.exAt[U.br]=S.ch;S.lq=S.lq.filter(x=>x.id!==U.br)}
  if(c.plea){S.plea=S.plea||{};S.plea[U.br]=1;S.love[U.br]=30;S.warn[U.br]=1}
  if(c.route){S.route[U.br]=c.route;S.pending=S.pending.filter(x=>x!==U.br);if(!S.test){S.yd=S.yd||{};(S.yd[S.ch]=S.yd[S.ch]||[]).push([U.br,c.route])}}
- U.end=c.end;U.picked=i;const rl=(c.reply||[]).filter(l=>l.s!==S.me);U.res={say:sayOf(c),lines:rl.length?rl:c.reply||[],chips:out};draw();
+ memSave(c);U.end=c.end;U.picked=i;const rl=(c.reply||[]).filter(l=>l.s!==S.me);U.res={say:sayOf(c),lines:rl.length?rl:c.reply||[],chips:out};draw();
 }
 // 場景抽籤袋：存在 S.bag，舊存檔沒有這個欄位也沒關係
 function bagPick(id,n){S.bag=S.bag||{};let q=(S.bag[id]||[]).filter(i=>i<n);if(!q.length){q=shuf([...Array(n).keys()]);if(n>1&&q[0]===S.bag['last-'+id])q.push(q.shift())}const i=q.shift();S.bag[id]=q;S.bag['last-'+id]=i;return i}
 // 把成員平均分到各地點：人數夠時每人只出現在一個地點；不夠時才重新洗牌補上，同一地點不會出現同一人兩次
 function rollLoc(){const o={},p=shuf(IDS);let k=0;const take=no=>{for(let t=0;t<99;t++){if(k>=p.length)p.push(...shuf(IDS));const x=p[k++];if(x!==no)return x}return IDS.find(i=>i!==no)};
  D.locations.forEach(l=>{const a=take(),b=take(a);o[l.id]=[a,b]});return o}
+const mp0=(x,a,b)=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
 function doLoc(lid,si){
  const l=D.locations.find(x=>x.id===lid),[a,b]=U.loc[lid],t=l.scenes[si??bagPick(lid,l.scenes.length)],pk='bond.'+a+'-'+b;
  const gain=id=>{const k=id+'-'+l.act;let v=Math.ceil(likeVal(C[id],l.act)*.7);if(S.used[k])v=Math.ceil(v/2);S.used[k]=1;return v+mod('meet')};
@@ -1409,6 +1433,8 @@ function doLoc(lid,si){
  const ct={...l.cost};if(l.id==='studio'){ct.skill+=mod('studioSkill');ct.stamina+=mod('studioStamina')}
  S.met=S.met||{};S.met[a]=S.met[b]=1;
  const pre=snapOf(S);apply({...ct,['aff.'+a]:va,['aff.'+b]:vb,[pk]:2});FX=[];
+ const Lv=[a,b].find(i=>S.route[i]==='love'),DS=Lv&&D.dates&&D.dates[lid];
+ if(DS&&DS.length){const o=Lv===a?b:a,d=DS[bagPick('date-'+lid,DS.length)];U={m:'ev',li:0,e:{title:l.name+'・約會',lines:[{s:'n',t:mp0(l.intro,a,b)},...lLines(d.lines,Lv,o)],choices:d.choices.map(c=>({text:c.text,say:c.say,eff:lEff(c.eff,Lv),reply:[{s:'n',t:lTxt(c.res,Lv,o)}],note:C[a].name+' +'+va+'・'+C[b].name+' +'+vb})),pre}};return draw()}
  const mp=x=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
  const conv=e=>{const o={};for(const k in e){if(k==='bond')o[pk]=e[k];else if(k==='both'){o['aff.'+a]=e[k];o['aff.'+b]=e[k]}else o[k]=e[k]}return o};
  const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
@@ -1424,7 +1450,7 @@ function doAct(a){
 }
 function stage(){
  const avg=IDS.reduce((s,i)=>s+S.aff[i],0)/IDS.length;
- const sc=Math.round(S.st.skill+avg*.3+Math.random()*10+mod('stage')),g=48+S.ch*3,o=30+S.ch*3;
+ const sc=Math.round(S.st.skill+avg*.3+Math.random()*10+mod('stage')+(S.easy?5:0)),g=48+S.ch*3,o=30+S.ch*3;
  const r=sc>=g?'great':sc>=o?'ok':'fail';
  const eff={great:{pop:7,fate:2},ok:{pop:3},fail:{pop:-4}}[r];apply(eff);
  return{name:D.chapters[S.ch].stage,sc,g,o,r,txt:{great:`${D.statNames.pop} +7・${D.statNames.fate} +2`,ok:`${D.statNames.pop} +3`,fail:`${D.statNames.pop} -4`}[r]};
@@ -1454,8 +1480,10 @@ function drawTitle(){
  <p style="margin:0">${esc(D.intro||`從 ${D.group} 的 ${ALL.length} 位成員裡選一位，成為她，走過 ${D.startYear} 到 ${endYear()} 年。`)}</p>
  <button class="btn p w" data-a="setup">開始新遊戲</button>
  <div class="row">${auto&&auto.S?'<button class="btn" data-a="cont">繼續上次</button>':''}<button class="btn" data-a="loadui">讀取存檔</button><button class="btn" data-a="gal">結局圖鑑</button>${D.tools!==false||location.hash==='#tools'?'<button class="btn" data-a="tool">劇本工具</button>':''}</div>
+ ${sndHtml()}
  ${D.meta.id!==DEFAULT.meta.id?`<p class="mute" style="margin:0">目前劇本包：${esc(D.meta.name)} ${esc(D.meta.version)}</p>`:''}${D.notice?`<p class="mute" style="margin:0">${esc(D.notice)}</p>`:''}`;
 }
+const DIFF=[{id:'normal',name:'一般',desc:'原本的節奏。'},{id:'easy',name:'輕鬆',desc:'體力消耗少三成、戀愛度掉得比較慢、舞台分數 +5。'}];
 function setupHtml(){
  const g=U.cfg,opt=(k,o,cur)=>`<button class="opt" data-a="set" data-k="${k}" data-id="${o.id}" aria-pressed="${cur===o.id}"><b>${esc(o.name)}</b><small>${tplN(o.desc)}</small></button>`;
  return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">初始設定</span><button class="btn s" data-a="dice">全部隨機</button></div>
@@ -1467,6 +1495,7 @@ function setupHtml(){
  <h3>特質</h3><div class="opts">${D.setup.trait.map(o=>opt('trait',o,g.trait)).join('')}</div>
  <h3>一開始就熟的成員 <span class="mute">親密度 +${D.setup.favBonus||0}</span></h3>
  <div class="opts favs">${ORD().filter(i=>i!==g.me).map(i=>`<button class="pc" style="--c:${C[i].color}" data-a="set" data-k="fav" data-id="${i}" aria-pressed="${g.fav===i}">${em(i)}<span><b>${esc(C[i].name)}</b><small>${esc(C[i].role)}</small></span></button>`).join('')}</div>
+ <h3>難度</h3><div class="opts">${DIFF.map(o=>opt('diff',o,g.diff||'normal')).join('')}</div>
  <div class="dock"><button class="btn p w" data-a="new">進入故事</button></div>
  ${LS.get(autoK(),null)?'<p class="mute" style="margin:0;text-align:center">開始後會蓋掉「繼續上次」的進度，三個存檔欄位不受影響。</p>':''}`;
 }
@@ -1504,7 +1533,7 @@ function drawEv(){
 function drawFree(){
  const left=seq(S.ch).slice(S.step).filter(x=>x.t==='free').length;
  return `<div><h2>今天去哪裡？</h2><div class="mute">${monthNow()} 月・今年還剩 ${left} 次・去哪裡，就會遇到誰</div></div>
- <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(l.id)}<div class="who2">${em(a)}${em(b)}</div></div><span class="in"><b>${esc(l.name)}</b><em>${esc(C[a].name)}、${esc(C[b].name)}</em><small>${STG[stg(S.aff[a])]}・${STG[stg(S.aff[b])]}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
+ <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(l.id)}<div class="who2">${em(a)}${em(b)}</div></div><span class="in"><b>${esc(l.name)}${[a,b].some(i=>S.route[i]==='love')&&D.dates&&D.dates[l.id]?'<i class="datet">♡ 約會</i>':''}</b><em>${esc(C[a].name)}、${esc(C[b].name)}</em><small>${STG[stg(S.aff[a])]}・${STG[stg(S.aff[b])]}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
  <div class="row"><button class="btn" data-a="party">${esc((D.party||{}).title||'全員聚餐')}<br><span class="mute">體力 -10</span></button><button class="btn" data-a="rest">好好休息<br><span class="mute">體力 +${30+mod('rest')}</span></button></div>`;
 }
 function drawStage(){
@@ -1601,6 +1630,7 @@ function draw(){
  if(U.m==='ev'&&!U.pv&&U.li>=(U.e.lines||[]).length-1)markRead();
  if(!same)window.scrollTo(0,0);
  anim(same);showFx();toEnd(same);autoplay();
+ if(!same&&U.m==='stage'&&U.r)setTimeout(()=>sfx(U.r.r),350);
 }
 // 對話框捲到最新一句；選項太多放不下時，從第一個選項開始看
 function toEnd(same){
@@ -1612,6 +1642,28 @@ function toEnd(same){
  if(fresh){const n=r.children.length,rc=b.querySelector('.res-card'),d=RM||!G()?0:200+n*550+(rc?150:0);
   resT=setTimeout(()=>{if(!b.isConnected)return;const m=b.scrollHeight-b.clientHeight;if(m>b.scrollTop+2)b.scrollTo({top:m,behavior:RM?'auto':'smooth'})},d)}
 }
+
+/* ---------- 聲音：全部用 WebAudio 即時合成，不需要音檔 ---------- */
+const SND={o:{sfx:true,bgm:false},ctx:null,bus:null,mb:null,bt:null,step:0,next:0};
+try{Object.assign(SND.o,JSON.parse(localStorage.getItem('ninthstar-audio')||'{}'))}catch(e){}
+function sndSave(){try{localStorage.setItem('ninthstar-audio',JSON.stringify(SND.o))}catch(e){}}
+function actx(){if(SIM)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+ if(!SND.ctx){try{SND.ctx=new A();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.5;SND.bus.connect(SND.ctx.destination);SND.mb=SND.ctx.createGain();SND.mb.gain.value=.0;SND.mb.connect(SND.bus)}catch(e){return null}}
+ if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+function tone(f,t0,d,{type='sine',vol=.18,to=SND.bus,att=.008}={}){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g);g.connect(to);o.start(t0);o.stop(t0+d+.05)}
+const NT=n=>440*Math.pow(2,(n-69)/12);
+function sfx(k){if(!SND.o.sfx)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
+ const P={tap:[[84,.07]],pick:[[79,.09],[86,.14]],love:[[81,.12],[85,.12],[88,.3]],great:[[72,.12],[76,.12],[79,.12],[84,.4]],ok:[[72,.12],[79,.3]],fail:[[67,.16],[63,.16],[60,.4]],page:[[77,.05]]}[k]||[];
+ let x=0;P.forEach(([n,d])=>{tone(NT(n),t+x,d+.12,{type:k==='fail'?'triangle':'sine',vol:k==='tap'||k==='page'?.07:.13});tone(NT(n+12),t+x,d,{vol:.025});x+=d*.75})}
+// 背景音樂：C–Am–F–G 的柔和琶音，慢慢循環
+const BGC=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
+function bgmTick(){const c=SND.ctx;if(!c||!SND.o.bgm)return;const spb=.42;while(SND.next<c.currentTime+.6){const st=SND.step,ch=BGC[Math.floor(st/8)%4],n=ch[[0,1,2,3,2,1,2,1][st%8]];
+  tone(NT(n),SND.next,spb*1.8,{type:'triangle',vol:.05,to:SND.mb,att:.02});if(st%8===0){tone(NT(ch[0]-12),SND.next,spb*7,{vol:.06,to:SND.mb,att:.3});tone(NT(ch[2]),SND.next,spb*7,{vol:.02,to:SND.mb,att:.4})}
+  SND.step++;SND.next+=spb}}
+function bgm(on){const c=actx();if(!c)return;clearInterval(SND.bt);const g=SND.mb.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);
+ if(on){SND.next=Math.max(SND.next,c.currentTime+.1);g.linearRampToValueAtTime(.9,c.currentTime+1.5);SND.bt=setInterval(bgmTick,150);bgmTick()}else g.linearRampToValueAtTime(0,c.currentTime+.6)}
+function sndHtml(){return `<div class="snd"><button class="btn s" data-a="sfx" aria-pressed="${SND.o.sfx}">${SND.o.sfx?'🔊':'🔈'} 音效</button><button class="btn s" data-a="bgm" aria-pressed="${SND.o.bgm}">${SND.o.bgm?'♫':'♪'} 音樂</button></div>`}
+let sndStarted=false;
 /* ---------- GSAP 動畫 ---------- */
 let talkY=0,lastKey='',lastSpk='',TL=null,tyWas='',resT=0,resWas=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1711,7 +1763,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.10.1',SCHEMA=1;
+const ENGINE='1.11.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -1726,6 +1778,19 @@ function useBase(b){const o=JSON.parse(JSON.stringify(b));for(const k in D)delet
 function withBase(b,fn){const keep=JSON.parse(JSON.stringify(D)),s0=S;try{S=null;useBase(b);return fn()}finally{S=s0;useBase(keep)}}
 const autoK=()=>D.meta.id===DEFAULT.meta.id?K.auto:K.auto+'@'+D.meta.id;
 const galK=()=>D.meta.id===DEFAULT.meta.id?K.gal:K.gal+'@'+D.meta.id;
+// 二週目：看過幾種團體結局（不含試玩）
+// 回想：戀愛相關的劇情看完後存一份文字稿，可以在結局圖鑑裡重看
+const memK=()=>galK()+'-mem';
+const MEMRE=/的心意|的告白|的沉默|的決定|再一次|・約會$/;
+function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(!MEMRE.test(e.title)&&!isC)return;
+ const nm=x=>x==='n'?'':x==='me'||x===S.me?S.name:C[x]?C[x].name:'';
+ const L=(e.lines||[]).map(l=>[nm(l.s),tpl(l.t,1)]),R=(c.reply||[]).filter(l=>l.s!==S.me).map(l=>[nm(l.s),tpl(l.t,1)]);
+ const m={k:Date.now(),y:yr(S.ch),t:tpl(e.title),w:U.br||'',L,say:[S.name,tpl(sayOf(c))],R};
+ const a=LS.get(memK(),[]);a.unshift(m);LS.set(memK(),a.slice(0,80))}
+function memList(){const a=LS.get(memK(),[]);return a.length?`<h2 style="margin-top:22px">回想</h2><p class="mute">戀愛、約會和交往中的事件，看過就會收進這裡（最多 80 段）。</p><div class="memli">${a.map((m,i)=>`<button class="btn w mem" data-a="mem" data-id="${i}"><b>${m.t}</b><small>${m.y} 年</small></button>`).join('')}</div>`:`<h2 style="margin-top:22px">回想</h2><p class="mute">還沒有回想。和成員的心意、約會、交往中的事件，看過就會收進這裡。</p>`}
+function memHtml(i){const m=LS.get(memK(),[])[+i];if(!m)return memList();const ln=([n,t])=>n?`<p class="mline"><b>${esc(n)}</b>${t}</p>`:`<p class="mline nar">${t}</p>`;
+ return `<button class="btn s" data-a="gal">← 回到圖鑑</button><div class="mute" style="margin-top:12px">${m.y} 年</div><h2 style="margin:2px 0 12px">${m.t}</h2>${m.L.map(ln).join('')}<p class="mline me"><b>${esc(m.say[0])}</b>${m.say[1]}</p>${m.R.map(ln).join('')}`}
+const ngCount=()=>{try{return LS.get(galK(),[]).filter(x=>/^g-/.test(x)).length}catch(e){return 0}};
 const LISTS=['groupEndings','hiddenEnding'],BYID=['locations','careerEndings','extraEndings'];
 function applyPack(p){
  useBase(baseOf(activeId()));
@@ -1759,7 +1824,7 @@ function checkPack(p){
  if(E.length)return E;
  const text=(t,w,extra=[])=>{if(!str(t))return E.push(`${w}：缺少文字`);for(const m of t.matchAll(/\{([^{}]*)\}/g))if(!ALL.includes(m[1])&&m[1]!=='me'&&m[1]!=='top'&&!extra.includes(m[1]))E.push(`${w}：不認識的代號 {${m[1]}}`)};
  const lines=(L,w,who=ALL)=>{if(!Array.isArray(L)||!L.length)return E.push(`${w}：至少要有一句`);L.forEach((l,i)=>{if(!isO(l))return E.push(`${w} 第 ${i+1} 句：格式要是 {"s":"","t":""}`);if(!['n','me',...who].includes(l.s))E.push(`${w} 第 ${i+1} 句：不認識的說話者「${l.s}」`);text(l.t,`${w} 第 ${i+1} 句`,who)})};
- const num=k=>{const[a,b]=[k.split('.')[0],k.slice(k.indexOf('.')+1)];if(['skill','stamina','pop','fate'].includes(k))return true;if(a==='aff')return ALL.includes(b);if(a==='bond'){const q=b.split('-');return q.length===2&&q[0]!==q[1]&&q.every(x=>ALL.includes(x))}return a==='flag'&&/^\w+$/.test(b)};
+ const num=k=>{const[a,b]=[k.split('.')[0],k.slice(k.indexOf('.')+1)];if(['skill','stamina','pop','fate','ng'].includes(k))return true;if(a==='aff')return ALL.includes(b);if(a==='bond'){const q=b.split('-');return q.length===2&&q[0]!==q[1]&&q.every(x=>ALL.includes(x))}return a==='flag'&&/^\w+$/.test(b)};
  const eff=(e,w,more=[])=>{if(e===undefined)return;if(!isO(e))return E.push(`${w}：eff 要是物件`);for(const k in e){if(!num(k)&&!['bonds','affs',...more].includes(k))E.push(`${w}：不認識的數值「${k}」`);const lim=k==='stamina'?30:15;if(typeof e[k]!=='number'||Math.abs(e[k])>lim)E.push(`${w}：「${k}」要是 -${lim} 到 ${lim} 的數字`)}};
  const cond=(c,w)=>{if(c===undefined)return;if(!isO(c))return E.push(`${w}：cond 要是物件`);for(const k in c){const v=c[k];
   if(k==='me'){if(!str(v)||!v.split(',').every(x=>ALL.includes(x.trim().replace(/^!/,'')))||new Set(v.split(',').map(x=>x.trim()[0]==='!')).size>1)E.push(`${w}：me 要寫成 "lu"、"!lu" 或 "!lu,!rin"`)}
@@ -2209,7 +2274,7 @@ function act(a,d){
  case 'setup':U={m:'setup',cfg:rndCfg('')};draw();break;
  case 'set':pickOpt(d.k,d.id);break;
  case 'dice':dice();break;
- case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.bg=g.bg;S.trait=g.trait;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
+ case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.easy=g.diff==='easy'?1:0;S.ng=SIM?Math.floor(Math.random()*3):ngCount();S.bg=g.bg;S.trait=g.trait;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
  case 'cont':{const v=LS.get(autoK(),null);if(v&&v.S)loadSave(v);break}
  case 'adv':adv();break;
  case 'ch':choose(+d.i);break;
@@ -2224,12 +2289,15 @@ function act(a,d){
  case 'rest':{const rv=30+mod('rest');apply({stamina:rv});U={m:'ev',li:0,e:{title:'休息日',lines:[{s:'n',t:'你什麼都沒做，好好睡了一整天。'}],note:'體力 +'+rv}};draw();break}
  case 'stagego':if(U.r.r==='fail'){const t=top();U={m:'ev',li:0,e:{title:'舞台之後',lines:[{s:'n',t:'下台後，你一個人躲在後台角落。'},{s:t,t:C[t].comfort}],eff:{['aff.'+t]:5},note:C[t].name+' 親密度 +5'}};draw()}else next();break;
  case 'next':next();break;
- case 'status':ovShow(statusHtml());break;
+ case 'status':ovShow(statusHtml()+sndHtml());break;
  case 'saveui':ovShow(slotsHtml('saveto'));break;
  case 'loadui':ovShow(slotsHtml('loadfrom'));break;
  case 'saveto':{const sl=LS.get(K.slots,[null,null,null]);sl[+d.i]={S:JSON.parse(JSON.stringify(S)),U:JSON.parse(JSON.stringify(U)),at:new Date().toLocaleString('zh-TW')};LS.set(K.slots,sl);ovShow(slotsHtml('saveto')+'<p class="toast" style="text-align:center">已存檔</p>');break}
  case 'loadfrom':{const v=LS.get(K.slots,[])[+d.i];if(v)loadSave(v);break}
- case 'gal':ovShow(galHtml());break;
+ case 'gal':ovShow(galHtml()+memList());break;
+ case 'mem':ovShow(memHtml(d.id));break;
+ case 'sfx':SND.o.sfx=!SND.o.sfx;sndSave();if(SND.o.sfx)sfx('pick');document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
+ case 'bgm':SND.o.bgm=!SND.o.bgm;sndSave();bgm(SND.o.bgm);document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
  case 'close':ovHide();break;
  case 'home':U={m:'title'};ovHide();draw();break;
  case 'copy':{const b=document.getElementById('copyb');try{navigator.clipboard.writeText(endText()).then(()=>b.textContent='已複製',()=>b.textContent='無法複製，請截圖')}catch(e){b.textContent='無法複製，請截圖'}break}
@@ -2237,7 +2305,7 @@ function act(a,d){
  case 'jump':S.ch=+d.i;S.step=0;S.used={};S.pending=[];S.snap=snapOf(S);ovHide();go();break;
  }
 }
-document.addEventListener('click',e=>{if(e.target===ov)return ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
+document.addEventListener('click',e=>{if(!sndStarted){sndStarted=true;if(SND.o.bgm)bgm(true)}if(e.target===ov)return ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled){const a=b.dataset.a;if(a!=='sfx'&&a!=='bgm')sfx(a==='ch'?'pick':a==='adv'||a==='resgo'?'page':'tap')}if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
  if(U.m==='ev'&&!U.res&&!ov.classList.contains('on')&&!e.target.closest('.top,button'))adv()});
 // iPhone Safari 只有在頁面註冊了 touchstart 時才會套用按鈕的 :active 按壓效果
 document.addEventListener('touchstart',()=>{},{passive:true});
