@@ -187,6 +187,7 @@ html{overflow-x:hidden;overscroll-behavior-x:none}body{max-width:100%;overscroll
 body{touch-action:pan-y pinch-zoom}
 #app{overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body.talk #app{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+.gtabs{display:flex;gap:8px;margin-bottom:14px}.gtabs .btn{flex:1}.gtabs .btn[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .memli{display:grid;gap:8px}.mem{display:flex;justify-content:space-between;align-items:center;text-align:left}.mem small{color:var(--mute,#9a5b78);font-weight:700}.mline{margin:0 0 10px;line-height:1.6}.mline b{display:block;font-size:13px;color:#b0306a}.mline.nar{color:#75304f;font-size:15px;text-align:center}.mline.me{text-align:right}
 .snd{display:flex;justify-content:center;gap:8px}.snd .btn{min-height:38px;font-size:14px}.snd .btn[aria-pressed=false]{opacity:.6}
 .datet{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#ff4f9a;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
@@ -636,7 +637,7 @@ chapters:[
   {s:'n',t:'鬧鐘響了。你睜開眼，看見十一年前的宿舍天花板。'},
   {s:'n',t:'手機日期停在 2015 年的春天。下個月，生存節目《最後九席》就要開錄。你記得接下來的事：出道、爆紅，然後在 2026 年的續約日，大家各自離開。'},
   {s:'me',t:'這一次……我要讓結局不一樣。'}]},
- {title:'《最後九席》',month:4,place:'stage',lines:[
+ {title:'《最後九席》',with:'all',month:4,place:'stage',lines:[
   {s:'n',t:'生存節目《最後九席》開錄。二十個練習生，九個出道席位。每週公布排名，最後的人當場離開。'},
   {s:'mio',t:'冰箱裡也有攝影機耶。嗨～'},
   {s:'an',t:'評審分數一半，觀眾投票一半。'},
@@ -648,7 +649,7 @@ chapters:[
   {text:'第一集就拿出最難的舞',say:'第一印象只有一次。我要跳最難的那支。',eff:{skill:5,pop:4,stamina:-12},reply:[{s:'n',t:'評審抬起頭，第一次在紙上寫了超過三個字。那天，觀眾記住了你的名字。'}]},
   {text:'跟每一台攝影機打招呼',say:'大家好！冰箱的觀眾也好！',eff:{pop:8},reply:[{s:'mio',t:'欸，那是我的梗！'},{s:'n',t:'你們兩個跟冰箱說話的片段，成了第一集最多人看的畫面。'}]},
   {text:'提議在鏡頭外互相打分數',say:'評審看不到的地方，我們自己看。每晚十分鐘。',eff:{bonds:3,skill:3},reply:[{s:'an',t:'表格做好了。'},{s:'n',t:'每天熄燈前的十分鐘，是整棟宿舍唯一沒有攝影機的時間。'}]}]},
- {title:'第十一名',month:5,place:'stage',lines:[
+ {title:'第十一名',with:'all',month:5,place:'stage',lines:[
   {s:'n',t:'第一次排名公布。前九名站上舞台，其他人留在台下。'},
   {skipMe:true,s:'yuna',t:'我第四？是不是唸錯了？'},
   {skipMe:true,s:'lu',t:'第二。差一票。'},
@@ -658,7 +659,7 @@ chapters:[
   {text:'盯著那條線，記住這個距離',say:'三步而已。下次我會站在那邊。',eff:{skill:6,stamina:-8},reply:[{s:'n',t:'你在練習室地板貼了一條膠帶，每天跨過去一百次。'}]},
   {text:'先替台上的人用力鼓掌',say:'恭喜！你們站在那裡超好看！',eff:{affs:3,pop:3},reply:[{s:'rin',t:'……你不要笑，你一笑我就想哭。'},{s:'n',t:'那個鼓掌的畫面播出後，你的票數一夜之間多了兩萬。'}]},
   {text:'躲到後台，讓自己難過五分鐘',say:'給我五分鐘。五分鐘就好。',eff:{stamina:10,bonds:2},reply:[{s:'n',t:'第三分鐘，有人推門進來。第四分鐘，後台的地板上坐滿了人。'}]}]},
- {title:'分組對決',month:6,place:'studio',lines:[
+ {title:'分組對決',with:'all',month:6,place:'studio',lines:[
   {s:'n',t:'這週分組對決，輸的那組要走一個人。你抽到了隊長，可以先選隊友。'},
   {s:'an',t:'理性來說，應該選分數最高的。'},
   {s:'mio',t:'選我選我！我可以把對手笑死！'},
@@ -677,7 +678,7 @@ chapters:[
   {text:'去找製作單位，要求播出完整片段',say:'請播完整版。只要多播十秒就好。',cond:{fate:'>=12'},eff:{fate:8,pop:3},reply:[{s:'n',t:'導播沒有答應。但隔週的片尾，悄悄多了十秒。那十秒，被轉傳了十萬次。'}]},
   {text:'什麼都不解釋，用下一個舞台回答',say:'沒關係。下禮拜，讓他們看舞台。',eff:{skill:7,stamina:-14},reply:[{s:'n',t:'下一場表演結束，現場安靜了兩秒，才爆出掌聲。這次，沒有配閃電。'}]},
   {text:'把那段閃電模仿給大家看',say:'（轟隆——）再、練、一、次！',eff:{bonds:3,pop:5},reply:[{s:'mio',t:'不行，我肚子好痛！再一次！'},{s:'n',t:'側拍播出後，「再練一次」變成了那年夏天的流行語。'}]}]},
- {title:'決賽前一晚',month:8,place:'dorm',lines:[
+ {title:'決賽前一晚',with:'all',month:8,place:'dorm',lines:[
   {s:'n',t:'二十張床，只剩十二張有人睡。明天，九個人會出道，三個人會回家。'},
   {s:'rin',t:'不管明天怎樣，今天先一起吃飯。'},
   {s:'man',t:'如果沒有我……姐姐們要幫我多唱一句。'},
@@ -688,7 +689,7 @@ chapters:[
   {text:'拉大家再練最後一次',say:'最後一次。跳完就睡，我保證。',eff:{skill:6,stamina:-15},reply:[{s:'yuna',t:'你上次也這樣保證！'},{s:'n',t:'那天跳了七次「最後一次」。最後那遍，沒有人出錯。'}]},
   {text:'答應大家，結果出來都不准說再見',say:'明天不管唸到誰，都不准說再見。說「等一下見」。',eff:{bonds:4,fate:4},reply:[{s:'rin',t:'……好。等一下見。'},{s:'n',t:'熄燈後，黑暗裡傳來一句又一句的「等一下見」。'}]}]}
 ],random:[
- {title:'分床位',month:4,place:'dorm',lines:[
+ {title:'分床位',with:'all',month:4,place:'dorm',lines:[
   {s:'n',t:'節目組推開錄影宿舍的門：「一間六人房，一間四人房，都是上下舖。床位自己喬。」'},
   {s:'hana',t:'十個人……只有一間廁所嗎？'},
   {s:'an',t:'早上一人七分鐘，我排好表了。'},
@@ -701,13 +702,13 @@ chapters:[
   {text:'搬進四人房，睡眠比較重要',say:'四人房。拜託，我需要睡覺。',eff:{'aff.an':5,'aff.kai':5,'aff.hana':3,stamina:5},reply:[{s:'n',t:'房門上貼著{an}寫的「十一點熄燈」。十一點零一分，牆壁另一頭傳來{mio}的歌聲。'}]},
   {text:'衝去搶靠窗的上舖',say:'窗邊的上舖是我的！先搶先贏！',eff:{'aff.qiao':8},reply:[{s:'n',t:'你爬上去才發現，{qiao}已經睡在那裡了，還抱著別人的枕頭。'}]},
   {text:'讓大家先選，睡最後剩下的',say:'你們先選，我睡哪裡都可以。',eff:{affs:3},reply:[{s:'n',t:'剩下的是靠走道的下舖。半夜每個人去廁所，都會跟你的腳說一次對不起。'}]}]},
- {title:'宿舍第一晚',month:4,place:'dorm',lines:[
+ {title:'宿舍第一晚',with:'all',month:4,place:'dorm',lines:[
   {s:'mio',t:'睡不著！來玩真心話大冒險！'},{s:'an',t:'明天五點半要錄影，遲到會記點。'},{s:'hana',t:'玩一輪就好嘛。'},{s:'kai',t:'……我先睡了。'},{s:'n',t:'{kai}戴上耳機，翻身面對牆壁。'}],
   choices:[
   {text:'把{kai}拉起來一起玩',say:'{kai}，別裝睡了，你耳機根本沒開。',eff:{'aff.kai':4,'bond.kai-mio':5},reply:[{s:'kai',t:'……就一輪。'},{s:'n',t:'結果玩到兩點，最晚睡的是{kai}。'}]},
   {text:'幫{an}說話，大家早點睡',say:'{an}說得對啦，遲到一次就記點耶。關燈！',eff:{'aff.an':4,stamina:10},reply:[{s:'n',t:'{mio}嘟著嘴關燈，五分鐘後就打呼了。'}]},
   {text:'提議改講鬼故事',say:'真心話太可怕了，不如來講鬼故事。',eff:{bonds:2},reply:[{s:'n',t:'講到一半{yuna}尖叫，{lu}嚇得丟出枕頭，正好砸中開門進來的{rin}。'}]}]},
- {title:'手機保管箱',month:4,place:'dorm',lines:[
+ {title:'手機保管箱',with:'all',month:4,place:'dorm',lines:[
   {s:'n',t:'節目組抱著鐵箱走進宿舍：「錄影期間規定：手機一週用一小時，門禁十點，缺席記點。三點，就回家。」'},
   {s:'mio',t:'一小時？我光說晚安就要四十分鐘！'},
   {s:'kai',t:'……耳機可以留嗎？'},
@@ -717,7 +718,7 @@ chapters:[
   {text:'乖乖交出去',say:'拿去吧。……不准看相簿喔。',eff:{skill:4,stamina:3},reply:[{s:'n',t:'沒有手機的第一週，你多練了十二個小時，也第一次發現天花板有一條裂縫，長得很像雞腿。'}]},
   {text:'交出舊手機，把真的藏起來',say:'（這支是壞的，應該看不出來。）',eff:{bonds:3,stamina:-12},reply:[{s:'an',t:'你的枕頭在發光。'},{s:'n',t:'第三天半夜，枕頭下的手機大聲報時。記點一次，全房罰掃樓梯一個月。'}]},
   {text:'把這週的一小時讓給{man}',say:'我這週的一小時給你，多跟媽媽聊一下。',eff:{'aff.man':7},reply:[{s:'man',t:'姐姐……我會講快一點。'},{s:'n',t:'她講了五十九分鐘。最後一分鐘，她把電話遞過來，媽媽說要謝謝你。'}]}]},
- {title:'老師的紅筆',month:5,place:'studio',lines:[
+ {title:'老師的紅筆',with:'all',month:5,place:'studio',lines:[
   {s:'n',t:'評分表貼在走廊上，所有參賽者都看得到。你們的名字旁邊，全是紅字。'},
   {s:'yuna',t:'「笑容很假」……是在說我嗎？'},
   {s:'kai',t:'「眼神像在討債。」'},
@@ -763,7 +764,7 @@ chapters:[
   {text:'提議兩個版本都錄下來，給老師選',say:'不然兩個版本都錄，讓老師來選？',cond:{skill:'>=25'},eff:{'bond.rin-lu':10,fate:5,stamina:-20},reply:[{s:'n',t:'老師看完影片，選了{lu}的走位，卻讓{rin}負責帶大家練。兩人互看一眼，都笑了。'}]},
   {text:'先不說話，默默練好自己的部分',say:'……我先去旁邊練一下。',eff:{skill:3},reply:[{s:'n',t:'那天晚上，{rin}和{lu}一句話也沒說。'}]}]}
 ],after:[
- {title:'第九個名字',month:8,place:'stage',lines:[
+ {title:'第九個名字',with:'all',month:8,place:'stage',lines:[
   {s:'n',t:'主持人從第一席開始唸。一個、兩個……第八席唸完，八個人站在光裡，全部回頭看著你。'},
   {s:'n',t:'「最後一席，也就是第九席——」'},
   {s:'n',t:'全場安靜了很久。然後，你聽見了自己的名字。'},
@@ -773,14 +774,14 @@ chapters:[
   {text:'衝上舞台，撞進大家懷裡',say:'讓開讓開讓開——！',eff:{bonds:5,pop:4},reply:[{s:'n',t:'九個人一起跌倒在舞台上。這個畫面，後來年年都會被電視台重播。'}]},
   {text:'先轉身，向沒被唸到的三個人鞠躬',say:'謝謝你們。這個位子，也有你們的份。',eff:{fate:7,pop:4},reply:[{s:'n',t:'她們哭著對你揮手，用嘴型說：「等一下見。」'}]},
   {text:'站在原地，一步也走不動',say:'……是我嗎？真的是我嗎？',eff:{affs:4},reply:[{s:'rin',t:'是你。過來，我們少一個人。'},{s:'n',t:'八隻手同時伸過來。你跨過了那條發光的線，剛好三步。'}]}]},
- {title:'團名的意義',month:9,lines:[
+ {title:'團名的意義',with:'all',month:9,lines:[
   {s:'n',t:'節目結束後，團名定為 LUMI。公司讓大家投票，決定官方介紹要怎麼寫。'},
   {s:'yuna',t:'要寫得讓人一看就記住！'}],
   choices:[
   {text:'「一起發光」',eff:{bonds:3,pop:2},reply:[{s:'n',t:'{mio}當場把四個字寫在白板上，旁邊畫了九顆歪歪的星星。'}]},
   {text:'「照亮每一個人的夜晚」',eff:{pop:5},reply:[{s:'n',t:'公司很喜歡這句，隔天就印在宣傳海報上。只是字體大到{kai}說「有點丟臉」。'}]},
   {text:'「九個人，缺一不可」',eff:{fate:5,bonds:2},reply:[{s:'lu',t:'……九個人？你有把自己算進去嘛。嗯，不錯。'}]}]},
- {title:'出道前夜',month:10,lines:[
+ {title:'出道前夜',with:'all',month:10,lines:[
   {s:'n',t:'出道前一晚，沒有人睡得著，九個人都擠在客廳。'},{s:'mio',t:'如果明天忘詞怎麼辦？'},{s:'an',t:'我準備了提詞的手勢。'},{s:'hana',t:'來，大家把手疊在一起。'}],
   choices:[
   {text:'說一句打氣的話',say:'忘詞也沒關係，旁邊還有八個人會唱。',eff:{bonds:4,fate:3},reply:[{s:'n',t:'你說完，{man}第一個把手疊了上來。'}]},
@@ -793,7 +794,7 @@ chapters:[
   {text:'提議每人寫一句回信，放上官方帳號',say:'我們回信給他吧！一人寫一句。',eff:{pop:6,fate:3},reply:[{s:'n',t:'九句話寫了三個小時。{an}改了四次標點，{mio}的那句被大家笑了一整晚。貼文發出去後，那位粉絲回了一整排哭臉。'}]}]}
 ]},
 {title:'不被看見的季節',time:'2016 年',stage:'回歸舞台',events:[
- {title:'轉型會議',month:2,lines:[
+ {title:'轉型會議',with:'all',month:2,lines:[
   {s:'n',t:'第二張專輯成績平平。公司開會宣布：「下一張改走甜美路線，比較安全。」'},
   {s:'rin',t:'……我會說服大家配合。'},
   {s:'n',t:'你記得，就是這次轉型失敗，讓團體第一次出現裂痕。'}],
@@ -807,12 +808,12 @@ chapters:[
   choices:[
   {text:'把行程表分成五份，每人負責一塊',say:'給我一份。你又不是章魚，沒有八隻手。',eff:{'aff.rin':6,bonds:3,fate:4},reply:[{s:'rin',t:'……被你這樣一說，好像我一直在硬撐。'}]},
   {text:'泡一杯熱可可，陪她做完',say:'加了棉花糖。做完才准睡，我陪你。',eff:{'aff.rin':8,stamina:-10},reply:[{s:'rin',t:'謝謝。有你在，夜晚好像沒那麼長。'}]}]},
- {title:'颱風夜停電',month:8,lines:[
+ {title:'颱風夜停電',with:'all',month:8,lines:[
   {s:'n',t:'颱風夜，宿舍停電了。'},{s:'yuna',t:'來唱歌吧！不用麥克風！'},{s:'kai',t:'……我可以 beatbox。'},{s:'man',t:'我去找蠟燭。'}],
   choices:[
   {text:'跟著一起唱',say:'那我唱第二聲部！',eff:{bonds:4},reply:[{s:'n',t:'九個人的歌聲在黑暗裡，比任何一次錄音都好聽。'}]},
   {text:'陪{man}去找蠟燭',say:'等等我，我怕黑……不是，我怕你怕黑。',eff:{'aff.man':4,'bond.yuna-kai':3},reply:[{s:'n',t:'回來時，{kai}和{yuna}已經即興出一首歌了。'}]}]},
- {title:'惡評',month:10,lines:[
+ {title:'惡評',with:'all',month:10,lines:[
   {s:'n',t:'網路上出現一篇罵 LUMI 的文章，留言很難聽。'},{s:'hana',t:'大家不要看。'},{s:'lu',t:'我已經看完了。'},{s:'rin',t:'……我們開個會。'}],
   choices:[
   {text:'提議一起寫卡片給支持的粉絲',say:'罵我們的只有一篇，喜歡我們的有好幾萬人。寫給他們吧。',eff:{pop:3,bonds:2,fate:3},reply:[{s:'n',t:'那晚大家寫了九張手寫卡。隔天上傳後，留言區一片溫暖。'}]},
@@ -820,7 +821,7 @@ chapters:[
 ],random:[
 {"title": "第一次進錄音室", "month": 6, "place": "recording", "lines": [{"s": "n", "t": "第二張專輯的錄音。玻璃窗另一邊，製作人戴著耳機，表情看不出好壞。"}, {"s": "yuna", "t": "我、我先唱嗎？……我先唱。"}, {"s": "kai", "t": "……妳拿反了，那是歌詞第二頁。"}, {"s": "an", "t": "每人錄音時間平均四十分鐘。照這個速度，我們會超時兩小時。"}, {"s": "n", "t": "製作人按下對講鍵：「下一位，準備。」"}], "choices": [{"text": "在玻璃外對唱歌的人比愛心", "say": "我在外面幫你們打氣，別緊張！", "eff": {"bonds": 3, "stamina": -3}, "reply": [{"s": "n", "t": "{yuna}笑到破音，重錄了三次。但第四次，是那天錄得最好的一次。"}]}, {"text": "先在走廊把自己的段落練到熟", "say": "我先去走廊練，輪到我就不會拖時間。", "eff": {"skill": 4, "aff.an": 2}, "reply": [{"s": "an", "t": "你只用了二十八分鐘。我記下來了。"}]}]},
 
- {title:'喊團名練習',month:1,lines:[
+ {title:'喊團名練習',with:'all',month:1,lines:[
   {s:'hana',t:'自我介紹要一起喊團名，我們來練。'},{s:'mio',t:'大家好！我們是——'},{s:'kai',t:'（小聲）LUMI。'},{s:'lu',t:'太小聲了！'}],
   choices:[
   {text:'帶頭大喊',say:'大家好！我們是——LUMI！！！',eff:{pop:3,bonds:2},reply:[{s:'n',t:'喊到第十次，隔壁練習室來敲門。'}]},
@@ -853,20 +854,20 @@ chapters:[
   choices:[
   {text:'故意輸掉，讓節目有梗',say:'唉呀，手滑了！……好啦，我跳。',eff:{pop:5},reply:[{s:'n',t:'你跳完可愛舞，片段當天就上了熱門。'}]},
   {text:'跟{lu}組隊拚到底',say:'{lu}，我們一定要贏。我不想跳那個。',eff:{'aff.lu':4,skill:1},reply:[{s:'n',t:'你們贏了。輸掉的{an}跳可愛舞時，全場笑到停不下來。'}]}]},
- {title:'Center 之爭',month:7,lines:[
+ {title:'Center 之爭',with:'all',month:7,lines:[
   {s:'n',t:'新歌的 Center 只有一個位置。網路上的粉絲吵成一片：{lu}還是{yuna}？'}],
   choices:[
   {text:'支持{lu}',say:'這首歌的高潮在舞蹈，我覺得{lu}適合。',eff:{'aff.lu':6,'aff.yuna':-2,'bond.lu-yuna':-6},reply:[{s:'n',t:'{lu}站上 Center。錄影結束後，你看見{yuna}一個人坐在樓梯間，對著手機笑得很用力。'}]},
   {text:'支持{yuna}',say:'這首歌要靠聲音帶，我選{yuna}。',eff:{'aff.yuna':6,'aff.lu':-2,'bond.lu-yuna':-6},reply:[{s:'n',t:'{yuna}站上 Center。{lu}那天練到凌晨三點，練習室的燈一直沒關。'}]},
   {text:'提議雙 Center，並重編隊形',say:'為什麼只能有一個？中間站兩個人也很好看啊。',eff:{'bond.lu-yuna':10,fate:5,stamina:-25},reply:[{s:'lu',t:'……兩個人站中間，也不錯。'},{s:'yuna',t:'嘿嘿，那我們要練到比誰都整齊！'}]}]},
- {title:'第一個一位',month:9,lines:[
+ {title:'第一個一位',with:'all',month:9,lines:[
   {s:'n',t:'LUMI 第一次拿到音樂節目一位。'},{s:'rin',t:'我、我說不出話……'},{s:'hana',t:'你不用說，哭就好。'}],
   choices:[
   {text:'舉杯敬每一個人',say:'來，我一個一個敬！先從最會哭的開始。',eff:{bonds:3,'aff.rin':2},reply:[{s:'n',t:'輪到敬{rin}時，她已經哭到妝都花了。'}]},
   {text:'偷偷打電話向姜姐道謝',say:'姜姐，我們拿一位了。……謝謝你沒有放棄我們。',eff:{fate:3},reply:[{s:'n',t:'姜姐在電話那頭沉默很久：「……你們做得很好。」'}]}]}
 ]},
 {random:[{"title": "飯店的枕頭", "month": 5, "place": "hotel", "lines": [{"s": "n", "t": "海外行程的第一晚，飯店房間是兩人一間，但大家都擠到了同一間。"}, {"s": "yuna", "t": "這裡的枕頭好大顆！可以當武器！"}, {"s": "an", "t": "明天七點集合，現在已經十二點十五分了。"}, {"s": "kai", "t": "……那還有六小時四十五分鐘可以玩。"}], "choices": [{"text": "拿起枕頭加入戰局", "say": "那我先出手了！", "eff": {"bonds": 4, "stamina": -6}, "reply": [{"s": "n", "t": "隔天早上，九個人的頭髮都亂成一團，但沒有人遲到。"}]}, {"text": "幫{an}一起把大家趕回房間", "say": "好了好了，明天要上台，大家回房間！", "eff": {"aff.an": 4, "stamina": 3}, "reply": [{"s": "an", "t": "謝謝。……其實我也想玩一下。下次吧。"}]}]}],randomPick:1,title:'飛往海外',time:'2018 年',stageMonth:6,stage:'海外首場演唱會',events:[
- {title:'機場的行李',month:5,lines:[
+ {title:'機場的行李',with:'all',month:5,lines:[
   {s:'n',t:'第一次海外行程。報到櫃檯前，九個人的行李排成一長條。'},
   {s:'an',t:'每人限重二十三公斤，我昨天說過了。'},
   {s:'mio',t:'我只超重一點點！……十一公斤。'},
@@ -877,7 +878,7 @@ chapters:[
   {text:'大家一人分幾包，塞進自己的行李',say:'一人分幾包！快，趁{an}還沒算完。',eff:{bonds:3},reply:[{s:'n',t:'到了飯店才發現，沒有人帶碗。你們用牙刷杯吃完了第一餐。'}]},
   {text:'現場開箱，在機場吃掉',say:'那就在這裡吃掉，吃進肚子就不算行李了。',eff:{'aff.mio':5,pop:2,stamina:5},reply:[{s:'n',t:'九個人蹲成一排吃泡麵的照片，當晚就上了新聞。標題是：「很親民」。'}]},
   {text:'站在{an}那邊：「規定就是規定」',eff:{'aff.an':5,'aff.mio':-2},reply:[{s:'n',t:'{mio}含淚跟泡麵道別。落地後，{an}默默買了九碗當地的泡麵。'}]}]},
- {title:'聽不懂的歡呼',month:5,lines:[
+ {title:'聽不懂的歡呼',with:'all',month:5,lines:[
   {s:'n',t:'開場前，隔著布幕傳來整齊的呼喊。你們一個字也聽不懂。'},
   {s:'man',t:'……他們是在生氣嗎？'},
   {s:'kai',t:'節奏是對的。是我們的應援。'},
@@ -898,7 +899,7 @@ chapters:[
   {text:'打電話向{an}求救',say:'喂，{an}？我們沒有迷路，只是想問一下……我們在哪裡？',eff:{'aff.an':3,'bond.rin-an':4},reply:[{s:'an',t:'站著別動。我從你們出門就在看定位了。'}]},
   {text:'幫{rin}保守祕密',say:'放心，路痴的事，我帶進棺材。',eff:{'aff.rin':6},reply:[{s:'n',t:'可惜{lu}錄了影。這段影片後來每年都會在{rin}生日時播放一次。'}]}]}
 ]},
-{random:[{"title": "綜藝外景", "month": 7, "place": "outdoor", "lines": [{"s": "n", "t": "綜藝節目的外景。題目是：在山上找到藏起來的九面小旗子。"}, {"s": "mio", "t": "我找到一面！……啊，是別組的。"}, {"s": "rin", "t": "分頭找。兩人一組，不要走散。"}, {"s": "hana", "t": "那邊有一面……喔不對，那是一朵花。"}], "choices": [{"text": "拉著隊友往山上衝", "say": "跟我來，我覺得在最高的地方！", "eff": {"pop": 4, "stamina": -8}, "reply": [{"s": "n", "t": "你們真的在山頂找到最後一面旗子。那一幕被剪成預告，播了一整週。"}]}, {"text": "慢慢走，順便幫大家拍照", "say": "不急啦，難得出來，先拍一張。", "eff": {"bonds": 3, "aff.hana": 2}, "reply": [{"s": "n", "t": "你們這組最後一名。但你拍的照片，後來被做成了周邊。"}]}]},{"title": "沒有鏡頭的慶功", "month": 5, "place": "restaurant", "lines": [{"s": "n", "t": "拿下年度第一個獎之後，經紀人包下了公司附近的烤肉店。沒有攝影機，只有九個人。"}, {"s": "lu", "t": "今天不准說工作的事。"}, {"s": "man", "t": "……那我們要說什麼？"}, {"s": "yuna", "t": "說彼此的壞話！開玩笑的啦！"}], "choices": [{"text": "負責烤肉，一直幫大家夾", "say": "肉交給我，你們負責吃。", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "你自己幾乎沒吃到。但{man}偷偷把最大塊的那片，放進了你碗裡。"}]}, {"text": "提議每個人說一件感謝的事", "say": "那我們輪流說一件想謝謝對方的事。", "eff": {"bonds": 4, "fate": 2}, "reply": [{"s": "n", "t": "輪到最後一個人時，大家都哭了。烤肉焦了三片。"}]}]}],randomPick:1,title:'停不下來的行程',time:'2019 年',stageMonth:8,stage:'夏季音樂祭',events:[
+{random:[{"title": "綜藝外景", "month": 7, "place": "outdoor", "lines": [{"s": "n", "t": "綜藝節目的外景。題目是：在山上找到藏起來的九面小旗子。"}, {"s": "mio", "t": "我找到一面！……啊，是別組的。"}, {"s": "rin", "t": "分頭找。兩人一組，不要走散。"}, {"s": "hana", "t": "那邊有一面……喔不對，那是一朵花。"}], "choices": [{"text": "拉著隊友往山上衝", "say": "跟我來，我覺得在最高的地方！", "eff": {"pop": 4, "stamina": -8}, "reply": [{"s": "n", "t": "你們真的在山頂找到最後一面旗子。那一幕被剪成預告，播了一整週。"}]}, {"text": "慢慢走，順便幫大家拍照", "say": "不急啦，難得出來，先拍一張。", "eff": {"bonds": 3, "aff.hana": 2}, "reply": [{"s": "n", "t": "你們這組最後一名。但你拍的照片，後來被做成了周邊。"}]}]},{"title": "沒有鏡頭的慶功", "with": "all", "month": 5, "place": "restaurant", "lines": [{"s": "n", "t": "拿下年度第一個獎之後，經紀人包下了公司附近的烤肉店。沒有攝影機，只有九個人。"}, {"s": "lu", "t": "今天不准說工作的事。"}, {"s": "man", "t": "……那我們要說什麼？"}, {"s": "yuna", "t": "說彼此的壞話！開玩笑的啦！"}], "choices": [{"text": "負責烤肉，一直幫大家夾", "say": "肉交給我，你們負責吃。", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "你自己幾乎沒吃到。但{man}偷偷把最大塊的那片，放進了你碗裡。"}]}, {"text": "提議每個人說一件感謝的事", "say": "那我們輪流說一件想謝謝對方的事。", "eff": {"bonds": 4, "fate": 2}, "reply": [{"s": "n", "t": "輪到最後一個人時，大家都哭了。烤肉焦了三片。"}]}]}],randomPick:1,title:'停不下來的行程',time:'2019 年',stageMonth:8,stage:'夏季音樂祭',events:[
  {title:'車上的早餐',month:4,lines:[
   {s:'n',t:'今年第一百二十天，你們在保母車上醒來，沒有人知道現在在哪個城市。'},
   {s:'yuna',t:'窗外有海，應該是南部？'},
@@ -917,7 +918,7 @@ chapters:[
   {text:'馬上告訴{rin}，今天的舞重排',say:'抱歉，這個我不能幫你瞞。我去找{rin}。',eff:{'aff.lu':-2,'bond.rin-lu':8,fate:6},reply:[{s:'rin',t:'你坐著唱。我們八個人繞著你跳。'},{s:'n',t:'那個臨時隊形太好看，後來變成了正式版本。{lu}氣了兩天，第三天請你喝飲料。'}]},
   {text:'陪她去看醫生，其他之後再說',say:'鞋子穿好，我們現在就去看醫生。',eff:{'aff.lu':7,'aff.kai':3,stamina:-8},reply:[{s:'n',t:'醫生說休息兩週就好。{lu}聽到「兩週」，表情像聽到兩年。'}]},
   {text:'答應她保密',say:'……好，我不說。但你要答應我會小心。',eff:{'aff.lu':4,fate:-4},reply:[{s:'n',t:'她跳完了全場。下台後，整整一個月不能練舞。'}]}]},
- {title:'下雨的音樂祭',month:8,lines:[
+ {title:'下雨的音樂祭',with:'all',month:8,lines:[
   {s:'n',t:'上台前十分鐘，下起了大雨。工作人員問要不要取消。'},
   {s:'n',t:'台下的人穿著雨衣，一個都沒走。'},
   {s:'rin',t:'地板很滑，不能照原本的跳。'},
@@ -927,7 +928,7 @@ chapters:[
   {text:'改成不插電，坐著唱',say:'我們坐著唱吧，讓雨來打節拍。',eff:{skill:3,'aff.yuna':4,pop:3},reply:[{s:'n',t:'雨聲剛好當伴奏。{yuna}唱到一半，全場的手機燈都亮了。'}]}]}
 ]},
 {random:[{"title": "口罩與宵夜", "month": 8, "place": "street", "lines": [{"s": "n", "t": "所有演出都取消了。晚上，你們戴著口罩，在宿舍附近的街上散步。"}, {"s": "hana", "t": "好久沒有這麼早就下班了。"}, {"s": "kai", "t": "……下班？我們根本沒上班。"}, {"s": "rin", "t": "沒關係。先把身體顧好，舞台會回來的。"}], "choices": [{"text": "走進便利商店，買九支冰棒", "say": "夏天還是要吃冰，我請。", "eff": {"bonds": 3, "stamina": 5}, "reply": [{"s": "n", "t": "九個人坐在路邊吃冰棒，誰也沒說話，卻覺得還好。"}]}, {"text": "提議錄一段影片給粉絲", "say": "我們來錄一段影片吧，讓大家知道我們很好。", "eff": {"pop": 4, "fate": 1}, "reply": [{"s": "n", "t": "影片只有一分鐘，畫質很差。留言卻多到看不完。"}]}]}],randomPick:1,title:'空蕩的觀眾席',time:'2020 年',stage:'線上演唱會',events:[
- {title:'全部取消',month:3,lines:[
+ {title:'全部取消',with:'all',month:3,lines:[
   {s:'n',t:'這一年，所有演唱會都取消了。{an}把白板上的行程一條一條擦掉，擦了半個小時。'},
   {s:'mio',t:'……那我們要做什麼？'},
   {s:'n',t:'出道五年來，九個人第一次同時沒事做。'},
@@ -948,7 +949,7 @@ chapters:[
   {text:'自願當第一個',say:'來吧，頭髮會再長的。……會吧？',eff:{'aff.kai':8,pop:2},reply:[{s:'n',t:'瀏海短了三公分。{kai}看著你很久，把自己的瀏海也剪短了三公分。'}]},
   {text:'把{hana}救走',say:'{hana}快跑！不要回頭！',eff:{'aff.hana':6,'aff.kai':-1},reply:[{s:'n',t:'{kai}最後剪了自己的，意外地好看，隔天全員排隊。'}]},
   {text:'提議先剪{mio}的玩偶練習',say:'等一下！先拿{mio}的熊練習！',eff:{'bond.kai-mio':8,bonds:1},reply:[{s:'n',t:'那隻熊從此頂著平頭，被{mio}取名叫「班長」。'}]}]},
- {title:'對著空位鞠躬',month:10,lines:[
+ {title:'對著空位鞠躬',with:'all',month:10,lines:[
   {s:'n',t:'線上演唱會彩排。一萬個座位，全是空的。'},
   {s:'yuna',t:'唱完之後好安靜。我不知道眼睛要看哪裡。'},
   {s:'man',t:'……我可以坐在下面看嗎？這樣就有一個人了。'}],
@@ -958,7 +959,7 @@ chapters:[
   {text:'把座位號碼唸給大家聽',say:'A 區 12 排 8 號，你好。今天有點遠，但我看到你了。',eff:{'aff.man':4,'aff.yuna':4},reply:[{s:'n',t:'「A 區 12 排 8 號，明年見。」你們唸了一整晚，說好每一個位子都要等到人。'}]}]}
 ]},
 {random:[{"title": "自己的歌，自己唱", "month": 5, "place": "recording", "lines": [{"s": "n", "t": "第一首由成員自己作詞的歌，今天錄音。錄音室裡比平常安靜。"}, {"s": "an", "t": "這一句是我寫的。……如果唱起來很怪，可以改。"}, {"s": "lu", "t": "不怪。唱就對了。"}, {"s": "qiao", "t": "我覺得副歌那裡，應該要有一點點下雨的感覺。"}], "choices": [{"text": "照{qiao}說的，試著唱得輕一點", "say": "我試試看，像下小雨那樣。", "eff": {"skill": 3, "aff.qiao": 3}, "reply": [{"s": "qiao", "t": "對，就是這樣。……我就說吧。"}]}, {"text": "請{an}自己先唱一次她寫的那句", "say": "這句是你寫的，你先唱一次給我們聽。", "eff": {"aff.an": 4, "bonds": 2}, "reply": [{"s": "n", "t": "{an}唱完後，玻璃外的製作人說：「就用這一版。」"}]}]}],randomPick:1,title:'自己的歌',time:'2021 年',stage:'自製專輯回歸',events:[
- {title:'九個人的作曲會議',month:3,lines:[
+ {title:'九個人的作曲會議',with:'all',month:3,lines:[
   {s:'n',t:'公司終於答應，新專輯讓你們自己寫。第一次會議，桌上放了九本筆記。'},
   {s:'yuna',t:'我想寫一首關於等待的歌。'},
   {s:'lu',t:'我想寫一首很吵的。'},
@@ -968,7 +969,7 @@ chapters:[
   {text:'每個人都要有一首',say:'九個人，九首。炸雞那首也要。',eff:{bonds:4,fate:4},reply:[{s:'n',t:'專輯第七首歌真的在講炸雞。後來每場演唱會，點歌率第一名都是它。'}]},
   {text:'選最好的五首，拚品質',say:'我們選最強的五首，一次讓大家閉嘴。',eff:{skill:5,pop:4,'aff.mio':-2},reply:[{s:'n',t:'樂評給了滿分。{mio}在慶功宴上，還是把炸雞之歌唱完了。'}]},
   {text:'把九個人的片段拼成一首',say:'如果……把九首拼成一首呢？',cond:{skill:'>=50'},eff:{fate:7,bonds:3,skill:2},reply:[{s:'n',t:'這首歌換了九種曲風，長達七分鐘。粉絲說，聽起來就像你們的宿舍。'}]}]},
- {title:'主打歌投票',month:7,cond:{me:'!yuna,!kai'},lines:[
+ {title:'主打歌投票',with:'all',month:7,cond:{me:'!yuna,!kai'},lines:[
   {s:'n',t:'主打歌二選一：{yuna}的抒情歌，或{kai}的嘻哈。投票結果四比四，只剩你。'},
   {s:'yuna',t:'沒關係，選你喜歡的就好。'},
   {s:'kai',t:'……嗯。'},
@@ -977,8 +978,8 @@ chapters:[
   {text:'投{yuna}',say:'我選抒情那首。我想聽大家安靜下來的樣子。',eff:{'aff.yuna':6,'aff.kai':-2},reply:[{s:'n',t:'{kai}當晚傳來一段 rap：「這段給第二段副歌用。別說是我寫的。」'}]},
   {text:'投{kai}',say:'我選嘻哈那首。這次換我們嚇大家一跳。',eff:{'aff.kai':6,'aff.yuna':-2},reply:[{s:'n',t:'{yuna}笑著鼓掌，回房間後，幫那首歌加了整首的和聲。'}]},
   {text:'把票吃掉',say:'（嚼嚼嚼）……沒有票了，重投。',eff:{'bond.yuna-kai':10,'aff.mio':3},reply:[{s:'n',t:'會議中斷二十分鐘。最後兩首並列主打，紙的味道你記了很久。'}]}]},
- {title:'螢幕裡的簽售會',month:9,place:'fansign',lines:[{s:'n',t:'還不能辦實體簽售。公司架了九台平板，改成視訊簽售。'},{s:'mio',t:'我第一次對著螢幕比愛心，比到手抽筋。'},{s:'n',t:'下一位粉絲接通了。畫面那頭是一個戴著口罩的人，房間牆上貼滿了你們的海報。'},{s:'man',t:'……他一直在看我們，但是一句話都不說。'},{s:'n',t:'過了很久，對方才小聲說：「我只是想確定，你們都還在。」'}],choices:[{text:'把九台平板轉過來，讓九個人一起跟他打招呼',say:'大家都過來！我們九個都在喔。',eff:{bonds:3,pop:4},reply:[{s:'n',t:'九張臉擠在小小的螢幕前。對方的口罩濕了一大片。'}]},{text:'跟他約好：等可以見面，一定要來現場',say:'我們都在。等可以見面的那天，你一定要來。',eff:{fate:2,pop:3},reply:[{s:'n',t:'「好。」他說，「我會舉一張牌子，寫『我來了』。」'}]}]},
-{title:'重新打開的門',month:12,lines:[
+ {title:'螢幕裡的簽售會',with:'all',month:9,place:'fansign',lines:[{s:'n',t:'還不能辦實體簽售。公司架了九台平板，改成視訊簽售。'},{s:'mio',t:'我第一次對著螢幕比愛心，比到手抽筋。'},{s:'n',t:'下一位粉絲接通了。畫面那頭是一個戴著口罩的人，房間牆上貼滿了你們的海報。'},{s:'man',t:'……他一直在看我們，但是一句話都不說。'},{s:'n',t:'過了很久，對方才小聲說：「我只是想確定，你們都還在。」'}],choices:[{text:'把九台平板轉過來，讓九個人一起跟他打招呼',say:'大家都過來！我們九個都在喔。',eff:{bonds:3,pop:4},reply:[{s:'n',t:'九張臉擠在小小的螢幕前。對方的口罩濕了一大片。'}]},{text:'跟他約好：等可以見面，一定要來現場',say:'我們都在。等可以見面的那天，你一定要來。',eff:{fate:2,pop:3},reply:[{s:'n',t:'「好。」他說，「我會舉一張牌子，寫『我來了』。」'}]}]},
+{title:'重新打開的門',with:'all',month:12,lines:[
   {s:'n',t:'年底，會場終於可以有觀眾了。規定不能歡呼，只能拍手。'},
   {s:'hana',t:'一年多沒見了，他們還會來嗎？'},
   {s:'n',t:'布幕拉開。A 區 12 排 8 號，坐著一個人，舉著寫了「我來了」的牌子。'}],
@@ -986,8 +987,8 @@ chapters:[
   {text:'走下台，到離他們最近的地方唱',say:'我想離他們近一點。走，我們下去。',eff:{pop:6,fate:3},reply:[{s:'n',t:'不能歡呼的會場裡，拍手聲整整響了五分鐘。'}]},
   {text:'九個人先一起鞠躬',say:'先不要唱。我們先好好打個招呼。',eff:{bonds:4,pop:3},reply:[{s:'n',t:'你們彎著腰，沒有人先抬頭，因為地板上都是眼淚。'}]}]}
 ]},
-{random:[{"title": "巡演飯店的走廊", "month": 7, "place": "hotel", "lines": [{"s": "n", "t": "世界巡演的第三個城市。半夜，你在飯店走廊碰到睡不著的{rin}。"}, {"s": "rin", "t": "……沒事。只是在想合約的事。"}, {"s": "rin", "t": "大家好像都在等別人先開口。", "skipMe": true}, {"s": "n", "t": "走廊盡頭的房間，還有一間亮著燈。"}], "choices": [{"text": "敲門，把還醒著的人都叫來聊", "say": "既然都睡不著，就一起聊吧。", "eff": {"bonds": 4, "fate": 2, "stamina": -5}, "reply": [{"s": "n", "t": "那晚大家第一次把真心話說出口。沒有結論，但沒有人再假裝沒事。"}]}, {"text": "陪{rin}在走廊坐一下", "say": "那我陪你坐一下，不用說話也沒關係。", "eff": {"aff.rin": 5}, "reply": [{"s": "rin", "t": "……謝謝。有你在，好像就沒那麼糟。"}]}]},{"title": "回程的保母車", "month": 3, "place": "van", "lines": [{"s": "n", "t": "行程結束，保母車裡只有導航的聲音。大家都戴著耳機，看著窗外。"}, {"s": "mio", "t": "……欸，今天好安靜喔。"}, {"s": "lu", "t": "累了吧。"}, {"s": "n", "t": "以前，回程的車上總是最吵的。"}], "choices": [{"text": "拿掉耳機，放大家以前的歌", "say": "我放首歌，大家應該都記得。", "eff": {"bonds": 3, "fate": 2}, "reply": [{"s": "n", "t": "唱到副歌時，不知道是誰先跟著哼了起來。最後，整台車都在唱。"}]}, {"text": "讓大家安靜休息", "say": "今天大家都辛苦了，睡一下吧。", "eff": {"stamina": 6, "affs": 1}, "reply": [{"s": "n", "t": "你把自己的外套蓋在{mio}身上。她沒睜眼，嘴角卻笑了。"}]}]}],randomPick:1,title:'裂痕',time:'2022 年',stageMonth:9,stage:'世界巡演首場',events:[
- {title:'續約前夕',month:2,cond:{me:'!rin'},lines:[
+{random:[{"title": "巡演飯店的走廊", "month": 7, "place": "hotel", "lines": [{"s": "n", "t": "世界巡演的第三個城市。半夜，你在飯店走廊碰到睡不著的{rin}。"}, {"s": "rin", "t": "……沒事。只是在想合約的事。"}, {"s": "rin", "t": "大家好像都在等別人先開口。", "skipMe": true}, {"s": "n", "t": "走廊盡頭的房間，還有一間亮著燈。"}], "choices": [{"text": "敲門，把還醒著的人都叫來聊", "say": "既然都睡不著，就一起聊吧。", "eff": {"bonds": 4, "fate": 2, "stamina": -5}, "reply": [{"s": "n", "t": "那晚大家第一次把真心話說出口。沒有結論，但沒有人再假裝沒事。"}]}, {"text": "陪{rin}在走廊坐一下", "say": "那我陪你坐一下，不用說話也沒關係。", "eff": {"aff.rin": 5}, "reply": [{"s": "rin", "t": "……謝謝。有你在，好像就沒那麼糟。"}]}]},{"title": "回程的保母車", "with": "all", "month": 3, "place": "van", "lines": [{"s": "n", "t": "行程結束，保母車裡只有導航的聲音。大家都戴著耳機，看著窗外。"}, {"s": "mio", "t": "……欸，今天好安靜喔。"}, {"s": "lu", "t": "累了吧。"}, {"s": "n", "t": "以前，回程的車上總是最吵的。"}], "choices": [{"text": "拿掉耳機，放大家以前的歌", "say": "我放首歌，大家應該都記得。", "eff": {"bonds": 3, "fate": 2}, "reply": [{"s": "n", "t": "唱到副歌時，不知道是誰先跟著哼了起來。最後，整台車都在唱。"}]}, {"text": "讓大家安靜休息", "say": "今天大家都辛苦了，睡一下吧。", "eff": {"stamina": 6, "affs": 1}, "reply": [{"s": "n", "t": "你把自己的外套蓋在{mio}身上。她沒睜眼，嘴角卻笑了。"}]}]}],randomPick:1,title:'裂痕',time:'2022 年',stageMonth:9,stage:'世界巡演首場',events:[
+ {title:'續約前夕',with:'all',month:2,cond:{me:'!rin'},lines:[
   {s:'n',t:'2022 年，第一份合約要到期了。宿舍變得很安靜，吃飯時大家都不太說話。'},
   {s:'rin',t:'我收到別家公司的邀請了。我還沒決定。'},
   {s:'n',t:'你記得，原本的歷史裡，她勉強留了下來，但大家從這一年開始漸行漸遠。'}],
@@ -1007,7 +1008,7 @@ chapters:[
   choices:[
   {text:'支持她們，幫忙說服公司',say:'這首歌太好了，公司那邊我去說！',eff:{'bond.yuna-man':12,'aff.man':4,'aff.yuna':4,fate:4},reply:[{s:'yuna',t:'有你挺我們，我就不怕了！'}]},
   {text:'擔心團體形象，勸她們再等等',say:'歌很好……但現在這個時間點，要不要再等等？',eff:{'bond.yuna-man':-5,pop:2},reply:[{s:'yuna',t:'……嗯，你說得也對。'},{s:'n',t:'那首歌被存進{yuna}的筆記本裡。{man}好幾天都沒有主動找她說話。'}]}]},
- {title:'巡演後台',month:9,lines:[
+ {title:'巡演後台',with:'all',month:9,lines:[
   {s:'n',t:'巡演第一站後台，大家累到直接坐在地上。'},{s:'kai',t:'腳好痠。'},{s:'mio',t:'來互相按摩！一個接一個排成一圈！'}],
   choices:[
   {text:'加入按摩列車',say:'讓我加入！我的肩膀已經不是我的了。',eff:{bonds:4,stamina:10},reply:[{s:'n',t:'九個人圍成一圈，負責按你的是{an}，力道精準得可怕。'}]},
@@ -1040,7 +1041,7 @@ chapters:[
   {text:'兩個人把它喝完',say:'那就喝吧。一人四碗半，公平。',eff:{'aff.man':9,stamina:8},reply:[{s:'n',t:'喝到第四碗，{lu}回來了。第五碗，{yuna}回來了。最後那鍋湯剛剛好。'}]}]}
 ]},
 {random:[{"title": "後輩的邀約", "month": 9, "place": "restaurant", "lines": [{"s": "n", "t": "同公司的後輩團體出道了。她們緊張地邀請你們去吃飯。"}, {"s": "hana", "t": "我們以前也是這樣，對吧？"}, {"s": "rin", "t": "嗯。那時候很希望有人跟我們說「沒事的」。"}, {"s": "kai", "t": "……那今天我們請客。"}], "choices": [{"text": "跟後輩分享出道時的糗事", "say": "我們第一次上台，有人把麥克風拿反了喔。", "eff": {"pop": 3, "bonds": 2}, "reply": [{"s": "n", "t": "後輩們笑成一團。走的時候，她們說：「我們也要像前輩一樣。」"}]}, {"text": "認真地給後輩一句建議", "say": "不管多累，記得每天跟隊友說一句話。", "eff": {"fate": 2, "bonds": 2}, "reply": [{"s": "n", "t": "你說完，發現九個隊友都在看你。{rin}輕輕點了點頭。"}]}]}],randomPick:1,title:'被叫前輩的那天',time:'2024 年',stage:'與後輩的合作舞台',events:[
- {title:'九十度鞠躬',month:2,lines:[
+ {title:'九十度鞠躬',with:'all',month:2,lines:[
   {s:'n',t:'電視台走廊，一群新人對你們九十度鞠躬：「前輩好！我們是聽你們的歌長大的！」'},
   {s:'lu',t:'長大？'},
   {s:'an',t:'我算過了，她們可能小學就開始聽。'},
@@ -1067,8 +1068,8 @@ chapters:[
   {text:'改成只有你們會的版本',say:'我們不要跟她們比快。我們跳我們的。',cond:{skill:'>=60'},eff:{pop:6,fate:4,skill:2},reply:[{s:'n',t:'速度放慢一半，換成你們十年的默契。後輩團在台下看到忘了鼓掌。'}]},
   {text:'跟後輩交換，讓她們跳你們的出道曲',say:'不如交換？你們來跳我們的出道曲。',eff:{bonds:3,pop:4},reply:[{s:'n',t:'看著別人跳自己的出道曲，{hana}從第一個八拍就開始找衛生紙。'}]}]}
 ]},
-{random:[{"title": "十週年紀念照", "month": 3, "place": "photo", "lines": [{"s": "n", "t": "十週年紀念寫真。攝影師拿出出道時的照片，請你們擺出一樣的姿勢。"}, {"s": "yuna", "t": "我那時候怎麼可以這麼僵硬！"}, {"s": "an", "t": "十年前的站位，我還記得。左邊第三個是我。"}, {"s": "man", "t": "……我那時候比較矮。"}], "choices": [{"text": "照著十年前的姿勢一模一樣地拍", "say": "來，一樣的位置、一樣的表情！", "eff": {"bonds": 3, "pop": 3}, "reply": [{"s": "n", "t": "兩張照片並排放上網時，有粉絲說：「看到大家還在，就哭了。」"}]}, {"text": "提議拍一張大家想怎麼站就怎麼站的", "say": "這次不用排好，大家想怎麼站就怎麼站。", "eff": {"fate": 2, "bonds": 2}, "reply": [{"s": "n", "t": "那張照片亂七八糟，每個人都在笑。後來被選成週年專輯的封面。"}]}]},{"title": "十年後的同一家店", "month": 7, "place": "restaurant", "lines": [{"s": "n", "t": "你們回到出道那年常去的小店。老闆一眼就認出你們。"}, {"s": "kai", "t": "……菜單一樣耶。"}, {"s": "hana", "t": "老闆的頭髮變少了。"}, {"s": "qiao", "t": "我們變多了。……我是說，回憶。"}], "choices": [{"text": "點和出道那年一模一樣的菜", "say": "老闆，跟十年前一樣！", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "味道其實有點不一樣了。但沒有人說出來。"}]}, {"text": "請老闆幫九個人拍一張照", "say": "老闆，可以幫我們拍一張嗎？", "eff": {"fate": 2, "pop": 2}, "reply": [{"s": "n", "t": "照片被老闆貼在牆上，就在十年前那張的旁邊。"}]}]}],randomPick:1,title:'十週年',time:'2025 年',stageMonth:10,stage:'十週年演唱會',events:[
- {title:'十年前的影片',month:4,cond:{me:'!kai'},lines:[
+{random:[{"title": "十週年紀念照", "with": "all", "month": 3, "place": "photo", "lines": [{"s": "n", "t": "十週年紀念寫真。攝影師拿出出道時的照片，請你們擺出一樣的姿勢。"}, {"s": "yuna", "t": "我那時候怎麼可以這麼僵硬！"}, {"s": "an", "t": "十年前的站位，我還記得。左邊第三個是我。"}, {"s": "man", "t": "……我那時候比較矮。"}], "choices": [{"text": "照著十年前的姿勢一模一樣地拍", "say": "來，一樣的位置、一樣的表情！", "eff": {"bonds": 3, "pop": 3}, "reply": [{"s": "n", "t": "兩張照片並排放上網時，有粉絲說：「看到大家還在，就哭了。」"}]}, {"text": "提議拍一張大家想怎麼站就怎麼站的", "say": "這次不用排好，大家想怎麼站就怎麼站。", "eff": {"fate": 2, "bonds": 2}, "reply": [{"s": "n", "t": "那張照片亂七八糟，每個人都在笑。後來被選成週年專輯的封面。"}]}]},{"title": "十年後的同一家店", "with": "all", "month": 7, "place": "restaurant", "lines": [{"s": "n", "t": "你們回到出道那年常去的小店。老闆一眼就認出你們。"}, {"s": "kai", "t": "……菜單一樣耶。"}, {"s": "hana", "t": "老闆的頭髮變少了。"}, {"s": "qiao", "t": "我們變多了。……我是說，回憶。"}], "choices": [{"text": "點和出道那年一模一樣的菜", "say": "老闆，跟十年前一樣！", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "味道其實有點不一樣了。但沒有人說出來。"}]}, {"text": "請老闆幫九個人拍一張照", "say": "老闆，可以幫我們拍一張嗎？", "eff": {"fate": 2, "pop": 2}, "reply": [{"s": "n", "t": "照片被老闆貼在牆上，就在十年前那張的旁邊。"}]}]}],randomPick:1,title:'十週年',time:'2025 年',stageMonth:10,stage:'十週年演唱會',events:[
+ {title:'十年前的影片',with:'all',month:4,cond:{me:'!kai'},lines:[
   {s:'n',t:'姜姐找到了 2015 年出道前夜的影片。九個人擠在同一張沙發上看。'},
   {s:'lu',t:'我的眉毛怎麼了？'},
   {s:'mio',t:'大家的眉毛都怎麼了？'},
@@ -1079,7 +1080,7 @@ chapters:[
   {text:'「我只是很相信你們。」',eff:{bonds:4,'aff.kai':3},reply:[{s:'n',t:'{kai}把帽子往下拉。過了一會兒，她說：「我們也是。」'}]},
   {text:'差一點就把真相說出來',say:'其實我——',eff:{fate:6},reply:[{s:'n',t:'「其實我──」你剛開口，{mio}就打翻了爆米花。你在笑聲裡，把後半句收了回去。'}]},
   {text:'「我只是眉毛畫太高。」',eff:{'aff.lu':3,'aff.mio':3,bonds:2},reply:[{s:'n',t:'影片重播了六次，每次都停在你的眉毛。'}]}]},
- {title:'時光膠囊',month:9,lines:[
+ {title:'時光膠囊',with:'all',month:9,lines:[
   {s:'an',t:'出道那年，我們埋了一個時光膠囊。今天到期。'},
   {s:'rin',t:'埋在哪裡？'},
   {s:'an',t:'……公司前面那棵樹下。'},
@@ -1087,7 +1088,7 @@ chapters:[
   choices:[
   {text:'半夜去舊公司挖',say:'鏟子呢？我們現在就去挖。',eff:{bonds:5,stamina:-10,fate:4},reply:[{s:'n',t:'警衛還認得你們，多拿了兩支鏟子來。盒子裡的九張紙條，有八張寫著：「希望十年後還在一起」。{mio}的寫著：「希望還有炸雞」。'}]},
   {text:'憑記憶，再寫一次當年的紙條',say:'那就再寫一次吧。說不定答案一樣。',eff:{bonds:3,'aff.an':4},reply:[{s:'n',t:'後來舊公司寄來了盒子。拿來一比，九個人寫的，跟十年前幾乎一樣。'}]}]},
- {title:'下一個十年',month:10,lines:[
+ {title:'下一個十年',with:'all',month:10,lines:[
   {s:'n',t:'記者會上，有人問：「明年合約到期，LUMI 還會繼續嗎？」'},
   {s:'n',t:'空氣停了一下。你知道，原本的歷史裡，這個問題沒有人回答。'}],
   choices:[
@@ -1095,15 +1096,15 @@ chapters:[
   {text:'「我們還在討論，謝謝關心。」',eff:{fate:-3,pop:1},reply:[{s:'n',t:'標準答案。回程的車上，沒有人放音樂。'}]},
   {text:'看向{rin}，把手放在她背上',say:'（沒事，我在這裡。）',eff:{'aff.rin':7,fate:3},reply:[{s:'rin',t:'……我們會用自己的方式回答。'},{s:'n',t:'那天晚上，{rin}在群組貼出一張新的行程表，日期寫到了 2030 年。'}]}]}
 ]},
-{random:[{"title": "最後一次海外行程", "month": 5, "place": "airport", "lines": [{"s": "n", "t": "合約到期前，最後一次海外行程。登機門前，九個人坐成一排。"}, {"s": "an", "t": "這是我們第一百一十二次一起出國。"}, {"s": "lu", "t": "妳連這個都算了？"}, {"s": "an", "t": "……我只是不想忘記。"}], "choices": [{"text": "約好下次還要一起出國", "say": "那第一百一十三次，我們也一起。", "eff": {"fate": 3, "aff.an": 3}, "reply": [{"s": "an", "t": "……好。我會記下來的。"}]}, {"text": "在登機門前拍一張九人合照", "say": "來，大家靠過來，拍一張！", "eff": {"bonds": 3, "pop": 2}, "reply": [{"s": "n", "t": "照片裡，有人在笑，有人眼睛紅紅的。那是你最喜歡的一張。"}]}]},{"title": "夜晚的散步", "month": 6, "place": "street", "lines": [{"s": "n", "t": "練習結束後，你們沒有搭車，一起走路回宿舍。"}, {"s": "yuna", "t": "好久沒有這樣走路了。"}, {"s": "man", "t": "……便利商店換招牌了。"}, {"s": "rin", "t": "很多東西都變了。但我們還在。"}], "choices": [{"text": "走進便利商店，買一樣的冰棒", "say": "跟以前一樣，一人一支。", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "九個人坐在店門口吃冰棒，就像十一年前那樣。"}]}, {"text": "問大家：「如果可以重來，會怎麼選？」", "say": "如果可以重來一次，你們還會選這條路嗎？", "eff": {"fate": 3}, "reply": [{"s": "n", "t": "大家安靜了一會兒。然後{man}說：「……會。」其他人都點了頭。"}]}]}],randomPick:1,title:'命運之日',time:'2026 年',stageMonth:10,stage:'十一週年演唱會',events:[
- {title:'續約日',month:8,lines:[
+{random:[{"title": "最後一次海外行程", "with": "all", "month": 5, "place": "airport", "lines": [{"s": "n", "t": "合約到期前，最後一次海外行程。登機門前，九個人坐成一排。"}, {"s": "an", "t": "這是我們第一百一十二次一起出國。"}, {"s": "lu", "t": "妳連這個都算了？"}, {"s": "an", "t": "……我只是不想忘記。"}], "choices": [{"text": "約好下次還要一起出國", "say": "那第一百一十三次，我們也一起。", "eff": {"fate": 3, "aff.an": 3}, "reply": [{"s": "an", "t": "……好。我會記下來的。"}]}, {"text": "在登機門前拍一張九人合照", "say": "來，大家靠過來，拍一張！", "eff": {"bonds": 3, "pop": 2}, "reply": [{"s": "n", "t": "照片裡，有人在笑，有人眼睛紅紅的。那是你最喜歡的一張。"}]}]},{"title": "夜晚的散步", "month": 6, "place": "street", "lines": [{"s": "n", "t": "練習結束後，你們沒有搭車，一起走路回宿舍。"}, {"s": "yuna", "t": "好久沒有這樣走路了。"}, {"s": "man", "t": "……便利商店換招牌了。"}, {"s": "rin", "t": "很多東西都變了。但我們還在。"}], "choices": [{"text": "走進便利商店，買一樣的冰棒", "say": "跟以前一樣，一人一支。", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "九個人坐在店門口吃冰棒，就像十一年前那樣。"}]}, {"text": "問大家：「如果可以重來，會怎麼選？」", "say": "如果可以重來一次，你們還會選這條路嗎？", "eff": {"fate": 3}, "reply": [{"s": "n", "t": "大家安靜了一會兒。然後{man}說：「……會。」其他人都點了頭。"}]}]}],randomPick:1,title:'命運之日',time:'2026 年',stageMonth:10,stage:'十一週年演唱會',events:[
+ {title:'續約日',with:'all',month:8,lines:[
   {s:'n',t:'2026 年的續約日到了。會議室的桌上放著九份合約，筆就擺在旁邊。'},
   {s:'n',t:'你知道，這一刻會決定一切。'}],
   choices:[
    {text:'（想起所有的上一次）把每一輪的回憶都說出來',say:'我已經看過好多次這一天了。每一次，我都想跟你們再走下去。',cond:{ng:'>=2'},eff:{fate:12,bonds:6},reply:[{s:'qiao',t:'……我好像也夢過。夢裡，你一直在這裡。'},{s:'n',t:'會議室裡，沒有人再拿起筆。大家都在等你說完。'}]},
   {text:'先簽下自己的名字，然後看著大家',say:'我先簽。你們慢慢想，我不急。',eff:{fate:5},reply:[{s:'n',t:'筆尖劃過紙面的聲音，在安靜的會議室裡特別清楚。你抬起頭，{top}正看著你。'}]},
   {text:'說出這些年來最想對大家說的話',say:'如果可以重來一次，我還是會選這間宿舍、這八個人。',cond:{fate:'>=50'},eff:{fate:10,bonds:5},reply:[{s:'rin',t:'……被你說成這樣，誰還走得了啊。'},{s:'man',t:'姐姐，你害我哭了啦。'}]}]},
- {title:'最後的彩排',month:10,lines:[
+ {title:'最後的彩排',with:'all',month:10,lines:[
   {s:'n',t:'十一週年演唱會的最後一次彩排，大家在台上排成一列。'},{s:'rin',t:'最後一首，我們用出道曲。'},{s:'mio',t:'我一定會哭。'},{s:'kai',t:'……我也是。'}],
   choices:[
   {text:'提議站回出道那天的隊形',say:'我們站回出道那天的位置，好不好？',eff:{bonds:3,fate:3},reply:[{s:'n',t:'走到當年的位置時，九個人都笑了。'}]},
@@ -1361,7 +1362,7 @@ function crisisRoll(){const L=lover();if(!L||!(D.loveCrises||[]).length||Math.ra
  const ok=D.loveCrises.map((c,i)=>i).filter(i=>{const c=D.loveCrises[i];return !(c.need==='secret'&&S.pub[L])&&!(c.need==='pub'&&!S.pub[L])&&!(S.cr||[]).includes(i)});
  if(!ok.length){S.cr=[];return}const k=ok[Math.floor(Math.random()*ok.length)];S.cr=[...(S.cr||[]),k].slice(-3);
  const others=IDS.filter(i=>i!==L);S.lq.push({id:L,t:'crisis',k,o:others[Math.floor(Math.random()*others.length)]})}
-function pubEv(id){return{title:C[id].name+'的心意',lines:[{s:'n',t:'回宿舍的路上，{'+id+'}突然停下腳步。'},{s:id,t:'……那個，我們的事，要跟大家說嗎？'}],choices:[
+function pubEv(id){return{title:'回宿舍的路上',with:[id],lines:[{s:'n',t:'回宿舍的路上，{'+id+'}突然停下腳步。'},{s:id,t:'……那個，我們的事，要跟大家說嗎？'}],choices:[
  {text:'「我想讓大家知道。」',pubSet:1,eff:{bonds:2,['love.'+id]:3},reply:[{s:id,t:'……嗯。那明天早餐的時候說。我會緊張到吃不下。'}]},
  {text:'「先不要說，這是我們兩個的秘密。」',pubSet:0,eff:{['love.'+id]:2},reply:[{s:id,t:'秘密……聽起來好像有點好玩。好，先不說。'}]}]}}
 function loveCheck(){if(!S||!S.love)return;S.lq=S.lq||[];const has=(id,t)=>S.lq.some(x=>x.id===id&&x.t===t);
@@ -1405,7 +1406,7 @@ function markRead(){if(!S||S.test||SIM||!U.e)return;const r=readSet(),k=evKey(U.
 function skip(){const L=U.e.lines||[];if(U.li<L.length-1){U.li=L.length-1;draw()}}
 function adv(){const L=U.e.lines||[];if(U.li<L.length-1){U.li++;draw()}else if(!(U.e.choices||[]).length)endEv()}
 function endEv(){apply(U.e.eff);fin()}
-function fin(){if(U.pubAsk){const id=U.pubAsk;U={m:'ev',br:id,li:0,e:pubEv(id)};return draw()}if(U.follow){const id=U.follow,M=C[id].romance.more;U={m:'ev',br:id,li:0,pubAsk:id,e:{title:C[id].name+'的心意',lines:[{s:'n',t:'{'+id+'}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{['love.'+id]:6},reply:M[0]},{text:'「……我們慢慢來，好嗎？」',eff:{['love.'+id]:3,['aff.'+id]:2},reply:M[1]}]}};return draw()}if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br)go();else next()}
+function fin(){if(U.pubAsk){const id=U.pubAsk;U={m:'ev',br:id,li:0,e:pubEv(id)};return draw()}if(U.follow){const id=U.follow,M=C[id].romance.more;U={m:'ev',br:id,li:0,pubAsk:id,e:{title:C[id].name+'的回答',with:[id],lines:[{s:'n',t:'{'+id+'}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{['love.'+id]:6},reply:M[0]},{text:'「……我們慢慢來，好嗎？」',eff:{['love.'+id]:3,['aff.'+id]:2},reply:M[1]}]}};return draw()}if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br)go();else next()}
 // 玩家說的話：優先用 say；沒寫就取選項裡的引號內容；再沒有就把選項當成動作
 function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.text).match(/(?:^|：|說)「(.+?)」$/);return m?m[1]:'（'+c.text+'）'}
 function choose(i){
@@ -1516,14 +1517,14 @@ function resHtml(bub){
 }
 function drawEv(){
  const e=U.e,L=e.lines||[],n=Math.min(U.li,L.length-1),end=U.li>=L.length-1,chs=e.choices||[];
- const cast=[...new Set(L.map(x=>x.s).filter(x=>C[x]&&x!==S.me))];
+ const ALLC=U.e.with==='all',cast=ALLC?ORD().filter(x=>x!==S.me):[...new Set([...(Array.isArray(U.e.with)?U.e.with:[]),...L.map(x=>x.s)].filter(x=>C[x]&&x!==S.me))];
  const bub=ln=>{
   if(ln.s==='n')return `<div class="nar">${tpl(ln.t,1)}</div>`;
   if(ln.s==='pick')return `<div class="pick">${tpl(ln.t)}</div>`;
   if(ln.s==='me'||ln.s===S.me)return `<div class="msg me" style="--c:#ff4f9a">${pf('me',44)}<div><div class="nm">${esc(S.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
   const c=C[ln.s];return `<div class="msg" style="--c:${c.color}">${pf(ln.s,44)}<div><div class="nm">${esc(c.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
  };
- return `<div class="scene"><div class="shead"><div class="mon"><b>${monthNow()}</b>月</div>${place(placeOf(e))}<div class="cap"><div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div><div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
+ return `<div class="scene"><div class="shead"><div class="mon"><b>${monthNow()}</b>月</div>${place(placeOf(e))}<div class="cap"><div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div><div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
  <div class="talkbox" tabindex="0" role="log" aria-label="對話"><div class="log">${L.slice(0,n+1).map(bub).join('')}</div>${playOn&&!end&&L[n+1].s!=='n'&&L[n+1].s!=='me'&&L[n+1].s!==S.me?(x=>{const mine=false;return `<div class="msg typing${mine?' me':''}" style="--c:${mine?'#ff4f9a':C[x].color};animation-delay:${Math.max(250,waitOf(n)-600)}ms" aria-hidden="true">${pf(mine?'me':x,44)}<div><div class="nm">${esc(C[x].name)}</div><div class="bd"><i></i><i></i><i></i></div></div></div>`})(L[n+1].s):''}
  ${e.note&&end&&!chs.length?`<div class="toast">${esc(e.note)}</div>`:''}
  ${end&&chs.length?`<div class="ch${U.picked!=null?' done':''}">${chs.map((c,i)=>{if(!shown(c))return'';const o=meets(c.cond),pk=U.picked===i,dim=U.picked!=null&&!pk;return `<button data-a="ch" data-i="${i}" class="${o?'':'lock'}${pk?' sel':''}${dim?' dim':''}"${o&&U.picked==null?'':' aria-disabled="true"'}><span class="num">${chs.slice(0,i+1).filter(shown).length}</span>${own(c)?`<span class="tag" style="--c:var(--gold);margin:0 6px 0 0">${esc(own(c))}</span>`:''}<span class="tx">${tpl(c.text)}</span>${o?'':`<small>需要：${esc(condText(c.cond))}</small>`}</button>`}).join('')}</div>`:''}
@@ -1647,9 +1648,13 @@ function toEnd(same){
 const SND={o:{sfx:true,bgm:false},ctx:null,bus:null,mb:null,bt:null,step:0,next:0};
 try{Object.assign(SND.o,JSON.parse(localStorage.getItem('ninthstar-audio')||'{}'))}catch(e){}
 function sndSave(){try{localStorage.setItem('ninthstar-audio',JSON.stringify(SND.o))}catch(e){}}
-function actx(){if(SIM)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(SND.el)return;try{const b=new Uint8Array(44+800),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+800,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,800,true);b.fill(128,44);
+  const el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));el.loop=true;el.setAttribute('playsinline','');el.volume=.01;SND.el=el;const p=el.play();if(p&&p.catch)p.catch(()=>{SND.el=null})}catch(e){}}
+function actx(){if(SIM)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;unlockIOS();
  if(!SND.ctx){try{SND.ctx=new A();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.5;SND.bus.connect(SND.ctx.destination);SND.mb=SND.ctx.createGain();SND.mb.gain.value=.0;SND.mb.connect(SND.bus)}catch(e){return null}}
- if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+ if(SND.ctx.state!=='running')SND.ctx.resume();return SND.ctx}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.ctx&&(SND.o.bgm||SND.o.sfx)){SND.ctx.resume();if(SND.el)SND.el.play().catch(()=>{})}});
 function tone(f,t0,d,{type='sine',vol=.18,to=SND.bus,att=.008}={}){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g);g.connect(to);o.start(t0);o.stop(t0+d+.05)}
 const NT=n=>440*Math.pow(2,(n-69)/12);
 function sfx(k){if(!SND.o.sfx)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
@@ -1664,6 +1669,7 @@ function bgm(on){const c=actx();if(!c)return;clearInterval(SND.bt);const g=SND.m
  if(on){SND.next=Math.max(SND.next,c.currentTime+.1);g.linearRampToValueAtTime(.9,c.currentTime+1.5);SND.bt=setInterval(bgmTick,150);bgmTick()}else g.linearRampToValueAtTime(0,c.currentTime+.6)}
 function sndHtml(){return `<div class="snd"><button class="btn s" data-a="sfx" aria-pressed="${SND.o.sfx}">${SND.o.sfx?'🔊':'🔈'} 音效</button><button class="btn s" data-a="bgm" aria-pressed="${SND.o.bgm}">${SND.o.bgm?'♫':'♪'} 音樂</button></div>`}
 let sndStarted=false;
+document.addEventListener('touchend',()=>{if(!sndStarted&&SND.o.bgm){sndStarted=true;bgm(true)}else if(SND.ctx&&SND.ctx.state!=='running')SND.ctx.resume()},{passive:true});
 /* ---------- GSAP 動畫 ---------- */
 let talkY=0,lastKey='',lastSpk='',TL=null,tyWas='',resT=0,resWas=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1763,7 +1769,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.11.0',SCHEMA=1;
+const ENGINE='1.11.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -1781,15 +1787,16 @@ const galK=()=>D.meta.id===DEFAULT.meta.id?K.gal:K.gal+'@'+D.meta.id;
 // 二週目：看過幾種團體結局（不含試玩）
 // 回想：戀愛相關的劇情看完後存一份文字稿，可以在結局圖鑑裡重看
 const memK=()=>galK()+'-mem';
-const MEMRE=/的心意|的告白|的沉默|的決定|再一次|・約會$/;
+const MEMRE=/的心意|的回答|回宿舍的路上|的告白|的沉默|的決定|再一次|・約會$/;
 function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(!MEMRE.test(e.title)&&!isC)return;
  const nm=x=>x==='n'?'':x==='me'||x===S.me?S.name:C[x]?C[x].name:'';
  const L=(e.lines||[]).map(l=>[nm(l.s),tpl(l.t,1)]),R=(c.reply||[]).filter(l=>l.s!==S.me).map(l=>[nm(l.s),tpl(l.t,1)]);
  const m={k:Date.now(),y:yr(S.ch),t:tpl(e.title),w:U.br||'',L,say:[S.name,tpl(sayOf(c))],R};
  const a=LS.get(memK(),[]);a.unshift(m);LS.set(memK(),a.slice(0,80))}
-function memList(){const a=LS.get(memK(),[]);return a.length?`<h2 style="margin-top:22px">回想</h2><p class="mute">戀愛、約會和交往中的事件，看過就會收進這裡（最多 80 段）。</p><div class="memli">${a.map((m,i)=>`<button class="btn w mem" data-a="mem" data-id="${i}"><b>${m.t}</b><small>${m.y} 年</small></button>`).join('')}</div>`:`<h2 style="margin-top:22px">回想</h2><p class="mute">還沒有回想。和成員的心意、約會、交往中的事件，看過就會收進這裡。</p>`}
+function galBox(t){const n=LS.get(memK(),[]).length;return `<div class="gtabs"><button class="btn s" data-a="galtab" data-id="end" aria-pressed="${t!=='mem'}">結局圖鑑</button><button class="btn s" data-a="galtab" data-id="mem" aria-pressed="${t==='mem'}">回想${n?' '+n:''}</button></div>`+(t==='mem'?memList():galHtml())}
+function memList(){const a=LS.get(memK(),[]);return a.length?`<h2>回想</h2><p class="mute">戀愛、約會和交往中的事件，看過就會收進這裡（最多 80 段）。</p><div class="memli">${a.map((m,i)=>`<button class="btn w mem" data-a="mem" data-id="${i}"><b>${m.t}</b><small>${m.y} 年</small></button>`).join('')}</div>`:`<h2>回想</h2><p class="mute">還沒有回想。和成員的心意、約會、交往中的事件，看過就會收進這裡。</p>`}
 function memHtml(i){const m=LS.get(memK(),[])[+i];if(!m)return memList();const ln=([n,t])=>n?`<p class="mline"><b>${esc(n)}</b>${t}</p>`:`<p class="mline nar">${t}</p>`;
- return `<button class="btn s" data-a="gal">← 回到圖鑑</button><div class="mute" style="margin-top:12px">${m.y} 年</div><h2 style="margin:2px 0 12px">${m.t}</h2>${m.L.map(ln).join('')}<p class="mline me"><b>${esc(m.say[0])}</b>${m.say[1]}</p>${m.R.map(ln).join('')}`}
+ return `<button class="btn s" data-a="galtab" data-id="mem">← 回到回想</button><div class="mute" style="margin-top:12px">${m.y} 年</div><h2 style="margin:2px 0 12px">${m.t}</h2>${m.L.map(ln).join('')}<p class="mline me"><b>${esc(m.say[0])}</b>${m.say[1]}</p>${m.R.map(ln).join('')}`}
 const ngCount=()=>{try{return LS.get(galK(),[]).filter(x=>/^g-/.test(x)).length}catch(e){return 0}};
 const LISTS=['groupEndings','hiddenEnding'],BYID=['locations','careerEndings','extraEndings'];
 function applyPack(p){
@@ -2294,7 +2301,8 @@ function act(a,d){
  case 'loadui':ovShow(slotsHtml('loadfrom'));break;
  case 'saveto':{const sl=LS.get(K.slots,[null,null,null]);sl[+d.i]={S:JSON.parse(JSON.stringify(S)),U:JSON.parse(JSON.stringify(U)),at:new Date().toLocaleString('zh-TW')};LS.set(K.slots,sl);ovShow(slotsHtml('saveto')+'<p class="toast" style="text-align:center">已存檔</p>');break}
  case 'loadfrom':{const v=LS.get(K.slots,[])[+d.i];if(v)loadSave(v);break}
- case 'gal':ovShow(galHtml()+memList());break;
+ case 'gal':ovShow(galBox('end'));break;
+ case 'galtab':ovShow(galBox(d.id));break;
  case 'mem':ovShow(memHtml(d.id));break;
  case 'sfx':SND.o.sfx=!SND.o.sfx;sndSave();if(SND.o.sfx)sfx('pick');document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
  case 'bgm':SND.o.bgm=!SND.o.bgm;sndSave();bgm(SND.o.bgm);document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
