@@ -90,7 +90,7 @@ input::placeholder,textarea::placeholder{color:#a86483}textarea{min-height:130px
 .shead{position:relative;border-radius:22px;border:4px solid #fff;box-shadow:0 0 0 3px var(--candy);background:var(--soft)}
 .banner{display:block;width:100%;height:150px;border-radius:18px 18px 0 0}
 .shead .cap{background:#fff;border-radius:0 0 18px 18px;padding:12px 16px 12px}
-.cast{display:flex;flex-wrap:wrap;gap:2px;position:absolute;left:12px;right:12px;top:98px}.cast .em{width:54px;background:#fff;border-radius:50%;padding:3px;box-sizing:border-box;box-shadow:0 0 0 2.5px var(--candy),0 3px 0 2px rgba(107,29,66,.18)}.cast .em:nth-child(odd){transform:rotate(-8deg)}.cast .em:nth-child(even){transform:rotate(7deg)}
+.cast{display:flex;flex-wrap:wrap;gap:2px;position:absolute;left:12px;right:12px;top:98px}.cast .em{width:54px;background:#fff;border-radius:50%;padding:3px;box-sizing:border-box;box-shadow:0 0 0 2.5px var(--candy),0 3px 0 2px rgba(107,29,66,.18)}.cast .em .wo{display:none}.cast .em{overflow:hidden;border:2.5px solid var(--candy);box-shadow:0 2px 0 rgba(107,29,66,.15)!important}.cast .em:nth-child(odd){transform:rotate(-8deg)}.cast .em:nth-child(even){transform:rotate(7deg)}
 .log{display:flex;flex-direction:column;gap:13px}
 /* 對話框上下留白：捲動時內容不會貼著邊框，用白色漸層當上下緩衝 */
 .talkbox::before,.talkbox::after{content:'';position:sticky;flex:none;height:26px;margin:0 -14px;z-index:3;pointer-events:none}
@@ -1666,7 +1666,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.8.4',SCHEMA=1;
+const ENGINE='1.8.5',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
