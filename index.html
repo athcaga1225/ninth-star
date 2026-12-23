@@ -112,7 +112,7 @@ body.talk .shead .banner{height:clamp(84px,14vh,128px)}body.talk .cast{top:auto;
 .pick{align-self:flex-end;background:var(--pink);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px}
 .ctl{display:flex;gap:10px;align-items:center;justify-content:center}.tap{border:0;background:none;padding:0}
 .typing .bd{display:flex;gap:6px;padding:15px 18px!important;margin-top:4px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.45;animation:dot 1s infinite}.typing.me i{background:#fff;opacity:.8}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-.typing{animation:tin .25s .25s backwards}@keyframes tin{from{opacity:0;transform:translateY(8px)}}@keyframes dot{40%{transform:translateY(-5px)}}
+.typing{animation:tin .25s .25s backwards}@keyframes tin{from{opacity:0}}@keyframes dot{40%{transform:translateY(-5px)}}
 .tap i{font-style:normal;display:inline-block;background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:7px 20px;font-weight:700;color:var(--pink);box-shadow:var(--sh)}
 .tap span{display:inline-block;animation:bob 1s infinite}@keyframes bob{50%{transform:translateY(4px)}}
 .ch{display:grid;gap:11px}
@@ -1566,9 +1566,13 @@ function toEnd(same){
  const b=app.querySelector('.talkbox');if(!b)return;b.scrollTop=same?talkY:0;
  const c=b.querySelector('.ch'),r=b.querySelector('.after'),max=b.scrollHeight-b.clientHeight,rel=e=>e.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-14;
  b.scrollTo({top:Math.max(0,r?Math.min(max,rel(r)):c?Math.min(max,rel(c)):max),behavior:RM?'auto':'smooth'});
+ clearTimeout(resT);
+ const fresh=r&&!resWas;resWas=!!r;
+ if(fresh){const n=r.children.length,rc=b.querySelector('.res-card'),d=RM||!G()?0:200+n*550+(rc?150:0);
+  resT=setTimeout(()=>{if(!b.isConnected)return;const m=b.scrollHeight-b.clientHeight;if(m>b.scrollTop+2)b.scrollTo({top:m,behavior:RM?'auto':'smooth'})},d)}
 }
 /* ---------- GSAP 動畫 ---------- */
-let talkY=0,lastKey='',lastSpk='',TL=null;
+let talkY=0,lastKey='',lastSpk='',TL=null,tyWas='',resT=0,resWas=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=()=>!RM&&window.gsap?window.gsap:null;
 if(G())document.documentElement.classList.add('gs');
@@ -1588,11 +1592,11 @@ function anim(same){
   const last=app.querySelector('.log>.msg:last-of-type,.log>.nar:last-of-type'),items=[...app.querySelectorAll('.log>.msg,.log>.nar,.log>.pick')],lb=items[items.length-1];
   if(!same){TL.from(q('.shead>*'),{y:10,opacity:0,stagger:.05});TL.from(q('.cast .em'),{scale:0,stagger:.04,duration:.3,ease:'back.out(2)'},'<');}
   {const pk=app.querySelector('.log>.pick:nth-last-child(3)');}
-  if(lb&&!U.res){const me=lb.classList.contains('me');TL.from(lb,{y:14,x:lb.classList.contains('nar')?0:(me?16:-16),opacity:0,duration:.35,ease:'back.out(1.6)'},same?0:'>-0.1');const p=lb.querySelector('.pf');if(p&&spk!==lastSpk)TL.from(p,{scale:.4,duration:.4,ease:'back.out(2.5)'},'<');}
+  if(lb&&!U.res&&same&&tyWas&&tyWas===spk){TL.from(lb,{opacity:0,duration:.12,ease:'none'},0)}else if(lb&&!U.res){const me=lb.classList.contains('me');TL.from(lb,{y:14,x:lb.classList.contains('nar')?0:(me?16:-16),opacity:0,duration:.35,ease:'back.out(1.6)'},same?0:'>-0.1');const p=lb.querySelector('.pf');if(p&&spk!==lastSpk)TL.from(p,{scale:.4,duration:.4,ease:'back.out(2.5)'},'<');}
   if(U.res){TL.from(q('.ch button.dim'),{opacity:1,duration:.3},0);TL.from(q('.ch button.sel'),{scale:.96,duration:.3,ease:'back.out(3)'},0);TL.from(q('.after>*'),{y:16,scale:.92,opacity:0,stagger:.55,duration:.4,ease:'back.out(1.7)'},.2);if(has('.res-card'))TL.from(q('.res-card'),{y:16,opacity:0,duration:.4},'>.15');if(has('.res-card p'))TL.from(q('.res-card p'),{opacity:0,y:6,stagger:.15,duration:.3},'<.1');if(has('.rc'))TL.from(q('.rc'),{scale:0,stagger:.08,duration:.35,ease:'back.out(3)'});}
   else if(has('.ch button'))TL.from(q('.ch button'),{x:-18,opacity:0,stagger:.08,duration:.3},'>-0.05');
   if(has('.toast'))TL.from(q('.toast'),{scale:0,duration:.45,ease:'back.out(3)'},'>-0.1');
-  lastSpk=spk;return;
+  lastSpk=spk;{const t=app.querySelector('.log~.typing,.typing');tyWas=t?(L[Math.min(U.li,L.length-1)+1]||{}).s:''}return;
  }
  lastSpk='';
  if(U.m==='free'){
@@ -1666,7 +1670,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.8.5',SCHEMA=1;
+const ENGINE='1.8.6',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
