@@ -227,7 +227,7 @@ body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-heig
    戀愛線只限原創成年角色，請勿替換成真實人物。
    ============================================================ */
 window.GAME_DATA={
-meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.9.0',schema:1,author:'第九顆星'},
+meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.10.0',schema:1,author:'第九顆星'},
 gameTitle:'第九顆星',
 intro:'回到 2015 年，生存節目開錄前一個月。從九人女團 LUMI 裡選一位，成為她。你知道 2026 年的續約日，九個人會各自離開。這一次，你能改寫結局嗎？',
 notice:'原創虛構故事，所有角色從 2015 年開場時就已成年，與任何真實人物或團體無關。',
@@ -600,6 +600,8 @@ setup:{
  favBonus:8
 },
 loveCrises:[{"id": "photo", "title": "被拍到了", "lines": [{"s": "n", "t": "經紀人把手機丟在桌上。照片有點模糊，但看得出是你和{L}，在便利商店門口。"}, {"s": "n", "t": "標題寫著：「LUMI 成員深夜密會？」"}, {"s": "L", "t": "……對不起，是我說想吃冰的。"}], "choices": [{"text": "說是隊友一起去買宵夜，保護她", "say": "我們只是去買宵夜。這是事實。", "eff": {"love": 6, "pop": -2}, "res": "公司發了聲明。{L}那天晚上傳來一句：「謝謝你站在我前面。」"}, {"text": "交給公司處理，這陣子先少見面", "say": "……這陣子，我們先不要單獨出門吧。", "eff": {"love": -8, "pop": 2}, "res": "風波很快就過去了。可是{L}好幾天都沒有再傳訊息來。"}, {"text": "跟她說：不管怎樣，我都不會躲", "say": "被拍到也沒關係。我不想假裝不認識你。", "need": "pub", "eff": {"love": 12, "pop": -5, "fate": 2}, "res": "{L}愣了很久，然後笑了：「你很笨耶。……可是我好開心。」"}]}, {"id": "clash", "title": "撞期", "lines": [{"s": "n", "t": "{L}的生日那天，你剛好排到一個很重要的單人通告。"}, {"s": "L", "t": "沒關係啦，工作要緊。我、我真的沒關係。"}, {"s": "n", "t": "她說了兩次「沒關係」。"}], "choices": [{"text": "跟經紀人商量，把通告改期", "say": "我去拜託經紀人。那天我想陪你。", "eff": {"love": 10, "pop": -3}, "res": "經紀人嘆了好長一口氣。那天晚上，{L}吹蠟燭吹了三次才吹熄，因為一直在笑。"}, {"text": "去上通告，結束後再趕回來", "say": "我收工就馬上回來，等我。", "eff": {"love": 3, "skill": 2, "stamina": -10}, "res": "你趕回宿舍時已經十一點五十分。{L}坐在門口，蛋糕上的蠟燭還沒點。"}, {"text": "工作優先，改天再補過", "say": "對不起……我們改天再補過，好嗎？", "eff": {"love": -8, "skill": 4, "pop": 2}, "res": "「嗯，改天。」{L}說。那個改天，後來一直沒有來。"}]}, {"id": "found", "title": "被團員發現", "need": "secret", "lines": [{"s": "n", "t": "你和{L}在廚房，手才剛牽上，{o}就走了進來。"}, {"s": "o", "t": "……喔。喔——原來是這樣。"}, {"s": "o", "t": "你們瞞了多久？"}], "choices": [{"text": "老實說出來，跟大家道歉", "say": "對不起，我們不是故意瞞著大家的。", "eff": {"love": 4, "bonds": 2}, "pub": 1, "res": "那天晚上，八個人在客廳把你們圍住，問了三個小時的問題。沒有人生氣，只有人吃醋。"}, {"text": "請她先幫忙保密", "say": "拜託你，先不要跟別人說好不好？", "eff": {"love": -2, "bonds": -3}, "res": "{o}答應了。只是之後每次看到你們，表情都有點複雜。"}]}, {"id": "fight", "title": "第一次吵架", "lines": [{"s": "n", "t": "連續兩週的行程，你回宿舍倒頭就睡。"}, {"s": "L", "t": "你最近跟我說的話，比跟經紀人說的還少。"}, {"s": "L", "t": "……我不是要你陪我，我只是想知道，你累的時候會不會想到我。"}], "choices": [{"text": "先道歉，抱抱她", "say": "對不起。我太累了，可是我不該讓你一個人等。", "eff": {"love": 8}, "res": "{L}把臉埋在你肩膀上，悶悶地說：「下次累了，要先跟我說。」"}, {"text": "說出自己的壓力", "say": "我真的好累……我怕跟你說了，你會擔心。", "eff": {"love": 5, "aff": 3}, "res": "{L}聽完，把你的頭按到她腿上：「擔心是我的工作。你的工作是休息。」"}, {"text": "說現在不想談", "say": "我現在真的沒力氣吵架。", "eff": {"love": -10}, "res": "{L}沒有再說話。那天晚上，她的房門一直關著。"}]}, {"id": "rumor", "title": "網路上的謠言", "lines": [{"s": "n", "t": "網路上開始有人說，{L}最近表現變差，是因為「談戀愛分心」。"}, {"s": "L", "t": "……我是不是真的變差了？"}], "choices": [{"text": "陪她一起加練，用舞台證明", "say": "那我們就練到沒有人能說話。", "eff": {"love": 5, "skill": 3, "stamina": -10}, "res": "下一次舞台，{L}的直拍上了熱門。留言區沒有人再提那件事。"}, {"text": "叫她不要看留言", "say": "不要看那些。你知道自己有多努力就好。", "eff": {"love": 3, "aff": 2}, "res": "你把她的手機收進自己口袋。{L}說：「那你要負責每天告訴我，我今天很好。」"}]}],
+shipLines:[{"say": "啊，我忘了拿東西！你們先聊～", "res": "你走到轉角回頭看。{a}和{b}還在原地，誰都沒有先走。"}, {"say": "經紀人在找我，我先走囉！", "res": "經紀人根本沒找你。你躲在樓梯間，聽見{a}的笑聲，和{b}很小聲的回答。"}, {"say": "我肚子好痛……你們不用等我！", "res": "半小時後你回來，兩個人還坐在一起。{b}手上多了一杯{a}買的飲料。"}, {"say": "欸，你們兩個幫我顧一下這裡，我馬上回來。", "res": "你「馬上」了一個小時。回來時，{a}正在教{b}一段新的舞步，兩個人都沒發現你。"}],
+coupleEnding:{title:'你牽起的紅線',text:'{a}和{b}到現在還在一起。她們說，第一次兩個人獨處，是你找藉口先走的那天。'},
 dates:{"studio": [{"lines": [{"s": "n", "t": "{o}看了你們一眼，拿起毛巾：「我先去洗澡，你們慢慢練。」"}, {"s": "L", "t": "……她是不是發現什麼了？"}, {"s": "L", "t": "算了。來，這段雙人舞，我們再對一次。"}], "choices": [{"text": "跳到她的位置，跟她換邊", "say": "換我跳你的部分，你跳我的。", "eff": {"love": 6, "skill": 2}, "res": "你們跳得亂七八糟，笑到坐在地上。鏡子裡的兩個人，看起來很幸福。"}, {"text": "關掉音樂，只是跟她慢慢晃", "say": "不要練了，就這樣晃一下。", "eff": {"love": 8, "stamina": 5}, "res": "沒有音樂的練習室裡，只聽得到兩個人的呼吸聲。"}]}, {"lines": [{"s": "n", "t": "{o}說要去買飲料，出門前對你眨了一下眼。"}, {"s": "L", "t": "我腳好像有點扭到……你幫我看一下？"}], "choices": [{"text": "蹲下來幫她冰敷", "say": "坐好，我去拿冰袋。", "eff": {"love": 7}, "res": "你冰敷到一半，{L}小聲說：「其實……沒有很痛。只是想讓你蹲在這裡。」"}, {"text": "揹她回宿舍", "say": "上來，我揹你。", "eff": {"love": 6, "stamina": -5}, "res": "一路上{L}一直在你耳邊說：「好重喔，放我下來。」可是手抱得很緊。"}]}], "living": [{"lines": [{"s": "n", "t": "{o}打了個呵欠：「我回房間了，電視給你們。」"}, {"s": "L", "t": "那……我們來看那部你說很恐怖的電影？"}], "choices": [{"text": "答應，然後被嚇得比她還慘", "say": "好啊，誰怕誰。", "eff": {"love": 7}, "res": "看到一半，是{L}在摀你的眼睛。"}, {"text": "提議看你們出道時的影片", "say": "不要恐怖片，我們看出道舞台好不好？", "eff": {"love": 5, "bonds": 1}, "res": "螢幕裡的你們好青澀。{L}說：「那時候我就偷偷在看你了。」"}]}, {"lines": [{"s": "n", "t": "{o}被經紀人叫走了。客廳只剩下你和{L}。"}, {"s": "L", "t": "欸，你的頭髮可以借我綁一下嗎？我想練習編髮。"}], "choices": [{"text": "乖乖坐好讓她綁", "say": "好啊，綁好看一點喔。", "eff": {"love": 6}, "res": "十分鐘後，你頭上有九根辮子。{L}拍了照，設成手機桌布。"}, {"text": "反過來幫她綁", "say": "換我幫你綁，我也會。", "eff": {"love": 6, "aff": 2}, "res": "你綁得歪歪的。{L}照了鏡子，決定明天就這樣去行程。"}]}], "kitchen": [{"lines": [{"s": "n", "t": "{o}嘗了一口湯，說「太鹹了」，就逃走了。"}, {"s": "L", "t": "……真的很鹹嗎？這是我第一次煮給你喝耶。"}], "choices": [{"text": "全部喝完", "say": "很好喝。我全部喝完。", "eff": {"love": 8, "stamina": -3}, "res": "你喝了三碗水。{L}看著你，笑到眼睛都彎了。"}, {"text": "一起重煮一鍋", "say": "我們一起再煮一次吧，這次我幫你。", "eff": {"love": 6, "stamina": 5}, "res": "第二鍋還是有點鹹。但你們一起吃完了。"}]}, {"lines": [{"s": "n", "t": "{o}拿了一盒草莓，看了看你們，又放回冰箱：「……你們吃吧。」"}, {"s": "L", "t": "半夜吃東西會胖……可是跟你一起吃，就不算。"}], "choices": [{"text": "餵她吃一顆", "say": "來，啊——", "eff": {"love": 7}, "res": "{L}臉紅到跟草莓一樣，可是還是張開了嘴。"}, {"text": "把最大顆的留給她", "say": "最大的給你。", "eff": {"love": 5, "aff": 2}, "res": "{L}把那顆草莓咬一半，另一半塞進你嘴裡。"}]}], "rooftop": [{"lines": [{"s": "n", "t": "{o}說樓下好像有人叫她，就先下去了。頂樓只剩下你們兩個。"}, {"s": "L", "t": "今天的星星好多喔。……你看，那顆好亮。"}], "choices": [{"text": "說：那顆是你", "say": "那顆最亮的，是你。", "eff": {"love": 8}, "res": "「好肉麻。」{L}說，然後把頭靠在你肩上，很久都沒有移開。"}, {"text": "把外套披在她身上", "say": "風很大，外套給你。", "eff": {"love": 6, "stamina": -3}, "res": "{L}拉著外套的兩邊，把你也一起包了進去。"}]}, {"lines": [{"s": "n", "t": "{o}識相地說要去打電話，走到頂樓另一頭。"}, {"s": "L", "t": "欸……如果有一天我們不當偶像了，你想做什麼？"}], "choices": [{"text": "說：想跟你開一家小店", "say": "想跟你一起開一家小店。", "eff": {"love": 8, "fate": 1}, "res": "{L}認真地開始規劃菜單，規劃到天亮。"}, {"text": "說：還沒想過，但會跟你一起想", "say": "還沒想過。可是我想跟你一起想。", "eff": {"love": 6, "aff": 2}, "res": "「那說好了。」{L}勾住你的小指，「以後的事，都一起想。」"}]}]},
 locations:[
 {id:'studio',name:'練習室',act:'practice',cost:{skill:5,stamina:-15},desc:'體力 -15・實力 +5',intro:'你推開練習室的門，{a}和{b}已經在裡面了。',scenes:[
@@ -1173,7 +1175,7 @@ function upg(v){
  if(o.v!==4&&o.v!==3)o.ch=[0,1,2,3,4,9,13][o.ch]??0;o.me=o.me||'qiao';
  o.ch=Math.max(0,o.ch-2);o.step=0;o.used={};o.rnd={};o.v=5;cast(o.me);o.snap=snapOf(o);v.redo=1;return v}
 // 讀檔時把缺少的欄位補齊，避免舊版或不完整的存檔讓畫面當掉
-function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn','pub'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
+function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn','pub','ship','couple','shipHint'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
  IDS.forEach(i=>{if(typeof o.aff[i]!=='number')o.aff[i]=D.startAff});PAIRS.forEach(p=>{if(typeof o.bond[p]!=='number'){const[x,y]=p.split('-');o.bond[p]=typeof o.bond[y+'-'+x]==='number'?o.bond[y+'-'+x]:D.startBond}});
  delete o.aff[o.me];o.pending=(Array.isArray(o.pending)?o.pending:[]).filter(i=>IDS.includes(i));o.ch=Math.max(0,Math.min(D.chapters.length-1,+o.ch||0));o.step=Math.max(0,+o.step||0);
  if(!o.snap||!o.snap.st)o.snap=snapOf(o);o.name=o.name||C[o.me].name;return o}
@@ -1182,7 +1184,7 @@ const rndCfg=name=>{const me=rnd(ALL);return{name,me,bg:rnd(D.setup.bg).id,trait
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // 公平洗牌（Fisher–Yates）。不要用 sort(()=>Math.random()-.5)：瀏覽器裡偏差很大，名單後面的成員幾乎抽不到
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},pub:{},lq:[]};IDS.forEach(i=>s.aff[i]=D.startAff);PAIRS.forEach(p=>s.bond[p]=D.startBond);s.snap=snapOf(s);return s}
+function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},pub:{},ship:{},couple:{},shipHint:{},lq:[]};IDS.forEach(i=>s.aff[i]=D.startAff);PAIRS.forEach(p=>s.bond[p]=D.startBond);s.snap=snapOf(s);return s}
 // 顯示順序：角色的 displayOrder 越小越前面；沒寫的照原本順序排在後面。只影響畫面，不影響 id、羈絆和存檔
 const ORD=()=>ALL.map((id,i)=>[id,Number.isFinite(C[id].displayOrder)?C[id].displayOrder:1e6+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),ORDI=()=>ORD().filter(i=>IDS.includes(i));
 const gameName=()=>D.gameTitle||'第九顆星',endYear=()=>D.startYear+D.chapters.length-1;
@@ -1209,6 +1211,7 @@ function mine(k){if(k==='aff.'+S.me)return null;if(k.startsWith('bond.')){const 
 function apply(e,B0){
  if(!e)return[];const B=B0||snapOf(S);const LV={...(S.love||{})},RAW={};
  for(const k0 in e){let v=e[k0];const k=mine(k0);if(!k)continue;if(S.easy&&k==='stamina'&&v<0)v=Math.round(v*.7);
+  if(k.startsWith('ship.')){const p=pairKey(k.slice(5));S.ship[p]=cl((S.ship[p]||0)+v);continue}
   if(k.startsWith('love.')){const id=k.slice(5);if(S.route[id]==='love'){S.love[id]=cl((S.love[id]??50)+v)}continue}
   if(k==='affs')IDS.forEach(i=>RAW[i]=(RAW[i]||0)+v);else if(k.startsWith('aff.'))RAW[k.slice(4)]=(RAW[k.slice(4)]||0)+v;
   if(k==='bonds')PAIRS.forEach(p=>S.bond[p]=cl(S.bond[p]+v));
@@ -1220,7 +1223,7 @@ function apply(e,B0){
  for(const k in S.st){const v=S.st[k]-B.st[k];if(v){d[k]=v;out.push({t:D.statNames[k]+' '+(v>0?'+':'')+v,c:v<0?'#8fb0ef':{skill:'#45b9ef',pop:'#ff7fab',stamina:'#ffb01f',fate:'#9a83ea'}[k]})}}
  IDS.forEach(i=>{const v=S.aff[i]-B.aff[i];if(v)out.push({t:'♥ '+C[i].name+' '+(v>0?'+':'')+v,c:C[i].color})});
  IDS.forEach(i=>{if(S.route[i]!=='love')return;if(RAW[i])S.love[i]=cl((S.love[i]??50)+RAW[i]);const v=(S.love[i]??50)-(LV[i]??50);if(v)out.push({t:'♡ '+C[i].name+' 戀愛度 '+(v>0?'+':'')+v,c:C[i].color})});
- loveCheck();
+ loveCheck();shipCheck();
  const bc=PAIRS.filter(p=>S.bond[p]!==B.bond[p]);
  if(bc.length===1){const p=bc[0],v=S.bond[p]-B.bond[p];out.push({t:p.split('-').map(x=>C[x].name).join('×')+' 羈絆 '+(v>0?'+':'')+v,c:'#c79be0'})}
  else if(bc.length>1){const v=S.bond[bc[0]]-B.bond[bc[0]];out.push({t:'成員間羈絆 '+(v>0?'+':'')+v,c:'#c79be0'})}
@@ -1358,6 +1361,19 @@ const lover=(not)=>IDS.find(i=>i!==not&&S.route[i]==='love');
 const lEff=(e,L)=>{const o={};for(const k in e||{}){if(k==='love')o['love.'+L]=e[k];else if(k==='aff')o['aff.'+L]=e[k];else o[k]=e[k]}return o};
 const lTxt=(t,L,o)=>String(t).replace(/\{L\}/g,'{'+L+'}').replace(/\{o\}/g,'{'+o+'}');
 const lLines=(L0,L,o)=>L0.map(x=>({s:x.s==='L'?L:x.s==='o'?o:x.s,t:lTxt(x.t,L,o)}));
+// 牽線：主角可以撮合兩位成員（正在跟主角交往的人除外）
+const inCouple=id=>Object.keys(S.couple||{}).some(k=>k.split('-').includes(id));
+const shipOk=(a,b)=>S.mode!=='career'&&loveOk(a)&&loveOk(b)&&a!==S.me&&b!==S.me&&S.route[a]!=='love'&&S.route[b]!=='love'&&!inCouple(a)&&!inCouple(b);
+function shipCheck(){if(!S.ship)return;for(const k in S.ship){const[a,b]=k.split('-'),v=S.ship[k];if(!shipOk(a,b))continue;const has=t=>S.lq.some(x=>x.p===k&&x.t===t);
+ if(v>=60&&!has('couple'))S.lq.push({t:'couple',p:k});else if(v>=30&&!S.shipHint[k]&&!has('shiphint')){S.shipHint[k]=1;S.lq.push({t:'shiphint',p:k})}}}
+function shipEv(q){const[a,b]=q.p.split('-'),A='{'+a+'}',B='{'+b+'}',sk='ship.'+q.p;
+ if(q.t==='shiphint')return{title:C[a].name+'和'+C[b].name,with:[a,b],lines:[{s:'n',t:'最近，'+A+'和'+B+'常常一起出現。練習完一起回宿舍，吃飯也坐在一起。'},{s:a,t:'……你幹嘛一直看我們？'},{s:b,t:'對啊，笑得好奇怪。'}],choices:[
+  {text:'「沒事～你們繼續。」',eff:{[sk]:8},reply:[{s:'n',t:'兩個人對看了一眼，又同時別開臉。'}]},
+  {text:'「我只是覺得，你們很配。」',eff:{[sk]:12,['bond.'+q.p]:3},reply:[{s:a,t:'什、什麼啦！'},{s:'n',t:B+'的耳朵紅了。'}]},
+  {text:'還是不要多管閒事好了',eff:{[sk]:-15},reply:[{s:'n',t:'你決定把這件事放在心裡。她們怎麼走，讓她們自己決定。'}]}]};
+ return{title:'你牽起的紅線',with:[a,b],lines:[{s:'n',t:'深夜，'+A+'和'+B+'一起敲了你的房門。'},{s:a,t:'那個……我們想第一個跟你說。'},{s:b,t:'我們在一起了。……都是你害的。'}],choices:[
+  {text:'「恭喜！我早就知道了。」',couple:q.p,eff:{bonds:3,['bond.'+q.p]:5},reply:[{s:b,t:'……原來那些「忘了拿東西」，都是故意的？'},{s:'n',t:A+'在旁邊笑到停不下來。'}]},
+  {text:'「我會幫你們保密的。」',couple:q.p,eff:{fate:2,['bond.'+q.p]:5},reply:[{s:a,t:'謝謝你。有你在，我們比較不怕。'}]}]}}
 function crisisRoll(){const L=lover();if(!L||!(D.loveCrises||[]).length||Math.random()>=.5)return;
  const ok=D.loveCrises.map((c,i)=>i).filter(i=>{const c=D.loveCrises[i];return !(c.need==='secret'&&S.pub[L])&&!(c.need==='pub'&&!S.pub[L])&&!(S.cr||[]).includes(i)});
  if(!ok.length){S.cr=[];return}const k=ok[Math.floor(Math.random()*ok.length)];S.cr=[...(S.cr||[]),k].slice(-3);
@@ -1367,7 +1383,7 @@ function pubEv(id){return{title:'回宿舍的路上',with:[id],lines:[{s:'n',t:'
  {text:'「先不要說，這是我們兩個的秘密。」',pubSet:0,eff:{['love.'+id]:2},reply:[{s:id,t:'秘密……聽起來好像有點好玩。好，先不說。'}]}]}}
 function loveCheck(){if(!S||!S.love)return;S.lq=S.lq||[];const has=(id,t)=>S.lq.some(x=>x.id===id&&x.t===t);
  IDS.forEach(i=>{if(S.route[i]==='love'){const v=S.love[i]??50;if(v<=10&&!has(i,'break'))S.lq.push({id:i,t:'break'});else if(v<30&&!S.warn[i]&&!has(i,'cold')){S.warn[i]=1;S.lq.push({id:i,t:'cold'})}else if(v>=50)S.warn[i]=0}
-  else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i)&&!lover(i))S.lq.push({id:i,t:'back'})})}
+  else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i)&&!lover(i)&&!inCouple(i))S.lq.push({id:i,t:'back'})})}
 function loveEv(q){const id=q.id,c=C[id],R=c.romance||{},nm='{'+id+'}';
  if(q.t==='crisis'){const c=D.loveCrises[q.k],L=id,o=q.o;return{title:c.title,lines:lLines(c.lines,L,o),choices:c.choices.filter(x=>!(x.need==='pub'&&!S.pub[L])).map(x=>({text:x.text,say:x.say,eff:lEff(x.eff,L),pubSet:x.pub,reply:[{s:'n',t:lTxt(x.res,L,o)}]}))}}
  if(q.t==='cold')return{title:c.name+'的沉默',lines:[{s:'n',t:nm+'最近話變少了。'},...(R.cold||[{s:id,t:'……我們好像好久沒有好好說話了。'}])],choices:[
@@ -1380,11 +1396,11 @@ function loveEv(q){const id=q.id,c=C[id],R=c.romance||{},nm='{'+id+'}';
   {text:'「好。這次我不會再放手。」',route:'love',loveStart:45,reply:[{s:id,t:'……說好了喔。'}]},
   {text:'「我們還是當朋友吧。」',route:'friend',reply:[{s:id,t:'……嗯。謝謝你認真回答我。'}]}]}}
 function go(){
- if(S.lq&&S.lq.length){const q=S.lq.shift();if(q.t==='back'){S.ex[q.id]=2}if(q.t!=='back'&&S.route[q.id]!=='love')return go();U={m:'ev',br:q.id,li:0,e:loveEv(q)};return draw()}
+ if(S.lq&&S.lq.length){const q=S.lq.shift();if(q.p){const[a,b]=q.p.split('-');if(!shipOk(a,b))return go();U={m:'ev',br:'_ship',li:0,e:shipEv(q)};return draw()}if(q.t==='back'){S.ex[q.id]=2}if(q.t!=='back'&&S.route[q.id]!=='love')return go();U={m:'ev',br:q.id,li:0,e:loveEv(q)};return draw()}
  const pid=S.pending.find(i=>S.mode==='career'||loveOk(i));
  if(pid){const id=pid,b=C[id].branch,R=C[id].romance;
-  if(R&&R.her&&S.mode!=='career'&&loveOk(id)&&!lover(id)&&(SIM?Math.random():Math.random())<.5){U={m:'ev',br:id,li:0,e:{title:C[id].name+'的告白',lines:R.her,choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:R.accept||[{s:id,t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:id,t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]},{text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]}]}};return draw()}
-  const chs=[{text:b.friend,route:'friend',reply:b.friendReply}];if(S.mode!=='career'&&loveOk(id)&&!lover(id))chs.push({text:b.love,route:'love',reply:b.loveReply});chs.push({text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]});U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:b.lines,choices:chs}};return draw()}
+  if(R&&R.her&&S.mode!=='career'&&loveOk(id)&&!lover(id)&&!inCouple(id)&&(SIM?Math.random():Math.random())<.5){U={m:'ev',br:id,li:0,e:{title:C[id].name+'的告白',lines:R.her,choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:R.accept||[{s:id,t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:id,t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]},{text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]}]}};return draw()}
+  const chs=[{text:b.friend,route:'friend',reply:b.friendReply}];if(S.mode!=='career'&&loveOk(id)&&!lover(id)&&!inCouple(id))chs.push({text:b.love,route:'love',reply:b.loveReply});chs.push({text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]});U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:b.lines,choices:chs}};return draw()}
  const s=seq(S.ch)[S.step];
  if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me))},li:0}}
  else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{title:'累倒了',lines:[{s:'n',t:'體力耗盡……你在宿舍睡了一整天，錯過這次自由行動。'}],eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
@@ -1412,9 +1428,10 @@ function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.tex
 function choose(i){
  if(U.picked!=null)return;const c=U.e.choices[i];if(!c||(!U.br&&!shown(c))||!meets(c.cond))return;
  const out=apply(c.eff,U.e.pre);FX=[];
- if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)))return;
+ if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)||inCouple(U.br)))return;
  if(c.route==='love'){setTimeout(()=>sfx('love'),200);S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br;else U.pubAsk=U.br}
  if(c.pubSet!=null)S.pub[U.br]=c.pubSet;
+ if(c.couple){S.couple[c.couple]=1;c.couple.split('-').forEach(i=>{S.pending=S.pending.filter(x=>x!==i)})}
  if(c.route&&c.route!=='love'&&S.ex[U.br]===2)delete S.love[U.br];
  if(c.brk){S.route[U.br]='friend';delete S.love[U.br];S.ex[U.br]=1;S.exAt=S.exAt||{};S.exAt[U.br]=S.ch;S.lq=S.lq.filter(x=>x.id!==U.br)}
  if(c.plea){S.plea=S.plea||{};S.plea[U.br]=1;S.love[U.br]=30;S.warn[U.br]=1}
@@ -1439,7 +1456,9 @@ function doLoc(lid,si){
  const mp=x=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
  const conv=e=>{const o={};for(const k in e){if(k==='bond')o[pk]=e[k];else if(k==='both'){o['aff.'+a]=e[k];o['aff.'+b]=e[k]}else o[k]=e[k]}return o};
  const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
- U={m:'ev',li:0,e:{title:l.name,lines:[{s:'n',t:mp(l.intro)},...t.lines.map(x=>({s:x.s==='a'?a:x.s==='b'?b:x.s,t:mp(x.t)}))],choices:t.choices.map(c=>({text:mp(c.text),say:c.say&&mp(c.say),eff:conv(c.eff||{}),reply:[{s:'n',t:mp(c.res)}],note})),pre}};draw();
+ const chs=t.choices.map(c=>({text:mp(c.text),say:c.say&&mp(c.say),eff:conv(c.eff||{}),reply:[{s:'n',t:mp(c.res)}],note}));
+ if(shipOk(a,b)){const p=pairKey(a+'-'+b),SH=D.shipLines||[],x=SH.length?SH[bagPick('ship',SH.length)]:{say:'啊，我忘了拿東西！你們先聊～',res:'你走到轉角回頭看。{a}和{b}還在原地，誰都沒有先走。'};chs.push({text:'找個藉口先離開，讓'+C[a].name+'和'+C[b].name+'獨處',say:x.say,eff:{['ship.'+p]:20,[pk]:2},reply:[{s:'n',t:mp(x.res)}],note:'牽線 +20・兩人羈絆 +2',ship:1})}
+ U={m:'ev',li:0,e:{title:l.name,lines:[{s:'n',t:mp(l.intro)},...t.lines.map(x=>({s:x.s==='a'?a:x.s==='b'?b:x.s,t:mp(x.t)}))],choices:chs,pre}};draw();
 }
 function likeVal(c,a){let v=(c.likes&&c.likes[a])??1;const up=c.likesUp&&c.likesUp[a];if(up&&S.aff[c.id]>=up.at)v=up.val;return v}
 function doAct(a){
@@ -1464,6 +1483,7 @@ function endingsOf(){
  const pc=IDS.filter(i=>S.aff[i]>=80&&S.route[i]!=='focus').sort((a,b)=>(S.route[b]==='love')-(S.route[a]==='love')||S.aff[b]-S.aff[a]||(b===t)-(a===t));
  if(pc.length)r.personal={id:pc[0],route:S.route[pc[0]]==='love'&&loveOk(pc[0],12)&&(S.love[pc[0]]??50)>=30?'love':'friend'};
  const avg=IDS.reduce((a,i)=>a+S.aff[i],0)/IDS.length;r.career=D.careerEndings.find(x=>!x.cond||Object.entries(x.cond).every(([k,v])=>{const n=+v.replace(/[^\d]/g,'');return (k==='affAvg'?avg:k==='focus'?Object.values(S.route).filter(x=>x==='focus').length:S.st[k])>=n})).id;
+ r.couples=Object.keys(S.couple||{});
  r.pairs=D.pairEndings.filter(x=>PAIRS.includes(pairKey(x.pair))&&S.bond[pairKey(x.pair)]>=D.endingRules.pairBond).map(x=>x.pair);
  return r;
 }
@@ -1581,7 +1601,7 @@ function endText(){
  if(r.hidden)lines.push('隱藏結局：'+D.hiddenEnding.title);
  lines.push('團體結局：'+D.groupEndings[r.group].title);lines.push('出道成就：'+D.careerEndings.find(y=>y.id===r.career).title);
  if(r.personal)lines.push('個人結局：'+C[r.personal.id].name+'〈'+C[r.personal.id].endings[r.personal.route].title+'〉');
- r.pairs.forEach(p=>lines.push('成員結局：'+D.pairEndings.find(x=>x.pair===p).title));
+ r.pairs.forEach(p=>lines.push('成員結局：'+D.pairEndings.find(x=>x.pair===p).title));(r.couples||[]).forEach(p=>lines.push('牽線：'+p.split('-').map(i=>C[i].name).join(' ♥ ')));
  return lines.join('\n');
 }
 const endBtns=`<div class="row"><button class="btn" data-a="copy" id="copyb">複製結果</button><button class="btn" data-a="gal">結局圖鑑</button><button class="btn p" data-a="home">回到首頁</button></div>`;
@@ -1595,6 +1615,7 @@ function drawEnd(){
  ${(()=>{const x=D.careerEndings.find(y=>y.id===r.career);return `<div class="blk"><div class="k">你的出道成就</div><div class="ti">${tpl(x.title)}</div><div>${tpl(x.text,1)}</div></div>`})()}
  ${r.personal?(()=>{const c=C[r.personal.id],e=c.endings[r.personal.route];return `<div class="blk"><div class="k">${esc(c.name)}・${r.personal.route==='love'?'戀愛結局':'摯友結局'}</div><div class="row" style="align-items:center;margin:6px 0">${pf(c.id,48)}<div class="ti" style="flex:1">${tpl(e.title)}</div></div><div>${tpl(e.text,1)}</div></div>`})():(Object.values(S.route).includes('focus')?'<div class="blk mute">你選擇了專心出道，把心力都留給舞台。</div>':'<div class="blk mute">沒有人的親密度達到「專屬」，個人結局沒有出現。</div>')}
  ${r.pairs.map(p=>{const x=D.pairEndings.find(y=>y.pair===p);return `<div class="blk"><div class="k">成員間結局</div><div class="ti">${tpl(x.title)}</div><div>${tpl(x.text)}</div></div>`}).join('')}
+ ${(r.couples||[]).map(p=>{const[a,b]=p.split('-'),E=D.coupleEnding||{title:'你牽起的紅線',text:'{a}和{b}到現在還在一起。她們說，第一次兩個人獨處，是你找藉口先走的那天。'};return `<div class="blk"><div class="k">牽線結局</div><div class="row" style="align-items:center;margin:6px 0">${pf(a,40)}${pf(b,40)}<div class="ti" style="flex:1">${tpl(E.title)}</div></div><div>${tpl(mp0(E.text,a,b))}</div></div>`}).join('')}
  </div></div></div>
  <h3>後日談</h3><div class="cards">${ep}</div>
  ${endBtns}
@@ -1734,7 +1755,7 @@ function bar(n,v,c){return `<div class="stat"><span>${n}</span><div class="bar" 
 function statusHtml(){
  const sb=D.setup.bg.find(x=>x.id===S.bg),sr=D.setup.trait.find(x=>x.id===S.trait);
  let h=`<h2>${esc(S.name)}</h2>${sr?`<p class="mute" style="margin:6px 0 0">${esc(C[S.me].role)}・${esc(sb.name)}・${esc(sr.name)}（${esc(sr.desc)}）</p>`:''}<h3>能力</h3>${Object.keys(S.st).map(k=>bar(D.statNames[k],S.st[k],{skill:'#45b9ef',stamina:'#ffb01f',fate:'#9a83ea'}[k])).join('')}
- ${IDS.some(i=>S.route[i]==='love')?`<h3>戀愛度</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">交往後才有。約會、在意她的選擇會增加；一年沒見面會下降很多，太低可能分手。</p>${ORDI().filter(i=>S.route[i]==='love').map(i=>bar('♡ '+esc(C[i].name),S.love[i]??50,'#ff4f9a')).join('')}`:''}<h3>親密度</h3>${ORDI().map(i=>bar(esc(C[i].name)+`<span class="tag" style="--c:${C[i].color}">${STG[stg(S.aff[i])]}${S.route[i]?'・'+({love:'戀',friend:'友',focus:'拚'}[S.route[i]]):''}</span>`,S.aff[i],C[i].color)).join('')}
+ ${IDS.some(i=>S.route[i]==='love')?`<h3>戀愛度</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">交往後才有。約會、在意她的選擇會增加；一年沒見面會下降很多，太低可能分手。</p>${ORDI().filter(i=>S.route[i]==='love').map(i=>bar('♡ '+esc(C[i].name),S.love[i]??50,'#ff4f9a')).join('')}`:''}${Object.keys(S.ship||{}).some(k=>S.ship[k]>0||S.couple[k])?`<h3>牽線</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">自由行動時找藉口讓兩人獨處，就會增加。到 60 她們可能會在一起。</p>${Object.keys(S.ship).filter(k=>S.ship[k]>0||S.couple[k]).map(k=>{const[a,b]=k.split('-');return bar(esc(C[a].name)+' ♥ '+esc(C[b].name)+(S.couple[k]?'（交往中）':''),S.couple[k]?100:S.ship[k],'#ff8fb8')}).join('')}`:''}<h3>親密度</h3>${ORDI().map(i=>bar(esc(C[i].name)+`<span class="tag" style="--c:${C[i].color}">${STG[stg(S.aff[i])]}${S.route[i]?'・'+({love:'戀',friend:'友',focus:'拚'}[S.route[i]]):''}</span>`,S.aff[i],C[i].color)).join('')}
  <h3>成員間羈絆</h3>${PAIRS.map(p=>bar(p.split('-').map(x=>esc(C[x].name)).join('×'),S.bond[p],'#c79be0')).join('')}`;
  if(debug){h+=`<h3>開發者模式</h3><div class="dbg">${[...Object.keys(S.st).map(k=>['st.'+k,D.statNames[k],S.st[k]]),...IDS.map(i=>['aff.'+i,C[i].name,S.aff[i]]),...PAIRS.map(p=>['bond.'+p,p,S.bond[p]])].map(([k,n,v])=>`<label>${esc(n)}<input type="number" min="0" max="100" data-k="${k}" value="${v}"></label>`).join('')}</div>
  <button class="btn w" data-a="dbgset" style="margin-top:8px">套用數值</button><div class="row" style="margin-top:8px">${D.chapters.map((c,i)=>`<button class="btn s" data-a="jump" data-i="${i}">${yr(i)}</button>`).join('')}</div>`}
@@ -1769,7 +1790,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.11.1',SCHEMA=1;
+const ENGINE='1.12.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -1787,7 +1808,7 @@ const galK=()=>D.meta.id===DEFAULT.meta.id?K.gal:K.gal+'@'+D.meta.id;
 // 二週目：看過幾種團體結局（不含試玩）
 // 回想：戀愛相關的劇情看完後存一份文字稿，可以在結局圖鑑裡重看
 const memK=()=>galK()+'-mem';
-const MEMRE=/的心意|的回答|回宿舍的路上|的告白|的沉默|的決定|再一次|・約會$/;
+const MEMRE=/你牽起的紅線|的心意|的回答|回宿舍的路上|的告白|的沉默|的決定|再一次|・約會$/;
 function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(!MEMRE.test(e.title)&&!isC)return;
  const nm=x=>x==='n'?'':x==='me'||x===S.me?S.name:C[x]?C[x].name:'';
  const L=(e.lines||[]).map(l=>[nm(l.s),tpl(l.t,1)]),R=(c.reply||[]).filter(l=>l.s!==S.me).map(l=>[nm(l.s),tpl(l.t,1)]);
