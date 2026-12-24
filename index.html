@@ -197,7 +197,6 @@ body{touch-action:pan-y pinch-zoom}
 body.talk #app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .gtabs{display:flex;gap:8px;margin-bottom:14px}.gtabs .btn{flex:1}.gtabs .btn[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .memli{display:grid;gap:8px}.mem{display:flex;justify-content:space-between;align-items:center;text-align:left}.mem small{color:var(--mute,#9a5b78);font-weight:700}.mline{margin:0 0 10px;line-height:1.6}.mline b{display:block;font-size:13px;color:#b0306a}.mline.nar{color:#75304f;font-size:15px;text-align:center}.mline.me{text-align:right}
-.snd{display:flex;justify-content:center;gap:8px}.snd .btn{min-height:38px;font-size:14px}.snd .btn[aria-pressed=false]{opacity:.6}
 .solo{margin-top:4px}.solo .mute{font-size:13px;font-weight:700}
 .datet{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#ff4f9a;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:4px}
@@ -1449,7 +1448,7 @@ function choose(i){
  if(U.picked!=null)return;const c=U.e.choices[i];if(!c||(!U.br&&!shown(c))||!meets(c.cond))return;
  const out=apply(c.eff,U.e.pre);FX=[];
  if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)||inCouple(U.br)))return;
- if(c.route==='love'){setTimeout(()=>sfx('love'),200);S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br;else U.pubAsk=U.br}
+ if(c.route==='love'){S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br;else U.pubAsk=U.br}
  if(c.pubSet!=null)S.pub[U.br]=c.pubSet;
  if(c.couple){S.couple[c.couple]=1;c.couple.split('-').forEach(i=>{S.pending=S.pending.filter(x=>x!==i)})}
  if(c.route&&c.route!=='love'&&S.ex[U.br]===2)delete S.love[U.br];
@@ -1532,7 +1531,6 @@ function drawTitle(){
  <p style="margin:0">${esc(D.intro||`從 ${D.group} 的 ${ALL.length} 位成員裡選一位，成為她，走過 ${D.startYear} 到 ${endYear()} 年。`)}</p>
  <button class="btn p w" data-a="setup">開始新遊戲</button>
  <div class="row">${auto&&auto.S?'<button class="btn" data-a="cont">繼續上次</button>':''}<button class="btn" data-a="loadui">讀取存檔</button><button class="btn" data-a="gal">結局圖鑑</button>${D.tools!==false||location.hash==='#tools'?'<button class="btn" data-a="tool">劇本工具</button>':''}</div>
- ${sndHtml()}
  ${D.meta.id!==DEFAULT.meta.id?`<p class="mute" style="margin:0">目前劇本包：${esc(D.meta.name)} ${esc(D.meta.version)}</p>`:''}${D.notice?`<p class="mute" style="margin:0">${esc(D.notice)}</p>`:''}`;
 }
 const DIFF=[{id:'normal',name:'一般',desc:'原本的節奏。'},{id:'easy',name:'輕鬆',desc:'體力消耗少三成、戀愛度掉得比較慢、舞台分數 +5。'}];
@@ -1684,7 +1682,6 @@ function draw(){
  if(U.m==='ev'&&!U.pv&&U.li>=(U.e.lines||[]).length-1)markRead();
  if(!same)window.scrollTo(0,0);
  anim(same);showFx();toEnd(same);autoplay();
- if(!same&&U.m==='stage'&&U.r)setTimeout(()=>sfx(U.r.r),350);
 }
 // 對話框捲到最新一句；選項太多放不下時，從第一個選項開始看
 function toEnd(same){
@@ -1697,34 +1694,6 @@ function toEnd(same){
   resT=setTimeout(()=>{if(!b.isConnected)return;const m=b.scrollHeight-b.clientHeight;if(m>b.scrollTop+2)b.scrollTo({top:m,behavior:RM?'auto':'smooth'})},d)}
 }
 
-/* ---------- 聲音：全部用 WebAudio 即時合成，不需要音檔 ---------- */
-const SND={o:{sfx:true,bgm:false},ctx:null,bus:null,mb:null,bt:null,step:0,next:0};
-try{Object.assign(SND.o,JSON.parse(localStorage.getItem('ninthstar-audio')||'{}'))}catch(e){}
-// 背景音樂暫時關閉（程式保留，之後要開再把 BGM_ON 改成 true）
-const BGM_ON=false;if(!BGM_ON)SND.o.bgm=false;
-function sndSave(){try{localStorage.setItem('ninthstar-audio',JSON.stringify(SND.o))}catch(e){}}
-function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
- if(SND.el)return;try{const b=new Uint8Array(44+800),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+800,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,800,true);b.fill(128,44);
-  const el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));el.loop=true;el.setAttribute('playsinline','');el.volume=.01;SND.el=el;const p=el.play();if(p&&p.catch)p.catch(()=>{SND.el=null})}catch(e){}}
-function actx(){if(SIM)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;unlockIOS();
- if(!SND.ctx){try{SND.ctx=new A();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.5;SND.bus.connect(SND.ctx.destination);SND.mb=SND.ctx.createGain();SND.mb.gain.value=.0;SND.mb.connect(SND.bus)}catch(e){return null}}
- if(SND.ctx.state!=='running')SND.ctx.resume();return SND.ctx}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.ctx&&(SND.o.bgm||SND.o.sfx)){SND.ctx.resume();if(SND.el)SND.el.play().catch(()=>{})}});
-function tone(f,t0,d,{type='sine',vol=.18,to=SND.bus,att=.008}={}){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g);g.connect(to);o.start(t0);o.stop(t0+d+.05)}
-const NT=n=>440*Math.pow(2,(n-69)/12);
-function sfx(k){if(!SND.o.sfx)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
- const P={tap:[[84,.07]],pick:[[79,.09],[86,.14]],love:[[81,.12],[85,.12],[88,.3]],great:[[72,.12],[76,.12],[79,.12],[84,.4]],ok:[[72,.12],[79,.3]],fail:[[67,.16],[63,.16],[60,.4]],page:[[77,.05]]}[k]||[];
- let x=0;P.forEach(([n,d])=>{tone(NT(n),t+x,d+.12,{type:k==='fail'?'triangle':'sine',vol:k==='tap'||k==='page'?.07:.13});tone(NT(n+12),t+x,d,{vol:.025});x+=d*.75})}
-// 背景音樂：C–Am–F–G 的柔和琶音，慢慢循環
-const BGC=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
-function bgmTick(){const c=SND.ctx;if(!c||!SND.o.bgm)return;const spb=.42;while(SND.next<c.currentTime+.6){const st=SND.step,ch=BGC[Math.floor(st/8)%4],n=ch[[0,1,2,3,2,1,2,1][st%8]];
-  tone(NT(n),SND.next,spb*1.8,{type:'triangle',vol:.05,to:SND.mb,att:.02});if(st%8===0){tone(NT(ch[0]-12),SND.next,spb*7,{vol:.06,to:SND.mb,att:.3});tone(NT(ch[2]),SND.next,spb*7,{vol:.02,to:SND.mb,att:.4})}
-  SND.step++;SND.next+=spb}}
-function bgm(on){if(!BGM_ON)on=false;if(!on&&!SND.ctx)return;const c=actx();if(!c)return;clearInterval(SND.bt);const g=SND.mb.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);
- if(on){SND.next=Math.max(SND.next,c.currentTime+.1);g.linearRampToValueAtTime(.9,c.currentTime+1.5);SND.bt=setInterval(bgmTick,150);bgmTick()}else g.linearRampToValueAtTime(0,c.currentTime+.6)}
-function sndHtml(){return `<div class="snd"><button class="btn s" data-a="sfx" aria-pressed="${SND.o.sfx}">${SND.o.sfx?'🔊':'🔈'} 音效</button>${BGM_ON?`<button class="btn s" data-a="bgm" aria-pressed="${SND.o.bgm}">${SND.o.bgm?'♫':'♪'} 音樂</button>`:''}</div>`}
-let sndStarted=false;
-document.addEventListener('touchend',()=>{if(!sndStarted&&SND.o.bgm){sndStarted=true;bgm(true)}else if(SND.ctx&&SND.ctx.state!=='running')SND.ctx.resume()},{passive:true});
 /* ---------- GSAP 動畫 ---------- */
 let talkY=0,lastKey='',lastSpk='',TL=null,tyWas='',resT=0,resWas=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1824,7 +1793,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.14.0',SCHEMA=1;
+const ENGINE='1.14.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2353,7 +2322,7 @@ function act(a,d){
  case 'rest':{const rv=30+mod('rest');apply({stamina:rv});U={m:'ev',li:0,e:{title:'休息日',lines:[{s:'n',t:'你什麼都沒做，好好睡了一整天。'}],note:'體力 +'+rv}};draw();break}
  case 'stagego':if(U.r.r==='fail'){const t=top();U={m:'ev',li:0,e:{title:'舞台之後',lines:[{s:'n',t:'下台後，你一個人躲在後台角落。'},{s:t,t:C[t].comfort}],eff:{['aff.'+t]:5},note:C[t].name+' 親密度 +5'}};draw()}else next();break;
  case 'next':next();break;
- case 'status':ovShow(statusHtml()+sndHtml());break;
+ case 'status':ovShow(statusHtml());break;
  case 'saveui':ovShow(slotsHtml('saveto'));break;
  case 'loadui':ovShow(slotsHtml('loadfrom'));break;
  case 'saveto':{const sl=LS.get(K.slots,[null,null,null]);sl[+d.i]={S:JSON.parse(JSON.stringify(S)),U:JSON.parse(JSON.stringify(U)),at:new Date().toLocaleString('zh-TW')};LS.set(K.slots,sl);ovShow(slotsHtml('saveto')+'<p class="toast" style="text-align:center">已存檔</p>');break}
@@ -2361,8 +2330,6 @@ function act(a,d){
  case 'gal':ovShow(galBox('end'));break;
  case 'galtab':ovShow(galBox(d.id));break;
  case 'mem':ovShow(memHtml(d.id));break;
- case 'sfx':SND.o.sfx=!SND.o.sfx;sndSave();if(SND.o.sfx)sfx('pick');document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
- case 'bgm':SND.o.bgm=!SND.o.bgm;sndSave();bgm(SND.o.bgm);document.querySelectorAll('.snd').forEach(x=>x.outerHTML=sndHtml());break;
  case 'close':ovHide();break;
  case 'home':U={m:'title'};ovHide();draw();break;
  case 'copy':{const b=document.getElementById('copyb');try{navigator.clipboard.writeText(endText()).then(()=>b.textContent='已複製',()=>b.textContent='無法複製，請截圖')}catch(e){b.textContent='無法複製，請截圖'}break}
@@ -2370,7 +2337,7 @@ function act(a,d){
  case 'jump':S.ch=+d.i;S.step=0;S.used={};S.pending=[];S.snap=snapOf(S);ovHide();go();break;
  }
 }
-document.addEventListener('click',e=>{if(!sndStarted){sndStarted=true;if(SND.o.bgm)bgm(true)}if(e.target===ov)return ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled){const a=b.dataset.a;if(a!=='sfx'&&a!=='bgm')sfx(a==='ch'?'pick':a==='adv'||a==='resgo'?'page':'tap')}if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
+document.addEventListener('click',e=>{if(e.target===ov)return ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
  if(U.m==='ev'&&!U.res&&!ov.classList.contains('on')&&!e.target.closest('.top,button'))adv()});
 // iPhone Safari 只有在頁面註冊了 touchstart 時才會套用按鈕的 :active 按壓效果
 document.addEventListener('touchstart',()=>{},{passive:true});
