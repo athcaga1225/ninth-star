@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>第九顆星</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="第九顆星">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffd0df">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="第九顆星是一款手機直式的文字養成戀愛遊戲，玩家回到原創九人女團 LUMI 的 2015 年，從九人中選一位成為她。玩家從 2015 年玩到 2026 年，一年一章，做選擇、分配自由行動、提升與其他八位成員的親密度和成員間羈絆，並通過舞台判定，最後依數值走向團體、個人與成員間的多種結局。亮粉紅的追星手帳風格，選角是九格收卡冊，後果是票根，類似視覺小說與偶像養成遊戲。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Huninn&display=swap" rel="stylesheet">
@@ -186,7 +194,7 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 html{overflow-x:hidden;overscroll-behavior-x:none}body{max-width:100%;overscroll-behavior-x:none}
 body{touch-action:pan-y pinch-zoom}
 #app{overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-body.talk #app{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+body.talk #app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .gtabs{display:flex;gap:8px;margin-bottom:14px}.gtabs .btn{flex:1}.gtabs .btn[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .memli{display:grid;gap:8px}.mem{display:flex;justify-content:space-between;align-items:center;text-align:left}.mem small{color:var(--mute,#9a5b78);font-weight:700}.mline{margin:0 0 10px;line-height:1.6}.mline b{display:block;font-size:13px;color:#b0306a}.mline.nar{color:#75304f;font-size:15px;text-align:center}.mline.me{text-align:right}
 .snd{display:flex;justify-content:center;gap:8px}.snd .btn{min-height:38px;font-size:14px}.snd .btn[aria-pressed=false]{opacity:.6}
@@ -195,7 +203,16 @@ body.talk #app{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 .dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:4px}
 .dock::before{content:'';position:absolute;left:-16px;right:-16px;top:-22px;bottom:-14px;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--cream) 22px);z-index:-1;pointer-events:none}
 body.talk{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
-body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-height:0}
+body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-height:0;gap:9px}
+/* 對話畫面：場景卡縮矮、標題和日期排同一行，空間讓給對話框 */
+body.talk .scene{gap:9px}
+body.talk .shead .banner{height:clamp(58px,10.5vh,100px)}
+body.talk .cast.many .em{width:38px!important}body.talk .cast.many .em+.em{margin-left:-11px}
+body.talk .shead .cap{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:6px 14px 7px}
+body.talk .shead .cap h2{order:1;font-size:20px;line-height:1.35}
+body.talk .shead .cap>.mute{order:2;font-size:13.5px}
+.talkbox::before,.talkbox::after{height:20px}
+.talkbox{padding:14px 13px}
 .ov{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .ov .sheet{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px - env(safe-area-inset-bottom,0px))}
 
@@ -1807,7 +1824,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.13.3',SCHEMA=1;
+const ENGINE='1.14.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
