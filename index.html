@@ -244,7 +244,7 @@ body.talk .shead .cap>.mute{order:2;font-size:13.5px}
    戀愛線只限原創成年角色，請勿替換成真實人物。
    ============================================================ */
 window.GAME_DATA={
-meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.11.2',schema:1,author:'第九顆星'},
+meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.12.0',schema:1,author:'第九顆星'},
 gameTitle:'第九顆星',
 intro:'回到 2015 年，生存節目開錄前一個月。從九人女團 LUMI 裡選一位，成為她。你知道 2026 年的續約日，九個人會各自離開。這一次，你能改寫結局嗎？',
 notice:'原創虛構故事，所有角色從 2015 年開場時就已成年，與任何真實人物或團體無關。',
@@ -300,6 +300,7 @@ chars:[
  endings:{
   friend:{title:'交給你保管的徽章',text:'十一週年演唱會結束後，{rin}把隊長徽章別在你的外套上：「這次換我依賴你。以後的路，我們一起帶。」'},
   love:{title:'不用再逞強的地方',text:'謝幕後的走廊，{rin}第一次在別人面前放下所有重量。她牽起你的手：「在你身邊，我可以只當夏凜，不用當隊長。」'}},
+ path:'{rin}在老家的早餐店旁邊，開了一間小小的練習室，教想當偶像的孩子。門口的公休表上寫著：LUMI 回歸期間，休息。',
  epilogue:{low:'{rin}依舊是可靠的隊長，只是偶爾會在深夜一個人盯著行程表。',mid:'{rin}學會把工作分給大家，終於有時間去學她一直想學的鋼琴。',high:'{rin}說，這些年最好的事，是有人教會她「累了可以說」。'}},
 
 {id:'lu',name:'白露',role:'主舞',color:'#a2d7ed',icon:'drop',initial:'露',
@@ -337,6 +338,7 @@ chars:[
  endings:{
   friend:{title:'凌晨的練習室',text:'演唱會後，{lu}拉著你回到當年的練習室，放起出道曲：「最後一支舞，只跳給我們兩個看。」'},
   love:{title:'不再一個人跳的舞',text:'鏡子前，{lu}第一次沒有數拍子。她看著你說：「以前跳舞是為了不被淘汰，現在是為了站在你旁邊。」'}},
+ path:'{lu}成了編舞家，很多團都跳她編的舞。但她最喜歡的那一支，只留給 LUMI。',
  epilogue:{low:'{lu}還是每天第一個到練習室，只是話變得更少了。',mid:'{lu}開了自己的舞蹈教室，牆上掛著九個人的合照。',high:'{lu}說，如果落選那年的自己知道後來會遇見你，一定能撐得輕鬆一點。'}},
 
 {id:'yuna',name:'宥娜',role:'主唱',color:'#f5aab8',icon:'ribbon',initial:'宥',
@@ -374,6 +376,7 @@ chars:[
  endings:{
   friend:{title:'未公開的那首歌',text:'{yuna}把一張手寫歌詞塞給你：「這首歌不會發行。它只屬於我們，屬於那段一起熬夜的日子。」'},
   love:{title:'唱給你一個人聽',text:'安可結束後，{yuna}在空蕩的會場對你清唱。最後一句是：「謝謝你，讓我不用再假裝開心。」'}},
+ path:'{yuna}開了第一場個人演唱會，全部唱自己寫的歌。安可的時候，她把其他成員都叫上了台。',
  epilogue:{low:'{yuna}依舊在鏡頭前笑得很燦爛，筆記本裡的歌一首也沒發表。',mid:'{yuna}的第一首自創曲收錄在新專輯裡，歌名叫〈走回宿舍的路〉。',high:'{yuna}成了作曲人，每首歌的感謝名單第一行，都寫著「{me}」。'}},
 
 {id:'man',name:'小滿',role:'忙內',color:'#83aadf',icon:'flower',initial:'滿',
@@ -412,6 +415,7 @@ chars:[
  endings:{
   friend:{title:'一起回家',text:'假期第一天，{man}帶你搭上回家鄉的火車：「我想讓媽媽見見，在這裡照顧我的人。」'},
   love:{title:'第二個家',text:'{man}把一把鑰匙放進你手心：「以前我覺得家只有一個。現在我知道了，有你在的地方也是。」'}},
+ path:'{man}回到海邊小鎮，和媽媽一起拍料理節目。宿舍的鑰匙，她一直帶在身上。',
  epilogue:{low:'{man}適應得很好，只是放假時總是一個人回家鄉。',mid:'{man}成了團裡最會照顧人的忙內，冰箱裡永遠有她煮的湯。',high:'{man}說，她已經不想家了，因為家人都在身邊。'}},
 
 {id:'hana',name:'星奈',role:'門面',color:'#b4a2cd',icon:'star',initial:'奈',
@@ -449,6 +453,7 @@ chars:[
  endings:{
   friend:{title:'不用當姐姐的一天',text:'假日早上，{hana}把行程全部取消，拉著你去海邊：「今天我不是姐姐，只是你的朋友。」'},
   love:{title:'一起過的冬天',text:'第一場雪落下時，{hana}把圍巾分了一半給你：「以前我怕被留下，現在只怕你不在。」'}},
+ path:'{hana}演了第一部電影的女主角。得獎感言的最後，她說：「不好意思，我要趕回去練團體的新歌。」',
  epilogue:{low:'{hana}依舊是大家的姐姐，只是很少說自己的事。',mid:'{hana}開始接演戲的工作，劇本上寫滿了筆記。',high:'{hana}說，她終於學會在別人面前當一次妹妹。'}},
 
 {id:'kai',name:'凱晴',role:'Rapper',color:'#c7dc93',icon:'phones',initial:'晴',
@@ -486,6 +491,7 @@ chars:[
  endings:{
   friend:{title:'錄音室的第二支麥克風',text:'{kai}在錄音室多放了一支麥克風：「這首歌的 feat.，我只想找你。」'},
   love:{title:'第三首歌',text:'{kai}把耳機戴到你頭上。第三首歌只有一句歌詞，重複了很多次：「留下來，留在我旁邊。」'}},
+ path:'{kai}發了個人專輯，也做了自己的服裝品牌。每件衣服的標籤背面，都有九顆小星星。',
  epilogue:{low:'{kai}依舊戴著耳機，很少跟人說話。',mid:'{kai}發了第一張個人混音帶，評價很好。',high:'{kai}說，她現在不戴耳機也敢跟人聊天了。'}},
 
 {id:'mio',name:'美澪',role:'綜藝擔當',color:'#f5d3a7',icon:'orange',initial:'澪',
@@ -523,6 +529,7 @@ chars:[
  endings:{
   friend:{title:'最吵的好朋友',text:'{mio}的個人綜藝第一集，特別來賓是你：「我最好的朋友，也是最強的吐槽搭檔！」'},
   love:{title:'安靜的夜晚',text:'演唱會後的深夜，{mio}難得一句話也沒說，只是靠在你肩上：「原來不用說話，也不會寂寞。」'}},
+ path:'{mio}主持的節目做到第一百集，特別來賓是 LUMI 全員。她從開場哭到結束。',
  epilogue:{low:'{mio}還是很吵，但偶爾會一個人在頂樓發呆。',mid:'{mio}有了自己的節目，收視很好。',high:'{mio}說，她不再怕安靜了，因為知道有人會一直在。'}},
 
 {id:'an',name:'安芮',role:'副隊長',color:'#9dd5ca',icon:'pencil',initial:'芮',
@@ -560,6 +567,7 @@ chars:[
  endings:{
   friend:{title:'最後一頁的計畫',text:'{an}把筆記本最後一頁給你看：「下一個十年的計畫，第一行是你的名字。我們一起實現。」'},
   love:{title:'計畫外的那一天',text:'{an}第一次什麼都沒安排，只寫了一行字：「今天，跟你在一起。」'}},
+ path:'{an}回學校念完數學系。論文最後的感謝名單，她寫了每一個成員的名字。',
  epilogue:{low:'{an}依舊把每個人的行程排得整整齊齊，卻忘了排自己的休息。',mid:'{an}成了團裡的企劃擔當，公司很信任她。',high:'{an}說，計畫被打亂的那幾次，都是她最快樂的時候。'}},
 
 {id:'qiao',name:'南喬',role:'領唱',color:'#f7eef3',icon:'cloud',initial:'喬',
@@ -597,6 +605,7 @@ chars:[
  endings:{
   friend:{title:'一起發呆的下午',text:'演唱會隔天，{qiao}把兩張椅子搬到頂樓。你們什麼都沒說，曬了一整個下午的太陽。她說，這是她夢過最好的一集。'},
   love:{title:'夢裡沒有的結局',text:'{qiao}說，她夢過很多種結局，唯獨沒夢過這一種。她牽住你的手：「所以這個是真的。」'}},
+ path:'{qiao}回到山上錄了一張個人專輯，背景裡聽得到鳥叫。下山那天，大家在公車站等她。',
  epilogue:{low:'{qiao}還是走到哪睡到哪，只是醒來時旁邊常常沒有人。',mid:'{qiao}出了一張個人專輯，封面是她在沙發上睡著的樣子。',high:'{qiao}的新歌裡有一句「你比直覺早到」，她從不解釋是寫給誰的。'}}
 ],
 
@@ -1118,6 +1127,16 @@ chapters:[
   {text:'看向{rin}，把手放在她背上',say:'（沒事，我在這裡。）',eff:{'aff.rin':7,fate:3},reply:[{s:'rin',t:'……我們會用自己的方式回答。'},{s:'n',t:'那天晚上，{rin}在群組貼出一張新的行程表，日期寫到了 2030 年。'}]}]}
 ]},
 {random:[{"title": "最後一次海外行程", "with": "all", "month": 5, "place": "airport", "lines": [{"s": "n", "t": "合約到期前，最後一次海外行程。登機門前，九個人坐成一排。"}, {"s": "an", "t": "這是我們第一百一十二次一起出國。"}, {"s": "lu", "t": "妳連這個都算了？"}, {"s": "an", "t": "……我只是不想忘記。"}], "choices": [{"text": "約好下次還要一起出國", "say": "那第一百一十三次，我們也一起。", "eff": {"fate": 3, "aff.an": 3}, "reply": [{"s": "an", "t": "……好。我會記下來的。"}]}, {"text": "在登機門前拍一張九人合照", "say": "來，大家靠過來，拍一張！", "eff": {"bonds": 3, "pop": 2}, "reply": [{"s": "n", "t": "照片裡，有人在笑，有人眼睛紅紅的。那是你最喜歡的一張。"}]}]},{"title": "夜晚的散步", "month": 6, "place": "street", "lines": [{"s": "n", "t": "練習結束後，你們沒有搭車，一起走路回宿舍。"}, {"s": "yuna", "t": "好久沒有這樣走路了。"}, {"s": "man", "t": "……便利商店換招牌了。"}, {"s": "rin", "t": "很多東西都變了。但我們還在。"}], "choices": [{"text": "走進便利商店，買一樣的冰棒", "say": "跟以前一樣，一人一支。", "eff": {"bonds": 3, "affs": 1}, "reply": [{"s": "n", "t": "九個人坐在店門口吃冰棒，就像十一年前那樣。"}]}, {"text": "問大家：「如果可以重來，會怎麼選？」", "say": "如果可以重來一次，你們還會選這條路嗎？", "eff": {"fate": 3}, "reply": [{"s": "n", "t": "大家安靜了一會兒。然後{man}說：「……會。」其他人都點了頭。"}]}]}],randomPick:1,title:'命運之日',time:'2026 年',stageMonth:10,stage:'十一週年演唱會',events:[
+ {title:'合約的第二頁',with:'all',month:7,place:'office',lines:[
+  {s:'n',t:'續約日前一個月。你們先拿到合約草案。第二頁有一段空白，寫著：「個人活動，由本人決定。」'},
+  {s:'an',t:'也就是說，團體的約和個人的約，可以分開簽。'},
+  {s:'mio',t:'那個……我其實一直想主持自己的節目。'},
+  {s:'kai',t:'……我想出一張自己的專輯。'},
+  {s:'man',t:'如果大家都有自己的事，我們還會是 LUMI 嗎？'}],
+  choices:[
+  {text:'先把團體放在第一位',say:'這幾年，我想先把九個人的舞台做到最好。自己的夢想，我們一個一個慢慢來。',eff:{'flag.path':1,bonds:3},reply:[{s:'n',t:'大家想了想，在空白的地方寫下同一句話：「以團體活動優先。」'}]},
+  {text:'團體一起留，個人的路各自去走',say:'留在一起，不代表只能走同一條路。想做什麼就去做，LUMI 一直都在。',eff:{'flag.path':2,bonds:2,fate:2},reply:[{s:'mio',t:'真的可以嗎？那我要去試鏡主持了喔！'},{s:'n',t:'那天晚上，九個人在第二頁寫下九個不一樣的夢想。'}]},
+  {text:'說出自己也想一個人站上舞台',say:'其實……我也想試一次，一個人站在舞台上。但我不想離開 LUMI。',eff:{'flag.path':3,skill:2,pop:2},reply:[{s:'n',t:'會議室安靜了三秒。然後八個人同時開始吵，誰可以坐第一排。'}]}]},
  {title:'續約日',with:'all',month:8,lines:[
   {s:'n',t:'2026 年的續約日到了。會議室的桌上放著九份合約，筆就擺在旁邊。'},
   {s:'n',t:'你知道，這一刻會決定一切。'}],
@@ -1136,10 +1155,12 @@ chapters:[
 groupEndings:{
  split:{title:'各自的天空',text:'續約日之後，LUMI 宣布結束團體活動。九個人各自走上不同的路，但每年的出道紀念日，群組裡還是會跳出同一句：「今天也辛苦了。」'},
  renew:{title:'下一個春天',text:'九份合約都簽上了名字。LUMI 沒有成為最大的團，卻成了九個人都想留下來的地方。'},
+ each:{title:'九條路，同一個家',text:'團體的約，九個人一起簽；個人的約，每個人自己決定。有人主持，有人演戲，有人發了自己的專輯。但每年春天，九個人的行程表都會空出同一個月，上面只寫了四個字母：LUMI。'},
  top:{title:'最亮的那顆星',text:'LUMI 站上了巨蛋，台下是一片星海。歷史徹底改寫：沒有人離開，而且她們比任何時候都耀眼。'}
 },
 hiddenEnding:{title:'九顆星連成一線',text:'演唱會最後，大家把你推到舞台中央。{top}說：「原本的我們，會在今天散成九個方向。是你把九顆星重新串在一起。」你終於明白，回到過去，就是為了這一刻。'},
 careerEndings:[
+ {id:'solo',cond:{'flag.path':'>=3'},title:'一個人的舞台',text:'你發行了第一張個人專輯，第一次一個人站上舞台。唱到最後一首時，你看見第一排有八個人舉著手燈，喊得比誰都大聲。'},
  {id:'ace',cond:{skill:'>=80',pop:'>=80'},title:'雙料王牌',text:'實力和人氣都站上頂點。年末大賞的頒獎台上，主持人念出 LUMI 時，鏡頭第一個帶到的是你。'},
  {id:'focus',cond:{focus:'>=3',skill:'>=60'},title:'只為舞台而生',text:'有好幾次，你可以讓某個人走進心裡，但你都把那份心意留給了舞台。到了 2026 年，大家都說你是 LUMI 最拚的那一個。'},
  {id:'stage',cond:{skill:'>=75'},title:'舞台上的實力派',text:'你不是最常上綜藝的那個，但每次直拍一出來，留言都是同一句：「這個人到底練了多久？」'},
@@ -1508,11 +1529,11 @@ function stage(){
 function finishX(id){if(!S.test){const g=new Set(LS.get(galK(),[]));g.add('x-'+id);LS.set(galK(),[...g])}U={m:'end',r:{extra:id}};draw()}
 function endingsOf(){
  const f=S.st.fate,p=S.st.pop,t=top(),r={};
- r.group=f<D.endingRules.split?'split':p>=D.endingRules.topPop?'top':'renew';
+ r.group=f<D.endingRules.split?'split':D.groupEndings.each&&(S.flags.path||0)>=2?'each':p>=D.endingRules.topPop?'top':'renew';
  r.hidden=PAIRS.reduce((a,x)=>a+S.bond[x],0)/PAIRS.length>=D.endingRules.hiddenBond&&f>=D.endingRules.hiddenFate;
  const pc=IDS.filter(i=>S.aff[i]>=80&&S.route[i]!=='focus').sort((a,b)=>(S.route[b]==='love')-(S.route[a]==='love')||S.aff[b]-S.aff[a]||(b===t)-(a===t));
  if(pc.length)r.personal={id:pc[0],route:S.route[pc[0]]==='love'&&loveOk(pc[0],12)&&(S.love[pc[0]]??50)>=30?'love':'friend'};
- const avg=IDS.reduce((a,i)=>a+S.aff[i],0)/IDS.length;r.career=D.careerEndings.find(x=>!x.cond||Object.entries(x.cond).every(([k,v])=>{const n=+v.replace(/[^\d]/g,'');return (k==='affAvg'?avg:k==='focus'?Object.values(S.route).filter(x=>x==='focus').length:S.st[k])>=n})).id;
+ const avg=IDS.reduce((a,i)=>a+S.aff[i],0)/IDS.length;r.career=D.careerEndings.find(x=>!x.cond||Object.entries(x.cond).every(([k,v])=>{const n=+v.replace(/[^\d]/g,'');return (k==='affAvg'?avg:k==='focus'?Object.values(S.route).filter(x=>x==='focus').length:k.startsWith('flag.')?(S.flags[k.slice(5)]||0):S.st[k])>=n})).id;
  r.couples=Object.keys(S.couple||{});
  r.pairs=D.pairEndings.filter(x=>PAIRS.includes(pairKey(x.pair))&&S.bond[pairKey(x.pair)]>=D.endingRules.pairBond).map(x=>x.pair);
  return r;
@@ -1638,7 +1659,7 @@ const endBtns=`<div class="row"><button class="btn" data-a="copy" id="copyb">複
 function drawEnd(){
  if(U.r.extra){const x=D.extraEndings.find(y=>y.id===U.r.extra);return `<div class="endc"><div class="inn">${place('rooftop')}<div class="txt"><div><div class="k">${esc(S.name)} 的 ${D.startYear}～${yr(S.ch)}・另一條路</div><h2>${tpl(x.title)}</h2></div><div>${tpl(x.text)}</div></div></div></div>${endBtns}`}
  const r=U.r,g=D.groupEndings[r.group];
- const ep=ORDI().map(i=>{const a=S.aff[i],k=a>=60?'high':a>=30?'mid':'low';return `<div class="card">${pf(i,40)}<div style="flex:1;font-size:15px">${tpl(C[i].epilogue[k],1)}</div></div>`}).join('');
+ const ep=ORDI().map(i=>{const a=S.aff[i],k=a>=60?'high':a>=30?'mid':'low';return `<div class="card">${pf(i,40)}<div style="flex:1;font-size:15px">${tpl(r.group==='each'&&C[i].path||C[i].epilogue[k],1)}</div></div>`}).join('');
  return `<div class="endc"><div class="inn">${place(r.group==='split'?'rooftop':'stage')}<div class="crew">${ORD().map(i=>em(i)).join('')}</div><div class="txt"><div><div class="k">${esc(S.name)} 的 ${D.startYear}～${endYear()}</div><h2>${r.hidden?tpl(D.hiddenEnding.title):tpl(g.title)}</h2></div>
  ${r.hidden?`<div>${tpl(D.hiddenEnding.text,1)}</div><div class="blk"><div class="k">團體結局</div><div class="ti">${tpl(g.title)}</div></div>`:''}
  <div>${tpl(g.text,1)}</div>
@@ -1773,12 +1794,13 @@ function galHint(id){
  const F=D.statNames.fate,P=D.statNames.pop,K=D.statNames.skill;
  if(id==='g-split')return `${F}太低時，大家會各自離開`;
  if(id==='g-renew')return '大家都留下來了，但還沒走到最高的地方';
+ if(id==='g-each')return '大家一起留下，也讓每個人去走自己的路';
  if(id==='g-top')return `${P}夠高，帶著大家站上頂點`;
  if(id==='hidden')return `讓所有人的羈絆都很深，並大幅改寫命運`;
  let m=id.match(/^p-(\w+)-(friend|love)$/);if(m)return m[2]==='love'?`和${C[m[1]].name}非常親近，並選擇戀愛`:`和${C[m[1]].name}非常親近，以朋友的身分陪她走到最後`;
  m=id.match(/^pair-(\w+)-(\w+)$/);if(m)return `讓${C[m[1]].name}和${C[m[2]].name}的羈絆變得非常深`;
  if(id.startsWith('x-'))return '某個關鍵時刻，做出不一樣的選擇';
- if(id.startsWith('c-')){const c=(D.careerEndings.find(x=>'c-'+x.id===id)||{}).cond;if(!c)return '其他人生，也是一種結局';
+ if(id.startsWith('c-')){const c=(D.careerEndings.find(x=>'c-'+x.id===id)||{}).cond;if(!c)return '其他人生，也是一種結局';if(c['flag.path'])return '說出自己也想一個人站上舞台';
   const t=[];if(c.skill)t.push(`${K}很高`);if(c.pop)t.push(`${P}很高`);if(c.affAvg)t.push('和大家都很親近');if(c.focus)t.push('好幾次選擇專心出道');return t.join('、')}
  return '';
 }
@@ -1793,7 +1815,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.14.6',SCHEMA=1;
+const ENGINE='1.15.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2156,7 +2178,7 @@ function ageCard(t){
 const HC_PLAY=[['random','隨機選擇'],['career','衝事業'],['fav','攻略一位成員'],['friend','照顧所有人'],['careful','重視團體'],['careless','不在乎團體']];
 let HC=null;
 function hcAll(){const ev=[];D.chapters.forEach((c,y)=>['events','random','after'].forEach(g=>(c[g]||[]).forEach((e,i)=>ev.push({k:y+'|'+g+'|'+i,y,g,i,e}))));
- const end=[['g-split',D.groupEndings.split.title],['g-renew',D.groupEndings.renew.title],['g-top',D.groupEndings.top.title],['hidden',D.hiddenEnding.title],...D.careerEndings.map(x=>['c-'+x.id,x.title]),...ALL.flatMap(i=>['friend','love'].map(r=>['p-'+i+'-'+r,C[i].name+'・'+C[i].endings[r].title])),...D.pairEndings.map(x=>['pair-'+x.pair,x.title]),...(D.extraEndings||[]).map(x=>['x-'+x.id,x.title])];return{ev,end}}
+ const end=[['g-split',D.groupEndings.split.title],['g-renew',D.groupEndings.renew.title],['g-top',D.groupEndings.top.title],...(D.groupEndings.each?[['g-each',D.groupEndings.each.title]]:[]),['hidden',D.hiddenEnding.title],...D.careerEndings.map(x=>['c-'+x.id,x.title]),...ALL.flatMap(i=>['friend','love'].map(r=>['p-'+i+'-'+r,C[i].name+'・'+C[i].endings[r].title])),...D.pairEndings.map(x=>['pair-'+x.pair,x.title]),...(D.extraEndings||[]).map(x=>['x-'+x.id,x.title])];return{ev,end}}
 // 玩一輪。回傳 true 代表完成；卡住時記錄在 R.bad
 function hcPlay(me,sg,r,R){
  const others=ALL.filter(i=>i!==me),fav=others[(r*3+ALL.indexOf(me)+1)%others.length];
@@ -2209,7 +2231,7 @@ function tabCheck(){
  <h3>沒人選過的選項（${nc.length}）</h3>${li(nc,({x,c,i})=>`<li class="hid"><b>${D.startYear+x.y} 年</b>${esc(tpl(x.e.title))}：${esc(tpl(c.text))}${c.cond?`<small>條件：${esc(condAll(c.cond))}</small>`:''}</li>`)}
  <h3>拿不到的結局（${ne.length}）</h3>${li(ne,([k,t])=>`<li class="lock">${esc(tpl(t))}</li>`)}
  <h3>結局分布</h3><ul class="chl">${A.end.filter(([k])=>!k.startsWith('p-')&&R.end[k]).map(([k,t])=>`<li class="ok"><b>${pct(R.end[k])}</b>${esc(tpl(t))}</li>`).join('')}<li><b>${pct(A.end.filter(([k])=>k.startsWith('p-')).reduce((a,[k])=>a+(R.end[k]||0),0))}</b>拿到個人結局</li></ul>
- <h3>每種玩法的團體結局</h3><div class="cards">${HC_PLAY.map(([k,n])=>{const g=R.sg[k];if(!g)return '';const p=x=>Math.round((g[x]||0)/g.n*100);return `<div class="card" style="display:block"><b>${n}</b><div class="g">${esc(D.groupEndings.split.title)} ${p('split')}%・${esc(D.groupEndings.renew.title)} ${p('renew')}%・${esc(D.groupEndings.top.title)} ${p('top')}%・${esc(D.hiddenEnding.title)} ${p('hidden')}%</div></div>`}).join('')}</div>
+ <h3>每種玩法的團體結局</h3><div class="cards">${HC_PLAY.map(([k,n])=>{const g=R.sg[k];if(!g)return '';const p=x=>Math.round((g[x]||0)/g.n*100);return `<div class="card" style="display:block"><b>${n}</b><div class="g">${esc(D.groupEndings.split.title)} ${p('split')}%・${esc(D.groupEndings.renew.title)} ${p('renew')}%・${esc(D.groupEndings.top.title)} ${p('top')}%・${D.groupEndings.each?esc(D.groupEndings.each.title)+' '+p('each')+'%・':''}${esc(D.hiddenEnding.title)} ${p('hidden')}%</div></div>`}).join('')}</div>
  <p class="mute">結束時平均 ${esc(D.statNames.fate)} ${Math.round(R.fate/R.runs)}</p>`;
 }
 /* ---------- 角色外觀：自己挑每位成員的代表色和代表圖案 ---------- */
@@ -2245,7 +2267,7 @@ function tabEnd(){
  return `<p class="mute" style="margin:0">輸入 2026 年底的數值，看看會走到哪些結局。判定和正式遊戲用同一套規則。</p>
  <div class="dbg tt">${sel('me','玩家成為',ORD().map(i=>[i,C[i].name]))}${num('fate',D.statNames.fate)}${num('pop',D.statNames.pop)}${num('skill',D.statNames.skill)}${num('bond','全部羈絆')}${sel('top','最親的成員',ORD().filter(i=>i!==t.me).map(i=>[i,C[i].name]))}${num('topAff','她的親密度')}${sel('route','她的路線',[['friend','摯友'],['love','戀愛'],['focus','專心出道']])}<label>其他人選「專心出道」<input type="number" min="0" max="${ALL.length-2}" data-te="focus" value="${t.focus}"></label></div>
  <div class="cards">
- ${row('團體結局',g.title,`${D.statNames.fate} &lt; ${R.split} 解散；${D.statNames.pop} ≥ ${R.topPop} 頂點；其他續約`)}
+ ${row('團體結局',g.title,`${D.statNames.fate} &lt; ${R.split} 解散；${D.statNames.pop} ≥ ${R.topPop} 頂點；其他續約。遊戲中選了「各自的路」會改走另一個結局`)}
  ${row('隱藏結局',r.hidden?D.hiddenEnding.title:'沒有觸發',`需要羈絆平均 ≥ ${R.hiddenBond}，且${D.statNames.fate} ≥ ${R.hiddenFate}`)}
  ${row('出道成就',ce.title,'')}
  ${row('個人結局',r.personal?C[r.personal.id].name+'・'+C[r.personal.id].endings[r.personal.route].title:'沒有觸發','需要親密度 ≥ 80，而且路線不是專心出道；戀愛結局另外需要雙方都滿 18 歲、結局時戀愛度 ≥ 30')}
