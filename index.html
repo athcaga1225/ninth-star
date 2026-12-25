@@ -58,15 +58,15 @@ input::placeholder,textarea::placeholder{color:#a86483}textarea{min-height:130px
 .logo{font-weight:900;color:var(--pink);font-size:20px}button.logo{background:none;border:0;padding:0 4px 0 0;min-height:44px}
 .top .t{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
-.hs{background:#fff;border-radius:14px;padding:4px 3px;display:flex;flex-wrap:wrap;gap:0 3px;justify-content:center;align-items:center;white-space:nowrap;line-height:1.3}
-.hs small{flex:0 0 100%;text-align:center;font-size:13px;color:var(--mute)}.hs b{font-size:16px;font-weight:900;display:inline-block}
+.hs{background:#fff;border-radius:14px;padding:4px 3px;position:relative;display:grid;grid-template-columns:19px 33px;gap:0 2px;justify-content:center;align-items:center;justify-items:center;white-space:nowrap;line-height:1.3}
+.hs small{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mute)}.hs b{font-size:16px;font-weight:900;display:inline-block}
 .ic{width:15px;height:15px;fill:var(--candy)}.ic.stamina{fill:#ffb01f}.ic.fate{fill:#9a83ea}.ic.skill{fill:#45b9ef}.hs .em{width:19px}
 .up{color:var(--pink);font-weight:900}.dn{color:#4a6bb8;font-weight:900}
 #fx{position:fixed;top:136px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px;max-width:min(480px,92vw)!important;z-index:8;pointer-events:none;width:max-content;max-width:92vw}
 .chip,.rc{background:color-mix(in srgb,var(--c) 32%,#fff);border:2.5px solid color-mix(in srgb,var(--c) 75%,var(--ink) 8%);border-radius:999px;padding:3px 13px;font-size:14px;font-weight:700}
 .chip{box-shadow:0 4px 0 #6b1d4226;animation:fxu 2.2s forwards}html.gs .chip{animation:none}
 @keyframes fxu{0%{opacity:0;transform:translateY(10px)}12%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
-.hs.on .ic{display:none}#app>h3{margin:2px 0 -6px}.logo svg{width:20px;height:20px;fill:var(--pink);vertical-align:-3px;margin-right:4px}
+.hs .ic{width:18px;height:18px;margin:0}.hs .up,.hs .dn{position:absolute;right:-5px;top:-7px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-sizing:content-box}.hs .up{background:var(--pink)}.hs .dn{background:#4a6bb8}.hs .up svg,.hs .dn svg{width:7px;height:7px;fill:currentColor}.hs .dn svg{rotate:180deg}#app>h3{margin:2px 0 -6px}.logo svg{width:20px;height:20px;fill:var(--pink);vertical-align:-3px;margin-right:4px}
 /* 收卡冊 */
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
 .opt{display:grid;gap:2px;align-content:start;text-align:left;padding:12px 14px;border-radius:18px;border:2.5px solid var(--line);background:#fff;box-shadow:var(--sh);transition:translate .1s,background .15s}
@@ -132,7 +132,7 @@ body.talk .shead .banner{height:clamp(84px,14vh,128px)}body.talk .cast{top:auto;
 .ch button.sel{background:#ffe27a;border-color:var(--ink);box-shadow:0 4px 0 var(--ink);rotate:-1deg}
 .ch button.dim{opacity:.55;box-shadow:none;min-height:0;padding:4px 14px 4px 10px;font-size:15px}.ch button.dim .num{width:26px;height:26px;font-size:14px}.ch.done{gap:7px}.ch.done button{cursor:default}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--c,#ff7fab) 40%,#fff);margin-left:6px}
-.mon{position:absolute;right:10px;top:10px;z-index:1;rotate:6deg;box-shadow:0 0 0 10px #ffffff03;background:#fff;border:2.5px solid var(--ink);border-top-width:10px;border-top-color:var(--pink);border-radius:10px;padding:0 9px 3px;font-weight:700;font-size:14px;line-height:1.35}.mon b{font-size:24px;font-weight:900;margin-right:2px}
+.mon{position:absolute;right:10px;top:8px;z-index:1;rotate:6deg;box-shadow:0 0 0 2.5px var(--ink),0 0 0 12px #ffffff03;background:#fff;border-radius:9px;min-width:54px;text-align:center;font-weight:700;font-size:13px;line-height:1.2;padding-bottom:2px}.mon i{display:block;font-style:normal;font-size:12.5px;font-weight:900;letter-spacing:.04em;line-height:18px;color:#fff;background:var(--pink);border-radius:9px 9px 0 0}.mon b{font-size:23px;font-weight:900;margin-right:1px}
 /* 後果＝票根 */
 .res-card{position:relative;display:grid;gap:7px;background:#ffd0df;padding:16px 22px 14px;border-radius:14px;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .res-card p{margin:0;font-size:17px;line-height:1.55}.res-card b{padding:0 8px;border-radius:8px;background:#fff}
@@ -1735,7 +1735,7 @@ function topbar(){
 }
 function hud(){
  const t=top();
- return `<div class="hud">${['skill','pop','stamina','fate'].map(k=>{const v=LASTD[k];return `<span class="hs${v?' on':''}"><small>${esc((D.statShort||{})[k]||(D.statNames[k].length>4?D.statNames[k].slice(0,4):D.statNames[k]))}</small>${ico(k)}<b>${S.st[k]}</b>${v?`<span class="${v>0?'up':'dn'}">${v>0?'↑':'↓'}</span>`:''}</span>`}).join('')}<span class="hs"><small>最親</small>${em(t,'flat')}<b style="font-size:14px">${esc(C[t].name)}</b></span></div>`;
+ return `<div class="hud">${['skill','pop','stamina','fate'].map(k=>{const v=LASTD[k];return `<span class="hs${v?' on':''}"><small>${esc((D.statShort||{})[k]||(D.statNames[k].length>4?D.statNames[k].slice(0,4):D.statNames[k]))}</small>${ico(k)}<b>${S.st[k]}</b>${v?`<span class="${v>0?'up':'dn'}" role="img" aria-label="${v>0?'增加':'減少'}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 8.5H.5Z"/></svg></span>`:''}</span>`}).join('')}<span class="hs"><small>最親</small>${em(t,'flat')}<b style="font-size:14px">${esc(C[t].name)}</b></span></div>`;
 }
 // 選完之後：我說的話 → 成員回話 → 票根（最後的旁白和數值）
 function resHtml(bub){
@@ -1751,7 +1751,7 @@ function drawEv(){
   if(ln.s==='me'||ln.s===S.me)return `<div class="msg me" style="--c:#ff4f9a">${pf('me',44)}<div><div class="nm">${esc(S.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
   const c=C[ln.s];return `<div class="msg" style="--c:${c.color}">${pf(ln.s,44)}<div><div class="nm">${esc(c.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
  };
- return `<div class="scene"><div class="shead"><div class="mon"><b>${monthNow()}</b>月</div>${place(placeOf(e))}<div class="cap"><div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div><div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
+ return `<div class="scene"><div class="shead"><div class="mon"><i>${yr(S.ch)}</i><b>${monthNow()}</b>月</div>${place(placeOf(e))}<div class="cap"><div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div><div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
  <div class="talkbox" tabindex="0" role="log" aria-label="對話"><div class="log">${L.slice(0,n+1).map(bub).join('')}</div>${playOn&&!end&&L[n+1].s!=='n'&&L[n+1].s!=='me'&&L[n+1].s!==S.me?(x=>{const mine=false;return `<div class="msg typing${mine?' me':''}" style="--c:${mine?'#ff4f9a':C[x].color};animation-delay:${Math.max(250,waitOf(n)-600)}ms" aria-hidden="true">${pf(mine?'me':x,44)}<div><div class="nm">${esc(C[x].name)}</div><div class="bd"><i></i><i></i><i></i></div></div></div>`})(L[n+1].s):''}
  ${e.note&&end&&!chs.length?`<div class="toast">${esc(e.note)}</div>`:''}
  ${end&&chs.length?`<div class="ch${U.picked!=null?' done':''}">${chs.map((c,i)=>{if(!shown(c))return'';const o=meets(c.cond),pk=U.picked===i,dim=U.picked!=null&&!pk;return `<button data-a="ch" data-i="${i}" class="${o?'':'lock'}${pk?' sel':''}${dim?' dim':''}"${o&&U.picked==null?'':' aria-disabled="true"'}><span class="num">${chs.slice(0,i+1).filter(shown).length}</span>${own(c)?`<span class="tag" style="--c:var(--gold);margin:0 6px 0 0">${esc(own(c))}</span>`:''}<span class="tx">${tpl(c.text)}</span>${o?'':`<small>需要：${esc(condText(c.cond))}</small>`}</button>`}).join('')}</div>`:''}
@@ -1984,7 +1984,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.18.0',SCHEMA=1;
+const ENGINE='1.18.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
