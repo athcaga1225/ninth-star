@@ -1756,7 +1756,7 @@ function drawEv(){
  ${e.note&&end&&!chs.length?`<div class="toast">${esc(e.note)}</div>`:''}
  ${end&&chs.length?`<div class="ch${U.picked!=null?' done':''}">${chs.map((c,i)=>{if(!shown(c))return'';const o=meets(c.cond),pk=U.picked===i,dim=U.picked!=null&&!pk;return `<button data-a="ch" data-i="${i}" class="${o?'':'lock'}${pk?' sel':''}${dim?' dim':''}"${o&&U.picked==null?'':' aria-disabled="true"'}><span class="num">${chs.slice(0,i+1).filter(shown).length}</span>${own(c)?`<span class="tag" style="--c:var(--gold);margin:0 6px 0 0">${esc(own(c))}</span>`:''}<span class="tx">${tpl(c.text)}</span>${o?'':`<small>需要：${esc(condText(c.cond))}</small>`}</button>`}).join('')}</div>`:''}
  ${U.res?resHtml(bub):''}
- </div><div class="foot">${U.res?'<button class="btn p w go" data-a="resgo">繼續 <span class="kbd">Enter</span></button>':end&&chs.length?'<b>選一個吧</b>':'<div class="ctl"><button class="tap" data-a="adv"><i>'+(end?'點畫面任何地方繼續':playOn?'點一下，快一點':'點一下，看下一句')+' <span>▼</span></i></button>'+(end||!isRead(U.e)||U.pv?'':'<button class="btn s" data-a="skip" title="這段看過了，直接跳到最後">快轉</button>')+(end?'':'<button class="btn s" data-a="play" aria-pressed="'+playOn+'">'+(playOn?'暫停':'自動播放')+'</button>')+'</div>'}</div></div>`;
+ </div><div class="foot">${U.res?'<button class="btn p w go" data-a="resgo">繼續 <span class="kbd">Enter</span></button>':end&&chs.length?'<b>選一個吧</b>':'<div class="ctl"><button class="tap" data-a="adv"><i>'+(end?'點畫面任何地方繼續':playOn?'點一下，快一點':'點一下，看下一句')+' <span>▼</span></i></button>'+(end||!isRead(U.e)||U.pv?'':'<button class="btn s" data-a="skip" title="這段看過了，直接跳到最後">快轉</button>')+'</div>'}</div></div>`;
 }
 function drawFree(){
  const left=seq(S.ch).slice(S.step).filter(x=>x.t==='free').length;
@@ -1835,7 +1835,8 @@ function drawEnd(){
  <p class="mute">想分享結局卡，可以直接截圖上方卡片。</p>`;
 }
 // 台詞自動播放：依字數停留，點一下就直接出下一句；最後一句之後要玩家自己按
-let playT=0,playOn=LS.get(K.play,true);
+let playT=0,playOn=true; // 對話一律自動播放，沒有暫停鈕；以前按過暫停的人也會恢復播放
+
 const moreLines=()=>U.m==='ev'&&!U.res&&U.li<(U.e.lines||[]).length-1;
 // 每句停留時間：依字數 1.1～3.6 秒（原本的速度）
 function waitOf(li){const L=U.e.lines;return Math.max(1100,Math.min(3600,650+String(L[li].t).length*62))}
@@ -1984,7 +1985,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.18.1',SCHEMA=1;
+const ENGINE='1.18.2',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2506,7 +2507,6 @@ function act(a,d){
  case 'loc':doLoc(d.id);break;
  case 'resgo':fin();break;
  case 'skip':skip();break;
- case 'play':playOn=!playOn;LS.set(K.play,playOn);draw();break;
  case 'party':{apply({bonds:4,affs:2,stamina:-10});const P=D.party||{},L=(P.lines||[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}]).filter(l=>l.s==='n'||(C[l.s]&&l.s!==S.me));U={m:'ev',li:0,e:{title:P.title||'全員聚餐',lines:L.length?L:[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}],note:'全員親密度 +2・成員間羈絆 +4'}};draw();break}
  case 'soloui':ovShow(soloHtml());break;
  case 'solo':ovHide();doSolo(d.id);break;
