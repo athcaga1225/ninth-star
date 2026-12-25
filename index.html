@@ -1711,7 +1711,6 @@ function drawTitle(){
  <div class="row">${auto&&auto.S?'<button class="btn" data-a="cont">繼續上次</button>':''}<button class="btn" data-a="loadui">讀取存檔</button><button class="btn" data-a="gal">結局圖鑑</button>${D.tools!==false||location.hash==='#tools'?'<button class="btn" data-a="tool">劇本工具</button>':''}</div>
  ${D.meta.id!==DEFAULT.meta.id?`<p class="mute" style="margin:0">目前劇本包：${esc(D.meta.name)} ${esc(D.meta.version)}</p>`:''}${D.notice?`<p class="mute" style="margin:0">${esc(D.notice)}</p>`:''}`;
 }
-const DIFF=[{id:'normal',name:'一般',desc:'原本的節奏。'},{id:'easy',name:'輕鬆',desc:'體力消耗少三成、戀愛度掉得比較慢、舞台分數 +5。'}];
 function setupHtml(){
  const g=U.cfg,opt=(k,o,cur)=>`<button class="opt" data-a="set" data-k="${k}" data-id="${o.id}" aria-pressed="${cur===o.id}"><b>${esc(o.name)}</b><small>${tplN(o.desc)}</small></button>`;
  return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">初始設定</span><button class="btn s" data-a="dice">全部隨機</button></div>
@@ -1723,7 +1722,6 @@ function setupHtml(){
  <h3>特質</h3><div class="opts">${D.setup.trait.map(o=>opt('trait',o,g.trait)).join('')}</div>
  <h3>一開始就熟的成員 <span class="mute">親密度 +${D.setup.favBonus||0}</span></h3>
  <div class="opts favs">${ORD().filter(i=>i!==g.me).map(i=>`<button class="pc" style="--c:${C[i].color}" data-a="set" data-k="fav" data-id="${i}" aria-pressed="${g.fav===i}">${em(i)}<span><b>${esc(C[i].name)}</b><small>${esc(C[i].role)}</small></span></button>`).join('')}</div>
- <h3>難度</h3><div class="opts">${DIFF.map(o=>opt('diff',o,g.diff||'normal')).join('')}</div>
  ${LS.get(autoK(),null)?'<p class="mute" style="margin:0;text-align:center">開始後會蓋掉「繼續上次」的進度，三個存檔欄位不受影響。</p>':''}
  <div class="dock"><button class="btn p w" data-a="new">進入故事</button></div>`;
 }
@@ -1941,7 +1939,7 @@ function ovHide(){ov.classList.remove('on');ov.innerHTML=''}
 function bar(n,v,c){return `<div class="stat"><span>${n}</span><div class="bar" style="--c:${c||'var(--candy)'}"><i style="width:${v}%"></i></div><b style="text-align:right">${v}</b></div>`}
 function statusHtml(){
  const sb=D.setup.bg.find(x=>x.id===S.bg),sr=D.setup.trait.find(x=>x.id===S.trait);
- let h=`<h2>${esc(S.name)}</h2>${sr?`<p class="mute" style="margin:6px 0 0">${esc(C[S.me].role)}・${esc(sb.name)}・${esc(sr.name)}（${esc(sr.desc)}）</p>`:''}${fameOf(S.st.pop)?`<div class="famel" style="margin-top:8px">現在的 ${esc(D.group)}：<b>${esc(fameOf(S.st.pop).name)}</b></div>`:''}<p class="mute" style="margin:4px 0 0">難度：${S.easy?'輕鬆':'一般'}</p><h3>能力</h3>${Object.keys(S.st).map(k=>bar(D.statNames[k],S.st[k],{skill:'#45b9ef',stamina:'#ffb01f',fate:'#9a83ea'}[k])).join('')}
+ let h=`<h2>${esc(S.name)}</h2>${sr?`<p class="mute" style="margin:6px 0 0">${esc(C[S.me].role)}・${esc(sb.name)}・${esc(sr.name)}（${esc(sr.desc)}）</p>`:''}${fameOf(S.st.pop)?`<div class="famel" style="margin-top:8px">現在的 ${esc(D.group)}：<b>${esc(fameOf(S.st.pop).name)}</b></div>`:''}<h3>能力</h3>${Object.keys(S.st).map(k=>bar(D.statNames[k],S.st[k],{skill:'#45b9ef',stamina:'#ffb01f',fate:'#9a83ea'}[k])).join('')}
  ${IDS.some(i=>S.route[i]==='love')?`<h3>戀愛度</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">交往後才有。約會、在意她的選擇會增加；一年沒見面會下降很多，太低可能分手。</p>${ORDI().filter(i=>S.route[i]==='love').map(i=>bar('♡ '+esc(C[i].name),S.love[i]??50,'#ff4f9a')).join('')}`:''}${Object.keys(S.ship||{}).some(k=>S.ship[k]>0||S.couple[k])?`<h3>牽線</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">自由行動時找藉口讓兩人獨處，就會增加。到 60 她們可能會在一起。</p>${Object.keys(S.ship).filter(k=>S.ship[k]>0||S.couple[k]).map(k=>{const[a,b]=k.split('-');return bar(esc(C[a].name)+' ♥ '+esc(C[b].name)+(S.couple[k]?'（交往中）':''),S.couple[k]?100:S.ship[k],'#ff8fb8')}).join('')}`:''}<h3>親密度</h3>${ORDI().map(i=>bar(esc(C[i].name)+`<span class="tag" style="--c:${C[i].color}">${STG[stg(S.aff[i])]}${S.route[i]?'・'+({love:'戀',friend:'友',focus:'拚'}[S.route[i]]):''}</span>`,S.aff[i],C[i].color)).join('')}
  ${(a=>a.length?`<h3>作品集 <span class="mute" style="font-size:14px">共 ${a.length} 張</span></h3>${discoLi([...a].reverse())}`:'')(discoOf(S.ch))}
  <h3>成員間羈絆</h3>${PAIRS.map(p=>bar(p.split('-').map(x=>esc(C[x].name)).join('×'),S.bond[p],'#c79be0')).join('')}`;
@@ -1985,7 +1983,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.18.4',SCHEMA=1;
+const ENGINE='1.18.5',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2497,7 +2495,7 @@ function act(a,d){
  case 'setup':U={m:'setup',cfg:rndCfg('')};draw();break;
  case 'set':pickOpt(d.k,d.id);break;
  case 'dice':dice();break;
- case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.easy=g.diff==='easy'?1:0;S.ng=SIM?Math.floor(Math.random()*3):ngCount();S.bg=g.bg;S.trait=g.trait;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
+ case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.ng=SIM?Math.floor(Math.random()*3):ngCount();S.bg=g.bg;S.trait=g.trait;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
  case 'cont':{const v=LS.get(autoK(),null);if(v&&v.S)loadSave(v);break}
  case 'adv':adv();break;
  case 'ch':choose(+d.i);break;
