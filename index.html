@@ -80,7 +80,7 @@ input::placeholder,textarea::placeholder{color:#a86483}textarea{min-height:130px
 .pc span{display:block;background:#fff;border-radius:0 0 12px 12px;padding:4px 2px 7px;line-height:1.25}
 .pc b{display:block;font-size:17px;font-weight:900}.pc small{font-size:13px;color:var(--mute)}
 .pc[aria-pressed=true]{rotate:-4deg;scale:1.07;z-index:1;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--pink),0 10px 0 4px #d6265f33,0 4px 0 18px #ffffff03}
-.pc[aria-pressed=true]::after{content:"";position:absolute;right:-13px;top:-25px;width:32px;height:32px;background:var(--pink);-webkit-mask:var(--h) center/contain no-repeat;mask:var(--h) center/contain no-repeat;--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C4 15 2 11 2 8A5.2 5.2 0 0 1 12 6A5.2 5.2 0 0 1 22 8C22 11 20 15 12 21Z'/%3E%3C/svg%3E")}
+.pc[aria-pressed=true]::after{content:"";position:absolute;right:-13px;top:-19px;width:32px;height:32px;background:var(--pink);-webkit-mask:var(--h) center/contain no-repeat;mask:var(--h) center/contain no-repeat;--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C4 15 2 11 2 8A5.2 5.2 0 0 1 12 6A5.2 5.2 0 0 1 22 8C22 11 20 15 12 21Z'/%3E%3C/svg%3E")}
 .favs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .who-card{position:relative;border-radius:20px;padding:20px 18px 16px;background:color-mix(in srgb,var(--c) 28%,#fff)}
 .who-card::before,.paper::before{content:"";position:absolute;top:-10px;left:50%;width:96px;height:22px;margin-left:-48px;transform:rotate(-2deg);background:repeating-linear-gradient(45deg,#ffe27a 0 8px,#fff3b8 8px 16px)}
@@ -1793,7 +1793,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.14.2',SCHEMA=1;
+const ENGINE='1.14.3',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
