@@ -179,6 +179,7 @@ html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
 .gal{display:grid;gap:7px}.gal div{padding:10px 15px;border-radius:16px;background:var(--gold);font-weight:700}.gal div.off{background:#fff;border:2.5px dashed var(--line);color:var(--mute);font-weight:500}
 .msgs{white-space:pre-wrap;border-radius:16px;padding:12px 14px;font-size:15px;margin-top:10px;overflow-wrap:anywhere;background:#fff3b8}.msgs.bad{background:#ffd9e1}
 .lkp{width:58px;height:58px;flex:none}.lkp .em{width:100%;height:100%}
+.lkn{display:grid;gap:4px;margin-top:12px;font-weight:700}.lkn input{width:100%}.lknw{margin:4px 0 0}.lknw:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.swb{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #e9c7d6;display:grid;place-items:center;font-weight:900;color:#6b1d42;position:relative;cursor:pointer}.swb.on{box-shadow:0 0 0 3px var(--pink)}.swb.cus{background:conic-gradient(#ff7fab,#ffb01f,#62c98a,#7ccff5,#a58cf0,#ff7fab)}.swb.cus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;margin-top:10px}.icb{display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:0;border-radius:14px;border:2.5px solid transparent;background:#fff6f9;font-size:13px;font-weight:700}.icb .em{width:44px;height:44px}.icb.on{border-color:var(--pink);background:#fff}.icb i{display:block;font-style:normal;font-size:11.5px;color:var(--mute);font-weight:400}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 2px 6px;margin-top:-4px}.tabs button{min-width:0;min-height:42px;padding:6px 7px;font-size:14px;border-radius:999px;border:2.5px solid var(--candy);background:#fff;font-weight:700}.tabs [aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -304,7 +305,7 @@ chars:[
  romance:{more:[[{s:'rin',t:'……認真的？那我也不逞強了。我很高興，高興到有點想哭。'}],[{s:'rin',t:'好。慢慢來。這是我第一次不用排進度表的事。'}]],her:[{s:'rin',t:'{me}，我想了很久，還是決定先說。'},{s:'rin',t:'跟你在一起的時候，我不用當隊長。……我喜歡你。不是隊友那種。'}],accept:[{s:'rin',t:'……真的嗎？太好了。我剛剛手一直在抖。'}],cold:[{s:'rin',t:'最近我們都好忙。……沒事，我只是在想，上次一起吃飯是什麼時候。'}],bye:[{s:'rin',t:'我想了很久。我們可能，還是當搭檔比較好。'},{s:'rin',t:'不是誰的錯。只是我又開始一個人撐著了，而你沒有發現。'}],back:[{s:'rin',t:'那時候我說當搭檔比較好。……我可以收回嗎？'}]},
  endings:{
   friend:{title:'交給你保管的徽章',text:'十一週年演唱會結束後，{rin}把隊長徽章別在你的外套上：「這次換我依賴你。以後的路，我們一起帶。」'},
-  love:{title:'不用再逞強的地方',text:'謝幕後的走廊，{rin}第一次在別人面前放下所有重量。她牽起你的手：「在你身邊，我可以只當夏凜，不用當隊長。」'}},
+  love:{title:'不用再逞強的地方',text:'謝幕後的走廊，{rin}第一次在別人面前放下所有重量。她牽起你的手：「在你身邊，我可以只當{rin}，不用當隊長。」'}},
  path:'{rin}在老家的早餐店旁邊，開了一間小小的練習室，教想當偶像的孩子。門口的公休表上寫著：LUMI 回歸期間，休息。',
  epilogue:{low:'{rin}依舊是可靠的隊長，只是偶爾會在深夜一個人盯著行程表。',mid:'{rin}學會把工作分給大家，終於有時間去學她一直想學的鋼琴。',high:'{rin}說，這些年最好的事，是有人教會她「累了可以說」。'}},
 
@@ -434,7 +435,7 @@ chars:[
  voice:'溫柔、慢吞吞，會突然說出很好笑的話，自己沒發現。',
  start:{pop:5},
  likes:{snack:8,chat:3,gift:3,practice:1},
- greet:['你好呀，我是星奈。','{me}，外套穿好，晚上會冷。','你是第一個發現我在發呆的人。','只要你在旁邊，我就不怕被留下。','以後的每一個冬天，都想跟你一起過。'],
+ greet:['你好呀，我是{hana}。','{me}，外套穿好，晚上會冷。','你是第一個發現我在發呆的人。','只要你在旁邊，我就不怕被留下。','以後的每一個冬天，都想跟你一起過。'],
  react:{like:'宵夜？……好，就這一次，不准告訴經紀人。',ok:'謝謝，你真貼心。',meh:'嗯？喔，謝謝……'},
  comfort:'沒事的，摔倒的樣子也很可愛。來，我扶你。',
  story:[
@@ -452,7 +453,7 @@ chars:[
   [{s:'hana',t:'我們真的走到 2026 年了。我好想哭，借我肩膀。'}]
  ],
  branch:{lines:[{s:'hana',t:'{me}，我可以任性一次嗎？'},{s:'hana',t:'我想知道，你看著我的時候，看到的是「姐姐」，還是我？'}],
-  friend:'「是我最信任的星奈。」',friendReply:[{s:'hana',t:'……嗯。被信任的感覺，原來這麼好。'}],
+  friend:'「是我最信任的{hana}。」',friendReply:[{s:'hana',t:'……嗯。被信任的感覺，原來這麼好。'}],
   love:'「是我最想守護的人。」',loveReply:[{s:'hana',t:'那……換你當一次我的依靠，好嗎？'}]},
  romance:{more:[[{s:'hana',t:'那就說定了。……換你當我的依靠，不可以食言。'}],[{s:'hana',t:'嗯。不急。你在就好。'}]],her:[{s:'hana',t:'大家都說我最會照顧人。可是我一直想被一個人照顧。'},{s:'hana',t:'……那個人是你。我喜歡你，{me}。'}],accept:[{s:'hana',t:'……那今天開始，換你幫我拿外套喔。'}],cold:[{s:'hana',t:'我又開始一個人把事情扛下來了。……你最近都沒問我累不累。'}],bye:[{s:'hana',t:'我好怕被留下，所以總是先把話說完。'},{s:'hana',t:'……我們分開吧。在你先厭倦我之前。'}],back:[{s:'hana',t:'那時候是我先逃走的。……這次換我說：我想回來，可以嗎？'}]},
  endings:{
@@ -1932,8 +1933,8 @@ function setupHtml(){
  return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">初始設定</span><button class="btn s" data-a="dice">全部隨機</button></div>
  <h2>你要成為誰？</h2>
  <div class="binder"><div class="opts nine">${ORD().map(i=>`<button class="pc" style="--c:${C[i].color}" data-a="set" data-k="me" data-id="${i}" aria-pressed="${g.me===i}">${em(i)}<span><b>${esc(C[i].name)}</b><small>${esc(C[i].role)}</small></span></button>`).join('')}</div></div>
- <div class="who-card" style="--c:${C[g.me].color}"><b>${esc(C[g.me].name)}・${esc(C[g.me].role)}</b><p>${esc(C[g.me].intro)}</p>${C[g.me].bio?`<p class="mute">${esc(C[g.me].bio)}</p>`:''}${(x=>x.length?`<p class="mute">${x.join('・')}</p>`:'')([C[g.me].since&&C[g.me].since+' 年進公司',C[g.me].home&&esc(C[g.me].home),/^\d\d-\d\d$/.test(C[g.me].birthday||'')&&`生日 ${+C[g.me].birthday.slice(0,2)} 月 ${+C[g.me].birthday.slice(3)} 日`].filter(Boolean))}${C[g.me].start&&Object.keys(C[g.me].start).length?`<p>開局加成：${Object.entries(C[g.me].start).map(([k,v])=>`${{bonds:'成員間羈絆',affs:'全員親密度'}[k]||D.statNames[k]} +${v}`).join('、')}</p>`:''}<button class="btn s" data-a="lkopen" data-id="${g.me}" aria-expanded="${U.lk===g.me}" style="margin-top:12px">${U.lk===g.me?'收起':'換圖案和顏色'}</button>${U.lk===g.me?lookSw(g.me)+lookIc(g.me,lookUsed()):''}</div>
- <div><label class="mute" for="pname">名字（不填就用她的名字）</label><input id="pname" maxlength="10" placeholder="${esc(C[g.me].name)}" value="${esc(g.name)}"></div>
+ <div class="who-card" style="--c:${C[g.me].color}"><b><span data-nmo="${g.me}">${esc(C[g.me].name)}</span>・${esc(C[g.me].role)}</b><p>${esc(C[g.me].intro)}</p>${C[g.me].bio?`<p class="mute">${esc(C[g.me].bio)}</p>`:''}${(x=>x.length?`<p class="mute">${x.join('・')}</p>`:'')([C[g.me].since&&C[g.me].since+' 年進公司',C[g.me].home&&esc(C[g.me].home),/^\d\d-\d\d$/.test(C[g.me].birthday||'')&&`生日 ${+C[g.me].birthday.slice(0,2)} 月 ${+C[g.me].birthday.slice(3)} 日`].filter(Boolean))}${C[g.me].start&&Object.keys(C[g.me].start).length?`<p>開局加成：${Object.entries(C[g.me].start).map(([k,v])=>`${{bonds:'成員間羈絆',affs:'全員親密度'}[k]||D.statNames[k]} +${v}`).join('、')}</p>`:''}<button class="btn s" data-a="lkopen" data-id="${g.me}" aria-expanded="${U.lk===g.me}" style="margin-top:12px">${U.lk===g.me?'收起':'換名字、圖案、顏色'}</button>${U.lk===g.me?lookNm(g.me)+lookSw(g.me)+lookIc(g.me,lookUsed()):''}</div>
+ <div><label class="mute" for="pname">這次遊戲裡你的名字（不填就用角色名字）</label><input id="pname" maxlength="10" placeholder="${esc(C[g.me].name)}" value="${esc(g.name)}"></div>
  <h3>出身</h3><div class="opts">${D.setup.bg.map(o=>opt('bg',o,g.bg)).join('')}</div>
  <h3>特質</h3><div class="opts">${D.setup.trait.map(o=>opt('trait',o,g.trait)).join('')}</div>
  <h3>一開始就熟的成員 <span class="mute">親密度 +${D.setup.favBonus||0}</span></h3>
@@ -2208,7 +2209,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.24.0',SCHEMA=1;
+const ENGINE='1.25.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2692,24 +2693,32 @@ const ICON_NAME={crown:'皇冠',drop:'水滴',ribbon:'蝴蝶結',flower:'花',st
 const SWATCH=['#a2d7ed','#f08584','#83aadf','#f5aab8','#b4a2cd','#c7dc93','#f5d3a7','#9dd5ca','#f7eef3','#ff7fab','#ff5f93','#ff9d6b','#ffb01f','#f2c94c','#62c98a','#3fbfb0','#7ccff5','#4a9fe8','#a58cf0','#c77dde','#b08968','#8a8a9e','#f3f3f3'];
 // 改外觀＝把 color / icon 存成目前劇本包的部分修改
 function setLook(id,o){if(!C[id])return;const pid=activeId(),m=mergePack(overOf(pid),{chars:[{id,...o}]});setOver(pid,m);applyPack(m);const y=scrollY;U=U.m==='setup'?U:{...U,m:'tool',tab:'look',msg:''};draw();window.scrollTo(0,y)}
-function resetLook(){const pid=activeId(),o=overOf(pid);if(o&&o.chars){o.chars=o.chars.map(c=>{const{color,icon,...r}=c;return r}).filter(c=>Object.keys(c).length>1);if(!o.chars.length)delete o.chars}
- const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原所有成員的代表色和圖案。',0,'look')}
+function resetLook(){const pid=activeId(),o=overOf(pid);if(o&&o.chars){o.chars=o.chars.map(c=>{const{color,icon,name,...r}=c;return r}).filter(c=>Object.keys(c).length>1);if(!o.chars.length)delete o.chars}
+ const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原所有成員的名字、代表色和圖案。',0,'look')}
 const iconSvg=(k,c)=>`<svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round">${EMB[k](c)}</g></g><g stroke="${INK}" stroke-width="5" stroke-linejoin="round">${EMB[k](c)}</g></svg>`;
 const lookUsed=()=>{const u={};ALL.forEach(i=>(u[C[i].icon]=u[C[i].icon]||[]).push(C[i].name));return u};
+const baseName=id=>(baseOf(activeId()).chars.find(x=>x.id===id)||C[id]).name;
+const lookNm=id=>`<label class="lkn"><span>角色名字</span><input maxlength="10" data-nm="${id}" value="${esc(C[id].name)}" placeholder="${esc(baseName(id))}" autocomplete="off"></label><p class="mute lknw" role="status"></p>`;
+// 邊打字邊存，只更新畫面上的名字，不重畫整頁（重畫會讓輸入法和下一個按鈕失效）
+function setName(t){const id=t.dataset.nm;if(!C[id])return;const v=t.value.replace(/[{}]/g,'').trim().slice(0,10)||baseName(id),w=t.closest('label').nextElementSibling,dup=ALL.find(i=>i!==id&&C[i].name===v);
+ w.textContent=dup?'已經有成員叫這個名字，先不換。':'';if(dup||v===C[id].name)return;
+ const pid=activeId(),m=mergePack(overOf(pid),{chars:[{id,name:v}]});setOver(pid,m);applyPack(m);
+ app.querySelectorAll(`.pc[data-id="${id}"] span b,[data-nmo="${id}"]`).forEach(e=>e.textContent=v);
+ const n=document.getElementById('pname');if(n&&U.cfg&&U.cfg.me===id)n.placeholder=v}
 function lookSw(id){const c=C[id];return `<div class="sw" role="group" aria-label="${esc(c.name)}的代表色">${[...new Set([String((baseOf(activeId()).chars.find(x=>x.id===id)||c).color).toLowerCase(),...SWATCH.map(x=>x.toLowerCase())])].map((x,n)=>`<button title="${n?x:'原本的顏色'}" class="swb${x.toLowerCase()===String(c.color).toLowerCase()?' on':''}" style="--c:${x}" data-a="lkc" data-id="${id}" data-c="${x}" aria-label="${x}"></button>`).join('')}<label class="swb cus" title="自訂顏色" style="--c:${esc(c.color)}"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#ff7fab'}" data-lkc="${id}" aria-label="自訂顏色">＋</label></div>`}
 function lookIc(id,used){const c=C[id];return `<div class="icg">${Object.keys(EMB).map(k=>`<button class="icb${k===c.icon?' on':''}" data-a="lki" data-id="${id}" data-i="${k}">${iconSvg(k,c.color)}<span>${ICON_NAME[k]||k}${used[k]&&k!==c.icon?'<i>'+esc(used[k].join('、'))+'</i>':''}</span></button>`).join('')}</div>`}
 function tabLook(){
  const used=lookUsed();const dup=Object.values(used).filter(v=>v.length>1);
- const ov=overOf(activeId()),changed=!!(ov&&ov.chars&&ov.chars.some(c=>c.color||c.icon));
- return `<p class="mute" style="margin:0">點色票或圖案就會馬上換。改動會存成「${esc(D.meta.name)}」的修改，隨時可以還原。</p>
+ const ov=overOf(activeId()),changed=!!(ov&&ov.chars&&ov.chars.some(c=>c.color||c.icon||c.name));
+ return `<p class="mute" style="margin:0">名字、顏色、圖案都可以換，改了馬上生效。改動會存成「${esc(D.meta.name)}」的修改，隨時可以還原。</p>
  ${dup.length?`<div class="msgs bad">${dup.map(v=>v.join('、')).join('；')} 用了同一個圖案，玩的時候會分不出來。</div>`:''}
  <div class="cards">${ORD().map(id=>{const c=C[id],open=U.lk===id;return `<div class="card lk" style="display:block">
-  <div class="row" style="align-items:center;gap:12px"><div class="lkp">${iconSvg(c.icon in EMB?c.icon:'star',c.color)}</div><div style="flex:1"><b>${esc(c.name)}</b><div class="g">${esc(ICON_NAME[c.icon]||c.icon)}・${esc(c.color)}</div></div>
-  <button class="btn s" data-a="lkopen" data-id="${id}" aria-expanded="${open}">${open?'收起':'換圖案'}</button></div>
-  ${lookSw(id)}
+  <div class="row" style="align-items:center;gap:12px"><div class="lkp">${iconSvg(c.icon in EMB?c.icon:'star',c.color)}</div><div style="flex:1"><b data-nmo="${id}">${esc(c.name)}</b><div class="g">${esc(ICON_NAME[c.icon]||c.icon)}・${esc(c.color)}</div></div>
+  <button class="btn s" data-a="lkopen" data-id="${id}" aria-expanded="${open}">${open?'收起':'換名字和圖案'}</button></div>
+  ${open?lookNm(id):''}${lookSw(id)}
   ${open?lookIc(id,used):''}
  </div>`}).join('')}</div>
- ${changed?'<button class="btn w" data-a="lkreset">還原所有成員的外觀</button>':''}`;
+ ${changed?'<button class="btn w" data-a="lkreset">還原所有成員的名字和外觀</button>':''}`;
 }
 const teInit=()=>({me:ALL[0],fate:50,pop:60,skill:60,bond:60,top:ALL[1],topAff:85,route:'friend',focus:0});
 function tabEnd(){
@@ -2833,7 +2842,7 @@ document.addEventListener('change',e=>{
  const o=t.dataset.tt?(U.tt=U.tt||ttInit()):(U.te=U.te||teInit()),v=t.type==='number'?Math.max(0,Math.min(100,+t.value||0)):t.value;o[k]=k==='year'?+v:v;
  const y=scrollY;draw();window.scrollTo(0,y);
 });
-document.addEventListener('input',e=>{if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
+document.addEventListener('input',e=>{if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
 document.addEventListener('keydown',e=>{if(ov.classList.contains('on')||e.target.tagName==='INPUT')return;if(U.m==='ev'){if(e.key===' '||e.key==='Enter'){e.preventDefault();U.res?fin():adv()}else if(/^[1-9]$/.test(e.key)&&U.e.choices&&U.li>=(U.e.lines||[]).length-1){const c=U.e.choices.filter(shown)[+e.key-1];if(c)choose(U.e.choices.indexOf(c))}}});
 
 applyPack(overOf(activeId()));
