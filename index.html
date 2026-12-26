@@ -208,6 +208,9 @@ body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-heig
 /* 對話畫面：場景卡縮矮、標題和日期排同一行，空間讓給對話框 */
 body.talk .scene{gap:9px}
 body.talk .shead .banner{height:clamp(58px,10.5vh,100px)}
+.banner.memo{filter:sepia(.5) saturate(.65) brightness(1.08) contrast(.92)}
+.sx{position:absolute;left:0;right:0;top:0;overflow:hidden;border-radius:18px 18px 0 0;pointer-events:none;animation:sxo .7s ease-in forwards}.sx .banner{height:100%!important}.sx.bk{background:#1d1240;animation:sxb 1.2s ease-in-out forwards}.sx.bk .banner{animation:sxo .45s ease-in forwards}
+@keyframes sxo{to{opacity:0}}@keyframes sxb{0%,50%{opacity:1}to{opacity:0}}
 body.talk .cast.many .em{width:38px!important}body.talk .cast.many .em+.em{margin-left:-11px}
 body.talk .shead .cap{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:6px 14px 7px}
 body.talk .shead .cap h2{order:1;font-size:20px;line-height:1.35}
@@ -1367,16 +1370,21 @@ function upg(v){
  if(o.v!==4&&o.v!==3)o.ch=[0,1,2,3,4,9,13][o.ch]??0;o.me=o.me||'qiao';
  o.ch=Math.max(0,o.ch-2);o.step=0;o.used={};o.rnd={};o.v=5;cast(o.me);o.snap=snapOf(o);v.redo=1;return v}
 // 讀檔時把缺少的欄位補齊，避免舊版或不完整的存檔讓畫面當掉
-function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn','pub','ship','couple','shipHint','chart','alt'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
- IDS.forEach(i=>{if(typeof o.aff[i]!=='number')o.aff[i]=D.startAff});PAIRS.forEach(p=>{if(typeof o.bond[p]!=='number'){const[x,y]=p.split('-');o.bond[p]=typeof o.bond[y+'-'+x]==='number'?o.bond[y+'-'+x]:D.startBond}});
+function fixS(o){if(!ALL.includes(o.me))o.me=ALL[0];cast(o.me);o.st={...D.start,...(o.st||{})};['aff','bond','route','flags','used','rnd','love','ex','met','warn','pub','ship','couple','shipHint','chart','alt','done','wait','auto'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.lq))o.lq=[];
+ IDS.forEach(i=>{if(typeof o.aff[i]!=='number')o.aff[i]=affOf(i,o.me)});PAIRS.forEach(p=>{if(typeof o.bond[p]!=='number'){const[x,y]=p.split('-');o.bond[p]=typeof o.bond[y+'-'+x]==='number'?o.bond[y+'-'+x]:bondOf(p)}});
  delete o.aff[o.me];o.pending=(Array.isArray(o.pending)?o.pending:[]).filter(i=>IDS.includes(i));o.ch=Math.max(0,Math.min(D.chapters.length-1,+o.ch||0));o.step=Math.max(0,+o.step||0);
  if(!o.snap||!o.snap.st)o.snap=snapOf(o);o.name=o.name||C[o.me].name;return o}
+// 雙人關係：pairs 可以指定每一組的起始羈絆，和玩家是誰時的起始親密度；沒寫就用 startBond／startAff
+const sp=p=>String(p).split('-').sort().join('-');
+const pairOf=p=>(D.pairs||[]).find(x=>sp(x.pair)===sp(p));
+const bondOf=p=>{const x=pairOf(p);return x&&Number.isFinite(x.bond)?cl(x.bond):D.startBond};
+const affOf=(id,me)=>{const x=pairOf(id+'-'+me);return x&&x.aff&&Number.isFinite(x.aff[me])?cl(x.aff[me]):D.startAff};
 const mod=k=>{const t=S&&D.setup.trait.find(x=>x.id===S.trait);return t&&t.mod[k]||0};
 const rndCfg=name=>{const me=rnd(ALL);return{name,me,bg:rnd(D.setup.bg).id,trait:rnd(D.setup.trait).id,fav:rnd(ALL.filter(i=>i!==me))}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // 公平洗牌（Fisher–Yates）。不要用 sort(()=>Math.random()-.5)：瀏覽器裡偏差很大，名單後面的成員幾乎抽不到
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},pub:{},ship:{},couple:{},shipHint:{},lq:[]};IDS.forEach(i=>s.aff[i]=D.startAff);PAIRS.forEach(p=>s.bond[p]=D.startBond);s.snap=snapOf(s);return s}
+function fresh(n,me){cast(me);const s={v:5,pack:D.meta.id,me,name:n||C[me].name,ch:0,step:0,st:{...D.start},aff:{},bond:{},route:{},flags:{},used:{},gift:-1,pending:[],love:{},ex:{},met:{},warn:{},pub:{},ship:{},couple:{},shipHint:{},done:{},wait:{},auto:{},lq:[]};IDS.forEach(i=>s.aff[i]=affOf(i,me));PAIRS.forEach(p=>s.bond[p]=bondOf(p));s.snap=snapOf(s);return s}
 // 顯示順序：角色的 displayOrder 越小越前面；沒寫的照原本順序排在後面。只影響畫面，不影響 id、羈絆和存檔
 const ORD=()=>ALL.map((id,i)=>[id,Number.isFinite(C[id].displayOrder)?C[id].displayOrder:1e6+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),ORDI=()=>ORD().filter(i=>IDS.includes(i));
 const gameName=()=>D.gameTitle||'第九顆星',endYear=()=>D.startYear+D.chapters.length-1;
@@ -1396,14 +1404,26 @@ function top(){return IDS.reduce((a,b)=>S.aff[b]>S.aff[a]?b:a)}
 function tpl(t,nar){return esc(t||'').replace(/\{(\w+)\}/g,(m,k)=>S&&k===S.me?(nar?'你':esc(S.name)):k==='me'?esc(S.name):k==='top'?esc(C[top()].name):C[k]?esc(C[k].name):m)}
 function pairKey(p){if(PAIRS.includes(p))return p;const[x,y]=p.split('-');return y+'-'+x}
 function ref(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(a==='aff')return[S.aff,b];if(a==='bond')return[S.bond,pairKey(b)];if(a==='flag')return[S.flags,b];return[S.st,a]}
-function val(k){if(k==='ng')return S.ng||0;k=mine(k);if(!k)return 100;const[o,f]=ref(k);return o[f]||0}
+// 擴充條件：年月、看過的事件、戀愛狀態、牽線、住宿
+function valX(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1),dt=x=>S.route[x]==='love';
+ if(a==='year')return yr(S.ch);if(a==='month')return monthNow();if(i<0)return null;
+ if(a==='done')return (S.done||{})[b]!=null?1:0;
+ if(a==='love')return dt(b)?(S.love[b]??50):0;
+ if(a==='dating')return (b==='any'?IDS.some(dt):dt(b))?1:0;
+ if(a==='ex')return (S.ex||{})[b]?1:0;
+ if(a==='pub')return dt(b)&&(S.pub||{})[b]?1:0;
+ if(a==='couple')return (b==='any'?Object.keys(S.couple||{}).length:(S.couple||{})[pairKey(b)])?1:0;
+ if(a==='ship')return (S.ship||{})[pairKey(b)]||0;
+ if(a==='room'||a==='floor'){const q=b.split('-').map(x=>x==='me'?S.me:x),r=relOf(q[0],q[1]);return a==='room'?+(r===2):+(r>=1)}
+ return null}
+function val(k){if(k==='ng')return S.ng||0;const z=valX(k);if(z!==null)return z;k=mine(k);if(!k)return 100;const[o,f]=ref(k);return o[f]||0}
 // 數值牽涉到被取代的成員時：她的親密度不計，她和別人的羈絆變成那個人對你的親密度
 function mine(k){if(k==='aff.'+S.me)return null;if(k.startsWith('bond.')){const q=k.slice(5).split('-');if(q.includes(S.me))return 'aff.'+q.find(x=>x!==S.me)}return k}
 // B0：從哪個時間點開始算變化（自由行動用來把拜訪和選擇的變化合在一起）
 function apply(e,B0){
  if(!e)return[];const B=B0||snapOf(S);const LV={...(S.love||{})},RAW={};
  for(const k0 in e){let v=e[k0];const k=mine(k0);if(!k)continue;if(S.easy&&k==='stamina'&&v<0)v=Math.round(v*.7);
-  if(k.startsWith('ship.')){const p=pairKey(k.slice(5));S.ship[p]=cl((S.ship[p]||0)+v);continue}
+  if(k.startsWith('ship.')){if(k.slice(5).split('-').includes(S.me))continue;const p=pairKey(k.slice(5));S.ship[p]=cl((S.ship[p]||0)+v);continue}
   if(k.startsWith('love.')){const id=k.slice(5);if(S.route[id]==='love'){S.love[id]=cl((S.love[id]??50)+v)}continue}
   if(k==='affs')IDS.forEach(i=>RAW[i]=(RAW[i]||0)+v);else if(k.startsWith('aff.'))RAW[k.slice(4)]=(RAW[k.slice(4)]||0)+v;
   if(k==='bonds')PAIRS.forEach(p=>S.bond[p]=cl(S.bond[p]+v));
@@ -1431,7 +1451,7 @@ function showFx(){
   else setTimeout(()=>el.remove(),2300)});
  if(g)g.fromTo(app.querySelectorAll('.hs.on b'),{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
 }
-const tagK=k=>k==='ng'||k==='bg'||k==='trait'||k==='me'||k.startsWith('route.')||k.startsWith('flag.');
+const tagK=k=>k==='year'||k==='month'||/^(done|pick|dating|ex|pub|couple|ship|room|floor)\./.test(k)||k==='ng'||k==='bg'||k==='trait'||k==='me'||k.startsWith('route.')||k.startsWith('flag.');
 // me 條件："lu" 只有取代白露時、"!lu" 取代白露時不出現、"!yuna,!kai" 兩位都不行
 const meOk=(r,me)=>{const q=String(r).split(',').map(x=>x.trim());return q[0][0]==='!'?q.every(x=>x.slice(1)!==me):q.includes(me)};
 const refMe=(t,me)=>!!me&&String(t).includes('{'+me+'}');
@@ -1444,12 +1464,12 @@ function playable(e,me){
  const q=e.choices;if(!q||!q.length)return true;const ok=q.filter(c=>!clashC(c,me));
  return ok.length>1&&ok.some(c=>!Object.keys(c.cond||{}).some(k=>k!=='me'));
 }
-function one(k,r){if(k==='me')return meOk(r,S.me);if(k==='bg'||k==='trait')return S[k]===r;if(k.startsWith('route.'))return S.route[k.slice(6)]===r;const m=String(r).match(/(>=|<=|>|<|==)\s*(-?\d+)/);if(!m)return true;const v=val(k),n=+m[2];return{'>=':v>=n,'<=':v<=n,'>':v>n,'<':v<n,'==':v==n}[m[1]]}
+function one(k,r){if(k==='me')return meOk(r,S.me);if(k==='bg'||k==='trait')return S[k]===r;if(k.startsWith('route.'))return meOk(r,S.route[k.slice(6)]||'none');if(k.startsWith('pick.'))return meOk(r,String((S.done||{})[k.slice(5)]??''));const m=String(r).match(/(>=|<=|>|<|==)\s*(-?\d+)/);if(!m)return true;const v=val(k),n=+m[2];return{'>=':v>=n,'<=':v<=n,'>':v>n,'<':v<n,'==':v==n}[m[1]]}
 function meets(c){return !c||Object.entries(c).every(([k,r])=>one(k,r))}
 // 出身、特質、路線、旗標不符的選項直接不出現；數值不夠的才顯示上鎖
-const shown=c=>!clashC(c,S.me)&&!loveWhy(c,U&&U.e&&U.e.month)&&(!c.cond||Object.entries(c.cond).every(([k,r])=>!tagK(k)||one(k,r)));
+const shown=c=>(U&&U.e&&U.e.px?avail(c,U.who):!clashC(c,S.me))&&!loveWhy(c,U&&U.e&&U.e.month)&&(!c.cond||Object.entries(c.cond).every(([k,r])=>!tagK(k)||one(k,r)));
 const own=c=>{const k=c.cond||{},x=D.setup.bg.find(o=>o.id===k.bg)||D.setup.trait.find(o=>o.id===k.trait);return x?x.name+'專屬':k.me&&k.me[0]!=='!'?C[S.me].role+'專屬':''};
-function label(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(a==='aff')return C[b].name+'親密度';if(a==='bond')return b.split('-').map(x=>C[x].name).join('×')+'羈絆';return D.statNames[a]||a}
+function label(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(a==='aff')return C[b].name+'親密度';if(a==='love')return C[b].name+'戀愛度';if(a==='bond')return b.split('-').map(x=>C[x].name).join('×')+'羈絆';return D.statNames[a]||a}
 function condText(c){return Object.entries(c).filter(([k])=>!tagK(k)).map(([k,r])=>label(k)+' '+r).join('、')}
 /* ---------- 貼紙與場景（全部用 SVG 畫） ----------
    每位成員的貼紙寫在角色的 icon，可用的名稱就是 EMB 的 key */
@@ -1519,7 +1539,54 @@ const PLACE={
  outdoor:"<rect width=\"400\" height=\"200\" fill=\"#a9e2fb\"/><circle cx=\"318\" cy=\"64\" r=\"12\" fill=\"#fff3b8\"/><path d=\"M84 66Q84 58 94 58Q97 50 106 52Q116 50 117 60Q124 60 123 66Z\" fill=\"#fff\"/><path d=\"M0 112Q60 82 130 104Q190 74 260 100Q320 82 400 104V200H0Z\" fill=\"#9fdcb0\"/><path d=\"M0 128Q100 112 200 126Q300 112 400 124V200H0Z\" fill=\"#7ccf8e\"/><path d=\"M182 200Q194 158 226 132Q208 154 214 200Z\" fill=\"#ffe6c4\"/><g><path d=\"M86 128V108\" stroke=\"#b08968\" stroke-width=\"6\"/><circle cx=\"86\" cy=\"98\" r=\"15\" fill=\"#62c98a\"/><circle cx=\"76\" cy=\"106\" r=\"10\" fill=\"#62c98a\"/><circle cx=\"96\" cy=\"106\" r=\"10\" fill=\"#62c98a\"/></g><g transform=\"translate(316 0)\"><path d=\"M0 130V110\" stroke=\"#b08968\" stroke-width=\"5\"/><circle cx=\"0\" cy=\"102\" r=\"12\" fill=\"#62c98a\"/></g><g transform=\"translate(264 80)\"><path d=\"M18 8L22 50\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M-8 16Q16 -8 44 6Z\" fill=\"#ff7fab\"/></g><g transform=\"translate(130 98)\"><rect x=\"0\" y=\"0\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#fff\"/><rect x=\"28\" y=\"5\" width=\"9\" height=\"8\" rx=\"2\" fill=\"#fff\"/><circle cx=\"13\" cy=\"9\" r=\"5\" fill=\"#4a3a8f\"/><path d=\"M14 18L7 42M14 18L22 42M14 18V42\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></g>"
 };
 // 事件可以用 place 指定場景，沒寫就依內容判斷
-function placeOf(e){return yearPlace(PLACE[e.place]?e.place:autoPlace(e))}
+/* 第三批場景 */
+// 名稱帶 @ 的是同一地點的變體：地點@時間
+Object.assign(PLACE,{
+ "dorm@day":"<rect width=\"400\" height=\"200\" fill=\"#f0e9ff\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"176\" y=\"58\" width=\"48\" height=\"48\" rx=\"6\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M181 98Q190.4 88 200 98Z\" fill=\"#fff\" opacity=\".8\"/><path d=\"M200 58V106M176 82H224\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M62 52V140M154 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M62 82H154V88H62ZM62 126H154V132H62Z\" fill=\"#d99a6c\"/><path d=\"M66 72H150V82H66ZM66 116H150V126H66Z\" fill=\"#ff8fb5\"/><rect x=\"68\" y=\"66\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"68\" y=\"110\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M132 88V126M144 88V126M132 98H144M132 108H144M132 118H144\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M246 52V140M338 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M246 82H338V88H246ZM246 126H338V132H246Z\" fill=\"#d99a6c\"/><path d=\"M250 72H334V82H250ZM250 116H334V126H250Z\" fill=\"#7ccff5\"/><rect x=\"252\" y=\"66\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"252\" y=\"110\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M316 88V126M328 88V126M316 98H328M316 108H328M316 118H328\" stroke=\"#d99a6c\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"146\" rx=\"34\" ry=\"5\" fill=\"#ffb8cf\"/>",
+ "dorm@off":"<rect width=\"400\" height=\"200\" fill=\"#e6dcff\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"176\" y=\"58\" width=\"48\" height=\"48\" rx=\"6\" fill=\"#8f7fe0\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"212\" cy=\"70\" r=\"6\" fill=\"#fff3b8\"/><path d=\"M200 58V106M176 82H224\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M62 52V140M154 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M62 82H154V88H62ZM62 126H154V132H62Z\" fill=\"#d99a6c\"/><path d=\"M66 72H150V82H66ZM66 116H150V126H66Z\" fill=\"#ff8fb5\"/><rect x=\"68\" y=\"66\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"68\" y=\"110\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M132 88V126M144 88V126M132 98H144M132 108H144M132 118H144\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M246 52V140M338 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M246 82H338V88H246ZM246 126H338V132H246Z\" fill=\"#d99a6c\"/><path d=\"M250 72H334V82H250ZM250 116H334V126H250Z\" fill=\"#7ccff5\"/><rect x=\"252\" y=\"66\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"252\" y=\"110\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M316 88V126M328 88V126M316 98H328M316 108H328M316 118H328\" stroke=\"#d99a6c\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"146\" rx=\"34\" ry=\"5\" fill=\"#ffb8cf\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"176\" y=\"58\" width=\"48\" height=\"48\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"211.51999999999998\" cy=\"70.96000000000001\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"187.52\" cy=\"92.56\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 58V106M176 82H224\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M176 110H224L250 200H150Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "dorm2@night":"<rect width=\"400\" height=\"200\" fill=\"#e9c6e6\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"176\" y=\"56\" width=\"48\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"211.51999999999998\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"187.52\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 56V96M176 76H224\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"66\" y=\"58\" width=\"26\" height=\"34\" rx=\"3\" fill=\"#a58cf0\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M79 70l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6Z\" fill=\"#ffd34f\"/><rect x=\"306\" y=\"60\" width=\"30\" height=\"24\" rx=\"3\" fill=\"#7ccff5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M314 78L321 68L328 78Z\" fill=\"#fff\"/><path d=\"M56 100V140M150 118V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M56 116H150V132H56Z\" fill=\"#d99a6c\"/><path d=\"M58 108H148V122H58Z\" fill=\"#ff8fb5\"/><rect x=\"62\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M250 118V140M344 100V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M250 116H344V132H250Z\" fill=\"#d99a6c\"/><path d=\"M252 108H342V122H252Z\" fill=\"#7ccff5\"/><rect x=\"314\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M178 116H222V122H178Z\" fill=\"#d99a6c\"/><path d=\"M184 122V140M216 122V140\" stroke=\"#d99a6c\" stroke-width=\"5\"/><path d=\"M196 116V104M190 104L194 96H198L202 104Z\" fill=\"#ffd34f\" stroke=\"#b46a86\" stroke-width=\"0\"/><path d=\"M196 116V106\" stroke=\"#b46a86\" stroke-width=\"3\"/><path d=\"M189 106L193 96H199L203 106Z\" fill=\"#ffd34f\"/>",
+ "dorm2@off":"<rect width=\"400\" height=\"200\" fill=\"#e9c6e6\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"176\" y=\"56\" width=\"48\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"211.51999999999998\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"187.52\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 56V96M176 76H224\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"66\" y=\"58\" width=\"26\" height=\"34\" rx=\"3\" fill=\"#a58cf0\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M79 70l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6Z\" fill=\"#ffd34f\"/><rect x=\"306\" y=\"60\" width=\"30\" height=\"24\" rx=\"3\" fill=\"#7ccff5\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M314 78L321 68L328 78Z\" fill=\"#fff\"/><path d=\"M56 100V140M150 118V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M56 116H150V132H56Z\" fill=\"#d99a6c\"/><path d=\"M58 108H148V122H58Z\" fill=\"#ff8fb5\"/><rect x=\"62\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M250 118V140M344 100V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M250 116H344V132H250Z\" fill=\"#d99a6c\"/><path d=\"M252 108H342V122H252Z\" fill=\"#7ccff5\"/><rect x=\"314\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M178 116H222V122H178Z\" fill=\"#d99a6c\"/><path d=\"M184 122V140M216 122V140\" stroke=\"#d99a6c\" stroke-width=\"5\"/><path d=\"M196 116V104M190 104L194 96H198L202 104Z\" fill=\"#ffd34f\" stroke=\"#b46a86\" stroke-width=\"0\"/><path d=\"M196 116V106\" stroke=\"#b46a86\" stroke-width=\"3\"/><path d=\"M189 106L193 96H199L203 106Z\" fill=\"#ffd34f\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"176\" y=\"56\" width=\"48\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"211.51999999999998\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"187.52\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 56V96M176 76H224\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M176 100H224L250 200H150Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "dorm1@night":"<rect width=\"400\" height=\"200\" fill=\"#bcc3ee\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"186\" y=\"56\" width=\"56\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"227.44\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"199.44\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M214 56V96M186 76H242\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M64 74H150\" stroke=\"#d99a6c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M72 74V60H82V74ZM86 74V64H94V74ZM98 74V58H108V74Z\" fill=\"#a58cf0\"/><circle cx=\"130\" cy=\"66\" r=\"8\" fill=\"#ffd34f\"/><circle cx=\"127\" cy=\"65\" r=\"1.4\" fill=\"#6b1d42\"/><circle cx=\"133\" cy=\"65\" r=\"1.4\" fill=\"#6b1d42\"/><path d=\"M56 100V140M176 118V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M56 116H176V132H56Z\" fill=\"#d99a6c\"/><path d=\"M58 108H174V122H58Z\" fill=\"#ff8fb5\"/><rect x=\"62\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M256 118H346V124H256Z\" fill=\"#d99a6c\"/><path d=\"M262 124V140M340 124V140\" stroke=\"#d99a6c\" stroke-width=\"5\"/><rect x=\"270\" y=\"88\" width=\"46\" height=\"28\" rx=\"3\" fill=\"#4a4566\"/><rect x=\"273\" y=\"91\" width=\"40\" height=\"21\" rx=\"2\" fill=\"#7ccff5\"/><path d=\"M279 106L287 98L293 103L301 95L307 101\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M293 116V118\" stroke=\"#4a4566\" stroke-width=\"4\"/><rect x=\"274\" y=\"116\" width=\"30\" height=\"3\" rx=\"1.5\" fill=\"#e9e9f2\"/><path d=\"M334 118V100\" stroke=\"#b46a86\" stroke-width=\"3\"/><path d=\"M326 100L331 90H337L342 100Z\" fill=\"#ffd34f\"/>",
+ "dorm1@off":"<rect width=\"400\" height=\"200\" fill=\"#bcc3ee\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"186\" y=\"56\" width=\"56\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"227.44\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"199.44\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M214 56V96M186 76H242\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M64 74H150\" stroke=\"#d99a6c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M72 74V60H82V74ZM86 74V64H94V74ZM98 74V58H108V74Z\" fill=\"#a58cf0\"/><circle cx=\"130\" cy=\"66\" r=\"8\" fill=\"#ffd34f\"/><circle cx=\"127\" cy=\"65\" r=\"1.4\" fill=\"#6b1d42\"/><circle cx=\"133\" cy=\"65\" r=\"1.4\" fill=\"#6b1d42\"/><path d=\"M56 100V140M176 118V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M56 116H176V132H56Z\" fill=\"#d99a6c\"/><path d=\"M58 108H174V122H58Z\" fill=\"#ff8fb5\"/><rect x=\"62\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M256 118H346V124H256Z\" fill=\"#d99a6c\"/><path d=\"M262 124V140M340 124V140\" stroke=\"#d99a6c\" stroke-width=\"5\"/><rect x=\"270\" y=\"88\" width=\"46\" height=\"28\" rx=\"3\" fill=\"#4a4566\"/><rect x=\"273\" y=\"91\" width=\"40\" height=\"21\" rx=\"2\" fill=\"#7ccff5\"/><path d=\"M279 106L287 98L293 103L301 95L307 101\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M293 116V118\" stroke=\"#4a4566\" stroke-width=\"4\"/><rect x=\"274\" y=\"116\" width=\"30\" height=\"3\" rx=\"1.5\" fill=\"#e9e9f2\"/><path d=\"M334 118V100\" stroke=\"#b46a86\" stroke-width=\"3\"/><path d=\"M326 100L331 90H337L342 100Z\" fill=\"#ffd34f\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"186\" y=\"56\" width=\"56\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"227.44\" cy=\"66.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"199.44\" cy=\"84.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M214 56V96M186 76H242\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M186 100H242L268 200H160Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "dorm3":"<rect width=\"400\" height=\"200\" fill=\"#e3f6ee\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"180\" y=\"58\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M185 94Q194.4 84 204 94Z\" fill=\"#fff\" opacity=\".8\"/><path d=\"M204 58V102M180 80H228\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M62 52V140M154 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M62 82H154V88H62ZM62 126H154V132H62Z\" fill=\"#d99a6c\"/><path d=\"M66 72H150V82H66ZM66 116H150V126H66Z\" fill=\"#ffb35c\"/><rect x=\"68\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"68\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M134 88V126M145 88V126M134 98H145M134 108H145M134 118H145\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M248 118V140M340 100V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M248 116H340V132H248Z\" fill=\"#d99a6c\"/><path d=\"M250 108H338V122H250Z\" fill=\"#8fd6a8\"/><rect x=\"310\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"270\" y=\"62\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#ff9dbd\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M287 69l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.2-4.1 2.2.9-4.5-3.4-3.1 4.6-.500Z\" fill=\"#fff\"/><rect x=\"188\" y=\"118\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#d99a6c\"/><path d=\"M188 129H220\" stroke=\"#b97a4c\" stroke-width=\"2.4\"/>",
+ "dorm3@night":"<rect width=\"400\" height=\"200\" fill=\"#b9d3dc\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"180\" y=\"58\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"215.51999999999998\" cy=\"69.88\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"191.52\" cy=\"89.68\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M204 58V102M180 80H228\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M62 52V140M154 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M62 82H154V88H62ZM62 126H154V132H62Z\" fill=\"#d99a6c\"/><path d=\"M66 72H150V82H66ZM66 116H150V126H66Z\" fill=\"#ffb35c\"/><rect x=\"68\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"68\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M134 88V126M145 88V126M134 98H145M134 108H145M134 118H145\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M248 118V140M340 100V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M248 116H340V132H248Z\" fill=\"#d99a6c\"/><path d=\"M250 108H338V122H250Z\" fill=\"#8fd6a8\"/><rect x=\"310\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"270\" y=\"62\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#ff9dbd\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M287 69l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.2-4.1 2.2.9-4.5-3.4-3.1 4.6-.500Z\" fill=\"#fff\"/><rect x=\"188\" y=\"118\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#d99a6c\"/><path d=\"M188 129H220\" stroke=\"#b97a4c\" stroke-width=\"2.4\"/>",
+ "dorm3@off":"<rect width=\"400\" height=\"200\" fill=\"#b9d3dc\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><rect x=\"180\" y=\"58\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"215.51999999999998\" cy=\"69.88\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"191.52\" cy=\"89.68\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M204 58V102M180 80H228\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M62 52V140M154 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M62 82H154V88H62ZM62 126H154V132H62Z\" fill=\"#d99a6c\"/><path d=\"M66 72H150V82H66ZM66 116H150V126H66Z\" fill=\"#ffb35c\"/><rect x=\"68\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"68\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M134 88V126M145 88V126M134 98H145M134 108H145M134 118H145\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M248 118V140M340 100V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M248 116H340V132H248Z\" fill=\"#d99a6c\"/><path d=\"M250 108H338V122H250Z\" fill=\"#8fd6a8\"/><rect x=\"310\" y=\"102\" width=\"24\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"270\" y=\"62\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#ff9dbd\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M287 69l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.2-4.1 2.2.9-4.5-3.4-3.1 4.6-.500Z\" fill=\"#fff\"/><rect x=\"188\" y=\"118\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#d99a6c\"/><path d=\"M188 129H220\" stroke=\"#b97a4c\" stroke-width=\"2.4\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"180\" y=\"58\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"215.51999999999998\" cy=\"69.88\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"191.52\" cy=\"89.68\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M204 58V102M180 80H228\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M180 106H228L254 200H154Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "dorm6":"<rect width=\"400\" height=\"200\" fill=\"#d3d6ea\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d9c3a5\"/><path d=\"M0 140H400\" stroke=\"#c0a582\" stroke-width=\"3\"/><rect x=\"138\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"152.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"142.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M148 62V96M138 79H158\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"243\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"257.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"247.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M253 62V96M243 79H263\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M61 52V140M128 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M61 82H128V88H61ZM61 126H128V132H61Z\" fill=\"#d99a6c\"/><path d=\"M65 72H124V82H65ZM65 116H124V126H65Z\" fill=\"#8fb0ef\"/><rect x=\"67\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"67\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M108 88V126M119 88V126M108 98H119M108 108H119M108 118H119\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M167 52V140M234 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M167 82H234V88H167ZM167 126H234V132H167Z\" fill=\"#d99a6c\"/><path d=\"M171 72H230V82H171ZM171 116H230V126H171Z\" fill=\"#ffb35c\"/><rect x=\"173\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"173\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M214 88V126M225 88V126M214 98H225M214 108H225M214 118H225\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M273 52V140M340 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M273 82H340V88H273ZM273 126H340V132H273Z\" fill=\"#d99a6c\"/><path d=\"M277 72H336V82H277ZM277 116H336V126H277Z\" fill=\"#8fd6a8\"/><rect x=\"279\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"279\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M320 88V126M331 88V126M320 98H331M320 108H331M320 118H331\" stroke=\"#d99a6c\" stroke-width=\"3\"/>",
+ "dorm6@day":"<rect width=\"400\" height=\"200\" fill=\"#eef1f6\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d9c3a5\"/><path d=\"M0 140H400\" stroke=\"#c0a582\" stroke-width=\"3\"/><rect x=\"138\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M143 88Q144 78 148 88Z\" fill=\"#fff\" opacity=\".8\"/><path d=\"M148 62V96M138 79H158\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"243\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M248 88Q249 78 253 88Z\" fill=\"#fff\" opacity=\".8\"/><path d=\"M253 62V96M243 79H263\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M61 52V140M128 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M61 82H128V88H61ZM61 126H128V132H61Z\" fill=\"#d99a6c\"/><path d=\"M65 72H124V82H65ZM65 116H124V126H65Z\" fill=\"#8fb0ef\"/><rect x=\"67\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"67\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M108 88V126M119 88V126M108 98H119M108 108H119M108 118H119\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M167 52V140M234 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M167 82H234V88H167ZM167 126H234V132H167Z\" fill=\"#d99a6c\"/><path d=\"M171 72H230V82H171ZM171 116H230V126H171Z\" fill=\"#ffb35c\"/><rect x=\"173\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"173\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M214 88V126M225 88V126M214 98H225M214 108H225M214 118H225\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M273 52V140M340 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M273 82H340V88H273ZM273 126H340V132H273Z\" fill=\"#d99a6c\"/><path d=\"M277 72H336V82H277ZM277 116H336V126H277Z\" fill=\"#8fd6a8\"/><rect x=\"279\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"279\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M320 88V126M331 88V126M320 98H331M320 108H331M320 118H331\" stroke=\"#d99a6c\" stroke-width=\"3\"/>",
+ "dorm6@off":"<rect width=\"400\" height=\"200\" fill=\"#d3d6ea\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d9c3a5\"/><path d=\"M0 140H400\" stroke=\"#c0a582\" stroke-width=\"3\"/><rect x=\"138\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"152.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"142.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M148 62V96M138 79H158\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"243\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"257.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"247.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M253 62V96M243 79H263\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M61 52V140M128 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M61 82H128V88H61ZM61 126H128V132H61Z\" fill=\"#d99a6c\"/><path d=\"M65 72H124V82H65ZM65 116H124V126H65Z\" fill=\"#8fb0ef\"/><rect x=\"67\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"67\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M108 88V126M119 88V126M108 98H119M108 108H119M108 118H119\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M167 52V140M234 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M167 82H234V88H167ZM167 126H234V132H167Z\" fill=\"#d99a6c\"/><path d=\"M171 72H230V82H171ZM171 116H230V126H171Z\" fill=\"#ffb35c\"/><rect x=\"173\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"173\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M214 88V126M225 88V126M214 98H225M214 108H225M214 118H225\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M273 52V140M340 52V140\" stroke=\"#d99a6c\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M273 82H340V88H273ZM273 126H340V132H273Z\" fill=\"#d99a6c\"/><path d=\"M277 72H336V82H277ZM277 116H336V126H277Z\" fill=\"#8fd6a8\"/><rect x=\"279\" y=\"66\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><rect x=\"279\" y=\"110\" width=\"22\" height=\"12\" rx=\"6\" fill=\"#fff\"/><path d=\"M320 88V126M331 88V126M320 98H331M320 108H331M320 118H331\" stroke=\"#d99a6c\" stroke-width=\"3\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"138\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"152.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"142.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M148 62V96M138 79H158\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M138 100H158L184 200H112Z\" fill=\"#cfc6ff\" opacity=\".13\"/><rect x=\"243\" y=\"62\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"257.8\" cy=\"71.18\" r=\"2.6\" fill=\"#fff3b8\"/><circle cx=\"247.8\" cy=\"86.48\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M253 62V96M243 79H263\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M243 100H263L289 200H217Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "hallway":"<rect width=\"400\" height=\"200\" fill=\"#dfe7f3\"/><path d=\"M0 0H400V44H0Z\" fill=\"#f4f7fb\"/><path d=\"M0 44H400\" stroke=\"#c6d1e4\" stroke-width=\"3\"/><path d=\"M40 32H130M155 32H245M270 32H360\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 118H400V140H0Z\" fill=\"#b9c7e0\"/><path d=\"M0 140H400V200H0Z\" fill=\"#cfd6e6\"/><path d=\"M0 140H400\" stroke=\"#a9b5cf\" stroke-width=\"3\"/><path d=\"M0 158Q200 150 400 158\" stroke=\"#e4e9f3\" stroke-width=\"5\" fill=\"none\"/><path d=\"M62 140V66H108V140Z\" fill=\"#8f9cc4\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"72\" y=\"76\" width=\"26\" height=\"22\" rx=\"2\" fill=\"#dff1fb\"/><circle cx=\"101\" cy=\"108\" r=\"3\" fill=\"#ffd34f\"/><rect x=\"126\" y=\"60\" width=\"148\" height=\"70\" rx=\"4\" fill=\"#d9a86c\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"134\" y=\"67\" width=\"132\" height=\"56\" fill=\"#fff\"/><path d=\"M134 67H266V77H134Z\" fill=\"#ff5f93\"/><text x=\"200\" y=\"75\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8.5\" letter-spacing=\"3\" fill=\"#fff\">RANKING</text><circle cx=\"144\" cy=\"86\" r=\"5\" fill=\"#ffb01f\"/><text x=\"144\" y=\"89\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">1</text><path d=\"M154 86H180\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"188\" cy=\"86\" r=\"5\" fill=\"#a58cf0\"/><text x=\"188\" y=\"89\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">4</text><path d=\"M198 86H216\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"228\" cy=\"86\" r=\"5\" fill=\"#a58cf0\"/><text x=\"228\" y=\"89\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">7</text><path d=\"M238 86H260\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"144\" cy=\"99\" r=\"5\" fill=\"#8a93b8\"/><text x=\"144\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">2</text><path d=\"M154 99H180\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"188\" cy=\"99\" r=\"5\" fill=\"#a58cf0\"/><text x=\"188\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">5</text><path d=\"M198 99H216\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"228\" cy=\"99\" r=\"5\" fill=\"#a58cf0\"/><text x=\"228\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">8</text><path d=\"M238 99H260\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"144\" cy=\"112\" r=\"5\" fill=\"#c98a5f\"/><text x=\"144\" y=\"115\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">3</text><path d=\"M154 112H180\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"188\" cy=\"112\" r=\"5\" fill=\"#a58cf0\"/><text x=\"188\" y=\"115\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">6</text><path d=\"M198 112H216\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"228\" cy=\"112\" r=\"5\" fill=\"#a58cf0\"/><text x=\"228\" y=\"115\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\">9</text><path d=\"M238 112H260\" stroke=\"#c9cfe2\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M292 140V66H338V140Z\" fill=\"#8f9cc4\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"302\" y=\"76\" width=\"26\" height=\"22\" rx=\"2\" fill=\"#dff1fb\"/><circle cx=\"299\" cy=\"108\" r=\"3\" fill=\"#ffd34f\"/>",
+ "judge":"<rect width=\"400\" height=\"200\" fill=\"#2d2160\"/><path d=\"M0 40H400\" stroke=\"#6b6590\" stroke-width=\"6\"/><path d=\"M84 44H96L94 52H86Z\" fill=\"#fff3b8\"/><path d=\"M194 44H206L204 52H196Z\" fill=\"#fff3b8\"/><path d=\"M304 44H316L314 52H306Z\" fill=\"#fff3b8\"/><path d=\"M200 48L132 122H268Z\" fill=\"#fff3b8\" opacity=\".2\"/><ellipse cx=\"200\" cy=\"118\" rx=\"58\" ry=\"7\" fill=\"#fff3b8\" opacity=\".32\"/><path d=\"M60 62H118V100H60ZM282 62H340V100H282Z\" fill=\"#3b2a78\" stroke=\"#a58cf0\" stroke-width=\"3\"/><path d=\"M89 69l3 6.5 7 .9-5 4.9 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-4.9 7-.900ZM311 69l3 6.5 7 .9-5 4.9 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-4.9 7-.900Z\" fill=\"#ffd34f\"/><path d=\"M200 92V120\" stroke=\"#cfc6ff\" stroke-width=\"3\"/><path d=\"M190 121H210\" stroke=\"#cfc6ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"195.5\" y=\"78\" width=\"9\" height=\"15\" rx=\"4.5\" fill=\"#ff7fab\"/><path d=\"M0 122H400V200H0Z\" fill=\"#1f1548\"/><path d=\"M58 112H342L352 124H48Z\" fill=\"#ff7fab\"/><path d=\"M48 124H352V168H48Z\" fill=\"#d6467f\"/><rect x=\"78\" y=\"127\" width=\"36\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M86 134.500H106\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M116 114Q120 102 110 100\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"109\" cy=\"100\" r=\"3.5\" fill=\"#4a4566\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M82 114L85 105H100L97 114Z\" fill=\"#fff\"/><rect x=\"148\" y=\"127\" width=\"36\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M156 134.500H176\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M186 114Q190 102 180 100\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"179\" cy=\"100\" r=\"3.5\" fill=\"#4a4566\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M152 114L155 105H170L167 114Z\" fill=\"#fff\"/><rect x=\"218\" y=\"127\" width=\"36\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M226 134.500H246\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M256 114Q260 102 250 100\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"249\" cy=\"100\" r=\"3.5\" fill=\"#4a4566\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M222 114L225 105H240L237 114Z\" fill=\"#fff\"/><rect x=\"288\" y=\"127\" width=\"36\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M296 134.500H316\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M326 114Q330 102 320 100\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"319\" cy=\"100\" r=\"3.5\" fill=\"#4a4566\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M292 114L295 105H310L307 114Z\" fill=\"#fff\"/>",
+ "stairs":"<rect width=\"400\" height=\"200\" fill=\"#cdd6e6\"/><path d=\"M0 104H400V140H0Z\" fill=\"#b4c0d6\"/><path d=\"M0 140H400V200H0Z\" fill=\"#a9b4ca\"/><path d=\"M0 140H400\" stroke=\"#8e9bb6\" stroke-width=\"3\"/><path d=\"M108 140V130H134V120H160V110H186V100H212V90H238V80H264V70H290V60H316H400V140Z\" fill=\"#e8edf5\"/><path d=\"M108 140V130H134V120H160V110H186V100H212V90H238V80H264V70H290V60H316H400\" fill=\"none\" stroke=\"#8e9bb6\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M108 103L316 23H400\" fill=\"none\" stroke=\"#5f79c9\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M108 103V138M160 83V118M212 63V98M264 43V78\" stroke=\"#8fa3dc\" stroke-width=\"4\"/><rect x=\"62\" y=\"66\" width=\"38\" height=\"20\" rx=\"3\" fill=\"#35b57c\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M71 76H88M83 71L89 76L83 81\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M246 104H330V140H246Z\" fill=\"#c4cede\" opacity=\".6\"/><text x=\"292\" y=\"128\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#5f79c9\">3F</text>",
+ "dormstairs":"<rect width=\"400\" height=\"200\" fill=\"#fff0d6\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffd7a8\"/><path d=\"M0 140H400\" stroke=\"#f5bf85\" stroke-width=\"3\"/><path d=\"M292 140V130H266V120H240V110H214V100H188V90H162V80H136V70H110V60H84H0V140Z\" fill=\"#e2ab78\"/><path d=\"M292 140V130H266V120H240V110H214V100H188V90H162V80H136V70H110V60H84H0\" fill=\"none\" stroke=\"#b97a4c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M292 103L84 23H0\" fill=\"none\" stroke=\"#b97a4c\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M292 103V138M240 83V118M188 63V98M136 43V78\" stroke=\"#fff\" stroke-width=\"5\"/><rect x=\"222\" y=\"54\" width=\"28\" height=\"22\" rx=\"3\" fill=\"#ffb8cf\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M236 71Q228 65 228.5 61.500A4 4 0 0 1 236 60.500A4 4 0 0 1 243.5 61.500Q244 65 236 71Z\" fill=\"#ff5f93\"/><rect x=\"264\" y=\"64\" width=\"26\" height=\"30\" rx=\"3\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M268 90L276 78L286 90Z\" fill=\"#fff\"/><path d=\"M314 126H334L331 140H317Z\" fill=\"#ff8fb5\"/><path d=\"M324 126Q310 118 311 104Q323 106 324 120Q325 102 338 101Q339 117 324 126Z\" fill=\"#62c98a\"/><rect x=\"116\" y=\"112\" width=\"58\" height=\"28\" rx=\"3\" fill=\"#c98a5f\"/><path d=\"M122 134Q122 126 130 126H136L142 131Q143 134 141 134ZM147 134Q147 126 155 126H161L167 131Q168 134 166 134Z\" fill=\"#fff\"/>",
+ "living1":"<rect width=\"400\" height=\"200\" fill=\"#f3e3c3\"/><path d=\"M0 112H400V140H0Z\" fill=\"#e2cba0\"/><path d=\"M0 112H400\" stroke=\"#cdb083\" stroke-width=\"3\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d8b48a\"/><path d=\"M0 140H400\" stroke=\"#bf9668\" stroke-width=\"3\"/><rect x=\"158\" y=\"58\" width=\"44\" height=\"38\" rx=\"6\" fill=\"#9fdcff\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M163 88Q171.2 78 180 88Z\" fill=\"#fff\" opacity=\".8\"/><path d=\"M180 58V96M158 77H202\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M138 140V116Q138 106 148 106H232Q242 106 242 116V140Z\" fill=\"#7fa7c9\"/><path d=\"M126 140V122Q126 115 134 115T142 122V130H238V122Q238 115 246 115T254 122V140Z\" fill=\"#94bbdc\"/><path d=\"M170 112h16v14h-16Z\" fill=\"#ffd9a0\"/><path d=\"M174 116l8 6M182 116l-8 6\" stroke=\"#d99a6c\" stroke-width=\"2\"/><rect x=\"62\" y=\"112\" width=\"50\" height=\"28\" rx=\"2\" fill=\"#d9a86c\"/><path d=\"M62 122H112M87 112V122\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"68\" y=\"90\" width=\"38\" height=\"22\" rx=\"2\" fill=\"#e8bd85\"/><path d=\"M68 98H106\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"276\" y=\"118\" width=\"62\" height=\"22\" rx=\"2\" fill=\"#a9774f\"/><rect x=\"284\" y=\"82\" width=\"46\" height=\"36\" rx=\"5\" fill=\"#6b6590\"/><rect x=\"289\" y=\"87\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#9fdcff\"/><circle cx=\"323\" cy=\"93\" r=\"2.5\" fill=\"#ffd34f\"/><circle cx=\"323\" cy=\"102\" r=\"2.5\" fill=\"#fff\"/><path d=\"M307 82L296 68M307 82L320 66\" stroke=\"#6b6590\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+ "living1@night":"<rect width=\"400\" height=\"200\" fill=\"#cfb9a8\"/><path d=\"M0 112H400V140H0Z\" fill=\"#b89f90\"/><path d=\"M0 112H400\" stroke=\"#cdb083\" stroke-width=\"3\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d8b48a\"/><path d=\"M0 140H400\" stroke=\"#bf9668\" stroke-width=\"3\"/><rect x=\"158\" y=\"58\" width=\"44\" height=\"38\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"190.56\" cy=\"68.26\" r=\"5.720000000000001\" fill=\"#fff3b8\"/><circle cx=\"168.56\" cy=\"85.36\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M180 58V96M158 77H202\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M138 140V116Q138 106 148 106H232Q242 106 242 116V140Z\" fill=\"#7fa7c9\"/><path d=\"M126 140V122Q126 115 134 115T142 122V130H238V122Q238 115 246 115T254 122V140Z\" fill=\"#94bbdc\"/><path d=\"M170 112h16v14h-16Z\" fill=\"#ffd9a0\"/><path d=\"M174 116l8 6M182 116l-8 6\" stroke=\"#d99a6c\" stroke-width=\"2\"/><rect x=\"62\" y=\"112\" width=\"50\" height=\"28\" rx=\"2\" fill=\"#d9a86c\"/><path d=\"M62 122H112M87 112V122\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"68\" y=\"90\" width=\"38\" height=\"22\" rx=\"2\" fill=\"#e8bd85\"/><path d=\"M68 98H106\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"276\" y=\"118\" width=\"62\" height=\"22\" rx=\"2\" fill=\"#a9774f\"/><rect x=\"284\" y=\"82\" width=\"46\" height=\"36\" rx=\"5\" fill=\"#6b6590\"/><rect x=\"289\" y=\"87\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#9fdcff\"/><circle cx=\"323\" cy=\"93\" r=\"2.5\" fill=\"#ffd34f\"/><circle cx=\"323\" cy=\"102\" r=\"2.5\" fill=\"#fff\"/><path d=\"M307 82L296 68M307 82L320 66\" stroke=\"#6b6590\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+ "living1@off":"<rect width=\"400\" height=\"200\" fill=\"#cfb9a8\"/><path d=\"M0 112H400V140H0Z\" fill=\"#b89f90\"/><path d=\"M0 112H400\" stroke=\"#cdb083\" stroke-width=\"3\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d8b48a\"/><path d=\"M0 140H400\" stroke=\"#bf9668\" stroke-width=\"3\"/><rect x=\"158\" y=\"58\" width=\"44\" height=\"38\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"190.56\" cy=\"68.26\" r=\"5.720000000000001\" fill=\"#fff3b8\"/><circle cx=\"168.56\" cy=\"85.36\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M180 58V96M158 77H202\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M138 140V116Q138 106 148 106H232Q242 106 242 116V140Z\" fill=\"#7fa7c9\"/><path d=\"M126 140V122Q126 115 134 115T142 122V130H238V122Q238 115 246 115T254 122V140Z\" fill=\"#94bbdc\"/><path d=\"M170 112h16v14h-16Z\" fill=\"#ffd9a0\"/><path d=\"M174 116l8 6M182 116l-8 6\" stroke=\"#d99a6c\" stroke-width=\"2\"/><rect x=\"62\" y=\"112\" width=\"50\" height=\"28\" rx=\"2\" fill=\"#d9a86c\"/><path d=\"M62 122H112M87 112V122\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"68\" y=\"90\" width=\"38\" height=\"22\" rx=\"2\" fill=\"#e8bd85\"/><path d=\"M68 98H106\" stroke=\"#b97a4c\" stroke-width=\"2.5\"/><rect x=\"276\" y=\"118\" width=\"62\" height=\"22\" rx=\"2\" fill=\"#a9774f\"/><rect x=\"284\" y=\"82\" width=\"46\" height=\"36\" rx=\"5\" fill=\"#6b6590\"/><rect x=\"289\" y=\"87\" width=\"28\" height=\"24\" rx=\"4\" fill=\"#9fdcff\"/><circle cx=\"323\" cy=\"93\" r=\"2.5\" fill=\"#ffd34f\"/><circle cx=\"323\" cy=\"102\" r=\"2.5\" fill=\"#fff\"/><path d=\"M307 82L296 68M307 82L320 66\" stroke=\"#6b6590\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"158\" y=\"58\" width=\"44\" height=\"38\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"190.56\" cy=\"68.26\" r=\"5.720000000000001\" fill=\"#fff3b8\"/><circle cx=\"168.56\" cy=\"85.36\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M180 58V96M158 77H202\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M158 100H202L228 200H132Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "living@night":"<rect width=\"400\" height=\"200\" fill=\"#e2c08f\"/><path d=\"M0 0H20V140H0ZM40 0H60V140H40ZM80 0H100V140H80ZM120 0H140V140H120ZM160 0H180V140H160ZM200 0H220V140H200ZM240 0H260V140H240ZM280 0H300V140H280ZM320 0H340V140H320ZM360 0H380V140H360Z\" fill=\"#ecd0a2\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffb8cf\"/><path d=\"M0 140H400\" stroke=\"#ff9dbd\" stroke-width=\"3\"/><rect x=\"170\" y=\"54\" width=\"60\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"214.4\" cy=\"64.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"184.4\" cy=\"82.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 54V94M170 74H230\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M318 76L330 56H346L358 76Z\" fill=\"#ff8fb5\"/><path d=\"M338 76V140\" stroke=\"#b46a86\" stroke-width=\"5\"/><path d=\"M80 140V112Q80 98 96 98H304Q320 98 320 112V140Z\" fill=\"#ff7fa8\"/><path d=\"M64 140V118Q64 110 74 110T84 118V128H316V118Q316 110 326 110T336 118V140Z\" fill=\"#ff9dbd\"/><rect x=\"104\" y=\"104\" width=\"30\" height=\"20\" rx=\"8\" fill=\"#fff3b8\"/><rect x=\"266\" y=\"104\" width=\"30\" height=\"20\" rx=\"8\" fill=\"#7ccff5\"/>",
+ "living@off":"<rect width=\"400\" height=\"200\" fill=\"#e2c08f\"/><path d=\"M0 0H20V140H0ZM40 0H60V140H40ZM80 0H100V140H80ZM120 0H140V140H120ZM160 0H180V140H160ZM200 0H220V140H200ZM240 0H260V140H240ZM280 0H300V140H280ZM320 0H340V140H320ZM360 0H380V140H360Z\" fill=\"#ecd0a2\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ffb8cf\"/><path d=\"M0 140H400\" stroke=\"#ff9dbd\" stroke-width=\"3\"/><rect x=\"170\" y=\"54\" width=\"60\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"214.4\" cy=\"64.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"184.4\" cy=\"82.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 54V94M170 74H230\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M318 76L330 56H346L358 76Z\" fill=\"#ff8fb5\"/><path d=\"M338 76V140\" stroke=\"#b46a86\" stroke-width=\"5\"/><path d=\"M80 140V112Q80 98 96 98H304Q320 98 320 112V140Z\" fill=\"#ff7fa8\"/><path d=\"M64 140V118Q64 110 74 110T84 118V128H316V118Q316 110 326 110T336 118V140Z\" fill=\"#ff9dbd\"/><rect x=\"104\" y=\"104\" width=\"30\" height=\"20\" rx=\"8\" fill=\"#fff3b8\"/><rect x=\"266\" y=\"104\" width=\"30\" height=\"20\" rx=\"8\" fill=\"#7ccff5\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"170\" y=\"54\" width=\"60\" height=\"40\" rx=\"6\" fill=\"#4b3f9e\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"214.4\" cy=\"64.8\" r=\"6\" fill=\"#fff3b8\"/><circle cx=\"184.4\" cy=\"82.8\" r=\"1.8\" fill=\"#fff3b8\"/><path d=\"M200 54V94M170 74H230\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M170 98H230L256 200H144Z\" fill=\"#cfc6ff\" opacity=\".13\"/>",
+ "living3":"<rect width=\"400\" height=\"200\" fill=\"#f4eefb\"/><path d=\"M0 140H400V200H0Z\" fill=\"#e6d3c0\"/><path d=\"M0 140H400\" stroke=\"#c9ae95\" stroke-width=\"3\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"#c5eaff\"/><path d=\"M150 108V92H164V80H180V98H196V74H212V94H226V84H242V108Z\" fill=\"#8fc3e6\"/><path d=\"M176 50V108M217 50V108\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M112 140V116Q112 106 122 106H270Q280 106 280 116V140Z\" fill=\"#b59be0\"/><path d=\"M100 140V122Q100 115 108 115T116 122V130H276V122Q276 115 284 115T292 122V140Z\" fill=\"#c9b4ee\"/><rect x=\"134\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#fff3b8\"/><rect x=\"230\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#ff9dbd\"/><path d=\"M62 140V66H92V140Z\" fill=\"#fff\"/><path d=\"M62 90H92M62 114H92\" stroke=\"#d9cdeb\" stroke-width=\"3\"/><path d=\"M71 73H83V79Q83 84 77 84Q71 84 71 79ZM76 84H78V87H81V89H73V87H76Z\" fill=\"#ffc53d\"/><path d=\"M71 97H83V103Q83 108 77 108Q71 108 71 103ZM76 108H78V111H81V113H73V111H76Z\" fill=\"#ffc53d\"/><path d=\"M68 136V122H74V136ZM76 136V119H81V136ZM83 136V123H88V136Z\" fill=\"#7ccff5\"/><path d=\"M322 140V74\" stroke=\"#8a7bb5\" stroke-width=\"4\"/><path d=\"M304 88L312 66H332L340 88Z\" fill=\"#ffd98a\"/><path d=\"M308 140H336\" stroke=\"#8a7bb5\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+ "living3@night":"<rect width=\"400\" height=\"200\" fill=\"#b9add9\"/><path d=\"M0 140H400V200H0Z\" fill=\"#c7ae9f\"/><path d=\"M0 140H400\" stroke=\"#c9ae95\" stroke-width=\"3\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"#3f3390\"/><path d=\"M150 108V92H164V80H180V98H196V74H212V94H226V84H242V108Z\" fill=\"#7b62bd\"/><path d=\"M169 86h3M202 80h3M202 88h3M231 90h3M156 98h3\" stroke=\"#ffd34f\" stroke-width=\"3\"/><circle cx=\"244\" cy=\"62\" r=\"6\" fill=\"#fff3b8\"/><path d=\"M176 50V108M217 50V108\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M112 140V116Q112 106 122 106H270Q280 106 280 116V140Z\" fill=\"#b59be0\"/><path d=\"M100 140V122Q100 115 108 115T116 122V130H276V122Q276 115 284 115T292 122V140Z\" fill=\"#c9b4ee\"/><rect x=\"134\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#fff3b8\"/><rect x=\"230\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#ff9dbd\"/><path d=\"M62 140V66H92V140Z\" fill=\"#fff\"/><path d=\"M62 90H92M62 114H92\" stroke=\"#d9cdeb\" stroke-width=\"3\"/><path d=\"M71 73H83V79Q83 84 77 84Q71 84 71 79ZM76 84H78V87H81V89H73V87H76Z\" fill=\"#ffc53d\"/><path d=\"M71 97H83V103Q83 108 77 108Q71 108 71 103ZM76 108H78V111H81V113H73V111H76Z\" fill=\"#ffc53d\"/><path d=\"M68 136V122H74V136ZM76 136V119H81V136ZM83 136V123H88V136Z\" fill=\"#7ccff5\"/><path d=\"M322 140V74\" stroke=\"#8a7bb5\" stroke-width=\"4\"/><path d=\"M304 88L312 66H332L340 88Z\" fill=\"#ffd98a\"/><path d=\"M304 88H340L356 140H288Z\" fill=\"#fff3b8\" opacity=\".22\"/><path d=\"M308 140H336\" stroke=\"#8a7bb5\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+ "living3@off":"<rect width=\"400\" height=\"200\" fill=\"#b9add9\"/><path d=\"M0 140H400V200H0Z\" fill=\"#c7ae9f\"/><path d=\"M0 140H400\" stroke=\"#c9ae95\" stroke-width=\"3\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"#3f3390\"/><path d=\"M150 108V92H164V80H180V98H196V74H212V94H226V84H242V108Z\" fill=\"#7b62bd\"/><path d=\"M169 86h3M202 80h3M202 88h3M231 90h3M156 98h3\" stroke=\"#ffd34f\" stroke-width=\"3\"/><circle cx=\"244\" cy=\"62\" r=\"6\" fill=\"#fff3b8\"/><path d=\"M176 50V108M217 50V108\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M112 140V116Q112 106 122 106H270Q280 106 280 116V140Z\" fill=\"#b59be0\"/><path d=\"M100 140V122Q100 115 108 115T116 122V130H276V122Q276 115 284 115T292 122V140Z\" fill=\"#c9b4ee\"/><rect x=\"134\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#fff3b8\"/><rect x=\"230\" y=\"109\" width=\"28\" height=\"19\" rx=\"8\" fill=\"#ff9dbd\"/><path d=\"M62 140V66H92V140Z\" fill=\"#fff\"/><path d=\"M62 90H92M62 114H92\" stroke=\"#d9cdeb\" stroke-width=\"3\"/><path d=\"M71 73H83V79Q83 84 77 84Q71 84 71 79ZM76 84H78V87H81V89H73V87H76Z\" fill=\"#ffc53d\"/><path d=\"M71 97H83V103Q83 108 77 108Q71 108 71 103ZM76 108H78V111H81V113H73V111H76Z\" fill=\"#ffc53d\"/><path d=\"M68 136V122H74V136ZM76 136V119H81V136ZM83 136V123H88V136Z\" fill=\"#7ccff5\"/><path d=\"M322 140V74\" stroke=\"#8a7bb5\" stroke-width=\"4\"/><path d=\"M304 88L312 66H332L340 88Z\" fill=\"#ffd98a\"/><path d=\"M304 88H340L356 140H288Z\" fill=\"#fff3b8\" opacity=\".22\"/><path d=\"M308 140H336\" stroke=\"#8a7bb5\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".66\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"#3f3390\"/><path d=\"M150 108V92H164V80H180V98H196V74H212V94H226V84H242V108Z\" fill=\"#7b62bd\"/><path d=\"M169 86h3M202 80h3M202 88h3M231 90h3M156 98h3\" stroke=\"#ffd34f\" stroke-width=\"3\"/><circle cx=\"244\" cy=\"62\" r=\"6\" fill=\"#fff3b8\"/><path d=\"M176 50V108M217 50V108\" stroke=\"#fff\" stroke-width=\"4\" opacity=\".75\"/><rect x=\"136\" y=\"50\" width=\"122\" height=\"58\" rx=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" opacity=\".75\"/>",
+ "studio@night":"<rect width=\"400\" height=\"200\" fill=\"#e8899c\"/><path d=\"M0 0H400V48H0Z\" fill=\"#f3ece6\"/><path d=\"M0 48H400\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M60 40H160M240 40H340\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M0 140H400V200H0Z\" fill=\"#e9b98a\"/><path d=\"M0 140H400\" stroke=\"#d39c64\" stroke-width=\"3\"/><path d=\"M0 156H400M0 174H400\" stroke=\"#dba673\" stroke-width=\"2\"/><path d=\"M100 56V140M180 56V140\" stroke=\"#d7768b\" stroke-width=\"2.5\"/><path d=\"M200 52H350V140H200Z\" fill=\"#dcebf3\"/><path d=\"M200 100H350V126H200Z\" fill=\"#f0b8c5\"/><path d=\"M200 126H350V140H200Z\" fill=\"#f2cfa8\"/><path d=\"M237 52V140M275 52V140M312 52V140\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M206 68L216 58M206 78L222 62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M243 68L253 58M243 78L259 62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M281 68L291 58M281 78L297 62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M318 68L328 58M318 78L334 62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M200 52H350V140H200Z\" fill=\"none\" stroke=\"#c4d6e0\" stroke-width=\"3\"/><rect x=\"62\" y=\"96\" width=\"52\" height=\"44\" rx=\"3\" fill=\"#d9a86c\"/><path d=\"M88 96V140M62 116H114\" stroke=\"#c4925a\" stroke-width=\"2.4\"/><rect x=\"66\" y=\"76\" width=\"30\" height=\"20\" rx=\"2\" fill=\"#4a3a8f\"/><rect x=\"69\" y=\"79\" width=\"24\" height=\"14\" rx=\"1\" fill=\"#7ccff5\"/><rect x=\"100\" y=\"84\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#ffb8cf\"/><rect x=\"150\" y=\"54\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#4a4566\"/><circle cx=\"161\" cy=\"62\" r=\"4\" fill=\"#6b6590\"/><rect x=\"330\" y=\"56\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#4a3a8f\"/><path d=\"M0 0H400V200H0Z\" fill=\"#1b1550\" opacity=\".56\"/><path d=\"M60 40H160\" stroke=\"#fff6c9\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M60 46H160L206 200H14Z\" fill=\"#fff3b8\" opacity=\".2\"/><rect x=\"69\" y=\"79\" width=\"24\" height=\"14\" rx=\"1\" fill=\"#8fdcff\"/><text x=\"81\" y=\"89.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#3b2a78\">1:20</text>",
+ "rooftop@day":"<rect width=\"400\" height=\"200\" fill=\"#a9e0ff\"/><path d=\"M0 96H400V200H0Z\" fill=\"#d6f1ff\"/><circle cx=\"300\" cy=\"72\" r=\"13\" fill=\"#ffe27a\"/><path d=\"M84 84Q84 75 94 76Q97 67 107 70Q117 67 118 77Q126 77 125 84Z\" fill=\"#fff\"/><path d=\"M196 74Q196 65 206 66Q209 57 219 60Q229 57 230 67Q238 67 237 74Z\" fill=\"#fff\"/><path d=\"M0 128V108H40V96H78V116H120V100H156V120H200V98H236V112H276V92H314V110H354V100H400V128Z\" fill=\"#8fb9dc\"/><path d=\"M0 140H400V200H0Z\" fill=\"#f3e6da\"/><path d=\"M0 140H400\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M0 116H400\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M30 116V140M80 116V140M130 116V140M180 116V140M230 116V140M280 116V140M330 116V140M380 116V140\" stroke=\"#fff\" stroke-width=\"4\"/>",
+ "rooftop@dusk":"<rect width=\"400\" height=\"200\" fill=\"#ff9f86\"/><path d=\"M0 96H400V200H0Z\" fill=\"#ffd08a\"/><circle cx=\"262\" cy=\"98\" r=\"19\" fill=\"#fff0b0\"/><circle cx=\"262\" cy=\"98\" r=\"28\" fill=\"#fff0b0\" opacity=\".3\"/><path d=\"M82 80Q82 71 92 72Q95 63 105 66Q115 63 116 73Q124 73 123 80Z\" fill=\"#ffc2b0\"/><path d=\"M176 70Q176 61 186 62Q189 53 199 56Q209 53 210 63Q218 63 217 70Z\" fill=\"#ffb3a8\"/><path d=\"M0 128V108H40V96H78V116H120V100H156V120H200V98H236V112H276V92H314V110H354V100H400V128Z\" fill=\"#a8659a\"/><path d=\"M0 140H400V200H0Z\" fill=\"#f2b9b4\"/><path d=\"M0 140H400\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M0 116H400\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M30 116V140M80 116V140M130 116V140M180 116V140M230 116V140M280 116V140M330 116V140M380 116V140\" stroke=\"#fff\" stroke-width=\"4\"/>"
+});
+/* 第三批結束 */
+const PIDS=()=>Object.keys(PLACE).filter(k=>!k.includes('@'));
+function placeOf(e){return sceneAt(e,0).k}
+// 找圖：地點＋時間＋天氣 → 地點＋時間 → 地點＋天氣 → 地點＋模式 → 地點。沒有的圖一律退回現有的圖
+function sceneKey(st,e){
+ const has=x=>x&&!String(x).includes('@')&&PLACE[x],p=yearPlace(has(st.placeWant)?st.placeWant:has(st.place)?st.place:autoPlace(e),st.room);
+ for(const v of [st.time&&st.weather&&st.time+'-'+st.weather,st.time,st.weather,st.mode])if(v&&PLACE[p+'@'+v])return p+'@'+v;
+ return p}
+// 對話進行到第 n 句時的場景。單句寫了 place 就換地點（時間、天氣重新算）；memory 結束時回到回憶前的場景
+function sceneAt(e,n,res){
+ const SF=['place','placeWant','time','weather','mode','room'],get=o=>{const r={};SF.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
+ let st=get(e),keep=null,mem=!!e.memory,tr=e.transition;
+ [...(e.lines||[]).slice(0,n+1),...(res?res.lines:[])].forEach(l=>{
+  if(l.memory===true&&!mem){keep=st;mem=true}else if(l.memory===false&&mem){mem=false;if(keep)st=keep;keep=null}
+  const g=get(l);if(g.place||g.placeWant)st={place:st.place,...g};else if(Object.keys(g).length)st={...st,...g};
+  if(l.memory!==undefined||Object.keys(g).length)tr=l.transition||'fade'});
+ return{k:sceneKey(st,e),mem,tr}}
 // 依標題和開頭幾句判斷場景；判斷不出來就是客廳
 function autoPlace(e){
  const t=e.title+(e.lines||[]).map(l=>l.t).join(''),t1=e.title+(e.lines||[]).slice(0,2).map(l=>l.t).join('');
@@ -1530,10 +1597,19 @@ function autoPlace(e){
  return /宿舍的|上舖|床位|關燈|房間/.test(t)?'dorm':/頂樓|公司前面|海邊/.test(t)?'rooftop':/布丁|泡麵|煮|宵夜|早餐|冰箱|廚房/.test(e.title+((e.lines||[])[0]||{}).t)?'kitchen':/練習室|走位|評估|編舞|體力測驗/.test(t)?'studio':/後台|上台|舞台|典禮|音樂祭|布幕|簽名會|記者會|彩排/.test(t)?'stage':'living';
 }
 // 場景隨年份換：例如寢室從四人房、雙人房到個人房（劇本包的 placeYears）
-function yearPlace(p){const L=(D.placeYears||{})[p];if(!L||!S)return p;const y=D.startYear+S.ch;let r=p;L.forEach(([from,q])=>{if(y>=from&&PLACE[q])r=q});return r}
+// 宿舍：dorms 寫了幾代宿舍、每間房住誰、在幾樓。場景 dorm 會換成那個人房間的房型
+const BEDS={1:'dorm1',2:'dorm2',3:'dorm3',4:'dorm',6:'dorm6'};
+const ymN=(t,dm)=>{const[y,m]=String(t).split('-');return +y*12+(m?+m:dm)};
+function dormNow(){if(!S||!(D.dorms||[]).length)return null;const n=yr(S.ch)*12+(monthNow()||1);let r=null;D.dorms.forEach(d=>{if(n>=ymN(d.from,1))r=d});return r}
+const roomOf=(id,d=dormNow())=>d&&d.rooms.find(r=>r.members.includes(id))||null;
+// 住宿關係：2 同房、1 同層、0 不同層
+function relOf(a,b){const d=dormNow(),x=roomOf(a,d),y=roomOf(b,d);return !x||!y?0:x===y?2:(x.floor??1)===(y.floor??1)?1:0}
+function yearPlace(p,who){
+ if(S&&(p==='dorm'||p==='living')){const d=dormNow();if(d){if(p==='living'){if(PLACE[d.living])return d.living}else{const r=roomOf(C[who]?who:S.me,d),q=r&&(r.place||BEDS[r.beds]);if(PLACE[q])return q}}}
+ const L=(D.placeYears||{})[p];if(!L||!S)return p;const y=D.startYear+S.ch;let r=p;L.forEach(([from,q])=>{if(y>=from&&PLACE[q])r=q});return r}
 // 年末舞台的場景：年份可以用 stagePlace 指定，沒寫就看舞台名稱
 function stagePlace(c){if(c&&PLACE[c.stagePlace])return c.stagePlace;const n=(c&&c.stage)||'';return /頒獎|典禮|大賞/.test(n)?'awards':/演唱會|巡演/.test(n)?'concert':/打歌|回歸|音樂節目/.test(n)?'musicshow':'stage'}
-const place=(p,inner='')=>`<svg class="banner" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[p]}${inner}</svg>`;
+const place=(p,inner='',memo)=>`<svg class="banner${memo?' memo':''}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[p]}${inner}</svg>`;
 const ICON={skill:'<path d="'+starD(12,12.5,10.5)+'"/>',pop:'<path d="M12 21C4 15 2 11 2 8A5.2 5.2 0 0 1 12 6A5.2 5.2 0 0 1 22 8C22 11 20 15 12 21Z"/>',stamina:'<path d="M14 2L4 14H11L9 22L20 9H13Z"/>',fate:'<path d="M15 2A10 10 0 1 0 22 15A8 8 0 0 1 15 2Z"/>'};
 const ico=k=>`<svg class="ic ${k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 function pf(id,z){const i=id==='me'?S.me:id;return `<div class="pf" style="--c:${C[i].color};--z:${z}px">${em(i,'flat')}</div>`}
@@ -1543,10 +1619,10 @@ function pf(id,z){const i=id==='me'?S.me:id;return `<div class="pf" style="--c:$
 function monthNow(){
  const c=D.chapters[S.ch],sm=c.stageMonth||12;let m=0;
  seq(S.ch).slice(0,S.step+1).forEach(x=>{if(x.t==='pro')return;m=x.t==='ev'?Math.max(m,x.e.month||Math.min(12,m+(m?1:3))):x.t==='free'?Math.max(m,Math.min(sm,m+1)):Math.max(m,sm)});return m}
-function rndEv(ch){const c=D.chapters[ch],p=c.random||[];if(!p.length)return[];S.rnd=S.rnd||{};if(!S.rnd[ch])S.rnd[ch]=shuf(p.map((_,i)=>i).filter(i=>playable(p[i],S.me))).slice(0,c.randomPick||1);return S.rnd[ch].map(i=>p[i]).filter(Boolean)}
+function rndEv(ch){const c=D.chapters[ch],p=c.random||[];if(!p.length)return[];S.rnd=S.rnd||{};if(!S.rnd[ch]){S.rnd[ch]=[];const q=shuf(p.map((_,i)=>i).filter(i=>playable(p[i],S.me))),ok=q.filter(i=>meets(p[i].cond)&&!loveWhy(p[i],p[i].month));S.rnd[ch]=[...ok,...q.filter(i=>!ok.includes(i))].slice(0,c.randomPick||1)}return S.rnd[ch].map(i=>p[i]).filter(Boolean)}
 // 隨機事件依月份插進當年的事件裡
 function evs(ch){const a=[...D.chapters[ch].events,...rndEv(ch)];return a.every(e=>e.month)?a.sort((x,y)=>x.month-y.month):a}
-function seq(ch){const c=D.chapters[ch],L=[...evs(ch).map(e=>({t:'ev',e})),...Array(c.freeActions??D.freeActions??2).fill(0).map(()=>({t:'free'})),{t:'stage'},...(c.spotLast?[]:[{t:'spot'}]),...(c.after||[]).map(e=>({t:'ev',e})),...(c.spotLast?[{t:'spot'}]:[]),{t:'sum'}];if(ch===0)L.splice(1,0,{t:'pro'});return L}
+function seq(ch){const c=D.chapters[ch],L=[...evs(ch).map(e=>({t:'ev',e})),...Array(c.freeActions??D.freeActions??2).fill(0).map(()=>({t:'free'})),{t:'stage'},...(c.spotLast?[]:[{t:'spot'}]),...(c.after||[]).map(e=>({t:'ev',e})),...(c.spotLast?[{t:'spot'}]:[]),{t:'sum'}];if(ch===0)L.splice(1,0,{t:'pro'},...(S.fav&&pxMe('past',S.fav).length?[{t:'past'}]:[]));return L}
 // 戀愛度：交往後才有。太低會先冷淡、再分手；分手一年後、親密度夠高，有一次復合的機會
 const lover=(not)=>IDS.find(i=>i!==not&&S.route[i]==='love');
 // 戀愛事件裡的 love／aff 指交往對象；{L} 是她，{o} 是另一位成員
@@ -1558,47 +1634,127 @@ const inCouple=id=>Object.keys(S.couple||{}).some(k=>k.split('-').includes(id));
 const shipOk=(a,b)=>S.mode!=='career'&&loveOk(a)&&loveOk(b)&&a!==S.me&&b!==S.me&&S.route[a]!=='love'&&S.route[b]!=='love'&&!inCouple(a)&&!inCouple(b);
 function shipCheck(){if(!S.ship)return;for(const k in S.ship){const[a,b]=k.split('-'),v=S.ship[k];if(!shipOk(a,b))continue;const has=t=>S.lq.some(x=>x.p===k&&x.t===t);
  if(v>=60&&!has('couple'))S.lq.push({t:'couple',p:k});else if(v>=30&&!S.shipHint[k]&&!has('shiphint')){S.shipHint[k]=1;S.lq.push({t:'shiphint',p:k})}}}
-function shipEv(q){const[a,b]=q.p.split('-'),A='{'+a+'}',B='{'+b+'}',sk='ship.'+q.p;
- if(q.t==='shiphint')return{title:C[a].name+'和'+C[b].name,with:[a,b],lines:[{s:'n',t:'最近，'+A+'和'+B+'常常一起出現。練習完一起回宿舍，吃飯也坐在一起。'},{s:a,t:'……你幹嘛一直看我們？'},{s:b,t:'對啊，笑得好奇怪。'}],choices:[
-  {text:'「沒事～你們繼續。」',eff:{[sk]:8},reply:[{s:'n',t:'兩個人對看了一眼，又同時別開臉。'}]},
-  {text:'「我只是覺得，你們很配。」',eff:{[sk]:12,['bond.'+q.p]:3},reply:[{s:a,t:'什、什麼啦！'},{s:'n',t:B+'的耳朵紅了。'}]},
-  {text:'還是不要多管閒事好了',eff:{[sk]:-15},reply:[{s:'n',t:'你決定把這件事放在心裡。她們怎麼走，讓她們自己決定。'}]}]};
- return{title:'你牽起的紅線',with:[a,b],lines:[{s:'n',t:'深夜，'+A+'和'+B+'一起敲了你的房門。'},{s:a,t:'那個……我們想第一個跟你說。'},{s:b,t:'我們在一起了。……都是你害的。'}],choices:[
-  {text:'「恭喜！我早就知道了。」',couple:q.p,eff:{bonds:3,['bond.'+q.p]:5},reply:[{s:b,t:'……原來那些「忘了拿東西」，都是故意的？'},{s:'n',t:A+'在旁邊笑到停不下來。'}]},
-  {text:'「我會幫你們保密的。」',couple:q.p,eff:{fate:2,['bond.'+q.p]:5},reply:[{s:a,t:'謝謝你。有你在，我們比較不怕。'}]}]}}
-function crisisRoll(){const L=lover();if(!L||!(D.loveCrises||[]).length||Math.random()>=.5)return;
- const ok=D.loveCrises.map((c,i)=>i).filter(i=>{const c=D.loveCrises[i];return !(c.need==='secret'&&S.pub[L])&&!(c.need==='pub'&&!S.pub[L])&&!(S.cr||[]).includes(i)});
+function shipEv(q){const[a,b]=q.p.split('-'),t=q.t==='shiphint'?'shipHint':'shipCouple',e=pxPick(pxOb(t,q.p));return e?pxEv(e,null):mapEv(sh(t),{a,b,pair:q.p})}
+function crisisRoll(){const L=lover();if(!L)return;const mine=pxMe('crisis',L).filter(e=>pxOk(e,L)),DC=D.loveCrises||[];
+ if(!(DC.length||mine.length)||Math.random()>=.5)return;
+ if(mine.length){S.lq.push({id:L,t:'crisis',pe:pxPick(mine,L).id});return}
+ const ok=DC.map((c,i)=>i).filter(i=>{const c=DC[i];return !(c.need==='secret'&&S.pub[L])&&!(c.need==='pub'&&!S.pub[L])&&!(S.cr||[]).includes(i)});
  if(!ok.length){S.cr=[];return}const k=ok[Math.floor(Math.random()*ok.length)];S.cr=[...(S.cr||[]),k].slice(-3);
  const others=IDS.filter(i=>i!==L);S.lq.push({id:L,t:'crisis',k,o:others[Math.floor(Math.random()*others.length)]})}
-function pubEv(id){return{title:'回宿舍的路上',with:[id],lines:[{s:'n',t:'回宿舍的路上，{'+id+'}突然停下腳步。'},{s:id,t:'……那個，我們的事，要跟大家說嗎？'}],choices:[
- {text:'「我想讓大家知道。」',pubSet:1,eff:{bonds:2,['love.'+id]:3},reply:[{s:id,t:'……嗯。那明天早餐的時候說。我會緊張到吃不下。'}]},
- {text:'「先不要說，這是我們兩個的秘密。」',pubSet:0,eff:{['love.'+id]:2},reply:[{s:id,t:'秘密……聽起來好像有點好玩。好，先不說。'}]}]}}
+function pubEv(id){const e=pxPick(pxMe('public',id),id);return e?pxEv(e,id):mapEv(sh('public'),{id,with:[id]})}
 function loveCheck(){if(!S||!S.love)return;S.lq=S.lq||[];const has=(id,t)=>S.lq.some(x=>x.id===id&&x.t===t);
  IDS.forEach(i=>{if(S.route[i]==='love'){const v=S.love[i]??50;if(v<=10&&!has(i,'break'))S.lq.push({id:i,t:'break'});else if(v<30&&!S.warn[i]&&!has(i,'cold')){S.warn[i]=1;S.lq.push({id:i,t:'cold'})}else if(v>=50)S.warn[i]=0}
   else if(S.ex[i]===1&&S.route[i]==='friend'&&S.ch>(S.exAt||{})[i]&&S.aff[i]>=80&&!has(i,'back')&&loveOk(i)&&!lover(i)&&!inCouple(i))S.lq.push({id:i,t:'back'})})}
-function loveEv(q){const id=q.id,c=C[id],R=c.romance||{},nm='{'+id+'}';
- if(q.t==='crisis'){const c=D.loveCrises[q.k],L=id,o=q.o;return{title:c.title,lines:lLines(c.lines,L,o),choices:c.choices.filter(x=>!(x.need==='pub'&&!S.pub[L])).map(x=>({text:x.text,say:x.say,eff:lEff(x.eff,L),pubSet:x.pub,reply:[{s:'n',t:lTxt(x.res,L,o)}]}))}}
- if(q.t==='cold')return{title:c.name+'的沉默',lines:[{s:'n',t:nm+'最近話變少了。'},...(R.cold||[{s:id,t:'……我們好像好久沒有好好說話了。'}])],choices:[
-  {text:'「對不起，最近忽略你了。」',eff:{['love.'+id]:14},reply:[{s:id,t:'……嗯。你有發現就好。'}]},
-  {text:'「大家都很忙，沒辦法啊。」',eff:{['love.'+id]:-4},reply:[{s:'n',t:nm+'點點頭，沒有再說什麼。'}]}]};
- if(q.t==='break'){const ch=[{text:'「……我明白了。」',brk:1,eff:{['aff.'+id]:-8},reply:[{s:id,t:'謝謝你。以後，我們還是好隊友。'}]}];
-  if(!(S.plea||{})[id])ch.push({text:'「再給我一次機會。」',plea:1,reply:[{s:id,t:'……最後一次喔。'}]});
-  return{title:c.name+'的決定',lines:[{s:'n',t:'練習結束後，'+nm+'叫住了你。'},...(R.bye||[{s:id,t:'我想了很久。我們還是回到以前那樣吧。'}])],choices:ch}}
- return{title:c.name+'的心意・再一次',lines:[{s:'n',t:'分開快一年了。'+nm+'在宿舍頂樓等你。'},...(R.back||[{s:id,t:'……我們，要不要再試一次？'}])],choices:[
-  {text:'「好。這次我不會再放手。」',route:'love',loveStart:45,reply:[{s:id,t:'……說好了喔。'}]},
-  {text:'「我們還是當朋友吧。」',route:'friend',reply:[{s:id,t:'……嗯。謝謝你認真回答我。'}]}]}}
+function loveEv(q){const id=q.id,R=C[id].romance||{};
+ if(q.t==='crisis'){if(q.pe){const e=(D.pairEvents||[]).find(x=>x.id===q.pe);return e&&pxOk(e,id)?pxEv(e,id):null}const c=D.loveCrises[q.k],L=id,o=q.o;return{title:c.title,mem:1,lines:lLines(c.lines,L,o),choices:c.choices.filter(x=>!(x.need==='pub'&&!S.pub[L])).map(x=>({text:x.text,say:x.say,eff:lEff(x.eff,L),pubSet:x.pub,reply:[{s:'n',t:lTxt(x.res,L,o)}]}))}}
+ const t={cold:'cold',break:'breakup',back:'back'}[q.t],e=pxPick(pxMe(t,id),id);if(e)return pxEv(e,id);
+ return mapEv(sh(t),{id},{cold:R.cold,breakup:R.bye,back:R.back}[t])}
+/* ---------- 共用台詞（劇本可以用 shared 覆寫） ----------
+   L＝對方，a、b＝被牽線的兩位。intro 之後接角色自己的 romance 台詞，角色沒寫才用 lines */
+const SHARED={
+ focus:{text:'「我現在只想專心出道。」',eff:{skill:3},reply:[{s:'L',t:'……好。那我們就一起，把舞台做到最好。'}]},
+ heart:{title:'{L}的心意'},
+ confessed:{title:'{L}的告白',choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:[{s:'L',t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:'L',t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]}]},
+ answer:{title:'{L}的回答',lines:[{s:'n',t:'{L}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{love:6}},{text:'「……我們慢慢來，好嗎？」',eff:{love:3,aff:2}}]},
+ public:{title:'回宿舍的路上',lines:[{s:'n',t:'回宿舍的路上，{L}突然停下腳步。'},{s:'L',t:'……那個，我們的事，要跟大家說嗎？'}],choices:[
+  {text:'「我想讓大家知道。」',pub:1,eff:{bonds:2,love:3},reply:[{s:'L',t:'……嗯。那明天早餐的時候說。我會緊張到吃不下。'}]},
+  {text:'「先不要說，這是我們兩個的秘密。」',pub:0,eff:{love:2},reply:[{s:'L',t:'秘密……聽起來好像有點好玩。好，先不說。'}]}]},
+ cold:{title:'{L}的沉默',intro:[{s:'n',t:'{L}最近話變少了。'}],lines:[{s:'L',t:'……我們好像好久沒有好好說話了。'}],choices:[
+  {text:'「對不起，最近忽略你了。」',eff:{love:14},reply:[{s:'L',t:'……嗯。你有發現就好。'}]},
+  {text:'「大家都很忙，沒辦法啊。」',eff:{love:-4},reply:[{s:'n',t:'{L}點點頭，沒有再說什麼。'}]}]},
+ breakup:{title:'{L}的決定',intro:[{s:'n',t:'練習結束後，{L}叫住了你。'}],lines:[{s:'L',t:'我想了很久。我們還是回到以前那樣吧。'}],choices:[
+  {text:'「……我明白了。」',breakup:true,eff:{aff:-8},reply:[{s:'L',t:'謝謝你。以後，我們還是好隊友。'}]},
+  {text:'「再給我一次機會。」',plea:true,reply:[{s:'L',t:'……最後一次喔。'}]}]},
+ back:{title:'{L}的心意・再一次',intro:[{s:'n',t:'分開快一年了。{L}在宿舍頂樓等你。'}],lines:[{s:'L',t:'……我們，要不要再試一次？'}],choices:[
+  {text:'「好。這次我不會再放手。」',route:'love',reply:[{s:'L',t:'……說好了喔。'}]},
+  {text:'「我們還是當朋友吧。」',route:'friend',reply:[{s:'L',t:'……嗯。謝謝你認真回答我。'}]}]},
+ shipHint:{title:'{a}和{b}',lines:[{s:'n',t:'最近，{a}和{b}常常一起出現。練習完一起回宿舍，吃飯也坐在一起。'},{s:'a',t:'……你幹嘛一直看我們？'},{s:'b',t:'對啊，笑得好奇怪。'}],choices:[
+  {text:'「沒事～你們繼續。」',eff:{ship:8},reply:[{s:'n',t:'兩個人對看了一眼，又同時別開臉。'}]},
+  {text:'「我只是覺得，你們很配。」',eff:{ship:12,bond:3},reply:[{s:'a',t:'什、什麼啦！'},{s:'n',t:'{b}的耳朵紅了。'}]},
+  {text:'還是不要多管閒事好了',eff:{ship:-15},reply:[{s:'n',t:'你決定把這件事放在心裡。她們怎麼走，讓她們自己決定。'}]}]},
+ shipCouple:{title:'你牽起的紅線',lines:[{s:'n',t:'深夜，{a}和{b}一起敲了你的房門。'},{s:'a',t:'那個……我們想第一個跟你說。'},{s:'b',t:'我們在一起了。……都是你害的。'}],choices:[
+  {text:'「恭喜！我早就知道了。」',eff:{bonds:3,bond:5},reply:[{s:'b',t:'……原來那些「忘了拿東西」，都是故意的？'},{s:'n',t:'{a}在旁邊笑到停不下來。'}]},
+  {text:'「我會幫你們保密的。」',eff:{fate:2,bond:5},reply:[{s:'a',t:'謝謝你。有你在，我們比較不怕。'}]}]},
+ rooftop:{title:'夜晚的頂樓',lines:[{s:'n',t:'夜深了，頂樓的風有點涼。{L}拿著兩罐飲料走了過來。'}]},
+ afterStage:{title:'舞台之後',lines:[{s:'n',t:'下台後，你一個人躲在後台角落。'}]},
+ tired:{title:'累倒了',lines:[{s:'n',t:'體力耗盡……你在宿舍睡了一整天，錯過這次自由行動。'}]},
+ rest:{title:'休息日',lines:[{s:'n',t:'你什麼都沒做，好好睡了一整天。'}]},
+ again:{lines:[{s:'n',t:'……奇怪。這一幕，你好像看過。不只是「知道」，是真的看過。'},{s:'n',t:'……又是這裡。你已經記不清，這是第幾次回到 2015 年了。這一次，你記得更多。'}]}
+};
+const sh=k=>(D.shared||{})[k]||SHARED[k];
+// 把 L／o／a／b 換成真正的角色，效果的 love／aff／bond／both／ship 換成對應的人
+function mapEv(e,x,own){
+ const q=x.pair?x.pair.split('-'):[],T={L:x.id,o:x.o,a:x.a,b:x.b},mt=t=>String(t).replace(/\{([Loab])\}/g,(m,k)=>T[k]?'{'+T[k]+'}':m),ml=l=>({...l,s:T[l.s]||l.s,t:mt(l.t)}),mc=o=>({...o,...(o.reply?{reply:o.reply.map(ml)}:{})});
+ const ef=v=>{if(!v)return v;const r={},ad=(k,n)=>r[k]=(r[k]||0)+n;for(const k in v){const n=v[k];
+  if(k==='love')x.id&&ad('love.'+x.id,n);else if(k==='aff')x.id&&ad('aff.'+x.id,n);else if(k==='bond')ad('bond.'+(x.pair||''),n);else if(k==='ship')ad('ship.'+x.pair,n);else if(k==='both')q.forEach(i=>ad('aff.'+i,n));else ad(k,n)}return r};
+ const px=!!x.px,out={title:px?mt(e.title||''):mt(e.title||'').replace(/\{(\w+)\}/g,(m,k)=>C[k]?C[k].name:m),mem:1,lines:[...(e.intro||[]).map(ml),...((own&&own.length?own:e.lines)||[]).filter(okLine).map(ml)]};
+ ['place','placeWant','time','weather','mode','room','memory','transition','love'].forEach(k=>{if(e[k]!==undefined)out[k]=e[k]});
+ if(x.a&&x.b)out.with=[x.a,x.b];else if(px)out.with=[...(x.id?[x.id]:q),...(e.with||[])];else if(x.with)out.with=x.with;
+ if(e.choices)out.choices=e.choices.filter(c=>avail(c,x.id)).map(c=>{const r=mc({...c,text:mt(c.text),...(c.say?{say:mt(c.say)}:{}),eff:ef(c.eff)});
+  if(c.breakup)r.brk=1;if(c.pub!=null)r.pubSet=+c.pub;if(c.route==='love'&&(x.type==='back'||e===sh('back')))r.loveStart=45;
+  if(x.type==='shipCouple'||e===sh('shipCouple')){if(c.couple===false)r.noCouple=x.pair;else r.couple=pairKey(x.pair)}return r});
+ if(e.eff)out.eff=ef(e.eff);if(e.note)out.note=e.note;
+ return out}
+const okLine=l=>!l.cond||meets(l.cond);
+/* ---------- 雙人專屬內容（pairEvents） ----------
+   me＝玩家是誰（A→B、B→A 分開寫）；沒寫 me＝玩家不是這兩位，在旁邊看 */
+const PT={daily:'日常',date:'約會',story:'劇情',flirt:'曖昧',heart:'心意確認',confess:'玩家告白',confessed:'對方告白',answer:'告白回應',public:'公開或保密',crisis:'感情危機',cold:'冷淡',breakup:'分手',back:'復合',missed:'錯過彼此',talk:'頂樓談心',past:'出道前',ending:'個人結局',shipHelp:'製造獨處',shipHint:'曖昧氣氛',shipCouple:'宣布交往',shipLife:'交往後互動',shipEnd:'牽線結局'};
+const PLOVE=['date','flirt','heart','confess','confessed','answer','public','crisis','cold','breakup','back'],PSHIP=['shipHelp','shipHint','shipCouple','shipLife','shipEnd'],PFREE=['daily','story'];
+let PIX=null;
+const pidx=()=>{if(PIX)return PIX;PIX={};(D.pairEvents||[]).forEach(e=>{const k=e.type+'|'+(e.me||'')+'|'+sp(e.pair);(PIX[k]=PIX[k]||[]).push(e)});return PIX};
+const pxMe=(t,id)=>pidx()[t+'|'+S.me+'|'+sp(S.me+'-'+id)]||[],pxOb=(t,p)=>p.split('-').includes(S.me)?[]:pidx()[t+'||'+sp(p)]||[];
+const canLove=id=>S.mode!=='career'&&loveOk(id)&&!lover(id)&&!inCouple(id);
+// 選項能不能出現：交往要能戀愛；挽回只有一次
+const avail=(c,id)=>!(c.route==='love'&&id&&(!canLove(id)||S.route[id]==='love'))&&!(c.plea&&id&&(S.plea||{})[id]);
+const inWin=e=>{if(!e.from&&!e.to)return true;const n=yr(S.ch)*12+(monthNow()||1);return(!e.from||n>=ymN(e.from,1))&&(!e.to||n<=ymN(e.to,12))};
+const pastWin=e=>!!e.to&&yr(S.ch)*12+(monthNow()||1)>ymN(e.to,12);
+function whenOk(w){const q=seq(S.ch),s=q[S.step],st=q.findIndex(x=>x.t==='stage');return{start:S.step===0,beforeStage:S.step===st,afterStage:S.step>st&&s&&s.t!=='sum',end:!!s&&s.t==='sum'}[w]!==false}
+const seen=e=>(S.done||{})[e.id]!=null;
+function pxOk(e,id,at){
+ if(seen(e)&&!(e.repeat??e.type==='shipHelp'))return false;
+ if((e.with||[]).includes(S.me)||(at&&e.at&&![].concat(e.at).includes(at))||!inWin(e)||(e.when&&!whenOk(e.when))||!meets(e.cond))return false;
+ if(id?(PLOVE.includes(e.type)||e.love)&&!loveOk(id):(PSHIP.includes(e.type)||e.love)&&!e.pair.split('-').every(i=>loveOk(i)))return false;
+ return !(e.choices||[]).length||e.choices.some(c=>avail(c,id)&&meets(c.cond))}
+// 沒看過的優先，再看 priority，同分才抽籤
+function pxPick(L,id,at){const a=L.filter(e=>pxOk(e,id,at));if(a.length<2)return a[0];const v=e=>(seen(e)?0:1e6)+(e.priority||0),m=Math.max(...a.map(v)),b=a.filter(e=>v(e)===m);return b.length<2?b[0]:rnd(b)}
+function pxEv(e,id,o){return{...mapEv(e,{id,o,pair:e.pair,type:e.type,px:1}),px:e.id,pt:e.type,mem:PLOVE.includes(e.type)||e.type==='shipCouple'}}
+const pxU=(e,id,o)=>({m:'ev',br:id||'_ship',who:id,li:0,e:pxEv(e,id,o)});
+// 自動插入的雙人劇情：每個空檔最多一段，每年最多 autoMax 段（預設 4）
+function autoPick(){
+ if(!(D.pairEvents||[]).length)return null;const c=[],add=(L,id)=>{const e=pxPick(L,id);if(e)c.push({e,id})};
+ IDS.forEach(i=>{add(pxMe('story',i),i);if(S.route[i]!=='love'){if(canLove(i))add(pxMe('flirt',i),i);if(S.route[i]||S.ex[i]||lover()||inCouple(i))add(pxMe('missed',i),i)}});
+ PAIRS.forEach(p=>{add(pxOb('story',p));if(S.couple[p])add(pxOb('shipLife',p))});
+ if(!c.length)return null;const m=Math.max(...c.map(x=>x.e.priority||0)),b=c.filter(x=>(x.e.priority||0)===m);return b.length<2?b[0]:rnd(b)}
+// 心意事件的額外條件：pairs[].heart（from、cond、by）和專屬事件自己的條件。還沒到就先等，不會用掉機會
+const heartRule=id=>{const x=pairOf(S.me+'-'+id),h=x&&x.heart;return h?h[S.me]||h.any||{}:{}};
+function heartReady(id){const r=heartRule(id);if((S.wait||{})[id]===S.ch||!inWin(r)||!meets(r.cond))return false;
+ const L=[...pxMe('heart',id),...pxMe('confessed',id)];return !L.length||L.some(e=>pxOk(e,id)&&(e.type==='heart'||canLove(id)))||!L.some(e=>!seen(e)&&!pastWin(e))}
+function heartEv(id){
+ const b=C[id].branch,R=C[id].romance||{},by=heartRule(id).by,cL=canLove(id),H=pxPick(pxMe('heart',id),id),F=cL&&pxPick(pxMe('confessed',id),id);
+ const fc=()=>{const f=sh('focus');return{...f,text:b.focus||f.text,route:'focus',reply:b.focusReply||f.reply}};
+ const her=by==='me'&&(H||!F)?false:by==='her'&&(F||!H)?!!(F||cL&&R.her):F&&!H?true:H&&!F?false:!!(cL&&(F||R.her)&&Math.random()<.5);
+ if(her){if(F)return pxEv(F,id);const x=sh('confessed');return{...mapEv({...x,choices:[...x.choices.map(c=>c.route==='love'&&R.accept?{...c,reply:R.accept}:c),fc()]},{id},R.her),her:1}}
+ if(H)return pxEv(H,id);
+ return mapEv({...sh('heart'),lines:b.lines,choices:[{text:b.friend,route:'friend',reply:b.friendReply},{text:b.love,route:'love',reply:b.loveReply},fc()]},{id})}
 function go(){
- if(S.lq&&S.lq.length){const q=S.lq.shift();if(q.p){const[a,b]=q.p.split('-');if(!shipOk(a,b))return go();U={m:'ev',br:'_ship',li:0,e:shipEv(q)};return draw()}if(q.t==='back'){S.ex[q.id]=2}if(q.t!=='back'&&S.route[q.id]!=='love')return go();U={m:'ev',br:q.id,li:0,e:loveEv(q)};return draw()}
- const pid=S.pending.find(i=>S.mode==='career'||loveOk(i));
- if(pid){const id=pid,b=C[id].branch,R=C[id].romance;
-  if(R&&R.her&&S.mode!=='career'&&loveOk(id)&&!lover(id)&&!inCouple(id)&&(SIM?Math.random():Math.random())<.5){U={m:'ev',br:id,li:0,e:{title:C[id].name+'的告白',lines:R.her,choices:[{text:'「我也是。我也喜歡你。」',route:'love',reply:R.accept||[{s:id,t:'……太好了。'}]},{text:'「謝謝你……可是我只把你當成重要的朋友。」',route:'friend',reply:[{s:id,t:'……嗯，我懂。謝謝你老實告訴我。我們還是最好的朋友。'}]},{text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]}]}};return draw()}
-  const chs=[{text:b.friend,route:'friend',reply:b.friendReply}];if(S.mode!=='career'&&loveOk(id)&&!lover(id)&&!inCouple(id))chs.push({text:b.love,route:'love',reply:b.loveReply});chs.push({text:b.focus||'「我現在只想專心出道。」',route:'focus',eff:{skill:3},reply:b.focusReply||[{s:id,t:'……好。那我們就一起，把舞台做到最好。'}]});U={m:'ev',br:id,li:0,e:{title:C[id].name+'的心意',lines:b.lines,choices:chs}};return draw()}
- const s=seq(S.ch)[S.step];
- if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me))},li:0}}
- else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{title:'累倒了',lines:[{s:'n',t:'體力耗盡……你在宿舍睡了一整天，錯過這次自由行動。'}],eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
+ const Q=seq(S.ch),pv=Q[S.step-1],early=!!((D.pairs||D.pairEvents)&&Q.slice(S.step).some(x=>x.t==='pro'||x.t==='past'));
+ // hold：這段固定事件要和下一段連著演，中間不插入其他事件
+ const held=!!(pv&&pv.t==='ev'&&pv.e.hold&&Q[S.step]&&Q[S.step].t==='ev');
+ if(!held&&!early){
+  if(S.lq&&S.lq.length){const q=S.lq.shift();if(q.p){const[a,b]=q.p.split('-');if(!shipOk(a,b))return go();U={m:'ev',br:'_ship',li:0,e:shipEv(q)};return draw()}if(q.t==='back'&&(lover(q.id)||inCouple(q.id)))return go();if(q.t==='back'){S.ex[q.id]=2}if(q.t!=='back'&&S.route[q.id]!=='love')return go();const e=loveEv(q);if(!e)return go();U={m:'ev',br:q.id,who:q.id,li:0,e};return draw()}
+  const pid=S.pending.find(i=>(S.mode==='career'||loveOk(i))&&heartReady(i));
+  if(pid){U={m:'ev',br:pid,who:pid,li:0,e:heartEv(pid)};return draw()}
+  const gk=S.ch+'-'+S.step;if(S.gap!==gk&&(S.auto[S.ch]||0)<(D.autoMax??4)){const z=autoPick();if(z){S.gap=gk;S.auto[S.ch]=(S.auto[S.ch]||0)+1;U=pxU(z.e,z.id);return draw()}}
+ }
+ const s=Q[S.step];
+ if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me)&&okLine(l))},li:0}}
+ else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{...mapEv(sh('tired'),{}),mem:0,eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
  else if(s.t==='stage')U={m:'stage',r:stage()};
- else if(s.t==='pro'){const c=C[S.me];U={m:'ev',li:0,e:{title:c.since?`序章・${c.since} 年進公司`:'序章',month:3,place:'studio',lines:[...(c.prologue||[{s:'n',t:'序章。'}]),...(S.ng?[{s:'n',t:S.ng>1?'……又是這裡。你已經記不清，這是第幾次回到 2015 年了。這一次，你記得更多。':'……奇怪。這一幕，你好像看過。不只是「知道」，是真的看過。'}]:[])]}}}
- else if(s.t==='spot'){const t=top();U={m:'ev',li:0,e:{title:'夜晚的頂樓',lines:[{s:'n',t:'夜深了，頂樓的風有點涼。{'+t+'}拿著兩罐飲料走了過來。'},...C[t].story[S.ch]],eff:{['aff.'+t]:3},note:C[t].name+' 親密度 +3'}}}
+ else if(s.t==='pro'){const c=C[S.me];U={m:'ev',li:0,e:{title:c.since?`序章・${c.since} 年進公司`:'序章',month:3,place:'studio',lines:[...(c.prologue||[{s:'n',t:'序章。'}]),...(S.ng?[sh('again').lines[S.ng>1?1:0]||sh('again').lines[0]]:[])]}}}
+ else if(s.t==='past'){const e=pxPick(pxMe('past',S.fav),S.fav);if(!e)return next();U={m:'ev',who:S.fav,li:0,e:pxEv(e,S.fav)}}
+ else if(s.t==='spot'){const t=top(),e=pxPick(pxMe('talk',t),t),k='aff.'+t,nt=C[t].name+' 親密度 +3';
+  if(e){const x=pxEv(e,t);x.place=e.place||'rooftop';if((x.choices||[]).length){x.pre=snapOf(S);apply({[k]:3});FX=[]}else{x.eff={...x.eff,[k]:((x.eff||{})[k]||0)+3};x.note=x.note||nt}U={m:'ev',who:t,li:0,e:x}}
+  else U={m:'ev',li:0,e:{...mapEv(sh('rooftop'),{id:t}),mem:0,lines:[...mapEv(sh('rooftop'),{id:t}).lines,...C[t].story[S.ch].filter(okLine)],eff:{[k]:3},note:nt}}}
  else{if(S.fb!==S.ch){S.fb=S.ch;const n=fateGain();S.fbN=n;if(n)apply({fate:n})}chartUp();U={m:'sum'}}
  draw();
 }
@@ -1618,27 +1774,46 @@ const isRead=e=>!!S&&!S.test&&readSet().v.has(evKey(e));
 function markRead(){if(!S||S.test||SIM||!U.e)return;const r=readSet(),k=evKey(U.e);if(!r.v.has(k)){r.v.add(k);LS.set(r.k,[...r.v].slice(-4000))}}
 function skip(){const L=U.e.lines||[];if(U.li<L.length-1){U.li=L.length-1;draw()}}
 function adv(){const L=U.e.lines||[];if(U.li<L.length-1){U.li++;draw()}else if(!(U.e.choices||[]).length)endEv()}
-function endEv(){apply(U.e.eff);fin()}
-function fin(){if(U.pubAsk){const id=U.pubAsk;U={m:'ev',br:id,li:0,e:pubEv(id)};return draw()}if(U.follow){const id=U.follow,M=C[id].romance.more;U={m:'ev',br:id,li:0,pubAsk:id,e:{title:C[id].name+'的回答',with:[id],lines:[{s:'n',t:'{'+id+'}紅著臉看你，好像在等你說下去。'}],choices:[{text:'「我是認真的，不是一時衝動。」',eff:{['love.'+id]:6},reply:M[0]},{text:'「……我們慢慢來，好嗎？」',eff:{['love.'+id]:3,['aff.'+id]:2},reply:M[1]}]}};return draw()}if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br)go();else next()}
+// 記下看過的事件和選了哪個選項（選項有 key 就記 key，沒有就記第幾個）
+function doneMark(c,i){const k=U.e&&(U.e.px||U.e.id);if(!k||(c&&c.route==='later'))return;S.done=S.done||{};S.done[k]=c?c.key||i+1:1}
+function endEv(){apply(U.e.eff);doneMark();fin()}
+function fin(){
+ if(U.pv){const k=U.pv;setS(null);U={m:'tool',tab:'test',tt:k.tt,msg:'預覽結束，數值變化沒有存起來。'};draw();return}
+ const nx=U.nx||!U.br?1:0; // 自由行動裡開始的交往，演完回答和公開之後，仍要算用掉這次行動
+ if(U.conf){const id=U.who,e=D.pairEvents.find(x=>x.id===U.conf);U={...pxU(e,id),nx};return draw()}
+ if(U.pubAsk){const id=U.pubAsk;U={m:'ev',br:id,who:id,li:0,nx,e:pubEv(id)};return draw()}
+ if(U.follow){const id=U.follow,M=(C[id].romance||{}).more||[],e=pxPick(ansOf(id,U.her),id),x=sh('answer');U={m:'ev',br:id,who:id,li:0,nx,pubAsk:id,e:e?pxEv(e,id):mapEv({...x,choices:x.choices.map((c,i)=>c.reply?c:{...c,reply:M[i]||M[0]||[{s:'L',t:'……嗯。'}]})},{id,with:[id]})};return draw()}
+ if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br&&!nx)go();else next()}
+const ansOf=(id,her)=>pxMe('answer',id).filter(e=>(e.by||'me')===(her?'her':'me'));
 // 玩家說的話：優先用 say；沒寫就取選項裡的引號內容；再沒有就把選項當成動作
 function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.text).match(/(?:^|：|說)「(.+?)」$/);return m?m[1]:'（'+c.text+'）'}
 function choose(i){
- if(U.picked!=null)return;const c=U.e.choices[i];if(!c||(!U.br&&!shown(c))||!meets(c.cond))return;
+ if(U.picked!=null)return;const c=U.e.choices[i],id=U.br&&U.br!=='_ship'?U.br:U.who;if(!c||((!U.br||U.e.px)&&!shown(c))||!meets(c.cond))return;
+ if(c.route==='love'&&!canLove(id))return;
  const out=apply(c.eff,U.e.pre);FX=[];
- if(c.route==='love'&&(!loveOk(U.br)||lover(U.br)||inCouple(U.br)))return;
- if(c.route==='love'){S.love[U.br]=c.loveStart??50;S.warn[U.br]=0;out.push({t:'♡ '+C[U.br].name+' 戀愛度 '+S.love[U.br],c:C[U.br].color});if(!U.e.title.endsWith('的告白')&&!c.loveStart&&C[U.br].romance&&C[U.br].romance.more)U.follow=U.br;else U.pubAsk=U.br}
- if(c.pubSet!=null)S.pub[U.br]=c.pubSet;
+ // 專屬的「玩家告白」：在心意確認選了戀愛，接著演告白，路線由告白的選項決定
+ const cf=c.route==='love'&&U.e.pt==='heart'&&pxPick(pxMe('confess',id),id);
+ const rt=cf||c.route==='later'||(c.route&&S.route[id]==='love')?null:c.route;
+ if(c.route==='later'){S.wait=S.wait||{};S.wait[id]=S.ch}
+ if(rt==='love'){S.love[id]=c.loveStart??50;S.warn[id]=0;out.push({t:'♡ '+C[id].name+' 戀愛度 '+S.love[id],c:C[id].color});const her=!!(U.e.her||U.e.pt==='confessed');U.her=her;if(!c.loveStart&&(ansOf(id,her).some(e=>pxOk(e,id))||(!her&&C[id].romance&&C[id].romance.more)))U.follow=id;else U.pubAsk=id}
+ if(c.pubSet!=null)S.pub[id]=c.pubSet;
  if(c.couple){S.couple[c.couple]=1;c.couple.split('-').forEach(i=>{S.pending=S.pending.filter(x=>x!==i)})}
- if(c.route&&c.route!=='love'&&S.ex[U.br]===2)delete S.love[U.br];
- if(c.brk){S.route[U.br]='friend';delete S.love[U.br];S.ex[U.br]=1;S.exAt=S.exAt||{};S.exAt[U.br]=S.ch;S.lq=S.lq.filter(x=>x.id!==U.br)}
- if(c.plea){S.plea=S.plea||{};S.plea[U.br]=1;S.love[U.br]=30;S.warn[U.br]=1}
- if(c.route){S.route[U.br]=c.route;S.pending=S.pending.filter(x=>x!==U.br);if(!S.test){S.yd=S.yd||{};(S.yd[S.ch]=S.yd[S.ch]||[]).push([U.br,c.route])}}
- memSave(c);U.end=c.end;U.picked=i;const rl=(c.reply||[]).filter(l=>l.s!==S.me);U.res={say:sayOf(c),lines:rl.length?rl:c.reply||[],chips:out};draw();
+ if(c.noCouple)S.ship[pairKey(c.noCouple)]=0;
+ if(rt&&rt!=='love'&&S.ex[id]===2)delete S.love[id];
+ if(c.brk&&S.route[id]==='love'){S.route[id]='friend';delete S.love[id];S.ex[id]=1;S.exAt=S.exAt||{};S.exAt[id]=S.ch;S.lq=S.lq.filter(x=>x.id!==id)}
+ if(c.plea){S.plea=S.plea||{};S.plea[id]=1;S.love[id]=30;S.warn[id]=1}
+ if(rt){S.route[id]=rt;S.pending=S.pending.filter(x=>x!==id);if(!S.test){S.yd=S.yd||{};(S.yd[S.ch]=S.yd[S.ch]||[]).push([id,rt])}}
+ if(cf)U.conf=cf.id;doneMark(c,i);
+ memSave(c);U.end=c.end;U.picked=i;const rr=(c.reply||[]).filter(okLine),rl=rr.filter(l=>l.s!==S.me);U.res={say:sayOf(c),lines:rl.length?rl:rr,chips:out};draw();
 }
 // 場景抽籤袋：存在 S.bag，舊存檔沒有這個欄位也沒關係
 function bagPick(id,n){S.bag=S.bag||{};let q=(S.bag[id]||[]).filter(i=>i<n);if(!q.length){q=shuf([...Array(n).keys()]);if(n>1&&q[0]===S.bag['last-'+id])q.push(q.shift())}const i=q.shift();S.bag[id]=q;S.bag['last-'+id]=i;return i}
 // 把成員平均分到各地點：人數夠時每人只出現在一個地點；不夠時才重新洗牌補上，同一地點不會出現同一人兩次
 function rollLoc(){const o={},p=shuf(IDS);let k=0;const take=no=>{for(let t=0;t<99;t++){if(k>=p.length)p.push(...shuf(IDS));const x=p[k++];if(x!==no)return x}return IDS.find(i=>i!==no)};
+ // 地點寫了 who（room 同房優先、floor 同層優先）而且有宿舍資料時，依住宿關係加權；其他人仍有機會來串門子
+ if(dormNow()&&D.locations.some(l=>l.who&&l.who!=='any')){let q=[];const w=(l,i)=>{const r=relOf(S.me,i);return l.who==='room'?[1,3,8][r]:l.who==='floor'?[1,4,4][r]:1};
+  const tk=(l,no)=>{let c=q.filter(i=>i!==no);if(!c.length){q.push(...IDS.filter(i=>!q.includes(i)));c=q.filter(i=>i!==no)}let n=Math.random()*c.reduce((x,i)=>x+w(l,i),0);const z=c.find(i=>(n-=w(l,i))<0)||c[0];q=q.filter(i=>i!==z);return z};
+  [...D.locations].sort((x,y)=>(y.who&&y.who!=='any'?1:0)-(x.who&&x.who!=='any'?1:0)).forEach(l=>{const a=tk(l),b=tk(l,a);o[l.id]=[a,b]});return o}
  D.locations.forEach(l=>{const a=take(),b=take(a);o[l.id]=[a,b]});return o}
 const mp0=(x,a,b)=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
 // 一個人精進：不用跟成員，自己去練。同一年重複做同一項，收穫減半
@@ -1652,6 +1827,9 @@ function doSolo(id){const x=(D.solo||[]).find(y=>y.id===id);if(!x||!soloOk(x))re
  const MT=(D.soloMeet||{})[id],pool=ORD().filter(i=>i!==S.me);let m=null,ml=[];
  if(MT&&MT.length&&pool.length&&Math.random()<.3){m=pool[Math.floor(Math.random()*pool.length)];ml=MT[Math.floor(Math.random()*MT.length)].map(l=>({s:l.s==='m'?m:l.s,t:String(l.t).replace(/\{m\}/g,'{'+m+'}')}))}
  U={m:'ev',li:0,e:{title:x.name+(m?'・巧遇':''),place:x.place,with:m?[m]:undefined,lines:[...x.lines,...ml],choices:(x.choices||[]).map(c=>({text:c.text,say:c.say,eff:m?{...hv(c.eff),['aff.'+m]:3}:hv(c.eff),reply:[{s:'n',t:c.res}],note:(half?'今年做過，收穫減半・':'')+soloEff(hv(x.cost))+(m?'・'+C[m].name+' +3':'')})),pre}};draw()}
+// 牽線選項：有這兩位專屬的藉口就用專屬的
+function shipC(a,b,pk){const p=pairKey(a+'-'+b),e=pxPick(pxOb('shipHelp',p)),SH=D.shipLines||[],x=e||(SH.length?SH[bagPick('ship',SH.length)]:{say:'啊，我忘了拿東西！你們先聊～',res:'你走到轉角回頭看。{a}和{b}還在原地，誰都沒有先走。'});if(e){S.done=S.done||{};S.done[e.id]=1}
+ return{text:'找個藉口先離開，讓'+C[a].name+'和'+C[b].name+'獨處',say:x.say,eff:{['ship.'+p]:20,[pk]:2},reply:[{s:'n',t:mp0(x.res,a,b)}],note:'牽線 +20・兩人羈絆 +2',ship:1}}
 function doLoc(lid,si){
  const l=D.locations.find(x=>x.id===lid),[a,b]=U.loc[lid],t=l.scenes[si??bagPick(lid,l.scenes.length)],pk='bond.'+a+'-'+b;
  const gain=id=>{const k=id+'-'+l.act;let v=Math.ceil(likeVal(C[id],l.act)*.7);if(S.used[k])v=Math.ceil(v/2);S.used[k]=1;return v+mod('meet')};
@@ -1659,13 +1837,18 @@ function doLoc(lid,si){
  const ct={...l.cost};if(l.id==='studio'){ct.skill+=mod('studioSkill');ct.stamina+=mod('studioStamina')}
  S.met=S.met||{};S.met[a]=S.met[b]=1;
  const pre=snapOf(S);apply({...ct,['aff.'+a]:va,['aff.'+b]:vb,[pk]:2});FX=[];
- const Lv=[a,b].find(i=>S.route[i]==='love'),DS=Lv&&D.dates&&D.dates[lid];
+ const Lv=[a,b].find(i=>S.route[i]==='love'),DS=Lv&&D.dates&&D.dates[lid],nt0=C[a].name+' +'+va+'・'+C[b].name+' +'+vb;
+ // 專屬事件優先：交往對象的約會／日常 →（共用約會）→ 玩家和其中一位 → 旁觀這兩位
+ const PXD=(D.pairEvents||[]).length&&si==null,dl=(e,id,o,ship)=>{const x=pxEv(e,id,o);x.place=e.place||l.place||lid;x.pre=pre;x.choices=(x.choices||[]).map(c=>({...c,note:nt0}));if(!x.choices.length)x.note=x.note||nt0;if(ship&&shipOk(a,b)&&x.choices.length)x.choices.push(shipC(a,b,pk));U={m:'ev',who:id,li:0,e:x};draw()};
+ if(PXD&&Lv){const e=pxPick([...pxMe('date',Lv),...pxMe('daily',Lv)],Lv,lid);if(e)return dl(e,Lv,Lv===a?b:a)}
+ if(PXD&&!(DS&&DS.length)){const c=[a,b].map(i=>[pxPick(pxMe('daily',i),i,lid),i]).filter(x=>x[0]);if(c.length){const m=Math.max(...c.map(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0))),q=c.filter(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0)===m),[e,i]=q.length<2?q[0]:rnd(q);if(!seen(e)||!pxPick(pxOb('daily',a+'-'+b),null,lid))return dl(e,i,i===a?b:a)}
+  const e=pxPick(pxOb('daily',a+'-'+b),null,lid);if(e)return dl(e,null,null,1)}
  if(DS&&DS.length){const o=Lv===a?b:a,d=DS[bagPick('date-'+lid,DS.length)];U={m:'ev',li:0,e:{title:l.name+'・約會',lines:[{s:'n',t:mp0(l.intro,a,b)},...lLines(d.lines,Lv,o)],choices:d.choices.map(c=>({text:c.text,say:c.say,eff:lEff(c.eff,Lv),reply:[{s:'n',t:lTxt(c.res,Lv,o)}],note:C[a].name+' +'+va+'・'+C[b].name+' +'+vb})),pre}};return draw()}
  const mp=x=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
  const conv=e=>{const o={};for(const k in e){if(k==='bond')o[pk]=e[k];else if(k==='both'){o['aff.'+a]=e[k];o['aff.'+b]=e[k]}else o[k]=e[k]}return o};
  const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
  const chs=t.choices.map(c=>({text:mp(c.text),say:c.say&&mp(c.say),eff:conv(c.eff||{}),reply:[{s:'n',t:mp(c.res)}],note}));
- if(shipOk(a,b)){const p=pairKey(a+'-'+b),SH=D.shipLines||[],x=SH.length?SH[bagPick('ship',SH.length)]:{say:'啊，我忘了拿東西！你們先聊～',res:'你走到轉角回頭看。{a}和{b}還在原地，誰都沒有先走。'};chs.push({text:'找個藉口先離開，讓'+C[a].name+'和'+C[b].name+'獨處',say:x.say,eff:{['ship.'+p]:20,[pk]:2},reply:[{s:'n',t:mp(x.res)}],note:'牽線 +20・兩人羈絆 +2',ship:1})}
+ if(shipOk(a,b))chs.push(shipC(a,b,pk));
  U={m:'ev',li:0,e:{title:l.name,lines:[{s:'n',t:mp(l.intro)},...t.lines.map(x=>({s:x.s==='a'?a:x.s==='b'?b:x.s,t:mp(x.t)}))],choices:chs,pre}};draw();
 }
 function likeVal(c,a){let v=(c.likes&&c.likes[a])??1;const up=c.likesUp&&c.likesUp[a];if(up&&S.aff[c.id]>=up.at)v=up.val;return v}
@@ -1695,6 +1878,9 @@ function endingsOf(){
  r.pairs=D.pairEndings.filter(x=>PAIRS.includes(pairKey(x.pair))&&S.bond[pairKey(x.pair)]>=D.endingRules.pairBond).map(x=>x.pair);
  return r;
 }
+// 個人結局文字：有這一組、這個玩家視角的專屬結局就用；曾經分手或演過「錯過彼此」時可以用 missed
+function pEnd(p){const L=pxMe('ending',p.id),f=r=>L.find(e=>e.route===r&&meets(e.cond)),ms=p.route==='friend'&&(S.ex[p.id]||pxMe('missed',p.id).some(seen))&&f('missed');return{...C[p.id].endings[p.route],...(ms||f(p.route)||{}),kind:p.route==='love'?'戀愛結局':ms?'錯過彼此':'摯友結局'}}
+const cEnd=(a,b)=>pxOb('shipEnd',a+'-'+b).find(e=>meets(e.cond))||D.coupleEnding||{title:'你牽起的紅線',text:'{a}和{b}到現在還在一起。她們說，第一次兩個人獨處，是你找藉口先走的那天。'};
 function finish(){
  S.ch=D.chapters.length-1;S.step=0;const r=endingsOf();
  const g=new Set(LS.get(galK(),[]));g.add('g-'+r.group);if(r.hidden)g.add('hidden');g.add('c-'+r.career);if(r.personal)g.add('p-'+r.personal.id+'-'+r.personal.route);r.pairs.forEach(x=>g.add('pair-'+x));if(!S.test)LS.set(galK(),[...g]);
@@ -1740,6 +1926,9 @@ function resHtml(bub){
  const r=U.res,L=[...r.lines],tail=[];while(L.length&&L[L.length-1].s==='n')tail.unshift(L.pop());
  return `<div class="log after">${r.say?bub({s:'me',t:r.say}):''}${L.map(bub).join('')}</div>${tail.length||r.chips.length?`<div class="res-card">${tail.map(l=>`<p>${tpl(l.t,1)}</p>`).join('')}${r.chips.length?`<div class="chips">${r.chips.map(x=>`<span class="rc" style="--c:${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div>`:''}`;
 }
+let SC=null,SC0=null;
+// 對話途中換場景：舊的圖疊在上面再淡出；black 會先全黑
+function sceneFx(same){const o=SC0,n=SC;SC0=n;if(RM||!o||!n||(o.k===n.k&&o.mem===n.mem)||(!same&&n.tr!=='black')||n.tr==='cut')return;const b=app.querySelector('.shead .banner');if(!b||!b.insertAdjacentHTML)return;b.insertAdjacentHTML('afterend',`<div class="sx${n.tr==='black'?' bk':''}" style="height:${b.getBoundingClientRect().height}px" aria-hidden="true">${place(o.k,'',o.mem)}</div>`)}
 function drawEv(){
  const e=U.e,L=e.lines||[],n=Math.min(U.li,L.length-1),end=U.li>=L.length-1,chs=e.choices||[];
  const ALLC=U.e.with==='all',cast=ALLC?ORD().filter(x=>x!==S.me):[...new Set([...(Array.isArray(U.e.with)?U.e.with:[]),...L.map(x=>x.s)].filter(x=>C[x]&&x!==S.me))];
@@ -1749,7 +1938,7 @@ function drawEv(){
   if(ln.s==='me'||ln.s===S.me)return `<div class="msg me" style="--c:#ff4f9a">${pf('me',44)}<div><div class="nm">${esc(S.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
   const c=C[ln.s];return `<div class="msg" style="--c:${c.color}">${pf(ln.s,44)}<div><div class="nm">${esc(c.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
  };
- return `<div class="scene"><div class="shead"><div class="mon"><i>${yr(S.ch)}</i><b>${monthNow()}</b>月</div>${place(placeOf(e))}<div class="cap">${ALLC?'':`<div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div>`}<div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
+ return `<div class="scene"><div class="shead"><div class="mon"><i>${yr(S.ch)}</i><b>${monthNow()}</b>月</div>${(x=>{SC=x;return place(x.k,'',x.mem)})(sceneAt(e,n,U.res))}<div class="cap">${ALLC?'':`<div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div>`}<div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
  <div class="talkbox" tabindex="0" role="log" aria-label="對話"><div class="log">${L.slice(0,n+1).map(bub).join('')}</div>${playOn&&!end&&L[n+1].s!=='n'&&L[n+1].s!=='me'&&L[n+1].s!==S.me?(x=>{const mine=false;return `<div class="msg typing${mine?' me':''}" style="--c:${mine?'#ff4f9a':C[x].color};animation-delay:${Math.max(250,waitOf(n)-600)}ms" aria-hidden="true">${pf(mine?'me':x,44)}<div><div class="nm">${esc(C[x].name)}</div><div class="bd"><i></i><i></i><i></i></div></div></div>`})(L[n+1].s):''}
  ${e.note&&end&&!chs.length?`<div class="toast">${esc(e.note)}</div>`:''}
  ${end&&chs.length?`<div class="ch${U.picked!=null?' done':''}">${chs.map((c,i)=>{if(!shown(c))return'';const o=meets(c.cond),pk=U.picked===i,dim=U.picked!=null&&!pk;return `<button data-a="ch" data-i="${i}" class="${o?'':'lock'}${pk?' sel':''}${dim?' dim':''}"${o&&U.picked==null?'':' aria-disabled="true"'}><span class="num">${chs.slice(0,i+1).filter(shown).length}</span>${own(c)?`<span class="tag" style="--c:var(--gold);margin:0 6px 0 0">${esc(own(c))}</span>`:''}<span class="tx">${tpl(c.text)}</span>${o?'':`<small>需要：${esc(condText(c.cond))}</small>`}</button>`}).join('')}</div>`:''}
@@ -1759,7 +1948,7 @@ function drawEv(){
 function drawFree(){
  const left=seq(S.ch).slice(S.step).filter(x=>x.t==='free').length;
  return `<div><h2>今天去哪裡？</h2><div class="mute">${monthNow()} 月・今年還剩 ${left} 次・去哪裡，就會遇到誰</div></div>
- <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(l.id)}<div class="who2">${em(a)}${em(b)}</div></div><span class="in"><b>${esc(l.name)}${[a,b].some(i=>S.route[i]==='love')&&D.dates&&D.dates[l.id]?'<i class="datet">♡ 約會</i>':''}</b><em>${esc(C[a].name)}、${esc(C[b].name)}</em><small>${STG[stg(S.aff[a])]}・${STG[stg(S.aff[b])]}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
+ <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(yearPlace(PLACE[l.place]?l.place:PLACE[l.id]?l.id:'living'))}<div class="who2">${em(a)}${em(b)}</div></div><span class="in"><b>${esc(l.name)}${[a,b].some(i=>S.route[i]==='love'&&(D.dates&&D.dates[l.id]||pxPick(pxMe('date',i),i,l.id)))?'<i class="datet">♡ 約會</i>':''}</b><em>${esc(C[a].name)}、${esc(C[b].name)}</em><small>${STG[stg(S.aff[a])]}・${STG[stg(S.aff[b])]}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
  ${(D.solo||[]).length?'<button class="btn w solo" data-a="soloui">一個人精進<br><span class="mute">練舞、發聲、寫歌、直播…自己選</span></button>':''}
  <div class="row"><button class="btn" data-a="party">${esc((D.party||{}).title||'全員聚餐')}<br><span class="mute">體力 -10</span></button><button class="btn" data-a="rest">好好休息<br><span class="mute">體力 +${30+mod('rest')}</span></button></div>`;
 }
@@ -1810,7 +1999,7 @@ function endText(){
  const lines=[`【${gameName()}】${S.name} 的 ${D.startYear}～${endYear()}`];
  if(r.hidden)lines.push('隱藏結局：'+D.hiddenEnding.title);
  lines.push('團體結局：'+D.groupEndings[r.group].title);lines.push('出道成就：'+D.careerEndings.find(y=>y.id===r.career).title);
- if(r.personal)lines.push('個人結局：'+C[r.personal.id].name+'〈'+C[r.personal.id].endings[r.personal.route].title+'〉');
+ if(r.personal)lines.push('個人結局：'+C[r.personal.id].name+'〈'+tplN(pEnd(r.personal).title)+'〉');
  r.pairs.forEach(p=>lines.push('成員結局：'+D.pairEndings.find(x=>x.pair===p).title));(r.couples||[]).forEach(p=>lines.push('牽線：'+p.split('-').map(i=>C[i].name).join(' ♥ ')));
  return lines.join('\n');
 }
@@ -1823,9 +2012,9 @@ function drawEnd(){
  ${r.hidden?`<div>${tpl(D.hiddenEnding.text,1)}</div><div class="blk"><div class="k">團體結局</div><div class="ti">${tpl(g.title)}</div></div>`:''}
  <div>${tpl(g.text,1)}</div>
  ${(()=>{const x=D.careerEndings.find(y=>y.id===r.career);return `<div class="blk"><div class="k">你的出道成就</div><div class="ti">${tpl(x.title)}</div><div>${tpl(x.text,1)}</div></div>`})()}
- ${r.personal?(()=>{const c=C[r.personal.id],e=c.endings[r.personal.route];return `<div class="blk"><div class="k">${esc(c.name)}・${r.personal.route==='love'?'戀愛結局':'摯友結局'}</div><div class="row" style="align-items:center;margin:6px 0">${pf(c.id,48)}<div class="ti" style="flex:1">${tpl(e.title)}</div></div><div>${tpl(e.text,1)}</div></div>`})():(Object.values(S.route).includes('focus')?'<div class="blk mute">你選擇了專心出道，把心力都留給舞台。</div>':'<div class="blk mute">沒有人的親密度達到「專屬」，個人結局沒有出現。</div>')}
+ ${r.personal?(()=>{const c=C[r.personal.id],e=pEnd(r.personal);return `<div class="blk"><div class="k">${esc(c.name)}・${e.kind}</div><div class="row" style="align-items:center;margin:6px 0">${pf(c.id,48)}<div class="ti" style="flex:1">${tpl(e.title)}</div></div><div>${tpl(e.text,1)}</div></div>`})():(Object.values(S.route).includes('focus')?'<div class="blk mute">你選擇了專心出道，把心力都留給舞台。</div>':'<div class="blk mute">沒有人的親密度達到「專屬」，個人結局沒有出現。</div>')}
  ${r.pairs.map(p=>{const x=D.pairEndings.find(y=>y.pair===p);return `<div class="blk"><div class="k">成員間結局</div><div class="ti">${tpl(x.title)}</div><div>${tpl(x.text)}</div></div>`}).join('')}
- ${(r.couples||[]).map(p=>{const[a,b]=p.split('-'),E=D.coupleEnding||{title:'你牽起的紅線',text:'{a}和{b}到現在還在一起。她們說，第一次兩個人獨處，是你找藉口先走的那天。'};return `<div class="blk"><div class="k">牽線結局</div><div class="row" style="align-items:center;margin:6px 0">${pf(a,40)}${pf(b,40)}<div class="ti" style="flex:1">${tpl(E.title)}</div></div><div>${tpl(mp0(E.text,a,b))}</div></div>`}).join('')}
+ ${(r.couples||[]).map(p=>{const[a,b]=p.split('-'),E=cEnd(a,b);return `<div class="blk"><div class="k">牽線結局</div><div class="row" style="align-items:center;margin:6px 0">${pf(a,40)}${pf(b,40)}<div class="ti" style="flex:1">${tpl(E.title)}</div></div><div>${tpl(mp0(E.text,a,b))}</div></div>`}).join('')}
  </div></div></div>
  ${(a=>{if(!a.length)return'';const j=a.filter(x=>/日本/.test(x.type)).length,w=a.filter(x=>(S.chart||{})[D.disco.indexOf(x)]===1).length;return `<div class="card"><div style="flex:1"><b>十一年，${a.length} 張專輯</b><div class="g">${j?`其中 ${j} 張在日本發行。`:'每一張，都是九個人一起做的。'}${w?`有 ${w} 張拿到冠軍。`:''}</div></div></div>`})(discoOf(S.ch,1))}
  <h3>後日談</h3><div class="cards">${ep}</div>
@@ -1863,6 +2052,7 @@ function draw(){
  if(!S.test)LS.set(autoK(),U.m==='end'?null:{S,U});
  if(U.m==='ev'&&!U.pv&&U.li>=(U.e.lines||[]).length-1)markRead();
  if(!same)window.scrollTo(0,0);
+ if(U.m==='ev')sceneFx(same);else SC0=null;
  anim(same);showFx();toEnd(same);autoplay();
 }
 // 對話框捲到最新一句；選項太多放不下時，從第一個選項開始看
@@ -1942,7 +2132,7 @@ function statusHtml(){
  let h=`<h2>${esc(S.name)}</h2>${sr?`<p class="mute" style="margin:6px 0 0">${esc(C[S.me].role)}・${esc(sb.name)}・${esc(sr.name)}（${esc(sr.desc)}）</p>`:''}${fameOf(S.st.pop)?`<div class="famel" style="margin-top:8px">現在的 ${esc(D.group)}：<b>${esc(fameOf(S.st.pop).name)}</b></div>`:''}<h3>能力</h3>${Object.keys(S.st).map(k=>bar(D.statNames[k],S.st[k],{skill:'#45b9ef',stamina:'#ffb01f',fate:'#9a83ea'}[k])).join('')}
  ${IDS.some(i=>S.route[i]==='love')?`<h3>戀愛度</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">交往後才有。約會、在意她的選擇會增加；一年沒見面會下降很多，太低可能分手。</p>${ORDI().filter(i=>S.route[i]==='love').map(i=>bar('♡ '+esc(C[i].name),S.love[i]??50,'#ff4f9a')).join('')}`:''}${Object.keys(S.ship||{}).some(k=>S.ship[k]>0||S.couple[k])?`<h3>牽線</h3><p class="mute" style="margin:-4px 0 8px;font-size:13px">自由行動時找藉口讓兩人獨處，就會增加。到 60 她們可能會在一起。</p>${Object.keys(S.ship).filter(k=>S.ship[k]>0||S.couple[k]).map(k=>{const[a,b]=k.split('-');return bar(esc(C[a].name)+' ♥ '+esc(C[b].name)+(S.couple[k]?'（交往中）':''),S.couple[k]?100:S.ship[k],'#ff8fb8')}).join('')}`:''}<h3>親密度</h3>${ORDI().map(i=>bar(esc(C[i].name)+`<span class="tag" style="--c:${C[i].color}">${STG[stg(S.aff[i])]}${S.route[i]?'・'+({love:'戀',friend:'友',focus:'拚'}[S.route[i]]):''}</span>`,S.aff[i],C[i].color)).join('')}
  ${(a=>a.length?`<h3>作品集 <span class="mute" style="font-size:14px">共 ${a.length} 張</span></h3>${discoLi([...a].reverse())}`:'')(discoOf(S.ch))}
- <h3>成員間羈絆</h3>${PAIRS.map(p=>bar(p.split('-').map(x=>esc(C[x].name)).join('×'),S.bond[p],'#c79be0')).join('')}`;
+ <h3>成員間羈絆</h3>${PAIRS.map(p=>bar(p.split('-').map(x=>esc(C[x].name)).join('×')+(x=>x&&x.label?`<small class="mute" style="display:block;font-size:12px;line-height:1.3">${esc(x.label)}</small>`:'')(pairOf(p)),S.bond[p],'#c79be0')).join('')}`;
  if(debug){h+=`<h3>開發者模式</h3><div class="dbg">${[...Object.keys(S.st).map(k=>['st.'+k,D.statNames[k],S.st[k]]),...IDS.map(i=>['aff.'+i,C[i].name,S.aff[i]]),...PAIRS.map(p=>['bond.'+p,p,S.bond[p]])].map(([k,n,v])=>`<label>${esc(n)}<input type="number" min="0" max="100" data-k="${k}" value="${v}"></label>`).join('')}</div>
  <button class="btn w" data-a="dbgset" style="margin-top:8px">套用數值</button><div class="row" style="margin-top:8px">${D.chapters.map((c,i)=>`<button class="btn s" data-a="jump" data-i="${i}">${yr(i)}</button>`).join('')}</div>`}
  return h;
@@ -1983,7 +2173,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.18.5',SCHEMA=1;
+const ENGINE='1.19.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -1994,7 +2184,7 @@ const overOf=id=>(LS.get(PK.over,{})||{})[id]||null;
 function setOver(id,o){const a=LS.get(PK.over,{})||{};if(o)a[id]=o;else delete a[id];LS.set(PK.over,a)}
 const MIG={}; // 例：MIG[1]=p=>{...把 schema 1 改成 schema 2...;return p}
 function migrate(p){p=JSON.parse(JSON.stringify(p));p.meta=p.meta||{};p.meta.schema=p.meta.schema||1;while(p.meta.schema<SCHEMA&&MIG[p.meta.schema]){p=MIG[p.meta.schema](p);p.meta.schema++}return p}
-function useBase(b){const o=JSON.parse(JSON.stringify(b));for(const k in D)delete D[k];Object.assign(D,o);for(const k in C)delete C[k];D.chars.forEach(c=>C[c.id]=c);ALL.splice(0,ALL.length,...D.chars.map(c=>c.id));castMe=undefined;cast(S&&ALL.includes(S.me)?S.me:'')}
+function useBase(b){const o=JSON.parse(JSON.stringify(b));for(const k in D)delete D[k];Object.assign(D,o);for(const k in C)delete C[k];D.chars.forEach(c=>C[c.id]=c);ALL.splice(0,ALL.length,...D.chars.map(c=>c.id));castMe=undefined;PIX=null;cast(S&&ALL.includes(S.me)?S.me:'')}
 function withBase(b,fn){const keep=JSON.parse(JSON.stringify(D)),s0=S;try{S=null;useBase(b);return fn()}finally{S=s0;useBase(keep)}}
 const autoK=()=>D.meta.id===DEFAULT.meta.id?K.auto:K.auto+'@'+D.meta.id;
 const galK=()=>D.meta.id===DEFAULT.meta.id?K.gal:K.gal+'@'+D.meta.id;
@@ -2002,7 +2192,7 @@ const galK=()=>D.meta.id===DEFAULT.meta.id?K.gal:K.gal+'@'+D.meta.id;
 // 回想：戀愛相關的劇情看完後存一份文字稿，可以在結局圖鑑裡重看
 const memK=()=>galK()+'-mem';
 const MEMRE=/你牽起的紅線|的心意|的回答|回宿舍的路上|的告白|的沉默|的決定|再一次|・約會$/;
-function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(!MEMRE.test(e.title)&&!isC)return;
+function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(e.px?!e.mem:!e.mem&&!MEMRE.test(e.title)&&!isC)return;
  const nm=x=>x==='n'?'':x==='me'||x===S.me?S.name:C[x]?C[x].name:'';
  const L=(e.lines||[]).map(l=>[nm(l.s),tpl(l.t,1)]),R=(c.reply||[]).filter(l=>l.s!==S.me).map(l=>[nm(l.s),tpl(l.t,1)]);
  const m={k:Date.now(),y:yr(S.ch),t:tpl(e.title),w:U.br||'',L,say:[S.name,tpl(sayOf(c))],R};
@@ -2022,6 +2212,9 @@ function applyPack(p){
   LISTS.forEach(k=>{if(p[k])Object.assign(D[k],p[k])});
   BYID.forEach(k=>(p[k]||[]).forEach(n=>{const i=D[k].findIndex(x=>x.id===n.id);if(i>=0)Object.assign(D[k][i],n);else if(k==='extraEndings')D[k].push(n)}));
   (p.pairEndings||[]).forEach(n=>{const i=D.pairEndings.findIndex(x=>x.pair===n.pair);if(i>=0)Object.assign(D.pairEndings[i],n);else D.pairEndings.push(n)});
+  (p.pairs||[]).forEach(n=>{D.pairs=D.pairs||[];const i=D.pairs.findIndex(x=>sp(x.pair)===sp(n.pair));if(i>=0)Object.assign(D.pairs[i],n);else D.pairs.push(n)});
+  (p.pairEvents||[]).forEach(n=>{D.pairEvents=D.pairEvents||[];const i=D.pairEvents.findIndex(x=>x.id===n.id);if(i>=0)D.pairEvents[i]=n;else D.pairEvents.push(n)});
+  if(p.dorms)D.dorms=p.dorms;if(p.autoMax!==undefined)D.autoMax=p.autoMax;if(p.shared)D.shared={...D.shared,...p.shared};PIX=null;
  }
  D.chars.forEach(c=>C[c.id]=c);
 }
@@ -2031,29 +2224,41 @@ function mergePack(a,b){
  ['chars',...BYID].forEach(k=>(b[k]||[]).forEach(n=>{r[k]=r[k]||[];const i=r[k].findIndex(x=>x.id===n.id);if(i<0)r[k].push(n);else r[k][i]={...r[k][i],...n}}));
  LISTS.forEach(k=>{if(b[k])r[k]={...r[k],...b[k]}});
  (b.pairEndings||[]).forEach(n=>{r.pairEndings=r.pairEndings||[];const i=r.pairEndings.findIndex(x=>x.pair===n.pair);if(i<0)r.pairEndings.push(n);else r.pairEndings[i]={...r.pairEndings[i],...n}});
+ (b.pairs||[]).forEach(n=>{r.pairs=r.pairs||[];const i=r.pairs.findIndex(x=>sp(x.pair)===sp(n.pair));if(i<0)r.pairs.push(n);else r.pairs[i]={...r.pairs[i],...n}});
+ (b.pairEvents||[]).forEach(n=>{r.pairEvents=r.pairEvents||[];const i=r.pairEvents.findIndex(x=>x.id===n.id);if(i<0)r.pairEvents.push(n);else r.pairEvents[i]=n});
+ if(b.dorms)r.dorms=b.dorms;if(b.autoMax!==undefined)r.autoMax=b.autoMax;if(b.shared)r.shared={...r.shared,...b.shared};
  return r;
 }
 function checkPack(p){
  const E=[],isO=x=>x&&typeof x==='object'&&!Array.isArray(x),str=x=>typeof x==='string'&&x.trim();
  if(!isO(p))return['最外層要是 { } 物件'];
- const top=['years','chars',...LISTS,...BYID,'pairEndings','meta'],ends=new Set([...D.extraEndings,...(Array.isArray(p.extraEndings)?p.extraEndings:[])].map(x=>x&&x.id));
+ const top=['years','chars',...LISTS,...BYID,'pairEndings','pairs','pairEvents','dorms','shared','autoMax','meta'],ends=new Set([...D.extraEndings,...(Array.isArray(p.extraEndings)?p.extraEndings:[])].map(x=>x&&x.id));
  const last=D.startYear+D.chapters.length-1;
  Object.keys(p).forEach(k=>{if(!top.includes(k))E.push(`不認識的欄位「${k}」，可用：${top.join('、')}`)});
  if(!top.some(k=>k!=='meta'&&p[k]))E.push('裡面沒有任何可以匯入的內容');
- ['years','chars',...BYID,'pairEndings'].forEach(k=>{if(p[k]!==undefined&&!(Array.isArray(p[k])&&p[k].every(isO)))E.push(`${k} 要是陣列，裡面每一項都是物件`)});
- LISTS.forEach(k=>{if(p[k]!==undefined&&!isO(p[k]))E.push(`${k} 要是物件`)});
+ ['years','chars',...BYID,'pairEndings','pairs','pairEvents','dorms'].forEach(k=>{if(p[k]!==undefined&&!(Array.isArray(p[k])&&p[k].every(isO)))E.push(`${k} 要是陣列，裡面每一項都是物件`)});
+ [...LISTS,'shared'].forEach(k=>{if(p[k]!==undefined&&!isO(p[k]))E.push(`${k} 要是物件`)});
  if(E.length)return E;
+ // 事件 id：固定事件和雙人事件共用一份，done／pick 只能指向存在的 id
+ const evIds=new Set;[...(D.pairEvents||[]),...(p.pairEvents||[]),...D.chapters.flatMap(c=>['events','random','after'].flatMap(g=>c[g]||[])),...(p.years||[]).flatMap(c=>['events','random','after'].flatMap(g=>Array.isArray(c[g])?c[g]:[]))].forEach(e=>{if(e&&e.id)evIds.add(e.id)});
+ const pairOk=v=>{const q=String(v||'').split('-');return q.length===2&&q[0]!==q[1]&&q.every(x=>ALL.includes(x))},ymOk=v=>/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(v)&&+String(v).slice(0,4)>=D.startYear&&+String(v).slice(0,4)<=last;
+ const SV={time:['day','dusk','night','off'],weather:['rain'],mode:['rehearsal','show'],transition:['fade','black','cut']};
+ const scene=(o,w)=>{if(o.place!==undefined&&(!PLACE[o.place]||String(o.place).includes('@')))E.push(`${w}：place 只能用 ${PIDS().join('、')}。還沒畫的場景請寫在 placeWant`);for(const k in SV)if(o[k]!==undefined&&!SV[k].includes(o[k]))E.push(`${w}：${k} 只能用 ${SV[k].join('、')}`);if(o.memory!==undefined&&typeof o.memory!=='boolean')E.push(`${w}：memory 要是 true 或 false`);if(o.placeWant!==undefined&&!/^[a-z][\w-]*$/i.test(o.placeWant))E.push(`${w}：placeWant 要是英文 id`);if(o.room!==undefined&&!ALL.includes(o.room))E.push(`${w}：room 要寫角色 id（誰的房間）`)};
+ const win=(o,w)=>{['from','to'].forEach(k=>{if(o[k]!==undefined&&!ymOk(o[k]))E.push(`${w}：${k} 要寫成 "2018" 或 "2018-05"，年份在 ${D.startYear}～${last}`)});if(o.from&&o.to&&ymOk(o.from)&&ymOk(o.to)&&ymN(o.from,1)>ymN(o.to,12))E.push(`${w}：from 不能比 to 晚`)};
  const text=(t,w,extra=[])=>{if(!str(t))return E.push(`${w}：缺少文字`);for(const m of t.matchAll(/\{([^{}]*)\}/g))if(!ALL.includes(m[1])&&m[1]!=='me'&&m[1]!=='top'&&!extra.includes(m[1]))E.push(`${w}：不認識的代號 {${m[1]}}`)};
- const lines=(L,w,who=ALL)=>{if(!Array.isArray(L)||!L.length)return E.push(`${w}：至少要有一句`);L.forEach((l,i)=>{if(!isO(l))return E.push(`${w} 第 ${i+1} 句：格式要是 {"s":"","t":""}`);if(!['n','me',...who].includes(l.s))E.push(`${w} 第 ${i+1} 句：不認識的說話者「${l.s}」`);text(l.t,`${w} 第 ${i+1} 句`,who)})};
+ const lines=(L,w,who=ALL)=>{if(!Array.isArray(L)||!L.length)return E.push(`${w}：至少要有一句`);L.forEach((l,i)=>{if(!isO(l))return E.push(`${w} 第 ${i+1} 句：格式要是 {"s":"","t":""}`);if(!['n','me',...who].includes(l.s))E.push(`${w} 第 ${i+1} 句：不認識的說話者「${l.s}」`);text(l.t,`${w} 第 ${i+1} 句`,who);scene(l,`${w} 第 ${i+1} 句`);cond(l.cond,`${w} 第 ${i+1} 句`)});if(L.every(l=>isO(l)&&l.cond))E.push(`${w}：至少要有一句沒有 cond，不然可能整段空白`)};
  const num=k=>{const[a,b]=[k.split('.')[0],k.slice(k.indexOf('.')+1)];if(['skill','stamina','pop','fate','ng'].includes(k))return true;if(a==='aff')return ALL.includes(b);if(a==='bond'){const q=b.split('-');return q.length===2&&q[0]!==q[1]&&q.every(x=>ALL.includes(x))}return a==='flag'&&/^\w+$/.test(b)};
- const eff=(e,w,more=[])=>{if(e===undefined)return;if(!isO(e))return E.push(`${w}：eff 要是物件`);for(const k in e){if(!num(k)&&!['bonds','affs',...more].includes(k))E.push(`${w}：不認識的數值「${k}」`);const lim=k==='stamina'?30:15;if(typeof e[k]!=='number'||Math.abs(e[k])>lim)E.push(`${w}：「${k}」要是 -${lim} 到 ${lim} 的數字`)}};
+ const effX=k=>k.startsWith('love.')?ALL.includes(k.slice(5)):k.startsWith('ship.')&&pairOk(k.slice(5)),condX=k=>{const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(i<0)return a==='year'||a==='month';if(a==='done')return evIds.has(b);if(['love','ex','pub'].includes(a))return ALL.includes(b);if(a==='dating')return b==='any'||ALL.includes(b);if(a==='couple')return b==='any'||pairOk(b);if(a==='ship')return pairOk(b);if(a==='room'||a==='floor')return pairOk(b)||(/^(me-\w+|\w+-me)$/.test(b)&&ALL.includes(b.replace(/^me-|-me$/,'')));return false};
+ const eff=(e,w,more=[])=>{if(e===undefined)return;if(!isO(e))return E.push(`${w}：eff 要是物件`);for(const k in e){if(!num(k)&&!effX(k)&&!['bonds','affs',...more].includes(k))E.push(`${w}：不認識的數值「${k}」`);const lim=k==='stamina'?30:15;if(typeof e[k]!=='number'||Math.abs(e[k])>lim)E.push(`${w}：「${k}」要是 -${lim} 到 ${lim} 的數字`)}};
  const cond=(c,w)=>{if(c===undefined)return;if(!isO(c))return E.push(`${w}：cond 要是物件`);for(const k in c){const v=c[k];
   if(k==='me'){if(!str(v)||!v.split(',').every(x=>ALL.includes(x.trim().replace(/^!/,'')))||new Set(v.split(',').map(x=>x.trim()[0]==='!')).size>1)E.push(`${w}：me 要寫成 "lu"、"!lu" 或 "!lu,!rin"`)}
   else if(k==='bg'||k==='trait'){if(!D.setup[k].some(x=>x.id===v))E.push(`${w}：${k} 只能是 ${D.setup[k].map(x=>x.id).join('、')}`)}
-  else if(k.startsWith('route.')){if(!ALL.includes(k.slice(6))||!['friend','love','focus'].includes(v))E.push(`${w}：路線條件「${k}」寫錯了`)}
-  else if(!num(k))E.push(`${w}：不認識的條件「${k}」`);else if(!/^(>=|<=|>|<|==)\s*-?\d+$/.test(v))E.push(`${w}：條件「${k}」要寫成 ">=40" 這種格式`)}};
+  else if(k.startsWith('route.')){if(!ALL.includes(k.slice(6))||!str(v)||!v.split(',').every(x=>['friend','love','focus','none'].includes(x.trim().replace(/^!/,'')))||new Set(v.split(',').map(x=>x.trim()[0]==='!')).size>1)E.push(`${w}：路線條件「${k}」只能用 friend、love、focus、none`)}
+  else if(k.startsWith('pick.')){if(!evIds.has(k.slice(5)))E.push(`${w}：找不到事件「${k.slice(5)}」`);else if(!str(v))E.push(`${w}：「${k}」要寫選項的 key，例如 "stay"`)}
+  else if(k.startsWith('done.')&&!evIds.has(k.slice(5)))E.push(`${w}：找不到事件「${k.slice(5)}」`)
+  else if(!num(k)&&!condX(k))E.push(`${w}：不認識的條件「${k}」`);else if(!/^(>=|<=|>|<|==)\s*-?\d+$/.test(v))E.push(`${w}：條件「${k}」要寫成 ">=40" 這種格式`)}};
  const loveF=(x,n)=>{if(x.love!==undefined&&!loveIds(x.love).every(i=>ALL.includes(i)))E.push(`${n}：love 要寫角色 id，例如 "rin" 或 ["rin","lu"]`)};
- const event=(e,w)=>{if(!isO(e))return E.push(`${w}：格式錯誤`);text(e.title,w+' 標題');const n=`${w}「${e.title||'?'}」`;loveF(e,n);if(e.place!==undefined&&!PLACE[e.place])E.push(`${n}：place 只能用 ${Object.keys(PLACE).join('、')}`);(Array.isArray(e.choices)?e.choices:[]).forEach((c,i)=>isO(c)&&loveF(c,`${n} 選項 ${i+1}`));cond(e.cond,n);lines(e.lines,n);if(e.month!==undefined&&!(Number.isInteger(e.month)&&e.month>0&&e.month<13))E.push(`${n}：month 要是 1～12 的整數`);
+ const event=(e,w)=>{if(!isO(e))return E.push(`${w}：格式錯誤`);text(e.title,w+' 標題');const n=`${w}「${e.title||'?'}」`;loveF(e,n);scene(e,n);if(e.id!==undefined&&!/^[\w-]+$/.test(e.id))E.push(`${n}：id 只能用英文、數字、_ 和 -`);if(e.hold!==undefined&&typeof e.hold!=='boolean')E.push(`${n}：hold 要是 true 或 false`);(Array.isArray(e.choices)?e.choices:[]).forEach((c,i)=>isO(c)&&loveF(c,`${n} 選項 ${i+1}`));cond(e.cond,n);lines(e.lines,n);if(e.month!==undefined&&!(Number.isInteger(e.month)&&e.month>0&&e.month<13))E.push(`${n}：month 要是 1～12 的整數`);
   if(e.choices===undefined)return;if(!Array.isArray(e.choices)||e.choices.length<2||e.choices.length>9)return E.push(`${n}：選項要有 2～9 個，或整個不寫`);
   if(!e.choices.some(c=>isO(c)&&!Object.keys(c.cond||{}).filter(k=>k!=='me').length))E.push(`${n}：至少要有一個沒有條件的選項，不然玩家會卡住`);
   e.choices.forEach((c,i)=>{const q=`${n} 選項 ${i+1}`;if(!isO(c))return E.push(`${q}：格式錯誤`);text(c.text,q);if(c.say!==undefined)text(c.say,q+' 的 say');eff(c.eff,q);cond(c.cond,q);lines(c.reply,q+' 的後果');if(c.end!==undefined&&!ends.has(c.end))E.push(`${q}：找不到結局「${c.end}」，請寫在 extraEndings`)})};
@@ -2088,9 +2293,46 @@ function checkPack(p){
  (p.pairEndings||[]).forEach(x=>{const w=`pairEndings「${x.pair}」`,q=String(x.pair||'').split('-');if(q.length!==2||q[0]===q[1]||!q.every(i=>ALL.includes(i)))return E.push(`${w}：pair 要寫成兩個不同的角色 id，例如 rin-lu`);text(x.title,w+' 標題');text(x.text,w)});
  ['careerEndings','extraEndings'].forEach(k=>(p[k]||[]).forEach(x=>{const w=`${k}「${x.id}」`;if(!/^\w+$/.test(x.id||''))E.push(`${w}：id 只能用英文、數字和底線`);if(k==='careerEndings'){if(!D[k].some(o=>o.id===x.id))E.push(`${w}：不認識的 id`);if('cond' in x)E.push(`${w}：這裡只能改標題和文字`)}text(x.title,w+' 標題');text(x.text,w)}));
  (p.locations||[]).forEach(l=>{const w=`地點「${l.id}」`,ab=['a','b'];if(!D.locations.some(o=>o.id===l.id))return E.push(`${w}：id 只能用 ${D.locations.map(x=>x.id).join('、')}`);
-  Object.keys(l).forEach(k=>{if(!['id','name','intro','scenes'].includes(k))E.push(`${w}：只能改 name、intro、scenes`)});
+  Object.keys(l).forEach(k=>{if(!['id','name','intro','scenes','place','who'].includes(k))E.push(`${w}：只能改 name、intro、scenes、place、who`)});scene(l,w);if(l.who!==undefined&&!['room','floor','any'].includes(l.who))E.push(`${w}：who 只能用 room、floor、any`);
   if('name' in l)text(l.name,w+' 名稱');if('intro' in l)text(l.intro,w+' 開場',ab);
   if('scenes' in l){if(!Array.isArray(l.scenes)||!l.scenes.length)return E.push(`${w}：scenes 至少一個`);l.scenes.forEach((s,i)=>{const q=`${w} 場景 ${i+1}`;if(!isO(s))return E.push(q+'：格式錯誤');lines(s.lines,q,ab);if(!Array.isArray(s.choices)||s.choices.length<2)return E.push(q+'：至少 2 個選項');s.choices.forEach((c,j)=>{const z=`${q} 選項 ${j+1}`;if(!isO(c))return E.push(z+'：格式錯誤');text(c.text,z,ab);if(c.say!==undefined)text(c.say,z+' 的 say',ab);text(c.res,z+' 的後果',ab);eff(c.eff,z,['both','bond'])})})}});
+ // 選項的共同規則：至少一個一定能選的選項
+ const chs=(e,n,ty,who,more,love)=>{const q=e.choices;if(q===undefined)return;if(!Array.isArray(q)||q.length<2||q.length>9)return E.push(`${n}：選項要有 2～9 個，或整個不寫`);
+  q.forEach((c,i)=>{const z=`${n} 選項 ${i+1}`;if(!isO(c))return E.push(`${z}：格式錯誤`);text(c.text,z,who);if(c.say!==undefined)text(c.say,z+' 的 say',who);eff(c.eff,z,more);cond(c.cond,z);if(!(ty==='answer'&&c.reply===undefined&&!e.id))lines(c.reply,z+' 的 reply',e.id?[...ALL,...who]:who);if(c.key!==undefined&&!/^[a-z]\w*$/i.test(c.key))E.push(`${z}：key 要用英文開頭`);
+   if(c.route!==undefined&&!(['friend','love','focus'].includes(c.route)||(c.route==='later'&&ty==='heart')))E.push(`${z}：route 只能用 friend、love、focus${ty==='heart'?'、later':''}`);if(c.end!==undefined&&!ends.has(c.end))E.push(`${z}：找不到結局「${c.end}」`);
+   if(['heart','confess','confessed','back'].includes(ty)&&!c.route)E.push(`${z}：${PT[ty]}的每個選項都要有 route`);if(ty==='public'&&![0,1,true,false].includes(c.pub))E.push(`${z}：要寫 pub，1 公開、0 保密`);if(!love&&(c.route==='love'||c.breakup||c.plea))E.push(`${z}：這種事件不能改變戀愛路線`)});
+  const free=q.filter(c=>isO(c)&&!c.cond&&!c.plea);if(!free.some(c=>c.route!=='love'||['confess','confessed','back'].includes(ty)))E.push(`${n}：至少要有一個沒有條件、而且不是「交往」的選項，不然玩家會卡住`);
+  if(ty==='breakup'&&!free.some(c=>c.breakup))E.push(`${n}：至少要有一個沒有條件的 "breakup": true`)};
+ (p.pairs||[]).forEach(x=>{const w=`pairs「${x.pair}」`;if(!pairOk(x.pair))return E.push(`${w}：pair 要寫成兩個不同的角色 id，例如 rin-lu`);const q=x.pair.split('-');
+  for(const k in x)if(!['pair','bond','label','desc','past','aff','heart'].includes(k))E.push(`${w}：不認識的欄位「${k}」`);
+  if(x.bond!==undefined&&!(Number.isFinite(x.bond)&&x.bond>=0&&x.bond<=100))E.push(`${w}：bond 要是 0～100`);['label','desc','past'].forEach(k=>{if(x[k]!==undefined)text(x[k],w+' '+k)});
+  if(x.aff!==undefined&&!(isO(x.aff)&&Object.entries(x.aff).every(([k,v])=>q.includes(k)&&Number.isFinite(v)&&v>=0&&v<=100)))E.push(`${w}：aff 要寫成 {"${q[0]}":15,"${q[1]}":20}，key 是玩家的身分`);
+  if(x.heart!==undefined){if(!isO(x.heart))return E.push(`${w}：heart 要是物件`);for(const k in x.heart){const h=x.heart[k],z=`${w} heart.${k}`;if(!['any',...q].includes(k)||!isO(h)){E.push(`${z}：key 只能是 any、${q.join('、')}（玩家的身分）`);continue}for(const f in h)if(!['from','to','cond','by'].includes(f))E.push(`${z}：不認識的欄位「${f}」`);win(h,z);cond(h.cond,z);if(h.by!==undefined&&!['me','her','random'].includes(h.by))E.push(`${z}：by 只能用 me、her、random`)}}});
+ {const ids=new Set,yid=new Set([...D.chapters,...(p.years||[])].flatMap(c=>['events','random','after'].flatMap(g=>Array.isArray(c[g])?c[g]:[])).map(e=>e&&e.id).filter(Boolean));
+ (p.pairEvents||[]).forEach((e,i)=>{const w=`pairEvents「${e.id||'第 '+(i+1)+' 個'}」`,ty=e.type;if(!/^[\w-]+$/.test(e.id||''))E.push(`${w}：要有 id，只能用英文、數字、_ 和 -`);if(ids.has(e.id)||yid.has(e.id))E.push(`${w}：id 重複了`);ids.add(e.id);
+  if(!PT[ty])return E.push(`${w}：type 只能用 ${Object.keys(PT).join('、')}`);if(!pairOk(e.pair))return E.push(`${w}：pair 要寫成兩個不同的角色 id，例如 rin-lu`);
+  const q=e.pair.split('-'),isS=PSHIP.includes(ty);if(e.me!==undefined&&!q.includes(e.me))return E.push(`${w}：me 只能是 ${q.join(' 或 ')}`);if(isS&&e.me)E.push(`${w}：牽線內容是玩家在旁邊看，不能寫 me`);if(!isS&&!PFREE.includes(ty)&&!e.me)return E.push(`${w}：${PT[ty]}要寫 me（玩家是誰）`);
+  const KEY=['id','type','pair','me','with','from','to','cond','priority','repeat','title','text','lines','choices','eff','note','love','at','when','by','route','say','res','place','placeWant','time','weather','mode','room','memory','transition'];for(const k in e)if(!KEY.includes(k))E.push(`${w}：不認識的欄位「${k}」`);
+  win(e,w);cond(e.cond,w);scene(e,w);if(e.cond&&e.cond.me&&e.me)E.push(`${w}：已經有 me，cond 不用再寫 me`);
+  if(ty==='ending'||ty==='shipEnd'){text(e.title,w+' 標題',isS?['a','b']:[]);text(e.text,w,isS?['a','b']:[]);if(ty==='ending'&&!['love','friend','missed'].includes(e.route))E.push(`${w}：route 只能用 love、friend、missed`);return}
+  if(ty==='shipHelp'){text(e.say,w+' 的 say',['a','b']);text(e.res,w+' 的 res',['a','b']);return}
+  const wt=e.with===undefined?[]:Array.isArray(e.with)?e.with:null;if(!wt||wt.some(x=>!ALL.includes(x)||q.includes(x)))return E.push(`${w}：with 要寫這兩位以外、也在場的角色 id，例如 ["man"]`);
+  // 只有這兩位、with 裡的人和 o 能說話，避免專屬台詞被別人說出來
+  const free=ty==='daily'||ty==='date',O=e.me&&free?['o']:[],who=[...q,...wt,...O],spk=(L,n)=>(Array.isArray(L)?L:[]).forEach((l,k)=>{if(isO(l)&&ALL.includes(l.s)&&!who.includes(l.s))E.push(`${n} 第 ${k+1} 句：「${l.s}」不在這一組，要讓她說話請寫進 with`)});
+  text(e.title,w+' 標題',O);lines(e.lines,w,[...ALL,...O]);spk(e.lines,w);(Array.isArray(e.choices)?e.choices:[]).forEach((c,k)=>isO(c)&&spk(c.reply,`${w} 選項 ${k+1}`));
+  const more=[...(e.me?['aff','love']:['both','bond','ship'])];chs(e,w,ty,O,more,!!e.me&&ty!=='past');eff(e.eff,w,more);
+  if(['heart','confess','confessed','answer','public','crisis','cold','breakup','back','shipHint','shipCouple'].includes(ty)&&!Array.isArray(e.choices))E.push(`${w}：${PT[ty]}一定要有 choices`);
+  if(free){const L=[].concat(e.at??[]);if(L.some(x=>!D.locations.some(l=>l.id===x)))E.push(`${w}：at 只能用 ${D.locations.map(l=>l.id).join('、')}`)}else if(e.at!==undefined)E.push(`${w}：只有 daily 和 date 能寫 at`);
+  if(e.when!==undefined&&!(['story','flirt','missed','shipLife'].includes(ty)&&['start','beforeStage','afterStage','end'].includes(e.when)))E.push(`${w}：when 只能用 start、beforeStage、afterStage、end，而且只用在 story、flirt、missed、shipLife`);
+  if(e.by!==undefined&&!(ty==='answer'&&['me','her'].includes(e.by)))E.push(`${w}：by 只用在 answer，值是 me 或 her`);if(ty==='past'&&(e.love||(e.cond&&Object.keys(e.cond).length)))E.push(`${w}：出道前的內容不能寫 love 或 cond，也不能有戀愛內容`)})}
+ (p.dorms||[]).forEach((d,i,A)=>{const w=`dorms 第 ${i+1} 代`;if(!ymOk(d.from))E.push(`${w}：from 要寫成 "2015-10"`);if(i&&ymOk(d.from)&&ymOk(A[i-1].from)&&ymN(d.from,1)<=ymN(A[i-1].from,1))E.push(`${w}：要照時間順序排`);if(d.living!==undefined&&(!PLACE[d.living]||String(d.living).includes('@')))E.push(`${w}：living 要是場景 id，例如 living1`);
+  if(!Array.isArray(d.rooms)||!d.rooms.length||!d.rooms.every(isO))return E.push(`${w}：要有 rooms`);const cnt={};
+  d.rooms.forEach((r,k)=>{const z=`${w}「${r.name||'第 '+(k+1)+' 間'}」`;if(!BEDS[r.beds])E.push(`${z}：beds 只能用 ${Object.keys(BEDS).join('、')}`);if(!Array.isArray(r.members)||!r.members.length||r.members.some(x=>!ALL.includes(x)))return E.push(`${z}：members 要寫角色 id`);if(r.members.length>r.beds)E.push(`${z}：住了 ${r.members.length} 個人，超過 ${r.beds} 張床`);if(r.floor!==undefined&&!Number.isInteger(r.floor))E.push(`${z}：floor 要是整數`);if(r.place!==undefined&&!PLACE[r.place])E.push(`${z}：place 不存在`);r.members.forEach(x=>cnt[x]=(cnt[x]||0)+1)});
+  ALL.forEach(x=>{if(cnt[x]!==1)E.push(`${w}：${C[x].name}（${x}）${cnt[x]?'被排進兩間房':'沒有房間'}`)})});
+ if(p.autoMax!==undefined&&!(Number.isInteger(p.autoMax)&&p.autoMax>=0&&p.autoMax<=12))E.push('autoMax 要是 0～12 的整數');
+ for(const k in p.shared||{}){const e=p.shared[k],w=`shared.${k}`,isS=k==='shipHint'||k==='shipCouple',who=isS?['a','b']:['L'];if(!SHARED[k]){E.push(`${w}：只能用 ${Object.keys(SHARED).join('、')}`);continue}if(!isO(e)){E.push(`${w}：要是物件`);continue}
+  if(k==='focus'){text(e.text,w,who);eff(e.eff,w);lines(e.reply,w,who);continue}if(k!=='again')text(e.title,w+' 標題',who);if(SHARED[k].lines||e.lines)lines(e.lines,w,who);if(e.intro)lines(e.intro,w+' intro',who);
+  if(SHARED[k].choices){if(!Array.isArray(e.choices))E.push(`${w}：要有 choices`);else chs(e,w,k,who,isS?['ship','bond','both']:['love','aff'],!isS)}}
  if(!E.length)(p.years||[]).forEach(y=>{if(y.events)ALL.forEach(me=>{const n=[...y.events,...(y.after||(D.chapters[y.year-D.startYear].after)||[])].filter(e=>playable(e,me)).length;if(n<2)E.push(`${y.year} 年：玩家取代${C[me].name}（${me}）時，只剩 ${n} 個事件能玩，至少要 2 個。請多寫不以她為主角的事件`)})});
  return E;
 }
@@ -2118,16 +2360,18 @@ function checkFull(p){
  if(!(isO(p.setup)&&Array.isArray(p.setup.bg)&&p.setup.bg.length&&Array.isArray(p.setup.trait)&&p.setup.trait.length))E.push('setup 要有 bg 和 trait，各至少 1 個');
  p.chapters.forEach((c,i)=>{const w=`第 ${i+1} 年（${p.startYear+i}）`;if(!str(c.title))E.push(w+'缺少 title');if(!str(c.stage))E.push(w+'缺少 stage（年末舞台名稱）');if(!Array.isArray(c.events)||!c.events.length)E.push(w+'的 events 至少要 1 個')});
  if(!Array.isArray(p.locations)||!p.locations.length)E.push('locations 至少要 1 個');else p.locations.forEach(l=>{if(!ACT[l.act])E.push(`地點「${l.id}」的 act 只能是 ${Object.keys(ACT).join('、')}`);if(!isO(l.cost))E.push(`地點「${l.id}」缺少 cost`)});
- Object.entries(p.placeYears||{}).forEach(([k,L])=>{if(!PLACE[k]||!Array.isArray(L)||!L.every(x=>Array.isArray(x)&&Number.isInteger(x[0])&&PLACE[x[1]]))E.push(`placeYears.${k} 要寫成 [[年份,"場景"],…]，場景只能用 ${Object.keys(PLACE).join('、')}`)});
- p.chapters.forEach((c,i)=>{if(c.stagePlace!==undefined&&!PLACE[c.stagePlace])E.push(`第 ${i+1} 年的 stagePlace 只能用 ${Object.keys(PLACE).join('、')}`)});
+ p.locations&&Array.isArray(p.locations)&&p.locations.forEach(l=>{if(!PLACE[l.id]&&!PLACE[l.place])E.push(`地點「${l.id}」沒有同名的場景，要用 place 指定場景`)});
+ Object.entries(p.placeYears||{}).forEach(([k,L])=>{if(!PLACE[k]||!Array.isArray(L)||!L.every(x=>Array.isArray(x)&&Number.isInteger(x[0])&&PLACE[x[1]]))E.push(`placeYears.${k} 要寫成 [[年份,"場景"],…]，場景只能用 ${PIDS().join('、')}`)});
+ p.chapters.forEach((c,i)=>{if(c.stagePlace!==undefined&&!PLACE[c.stagePlace])E.push(`第 ${i+1} 年的 stagePlace 只能用 ${PIDS().join('、')}`)});
  if(E.length)return E;
  // 細項沿用部分劇本的檢查，在「暫時套用這個劇本包」的狀態下執行
  return withBase(p,()=>checkPack({chars:p.chars.map(({story,...c})=>c),
   years:p.chapters.map((c,i)=>{const y={year:p.startYear+i};CP.forEach(k=>{if(c[k]!==undefined)y[k]=c[k]});y.talks=Object.fromEntries(p.chars.map(x=>[x.id,x.story[i]]));return y}),
   groupEndings:p.groupEndings,hiddenEnding:p.hiddenEnding,careerEndings:p.careerEndings.map(({cond,...x})=>x),extraEndings:p.extraEndings||[],pairEndings:p.pairEndings,
-  locations:p.locations.map(({id,name,intro,scenes})=>({id,name,intro,scenes}))}));
+  locations:p.locations.map(({id,name,intro,scenes,place,who})=>({id,name,intro,scenes,...(place?{place}:{}),...(who?{who}:{})})),
+  ...Object.fromEntries(['pairs','pairEvents','dorms','shared','autoMax'].filter(k=>p[k]!==undefined).map(k=>[k,p[k]]))}));
 }
-function exportFull(){const p=JSON.parse(JSON.stringify(D));p.meta={...p.meta,type:'full',schema:SCHEMA,engine:ENGINE,exportedAt:new Date().toISOString()};return p}
+function exportFull(){const p=JSON.parse(JSON.stringify(D));p.meta={...p.meta,type:'full',schema:SCHEMA,engine:ENGINE,exportedAt:new Date().toISOString()};p.shared=JSON.parse(JSON.stringify({...SHARED,...D.shared}));return p}
 function packOf(id){const b=baseOf(id);return b?{n:b.meta.name,c:b.chars.length,y:b.chapters.length,s:b.startYear}:null}
 function activate(id){LS.set(PK.active,id);setS(null);applyPack(overOf(id))}
 // 下載：在 Claude 裡用 artifact 的下載功能（會跳出確認），單獨開啟 HTML 時用瀏覽器一般的下載
@@ -2151,7 +2395,7 @@ function importText(raw){
  const E=checkPack(p);if(E.length)return tell(E);
  const id=activeId(),m=mergePack(overOf(id),p);setOver(id,m);applyPack(m);
  if(p.years&&p.years.length)toolY=p.years[0].year;else if(p.chars)toolY=0;
- toolShow(`已合併進「${D.meta.name}」`+(p.chars?'：'+p.chars.map(c=>C[c.id].name).join('、')+'的設定':'')+(p.years?'：'+p.years.map(y=>y.year+' 年').join('、'):'')+'。'+(overOf(id)?'':'不過這個瀏覽器不能存檔，重新整理後會消失。'),0,'write');
+ toolShow(`已合併進「${D.meta.name}」`+(p.chars?'：'+p.chars.map(c=>C[c.id].name).join('、')+'的設定':'')+(p.years?'：'+p.years.map(y=>y.year+' 年').join('、'):'')+(p.pairs?'：'+p.pairs.length+' 組雙人關係':'')+(p.pairEvents?'：'+p.pairEvents.length+' 段雙人事件':'')+'。'+(overOf(id)?'':'不過這個瀏覽器不能存檔，重新整理後會消失。'),0,'write');
 }
 function toolImport(){toolY=toolYear();importText(document.getElementById('tin').value)}
 const toolYear=()=>{const v=(document.getElementById('ty')||{}).value;return v==='chars'?0:+v||toolY};let toolY=0;
@@ -2194,7 +2438,7 @@ ${D.chapters.map((c,i)=>`- ${yr(i)}：${c.title}（年末舞台：${c.stage}）`
 - 某句台詞若在玩家扮演她時會說不通，寫成 {"s":"lu","t":"第二名。差一票。","skipMe":true}，那句就會跳過。
 - month 事件發生的月份 1～12，請每個事件都寫，並照時間排序；stageMonth 是舞台月份（寫在年份那層，不寫就是 12）。after 的事件不能早於舞台月份。
 - 每個事件至少要有一個沒有 cond 的選項。
-- place 場景圖（可不寫，會自動判斷）：dorm 寢室（會依年份自動換成雙人房、個人房）、studio 練習室、living 客廳、kitchen 廚房、rooftop 頂樓、stage 舞台、musicshow 打歌舞台、concert 演唱會、awards 頒獎典禮、backstage 後台休息室、recording 錄音室、tvshow 綜藝節目、photo 攝影棚、office 經紀公司、van 保母車、airport 機場、hotel 飯店房間、fansign 粉絲簽名會、restaurant 餐廳、street 深夜街道與便利商店、beach 海邊、outdoor 外景。
+- place 場景圖（可不寫，會自動判斷）：dorm 寢室（會依年份自動換成雙人房、個人房）、studio 練習室、living 客廳、kitchen 廚房、rooftop 頂樓、stage 舞台、musicshow 打歌舞台、concert 演唱會、awards 頒獎典禮、backstage 後台休息室、recording 錄音室、tvshow 綜藝節目、photo 攝影棚、office 經紀公司、van 保母車、airport 機場、hotel 飯店房間、fansign 粉絲簽名會、restaurant 餐廳、street 深夜街道、hallway 公司走廊與排名公告、stairs 公司樓梯間、dormstairs 宿舍樓梯間、judge 評審舞台、dorm3 三人房、dorm6 六人房與便利商店、beach 海邊、outdoor 外景。
 
 ## eff 可用的數值（只能用這些）
 - skill ${D.statNames.skill}、pop ${D.statNames.pop}、fate ${D.statNames.fate}：-15～15，常用 2～8
@@ -2290,7 +2534,7 @@ function drawTool(){
  ${U.msg?`<div class="msgs ${U.bad?'bad':'ok'}" role="status">${esc(U.msg)}</div>`:''}
  ${({pack:tabPack,write:()=>toolHtml(),test:tabTest,end:tabEnd,check:tabCheck,look:tabLook}[U.tab]||tabPack)()}`;
 }
-function ovSummary(o){const a=[];if(o.chars)a.push(o.chars.length+' 位角色');if(o.years)a.push(o.years.map(y=>y.year).sort().join('、')+' 年');['locations','careerEndings','extraEndings','pairEndings'].forEach(k=>{if(o[k])a.push(k)});if(o.groupEndings||o.hiddenEnding)a.push('結局文字');return a.join('、')||'無'}
+function ovSummary(o){const a=[];if(o.chars)a.push(o.chars.length+' 位角色');if(o.years)a.push(o.years.map(y=>y.year).sort().join('、')+' 年');['locations','careerEndings','extraEndings','pairEndings','dorms','shared'].forEach(k=>{if(o[k])a.push(k)});if(o.pairs)a.push(o.pairs.length+' 組雙人關係');if(o.pairEvents)a.push(o.pairEvents.length+' 段雙人事件');if(o.groupEndings||o.hiddenEnding)a.push('結局文字');return a.join('、')||'無'}
 function tabPack(){
  const L=lib(),cur=activeId(),ov=overOf(cur);
  const card=(id,p)=>{const m=p.meta||{};return `<div class="card pk${id===cur?' on':''}"><div style="flex:1"><b>${esc(m.name||id)}</b> <span class="tag">${esc(m.version||'')}</span>${id===cur?'<span class="tag" style="--c:#ffd34f">使用中</span>':''}<div class="g">${p.chars.length} 位角色・${p.chapters.length} 年（${p.startYear}～${p.startYear+p.chapters.length-1}）・schema ${m.schema||1}${m.author?'・'+esc(m.author):''}</div></div><div class="row" style="flex:none">${id===cur?'':`<button class="btn s" data-a="puse" data-id="${esc(id)}">使用</button>`}${id===DEFAULT.meta.id?'':`<button class="btn s" data-a="pdel" data-id="${esc(id)}">${U.del===id?'再按一次刪除':'刪除'}</button>`}</div></div>`};
@@ -2333,8 +2577,12 @@ function tabTest(){
  <div class="card" style="display:block"><b>${esc(C[t.me]?C[t.me].name:'')}的 ${t.year} 年</b><div class="g">會發生 ${(cnt.events||0)+(cnt.after||0)} 段劇情，隨機池有 ${cnt.random||0} 段能抽。下方每段的格子，代表玩家成為各成員時會不會出現：${ORD().map(i=>esc(C[i].name)).join('、')}</div></div>
  ${ageCard(t)}
  ${html}
+ ${pxCard(t)}
  <h3>自由行動場景</h3><div class="cards">${D.locations.map(l=>`<div class="card" style="display:block"><b>${esc(l.name)}</b><div class="row" style="margin-top:6px">${l.scenes.map((x,i)=>`<button class="btn s" data-a="tpl" data-id="${l.id}" data-i="${i}">場景 ${i+1}</button>`).join('')}</div></div>`).join('')}</div>`;
 }
+// 雙人事件清單：選定的玩家視角，每位對象有哪些事件；另外列出玩家在旁邊看的
+function pxCard(t){const A=(D.pairEvents||[]).filter(e=>e.me===t.me||(!e.me&&!e.pair.split('-').includes(t.me)));if(!A.length)return '';const g={};A.forEach(e=>{const k=e.me?C[e.pair.split('-').find(x=>x!==e.me)].name:'旁觀：'+e.pair.split('-').map(x=>C[x].name).join('×');(g[k]=g[k]||[]).push(e)});
+ return `<h3>雙人事件（玩家是${esc(C[t.me].name)}）</h3>${Object.entries(g).map(([k,L])=>`<details class="card" style="display:block"><summary><b>${esc(k)}</b>　${L.length} 段</summary>${L.map(e=>`<div class="row" style="align-items:center;margin-top:8px"><div style="flex:1"><b>${PT[e.type]}</b>　${tplN(e.title||e.say||'')}<div class="g">${esc(e.id)}${e.from||e.to?'・'+esc((e.from||'')+'～'+(e.to||'')):''}${e.cond?'・'+esc(condAll(e.cond)):''}</div></div>${e.lines?`<button class="btn s" data-a="tpp" data-id="${esc(e.id)}">預覽</button>`:''}</div>`).join('')}</details>`).join('')}`}
 // 這一年每位成員的年齡，和戀愛路線能不能出現（以這一年第一段劇情的月份計算）
 function ageCard(t){
  const keep=testS(t);let out='';
@@ -2355,6 +2603,7 @@ function hcPlay(me,sg,r,R){
  while(U.m!=='end'&&n<8000){n++;
   if(U.m==='ev'){const L=U.e.lines||[];
    if(U.e.src&&U.li===0&&U.e.src!==last){last=U.e.src;R.fired[U.e.src]=(R.fired[U.e.src]||0)+1}
+   if(U.e.px&&U.li===0&&!U.res)R.px[U.e.px]=1;
    if(U.res)act('resgo',{});else if(U.li<L.length-1||!(U.e.choices||[]).length)act('adv',{});else{
     const sc=x=>{const e=x.eff||{};let v=Math.random();
      if(sg==='career')v+=(e.skill||0)*2+(e.pop||0)*2+(x.route==='focus'?9:0);
@@ -2372,7 +2621,7 @@ function hcPlay(me,sg,r,R){
  const g=R.sg[sg]=R.sg[sg]||{n:0};g.n++;add2(g,x.extra?'extra':x.group);if(x.hidden)add2(g,'hidden');R.fate+=S.st.fate;return true}
 const add2=(o,k)=>o[k]=(o[k]||0)+1;
 function runCheck(per){
- if(HC&&HC.busy)return;const keep={S,U,tab:U.tab},R={fired:{},picked:{},end:{},sg:{},bad:[],fate:0,runs:0,per,total:ALL.length*HC_PLAY.length*per,t0:Date.now()};
+ if(HC&&HC.busy)return;const keep={S,U,tab:U.tab},R={fired:{},picked:{},px:{},end:{},sg:{},bad:[],fate:0,runs:0,per,total:ALL.length*HC_PLAY.length*per,t0:Date.now()};
  HC={busy:1,R};const jobs=[];ALL.forEach(me=>HC_PLAY.forEach(([sg])=>{for(let r=0;r<per;r++)jobs.push([me,sg,r])}));
  // 為了知道每段劇情的來源，暫時在事件上加 src（結束後移除）
  const tag=[];D.chapters.forEach((c,y)=>['events','random','after'].forEach(g=>(c[g]||[]).forEach((e,i)=>{e.src=y+'|'+g+'|'+i;tag.push(e)})));
@@ -2396,6 +2645,7 @@ function tabCheck(){
  return head+`<div class="card" style="display:block"><b>${ok?'沒有發現問題':'發現需要看看的地方'}</b><div class="g">共玩 ${R.runs} 輪，花了 ${(R.ms/1000).toFixed(1)} 秒。模擬是隨機的：「沒出現」代表這次沒遇到，可能是條件太難，不一定完全達不到。輪數越多越準。</div></div>
  <h3>卡關與錯誤（${R.bad.length}）</h3>${li([...new Set(R.bad)],x=>`<li class="lock">${esc(x)}</li>`)}
  <h3>沒觸發過的劇情（${never.length}）</h3>${li(never,x=>`<li class="lock"><b>${D.startYear+x.y} 年</b>${esc(tpl(x.e.title))} <small>${gn[x.g]}${x.e.cond?'・條件：'+esc(condAll(x.e.cond)):''}${x.e.love?'・戀愛內容':''}</small></li>`)}
+ ${(D.pairEvents||[]).length?(q=>`<h3>沒觸發過的雙人事件（${q.length}／${D.pairEvents.length}）</h3>${li(q,e=>`<li class="lock"><b>${PT[e.type]}</b>${esc(e.id)}</li>`)}`)(D.pairEvents.filter(e=>e.lines&&!R.px[e.id])):''}
  <h3>沒人選過的選項（${nc.length}）</h3>${li(nc,({x,c,i})=>`<li class="hid"><b>${D.startYear+x.y} 年</b>${esc(tpl(x.e.title))}：${esc(tpl(c.text))}${c.cond?`<small>條件：${esc(condAll(c.cond))}</small>`:''}</li>`)}
  <h3>拿不到的結局（${ne.length}）</h3>${li(ne,([k,t])=>`<li class="lock">${esc(tpl(t))}</li>`)}
  <h3>結局分布</h3><ul class="chl">${A.end.filter(([k])=>!k.startsWith('p-')&&R.end[k]).map(([k,t])=>`<li class="ok"><b>${pct(R.end[k])}</b>${esc(tpl(t))}</li>`).join('')}<li><b>${pct(A.end.filter(([k])=>k.startsWith('p-')).reduce((a,[k])=>a+(R.end[k]||0),0))}</b>拿到個人結局</li></ul>
@@ -2487,6 +2737,7 @@ function act(a,d){
  case 'pdl':download((D.meta.id||'pack')+'-'+D.meta.version+'.json',JSON.stringify(exportFull(),null,1)).then(r=>toolShow(r==='ok'?'已下載劇本包。':r==='cancel'?'已取消下載。':'這裡不能下載檔案，請改用「複製 JSON」。',r==='no','pack'));break;
  case 'tpv':{const c=D.chapters[U.tt.year-D.startYear],e=c[d.g][+d.i],tt=U.tt;testS(tt,1);U={m:'ev',e:{...e,lines:e.lines.filter(l=>!(l.skipMe&&l.s===S.me))},li:0,pv:{tt}};draw();break}
  case 'tpl':{const tt=U.tt;testS(tt,1);U={m:'free',loc:rollLoc()};doLoc(d.id,+d.i);U.pv={tt};draw();break}
+ case 'tpp':{const tt=U.tt,e=(D.pairEvents||[]).find(x=>x.id===d.id),id=e.me?e.pair.split('-').find(x=>x!==e.me):null;testS({...tt,me:e.me||tt.me},1);if(id&&['date','crisis','cold','breakup'].includes(e.type)){S.route[id]='love';S.love[id]=50}U={...pxU(e,id,IDS.find(i=>i!==id&&!(e.with||[]).includes(i))),pv:{tt}};draw();break}
  case 'tcopy':toolCopy(toolYear()?promptFor(toolYear()):charPrompt());break;
  case 'texp':toolCopy(JSON.stringify(toolYear()?exportYear(toolYear()):exportChars(),null,1));break;
  case 'timp':toolImport();break;
@@ -2495,7 +2746,7 @@ function act(a,d){
  case 'setup':U={m:'setup',cfg:rndCfg('')};draw();break;
  case 'set':pickOpt(d.k,d.id);break;
  case 'dice':dice();break;
- case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.ng=SIM?Math.floor(Math.random()*3):ngCount();S.bg=g.bg;S.trait=g.trait;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
+ case 'new':{const g=U.cfg;setS(fresh(g.name.trim().slice(0,10),g.me));S.ng=SIM?Math.floor(Math.random()*3):ngCount();S.bg=g.bg;S.trait=g.trait;S.fav=g.fav;apply(D.setup.bg.find(x=>x.id===g.bg).eff);apply(C[g.me].start||{});apply({['aff.'+g.fav]:D.setup.favBonus||0});S.snap=snapOf(S);LASTD={};FX=[];if(SIM)S.test=1;go();break}
  case 'cont':{const v=LS.get(autoK(),null);if(v&&v.S)loadSave(v);break}
  case 'adv':adv();break;
  case 'ch':choose(+d.i);break;
@@ -2508,8 +2759,8 @@ function act(a,d){
  case 'party':{apply({bonds:4,affs:2,stamina:-10});const P=D.party||{},L=(P.lines||[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}]).filter(l=>l.s==='n'||(C[l.s]&&l.s!==S.me));U={m:'ev',li:0,e:{title:P.title||'全員聚餐',lines:L.length?L:[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}],note:'全員親密度 +2・成員間羈絆 +4'}};draw();break}
  case 'soloui':ovShow(soloHtml());break;
  case 'solo':ovHide();doSolo(d.id);break;
- case 'rest':{const rv=30+mod('rest');apply({stamina:rv});U={m:'ev',li:0,e:{title:'休息日',lines:[{s:'n',t:'你什麼都沒做，好好睡了一整天。'}],note:'體力 +'+rv}};draw();break}
- case 'stagego':if(U.r.r==='fail'){const t=top();U={m:'ev',li:0,e:{title:'舞台之後',lines:[{s:'n',t:'下台後，你一個人躲在後台角落。'},{s:t,t:C[t].comfort}],eff:{['aff.'+t]:5},note:C[t].name+' 親密度 +5'}};draw()}else next();break;
+ case 'rest':{const rv=30+mod('rest');apply({stamina:rv});U={m:'ev',li:0,e:{...mapEv(sh('rest'),{}),mem:0,note:'體力 +'+rv}};draw();break}
+ case 'stagego':if(U.r.r==='fail'){const t=top();U={m:'ev',li:0,e:{...mapEv(sh('afterStage'),{id:t}),mem:0,lines:[...mapEv(sh('afterStage'),{id:t}).lines,{s:t,t:C[t].comfort}],eff:{['aff.'+t]:5},note:C[t].name+' 親密度 +5'}};draw()}else next();break;
  case 'next':next();break;
  case 'status':ovShow(statusHtml());break;
  case 'move':ovShow(moveHtml());break;
