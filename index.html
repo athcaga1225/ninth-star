@@ -2078,7 +2078,7 @@ let SIM=0;
 function draw(){
  if(SIM)return;
  clearTimeout(playT);
- const key=U.m+'|'+(S?S.ch+'-'+S.step:'')+'|'+(U.e?U.e.title+(U.br||'')+(U.e.lines&&U.e.lines[0]?U.e.lines[0].t:''):'')+'|'+(U.pick||'');
+ const key=U.m+'|'+(S?S.ch+'-'+S.step:'')+'|'+(U.e?U.e.title+(U.br||'')+(U.e.lines&&U.e.lines[0]?U.e.lines[0].t:''):'')+'|'+(U.pick||'')+(U.m==='tool'?'|'+U.tab+'|'+(U.msg||''):'');
  const same=key===lastKey;lastKey=key;
  if(U.m==='title'||U.m==='setup'||U.m==='tool')document.body.classList.remove('talk');
  if(U.m==='tool'){app.innerHTML=drawTool();if(!same)window.scrollTo(0,0);return}
@@ -2211,7 +2211,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.26.1',SCHEMA=1;
+const ENGINE='1.26.2',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2564,6 +2564,8 @@ function toolCopy(t){
 }
 
 /* ---------- 劇本工具畫面 ---------- */
+// iPhone 還在慣性捲動時，第一次回頂端可能被蓋掉，下一格再補一次
+function toTop(){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
 function toolShow(msg,bad,tab){const o=U&&U.m==='tool'?U:{};U={m:'tool',tab:tab||o.tab||'write',tt:o.tt,te:o.te,msg,bad:!!bad};draw()}
 function drawTool(){
  const T=[['pack','劇本包'],['look','角色外觀'],['write','寫劇本'],['test','事件測試'],['end','結局模擬'],['check','健檢']];
@@ -2773,13 +2775,13 @@ function dice(){
 /* ---------- 操作 ---------- */
 function act(a,d){
  switch(a){
- case 'tool':ovHide();setS(null);U={m:'tool',tab:'pack'};draw();break;
+ case 'tool':ovHide();setS(null);U={m:'tool',tab:'pack'};draw();toTop();break;
  case 'lkc':setLook(d.id,{color:d.c});break;
  case 'lki':setLook(d.id,{icon:d.i});break;
  case 'lkopen':U.lk=U.lk===d.id?'':d.id;draw();break;
  case 'lkreset':resetLook();break;
  case 'hcrun':runCheck(+d.n||3);break;
- case 'ttab':U={m:'tool',tab:d.k,tt:U.tt,te:U.te};draw();break;
+ case 'ttab':U={m:'tool',tab:d.k,tt:U.tt,te:U.te};draw();toTop();break;
  case 'pks':ovShow(packBox());break;
  case 'pkuse':activate(d.id);U={m:'title'};draw();ovShow(packBox(`已換成「${D.meta.name}」，關閉後就能開始玩。`));break;
  case 'puse':activate(d.id);toolShow(`已切換到「${D.meta.name}」。回首頁就能開始玩。`,0,'pack');break;
