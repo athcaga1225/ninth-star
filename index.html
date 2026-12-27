@@ -151,7 +151,7 @@ body.talk .shead .banner{height:clamp(84px,14vh,128px)}body.talk .cast{top:auto;
 .bar{height:13px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--candy))}
 .stat{display:grid;grid-template-columns:8em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:15px;margin:7px 0}
 /* 舞台＝應援手燈 */
-.show{position:relative;border-radius:24px;border:4px solid #fff;box-shadow:0 0 0 3px var(--candy);overflow:hidden}.show .banner{height:230px;border-radius:0}
+.show{position:relative;border-radius:24px;border:4px solid #fff;box-shadow:0 0 0 3px var(--candy);overflow:hidden}.show .banner{height:auto;aspect-ratio:400/196;border-radius:0}
 .show .crew{position:absolute;left:4%;right:4%;bottom:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}.show .crew .em{width:17%;max-width:66px}
 .meter{position:relative;height:32px;border-radius:999px;background:#fff;border:3px solid var(--ink);margin-top:20px}.meter i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(115deg,#ff7fab 0 14px,#ff98bb 14px 28px);animation:grow 1.4s ease-out}
 html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
@@ -194,7 +194,7 @@ html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
 .phm{display:flex;gap:8px;align-items:flex-start;max-width:86%}.phm u{width:34px;flex:none}.phm>span{background:color-mix(in srgb,var(--c) 26%,#fff);border:2px solid color-mix(in srgb,var(--c) 55%,#e6cbd8);border-radius:6px 18px 18px 18px;padding:8px 13px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.phm.me{align-self:flex-end;margin:6px 0}.phm.me>span{background:var(--pink);border-color:var(--pink);color:#fff;border-radius:18px 6px 18px 18px}.phm.ty>span{display:flex;gap:5px;padding:13px 15px}.phm.ty i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.4;animation:dot 1s infinite}.phm.ty i:nth-child(2){animation-delay:.15s}.phm.ty i:nth-child(3){animation-delay:.3s}
 .pho{flex:none;display:grid;gap:7px;padding:11px 12px 14px;border-top:2px solid #fbe4ec;background:#fff}.pho button{min-height:44px;border:2.5px solid var(--candy);border-radius:18px;background:#fff;padding:7px 14px;font-weight:700;font-size:15.5px;text-align:left}.pho .no{border-color:transparent;color:var(--mute);text-align:center;min-height:38px;font-weight:500}
 body.pane .ov{position:absolute}.phh button svg{width:26px;height:26px}
-.stg{gap:20px}@media(max-height:760px){.stg{gap:11px}.stg .show .banner{height:clamp(150px,25vh,230px)}.stg .show .crew{bottom:8px;gap:0 6px}.stg .show .crew .em{max-width:58px}.stg .res{margin:0}.stg h2{font-size:23px}}@media(max-height:710px){.stg{gap:8px}.stg .show .banner{height:148px}.stg .res{font-size:36px}.stg .meter{height:26px}.stg .dock .btn{min-height:44px}}
+.stg{gap:20px}@media(max-height:760px){.stg{gap:11px}.stg .show .banner{aspect-ratio:400/180}.stg .res{margin:0}.stg h2{font-size:23px}}@media(max-height:710px){.stg{gap:8px}.stg .show .banner{aspect-ratio:400/166}.stg .res{font-size:36px}.stg .meter{height:26px}.stg .dock .btn{min-height:44px}}
 .lkn{display:grid;gap:4px;margin-top:12px;font-weight:700}.lkn input{width:100%}.lknw{margin:4px 0 0}.lknw:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.swb{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #e9c7d6;display:grid;place-items:center;font-weight:900;color:#6b1d42;position:relative;cursor:pointer}.swb.on{box-shadow:0 0 0 3px var(--pink)}.swb.cus{background:conic-gradient(#ff7fab,#ffb01f,#62c98a,#7ccff5,#a58cf0,#ff7fab)}.swb.cus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .lkd{margin:8px 0 0;min-height:3.2em;font-size:13.5px;line-height:1.6;color:var(--mute)}.lkd.bad{font-weight:700;color:#b0204f}
@@ -2104,10 +2104,10 @@ function drawFree(){
 function drawStage(){
  const r=U.r;
  return `<div class="scene stg"><div style="text-align:center"><div class="mute">${yr(S.ch)} 年 ${monthNow()} 月</div><h2>${esc(r.name)}</h2></div>
- <div class="show">${place(stagePlace(D.chapters[S.ch]))}<div class="crew">${ORD().map(i=>em(i)).join('')}</div></div>
+ <div class="show">${place(stagePlace(D.chapters[S.ch]))}</div>
  <div class="meter" aria-label="分數 ${r.sc}"><u style="left:${r.o}%">普通 ${r.o}</u><u style="left:${Math.min(r.g,88)}%">大成功 ${r.g}</u><i style="width:${Math.min(100,r.sc)}%"></i><b style="left:${r.o}%"></b><b style="left:${r.g}%"></b></div>
  <div style="text-align:center">分數 <b id="scv" style="font-size:22px;font-weight:900">${r.sc}</b><div class="mute">實力 + 全員平均親密度 × 0.3 + 臨場運氣</div></div>
- <div class="res ${r.r}">${{great:'大成功！',ok:'表現普通',fail:'失誤了……'}[r.r]}</div>
+ <div class="res ${r.r}">${{great:'大成功！',ok:'表現普通',fail:'失誤了…'}[r.r]}</div>
  <div class="toast">${r.txt}</div>
  <div class="dock"><button class="btn p w" data-a="stagego">繼續</button></div></div>`;
 }
@@ -2253,11 +2253,11 @@ function anim(same){
  if(U.m==='stage'){
   const r=U.r,el=document.getElementById('scv'),o={v:0};
   TL.from(q('.scene h2,.scene .mute'),{y:12,opacity:0,stagger:.05});
-  TL.from(q('.crew .em'),{y:24,opacity:0,stagger:.05,ease:'back.out(2)'},'<');
+  TL.from(q('.show'),{scale:.96,opacity:0,duration:.4},'<');
   TL.fromTo(q('.meter i'),{width:0},{width:Math.min(100,r.sc)+'%',duration:1.5,ease:'power3.out'});
   if(el)TL.to(o,{v:r.sc,duration:1.5,ease:'power3.out',onUpdate:()=>{el.textContent=Math.round(o.v)}},'<');
   TL.from(q('.res'),{scale:.3,opacity:0,duration:.55,ease:'back.out(2.2)'});
-  if(r.r==='great')TL.to(q('.crew .em'),{y:-10,duration:.18,yoyo:true,repeat:1,stagger:.04},'<');
+  if(r.r==='great')TL.to(q('.show'),{y:-6,duration:.16,yoyo:true,repeat:3},'<');
   if(r.r==='fail')TL.fromTo(q('.res'),{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.3)'},'<');
   TL.from(q('.toast'),{scale:0,duration:.35,ease:'back.out(3)'});
   TL.from(q('[data-a=stagego]'),{opacity:0,y:10,duration:.25});
@@ -2341,7 +2341,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.33.2',SCHEMA=1;
+const ENGINE='1.33.3',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
