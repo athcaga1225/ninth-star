@@ -1502,7 +1502,7 @@ function val(k){if(k==='ng')return S.ng||0;const z=valX(k);if(z!==null)return z;
 function mine(k){if(k==='aff.'+S.me)return null;if(k.startsWith('bond.')){const q=k.slice(5).split('-');if(q.includes(S.me))return 'aff.'+q.find(x=>x!==S.me)}return k}
 // B0：從哪個時間點開始算變化（自由行動用來把拜訪和選擇的變化合在一起）
 function apply(e,B0){
- if(!e)return[];const B=B0||snapOf(S);const LV={...(S.love||{})},RAW={};
+ if(!e){if(!B0)return[];e={}}const B=B0||snapOf(S);const LV={...(S.love||{})},RAW={};
  for(const k0 in e){let v=e[k0];const k=mine(k0);if(!k)continue;if(S.easy&&k==='stamina'&&v<0)v=Math.round(v*.7);
   if(k.startsWith('ship.')){if(k.slice(5).split('-').includes(S.me))continue;const p=pairKey(k.slice(5));S.ship[p]=cl((S.ship[p]||0)+v);continue}
   if(k.startsWith('love.')){const id=k.slice(5);if(S.route[id]==='love'){S.love[id]=cl((S.love[id]??50)+v)}continue}
@@ -1967,17 +1967,21 @@ function shipC(a,b,pk){const p=pairKey(a+'-'+b),e=pxPick(pxOb('shipHelp',p)),SH=
 function doLoc(lid,si){
  const l=D.locations.find(x=>x.id===lid),[a,b]=U.loc[lid],t=l.scenes[si??bagPick(lid,l.scenes.length)],pk='bond.'+a+'-'+b;
  const gain=id=>{const k=id+'-'+l.act;let v=Math.ceil(likeVal(C[id],l.act)*.7);if(S.used[k])v=Math.ceil(v/2);S.used[k]=1;return v+mod('meet')};
+ const used0={...S.used},met0={...(S.met||{})},love0={...(S.love||{})},pend0=[...S.pending];
  const va=gain(a),vb=gain(b);
  const ct={...l.cost};if(l.id==='studio'){ct.skill+=mod('studioSkill');ct.stamina+=mod('studioStamina')}
  S.met=S.met||{};S.met[a]=S.met[b]=1;
  const pre=snapOf(S);apply({...ct,['aff.'+a]:va,['aff.'+b]:vb,[pk]:2});FX=[];
  const Lv=[a,b].find(i=>S.route[i]==='love'),DS=Lv&&D.dates&&D.dates[lid],nt0=C[a].name+' +'+va+'・'+C[b].name+' +'+vb;
+ // 獨處的事件：另一位沒有說話、也沒列在 with 裡，就當作不在場，不加親密度和兩人羈絆
+ const solo=(x,id,o)=>{const T=[...(x.lines||[]),...(x.choices||[]).flatMap(c=>c.reply||[])];if(T.some(l=>l.s===o)||(Array.isArray(x.with)&&x.with.includes(o))||x.with==='all')return nt0;
+  S.aff[o]=pre.aff[o];S.bond[pairKey(a+'-'+b)]=pre.bond[pairKey(a+'-'+b)];const k=o+'-'+l.act;if(!used0[k])delete S.used[k];if(!met0[o])delete S.met[o];if(love0[o]!==undefined)S.love[o]=love0[o];if(!pend0.includes(o))S.pending=S.pending.filter(i=>i!==o);return C[id].name+' +'+(id===a?va:vb)};
  // 專屬事件優先：交往對象的約會／日常 →（共用約會）→ 玩家和其中一位 → 旁觀這兩位
- const PXD=(D.pairEvents||[]).length&&si==null,dl=(e,id,o,ship)=>{const x=pxEv(e,id,o);x.place=e.place||l.place||lid;x.pre=pre;x.choices=(x.choices||[]).map(c=>({...c,note:nt0}));if(!x.choices.length)x.note=x.note||nt0;if(ship&&shipOk(a,b)&&x.choices.length)x.choices.push(shipC(a,b,pk));U={m:'ev',who:id,li:0,e:x};draw()};
+ const PXD=(D.pairEvents||[]).length&&si==null,dl=(e,id,o,ship)=>{const x=pxEv(e,id,o);x.place=e.place||l.place||lid;x.pre=pre;const nt=id?solo(x,id,o):nt0;x.choices=(x.choices||[]).map(c=>({...c,note:nt}));if(!x.choices.length)x.note=x.note||nt;if(ship&&shipOk(a,b)&&x.choices.length)x.choices.push(shipC(a,b,pk));U={m:'ev',who:id,li:0,e:x};draw()};
  if(PXD&&Lv){const e=pxPick([...pxMe('date',Lv),...pxMe('daily',Lv)],Lv,lid);if(e)return dl(e,Lv,Lv===a?b:a)}
  if(PXD&&!(DS&&DS.length)){const c=[a,b].map(i=>[pxPick(pxMe('daily',i),i,lid),i]).filter(x=>x[0]);if(c.length){const m=Math.max(...c.map(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0))),q=c.filter(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0)===m),[e,i]=q.length<2?q[0]:rnd(q);if(!seen(e)||!pxPick(pxOb('daily',a+'-'+b),null,lid))return dl(e,i,i===a?b:a)}
   const e=pxPick(pxOb('daily',a+'-'+b),null,lid);if(e)return dl(e,null,null,1)}
- if(DS&&DS.length){const o=Lv===a?b:a,d=DS[bagPick('date-'+lid,DS.length)];U={m:'ev',li:0,e:{title:l.name+'・約會',lines:[{s:'n',t:mp0(l.intro,a,b)},...lLines(d.lines,Lv,o)],choices:d.choices.map(c=>({text:c.text,say:c.say,eff:lEff(c.eff,Lv),reply:[{s:'n',t:lTxt(c.res,Lv,o)}],note:C[a].name+' +'+va+'・'+C[b].name+' +'+vb})),pre}};return draw()}
+ if(DS&&DS.length){const o=Lv===a?b:a,d=DS[bagPick('date-'+lid,DS.length)];const nt=solo({lines:lLines(d.lines,Lv,o)},Lv,o);U={m:'ev',li:0,e:{title:l.name+'・約會',lines:[{s:'n',t:mp0(l.intro,a,b)},...lLines(d.lines,Lv,o)],choices:d.choices.map(c=>({text:c.text,say:c.say,eff:lEff(c.eff,Lv),reply:[{s:'n',t:lTxt(c.res,Lv,o)}],note:nt})),pre}};return draw()}
  const mp=x=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
  const conv=e=>{const o={};for(const k in e){if(k==='bond')o[pk]=e[k];else if(k==='both'){o['aff.'+a]=e[k];o['aff.'+b]=e[k]}else o[k]=e[k]}return o};
  const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
@@ -2342,7 +2346,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.33.5',SCHEMA=1;
+const ENGINE='1.33.6',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
