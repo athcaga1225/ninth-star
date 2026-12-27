@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 h1,h2,h3{font-weight:900;margin:0}h2{font-size:27px;line-height:1.2}h3{font-size:19px;margin:18px 0 6px}
 .mute{color:var(--mute);font-size:14px}
-.wo *{fill:#fff!important;stroke:#fff!important;stroke-width:16!important}.wo .hl{display:none}.wo .w2 *{stroke-width:21!important}.wo .w3{stroke-width:22!important}
+.wo *{fill:#fff!important;stroke:#fff!important;stroke-width:16!important}.wo .hl{display:none}.wo .nf{fill:none!important}.wo .w2 *{stroke-width:21!important}.wo .w3{stroke-width:22!important}.wo .nf.w5{stroke-width:28!important}
 .hl{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:.85}
 .em{display:block;width:100%;height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -182,7 +182,8 @@ html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
 #dbg{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:60;max-width:480px;margin:0 auto;background:#3b1229f2;color:#fff;border-radius:14px;padding:8px 10px;font-size:12px}#dbg button{border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#6b1d42;font-weight:700;font-size:13px}#dbg pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-all;font:12px/1.45 ui-monospace,monospace}
 .lkn{display:grid;gap:4px;margin-top:12px;font-weight:700}.lkn input{width:100%}.lknw{margin:4px 0 0}.lknw:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.swb{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #e9c7d6;display:grid;place-items:center;font-weight:900;color:#6b1d42;position:relative;cursor:pointer}.swb.on{box-shadow:0 0 0 3px var(--pink)}.swb.cus{background:conic-gradient(#ff7fab,#ffb01f,#62c98a,#7ccff5,#a58cf0,#ff7fab)}.swb.cus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;margin-top:10px}.icb{display:grid;justify-items:center;align-content:start;gap:2px;padding:6px 2px;min-height:0;border-radius:14px;border:2.5px solid transparent;background:#fff6f9;font-size:13px;font-weight:700}.icb .em{width:44px;height:44px}.icb.on{border-color:var(--pink);background:#fff}.icb i{display:block;font-style:normal;font-size:11.5px;color:var(--mute);font-weight:400}
+.lkd{margin:8px 0 0;min-height:3.2em;font-size:13.5px;line-height:1.6;font-weight:700;color:#b0204f}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;margin-top:10px}.icb{display:grid;justify-items:center;align-content:start;gap:2px;padding:6px 2px;min-height:0;border-radius:14px;border:2.5px solid transparent;background:#fff6f9;font-size:13px;font-weight:700}.icb .em{width:44px;height:44px}.icb.on{border-color:var(--pink);background:#fff}.icb span{max-width:100%;text-align:center}.icb i{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-style:normal;font-size:11.5px;color:var(--mute);font-weight:400}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 2px 6px;margin-top:-4px}.tabs button{min-width:0;min-height:42px;padding:6px 7px;font-size:14px;border-radius:999px;border:2.5px solid var(--candy);background:#fff;font-weight:700}.tabs [aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .card.pk.on{border-color:var(--pink);box-shadow:0 4px 0 var(--pink)}.card.ev.off{background:#fff6f9;border-style:dashed}.card .row .btn{flex:none}
 .mx{display:flex;gap:4px;margin-top:8px}.mx i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:900;font-size:13px}.mx .y{background:#d7f5e1;color:#1d7a43}.mx .n{background:#f1e4ea;color:#a5869a}.mx .me{outline:2.5px solid var(--pink)}
@@ -1487,10 +1488,10 @@ const lt=(c,w='#fff',k=.42)=>{const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return w
 const EMB={
  crown:c=>`<path fill="${c}" d="M16 78L10 32L32 50L50 20L68 50L90 32L84 78Z"/><path fill="#fff" d="M16 78H84V88H16Z"/><circle cx="50" cy="20" r="7" fill="#ff5f93"/><circle cx="10" cy="32" r="6" fill="#ffe27a"/><circle cx="90" cy="32" r="6" fill="#ffe27a"/>`,
  drop:c=>`<path fill="${c}" d="M50 8C66 34 82 46 82 64A32 30 0 0 1 18 64C18 46 34 34 50 8Z"/><path class="hl" d="M31 66Q32 80 46 83"/>`,
- ribbon:c=>`<path fill="${c}" d="M44 58L22 92L38 88L48 96L54 62Z"/><path fill="${c}" d="M56 58L78 92L62 88L52 96L46 62Z"/><path fill="${c}" d="M50 46L12 20Q2 48 14 72Z"/><path fill="${c}" d="M50 46L88 20Q98 48 86 72Z"/><rect x="38" y="34" width="24" height="25" rx="9" fill="#fff"/>`,
+ ribbon:c=>`<path fill="${c}" d="M39 52L17 84Q15 89 20 88L31 86L37 95Q40 98 42 93L53 58Z"/><path fill="${c}" d="M61 52L83 84Q85 89 80 88L69 86L63 95Q60 98 58 93L47 58Z"/><path fill="${c}" d="M46 38Q30 13 14 16Q4 19 5 42Q4 65 14 68Q30 71 46 48Z"/><path fill="${c}" d="M54 38Q70 13 86 16Q96 19 95 42Q96 65 86 68Q70 71 54 48Z"/><path fill="none" stroke-width="4" d="M36 43Q29 41 23 42M64 43Q71 41 77 42"/><rect x="37" y="30" width="26" height="27" rx="11" fill="${c}"/><path class="hl" d="M14 35Q15 28 21 26"/>`,
  flower:c=>`${[0,1,2,3,4].map(i=>`<circle fill="${c}" cx="${(50+24*Math.cos(i*1.257-1.57)).toFixed(1)}" cy="${(50+24*Math.sin(i*1.257-1.57)).toFixed(1)}" r="18"/>`).join('')}<circle cx="50" cy="50" r="13" fill="#fff"/>`,
- star:c=>`<path fill="${c}" d="${starD(50,54,44)}"/><path class="hl" d="M40 42L46 30"/>`,
- phones:c=>`<path fill="none" stroke="${INK}" stroke-width="17" d="M18 62C10 4 90 4 82 62"/><path fill="none" stroke="${c}" stroke-width="8" d="M18 62C10 4 90 4 82 62"/><rect x="6" y="52" width="26" height="40" rx="12" fill="${c}"/><rect x="68" y="52" width="26" height="40" rx="12" fill="${c}"/>`,
+ star:c=>`<path fill="${c}" d="M44.1 14.5Q50.0 5.0 55.9 14.5L62.8 25.6Q66.5 31.3 73.1 33.0L85.8 36.2Q96.6 38.9 89.4 47.4L81.0 57.4Q76.6 62.7 77.1 69.5L78.0 82.5Q78.8 93.6 68.4 89.5L56.3 84.6Q50.0 82.0 43.7 84.6L31.6 89.5Q21.2 93.6 22.0 82.5L22.9 69.5Q23.4 62.7 19.0 57.4L10.6 47.4Q3.4 38.9 14.2 36.2L26.9 33.0Q33.5 31.3 37.2 25.6Z"/><path class="hl" d="M36 41Q41 38 43 31"/>`,
+ phones:c=>`<path class="nf w5" fill="none" stroke="${INK}" stroke-width="17" d="M18 62C10 4 90 4 82 62"/><path class="nf w5" fill="none" stroke="${c}" stroke-width="8" d="M18 62C10 4 90 4 82 62"/><rect x="6" y="52" width="26" height="40" rx="12" fill="${c}"/><rect x="68" y="52" width="26" height="40" rx="12" fill="${c}"/>`,
  orange:c=>`<circle cx="50" cy="56" r="37" fill="${c}"/><circle cx="50" cy="56" r="27" fill="${lt(c,'#fff3d6')}" stroke="none"/><path fill="${c}" stroke="none" d="M50 53L41 33Q50 28 59 33ZM53 54L63 35Q73 41 74 51ZM53 59L74 61Q72 72 63 77ZM50 60L59 79Q50 84 41 79ZM47 59L37 77Q28 72 26 61ZM47 54L26 51Q27 41 37 35Z"/><path fill="#7ed08a" d="M50 20Q56 2 78 8Q74 26 50 20Z"/>`,
  pencil:c=>`<g transform="rotate(38 50 50)"><path fill="#ff8fb5" d="M36 14Q36 4 50 4T64 14V22H36Z"/><rect x="36" y="20" width="28" height="9" fill="#fff"/><path fill="${c}" d="M36 29H64V74H36Z"/><path fill="#ffe6d0" d="M36 74H64L50 98Z"/><path fill="${INK}" d="M45 90H55L50 98Z"/></g>`,
  cloud:c=>`<path fill="${c}" d="M26 80A19 19 0 0 1 22 43A26 26 0 0 1 70 34A23 23 0 0 1 78 80Z"/><path class="hl" d="M33 45Q37 36 46 35"/>`,
@@ -2239,7 +2240,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.29.2',SCHEMA=1;
+const ENGINE='1.29.3',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2737,6 +2738,7 @@ function tabCheck(){
 const ICON_NAME={crown:'皇冠',drop:'水滴',ribbon:'蝴蝶結',flower:'花',star:'星星',phones:'耳機',orange:'橘子',pencil:'鉛筆',cloud:'雲',moon:'月亮',heart:'愛心',note:'音符',cherry:'櫻桃',clover:'幸運草',rabbit:'兔子',chocolate:'巧克力',eagle:'老鷹',dog:'小狗',bear:'小熊',hamster:'倉鼠',unicorn:'獨角獸',mic:'麥克風',penguin:'企鵝',deer:'鹿',strawberry:'草莓',blueberry:'藍莓',raspberry:'覆盆莓',peach:'桃子',tiger:'老虎'};
 const SWATCH=['#a2d7ed','#f08584','#83aadf','#f5aab8','#b4a2cd','#c7dc93','#f5d3a7','#9dd5ca','#f7eef3','#ff7fab','#ff5f93','#ff9d6b','#ffb01f','#f2c94c','#62c98a','#3fbfb0','#7ccff5','#4a9fe8','#a58cf0','#c77dde','#b08968','#8a8a9e','#f3f3f3'];
 // 改外觀＝把 color / icon 存成目前劇本包的部分修改
+function stay(d,fn){const q=()=>[...app.querySelectorAll('[data-a]')].find(e=>['a','id','i','c'].every(k=>e.dataset[k]===d[k])),a=q(),y=a?a.getBoundingClientRect().top:0;fn();const b=a&&q();if(b){const m=Math.round(b.getBoundingClientRect().top-y);if(m)setY(getY()+m)}}
 function setLook(id,o){if(!C[id])return;const pid=activeId(),m=mergePack(overOf(pid),{chars:[{id,...o}]});setOver(pid,m);applyPack(m);const y=getY();U=U.m==='setup'?U:{...U,m:'tool',tab:'look',msg:''};draw();setY(y)}
 function resetLook(){const pid=activeId(),o=overOf(pid);if(o&&o.chars){o.chars=o.chars.map(c=>{const{color,icon,name,...r}=c;return r}).filter(c=>Object.keys(c).length>1);if(!o.chars.length)delete o.chars}
  const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原所有成員的名字、代表色和圖案。',0,'look')}
@@ -2751,18 +2753,18 @@ function setName(t){const id=t.dataset.nm;if(!C[id])return;const v=t.value.repla
  app.querySelectorAll(`.pc[data-id="${id}"] span b,[data-nmo="${id}"]`).forEach(e=>e.textContent=v);
  const n=document.getElementById('pname');if(n&&U.cfg&&U.cfg.me===id)n.placeholder=v}
 function lookSw(id){const c=C[id];return `<div class="sw" role="group" aria-label="${esc(c.name)}的代表色">${[...new Set([String((baseOf(activeId()).chars.find(x=>x.id===id)||c).color).toLowerCase(),...SWATCH.map(x=>x.toLowerCase())])].map((x,n)=>`<button title="${n?x:'原本的顏色'}" class="swb${x.toLowerCase()===String(c.color).toLowerCase()?' on':''}" style="--c:${x}" data-a="lkc" data-id="${id}" data-c="${x}" aria-label="${x}"></button>`).join('')}<label class="swb cus" title="自訂顏色" style="--c:${esc(c.color)}"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#ff7fab'}" data-lkc="${id}" aria-label="自訂顏色">＋</label></div>`}
-function lookIc(id,used){const c=C[id];return `<div class="icg">${PICKS.map(k=>`<button class="icb${k===c.icon?' on':''}" data-a="lki" data-id="${id}" data-i="${k}">${iconSvg(k,c.color)}<span>${ICON_NAME[k]||k}${used[k]&&k!==c.icon?'<i>'+esc(used[k].join('、'))+'</i>':''}</span></button>`).join('')}</div>`}
+function lookIc(id,used){const c=C[id],who=k=>(used[k]||[]).filter(n=>n!==c.name),same=who(c.icon);return `<div class="icg">${PICKS.map(k=>`<button class="icb${k===c.icon?' on':''}" data-a="lki" data-id="${id}" data-i="${k}">${iconSvg(k,c.color)}<span>${ICON_NAME[k]||k}<i>${esc(who(k).join('、'))||'&nbsp;'}</i></span></button>`).join('')}</div><p class="lkd" role="status">${same.length?`${esc(same.join('、'))}也在用這個圖案，玩的時候會分不出來。`:''}</p>`}
 function tabLook(){
  const used=lookUsed();const dup=Object.values(used).filter(v=>v.length>1);
  const ov=overOf(activeId()),changed=!!(ov&&ov.chars&&ov.chars.some(c=>c.color||c.icon||c.name));
  return `<p class="mute" style="margin:0">名字、顏色、圖案都可以換，改了馬上生效。改動會存成「${esc(D.meta.name)}」的修改，隨時可以還原。</p>
- ${dup.length?`<div class="msgs bad">${dup.map(v=>v.join('、')).join('；')} 用了同一個圖案，玩的時候會分不出來。</div>`:''}
  <div class="cards">${ORD().map(id=>{const c=C[id],open=U.lk===id;return `<div class="card lk" style="display:block">
   <div class="row" style="align-items:center;gap:12px"><div class="lkp">${iconSvg(c.icon in EMB?c.icon:'star',c.color)}</div><div style="flex:1"><b data-nmo="${id}">${esc(c.name)}</b><div class="g">${esc(ICON_NAME[c.icon]||c.icon)}・${esc(c.color)}</div></div>
   <button class="btn s" data-a="lkopen" data-id="${id}" aria-expanded="${open}">${open?'收起':'換名字和圖案'}</button></div>
   ${open?lookNm(id):''}${lookSw(id)}
   ${open?lookIc(id,used):''}
  </div>`}).join('')}</div>
+ ${dup.length?`<div class="msgs bad">${dup.map(v=>v.join('、')).join('；')} 用了同一個圖案，玩的時候會分不出來。</div>`:''}
  ${changed?'<button class="btn w" data-a="lkreset">還原所有成員的名字和外觀</button>':''}`;
 }
 const teInit=()=>({me:ALL[0],fate:50,pop:60,skill:60,bond:60,top:ALL[1],topAff:85,route:'friend',focus:0});
@@ -2818,8 +2820,8 @@ function act(a,d){
  switch(a){
  case 'tool':ovHide();setS(null);U={m:'tool',tab:'pack'};draw();toTop();break;
  case 'lkc':setLook(d.id,{color:d.c});break;
- case 'lki':setLook(d.id,{icon:d.i});break;
- case 'lkopen':U.lk=U.lk===d.id?'':d.id;draw();break;
+ case 'lki':stay(d,()=>setLook(d.id,{icon:d.i}));break;
+ case 'lkopen':stay(d,()=>{U.lk=U.lk===d.id?'':d.id;draw()});break;
  case 'lkreset':resetLook();break;
  case 'hcrun':runCheck(+d.n||3);break;
  case 'ttab':U={m:'tool',tab:d.k,tt:U.tt,te:U.te};draw();toTop();break;
