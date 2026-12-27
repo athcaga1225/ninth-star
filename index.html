@@ -217,6 +217,7 @@ body.talk #app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .famel{margin-bottom:8px;font-size:15px}.famel b{color:var(--pink)}.disc .ck{display:block}.disc .ck.no1{color:var(--pink);font-weight:900}
 .gtabs{display:flex;gap:8px;margin-bottom:14px}.gtabs .btn{flex:1}.gtabs .btn[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .memli{display:grid;gap:8px}.mem{display:flex;justify-content:space-between;align-items:center;text-align:left}.mem small{color:var(--mute,#9a5b78);font-weight:700}.mline{margin:0 0 10px;line-height:1.6}.mline b{display:block;font-size:13px;color:#b0306a}.mline.nar{color:#75304f;font-size:15px;text-align:center}.mline.me{text-align:right}
+.duo{display:grid;gap:12px;margin-bottom:2px}.duo h3,.duoh{margin:4px 0 0}.duo button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 14px;text-align:left;border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 3px var(--candy),0 5px 0 2px #f5a3c0;transition:translate .1s}.duo button:active{translate:0 4px}.duo .em{width:44px!important;flex:none}.duo b{font-size:17px}.duo small{display:block;font-size:13px;font-weight:700;opacity:.8}
 .solo{margin-top:4px}.solo .mute{font-size:13px;font-weight:700}
 .datet{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#ff4f9a;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:4px}
@@ -1981,7 +1982,33 @@ function fin(){
  if(U.end&&D.extraEndings.some(x=>x.id===U.end))return finishX(U.end);if(U.br&&!nx)go();else next()}
 const ansOf=(id,her)=>pxMe('answer',id).filter(e=>(e.by||'me')===(her?'her':'me'));
 // 玩家說的話：優先用 say；沒寫就取選項裡的引號內容；再沒有就把選項當成動作
-function sayOf(c){if(c.say&&!refMe(c.say,S.me))return c.say;const m=String(c.text).match(/(?:^|：|說)「(.+?)」$/);return m?m[1]:'（'+c.text+'）'}
+/* 說話和動作分開：說出口的進對話框，肢體動作、聲音和心裡想的變成旁白。
+   會當成動作的：括號（…）或 *…* 裡的字、沒寫 say 而且不是引號的選項、明顯是動作的句子（輕輕…、點了點頭、把…披在她身上）
+   （小聲）（訊息）這種說話方式留在對話框裡 */
+const CUE=/^(?!低頭|點頭|搖頭|抬頭|轉身|抱住|抱緊|揮手|牽手|鞠躬|蹲下|伸手|起身|嘆氣|眨眼|坐下|靠近|擁抱|握手|拍肩|摸頭).{1,2}$|聲$|^(訊息|電話|語音|廣播|視訊|字幕|唱|用.{1,6}[語話文腔])|[語文]$/;
+const SND=/^(.)\1\1|—$|^[轟砰咚碰啪嘎嗶嘰噹叮喀]/;
+const ACTRE=/^(輕輕|默默|悄悄|靜靜|伸手|伸出手|拍了拍|拍拍(她|\{)|抱住|抱緊|牽起|牽住|握住|握緊|摸了摸|摸摸(她|\{)|點了點頭|點點頭|點頭$|搖了搖頭|搖搖頭|低下頭|低頭|抬起頭|轉過身|轉身|走到|走過去|走向|蹲下來|坐到|站起來|靠過去|靠在|遞給|遞上|笑了笑|微笑|沒有說話|不說話|沒有回答|揮了揮手|深吸一口氣|鞠了?躬|擦掉|陪(著)?(她|\{)|幫(她|\{)|看著(她|\{)|對著?(她|\{)|把.+(她|\{\w+\}))/;
+const isAct=t=>{const x=String(t).replace(/「[^」]*」/g,'').replace(/^我/,'').trim();return ACTRE.test(x)&&!/[吧嗎喔啊呢啦耶囉！？!?我你妳]/.test(x)};
+function actT(a,who){
+ a=String(a).trim().replace(/[。．]+$/,'');const sub=who==='me'||who===S.me?'你':'{'+who+'}';
+ if(SND.test(a))return a+(/[—…～]$/.test(a)?'':'。');
+ if(/^我(?!們)/.test(a)&&isAct(a))a=a.slice(1);
+ if(/我|應該|沒事|[吧嗎]$|[？！?!。]/.test(a))return sub+'心想：「'+a+(/[？！?!…]$/.test(a)?'':'。')+'」';
+ if(/^(你|妳|她|大家|\{)/.test(a))return a+'。';
+ if(/^還是/.test(a))a='想了想，'+a;
+ return sub+a+(/[…！？」]$/.test(a)?'':'。')}
+function talkParts(t,who){
+ t=String(t);const o=[],say=x=>{x=x.trim();if(!x||/^[。，、,.]+$/.test(x))return;const p=o[o.length-1];if(p&&p.s!=='n')p.t+=x;else o.push({s:who,t:x})};
+ if(!/[（(*]/.test(t)&&isAct(t)){let k=0;t.replace(/「([^」]*)」/g,(m,q,at)=>{const b=t.slice(k,at).replace(/[：，:,。\s]+$/,'').replace(/^[。，\s]+/,'').replace(/說$/,'');if(b)o.push({s:'n',t:actT(b,who)});say(q);k=at+m.length;return m});const z=t.slice(k).replace(/^[。，\s]+/,'').trim();if(z)o.push({s:'n',t:actT(z,who)});return o}
+ let k=0;t.replace(/（([^（）]+)）|\(([^()]+)\)|\*([^*]+)\*/g,(m,a,b,c,at)=>{const x=(a||b||c).trim();if(!c&&CUE.test(x)&&m.length<t.trim().length)return m;say(t.slice(k,at));o.push({s:'n',t:actT(x,who)});k=at+m.length;return m});
+ say(t.slice(k));return o.length?o:[{s:who,t}]}
+// 選了選項之後，玩家這邊要顯示什麼：優先用 say；沒寫就取選項裡的引號內容；再沒有就是動作
+function sayParts(c){
+ const N=x=>String(x).replace(/[。！!\s]+$/,''),T=String(c.text).replace(/（[^（）]*[+\-＋－]\s*\d+[^（）]*）/g,'').trim(),spoken=/^我|[！？!?～~]$|[吧嗎喔啊呢啦耶囉]。?$/.test(T);
+ if(c.say&&!refMe(c.say,S.me)&&!(N(c.say)===N(T)&&!spoken&&!/[「你妳]/.test(T)))return talkParts(c.say,'me');
+ const m=T.match(/^(.*?)(：|說)?「(.+?)」$/);
+ if(m&&(m[2]||!m[1])){const p=m[1].replace(/[，：\s]+$/,'');return[...(p&&!m[1].startsWith('「')&&!/^(直接|老實|小聲|大聲|笑著)?(對.{1,10})?(地)?(回|答|說|問|反問|回答|告訴|喊|跟).{0,8}$/.test(p)?[{s:'n',t:actT(p,'me')}]:[]),{s:'me',t:m[3]}]}
+ return spoken?[{s:'me',t:T}]:[{s:'n',t:actT(T,'me')}]}
 function choose(i){
  if(U.picked!=null)return;const c=U.e.choices[i],id=U.br&&U.br!=='_ship'?U.br:U.who;if(!c||((!U.br||U.e.px)&&!shown(c))||!meets(c.cond))return;
  if(c.route==='love'&&!canLove(id))return;
@@ -1999,7 +2026,7 @@ function choose(i){
  if(c.plea){S.plea=S.plea||{};S.plea[id]=1;S.love[id]=30;S.warn[id]=1}
  if(rt){S.route[id]=rt;S.pending=S.pending.filter(x=>x!==id);if(!S.test){S.yd=S.yd||{};(S.yd[S.ch]=S.yd[S.ch]||[]).push([id,rt])}}
  if(cf)U.conf=cf.id;doneMark(c,i);
- memSave(c);U.end=c.end;U.picked=i;const rr=(c.reply||[]).filter(okLine),rl=rr.filter(l=>l.s!==S.me);U.res={say:sayOf(c),lines:rl.length?rl:rr,chips:out};draw();
+ memSave(c);U.end=c.end;U.picked=i;const rr=(c.reply||[]).filter(okLine),rl=rr.filter(l=>l.s!==S.me);U.res={sp:sayParts(c),lines:rl.length?rl:rr,chips:out};draw();
 }
 // 場景抽籤袋：存在 S.bag，舊存檔沒有這個欄位也沒關係
 function bagPick(id,n){S.bag=S.bag||{};let q=(S.bag[id]||[]).filter(i=>i<n);if(!q.length){q=shuf([...Array(n).keys()]);if(n>1&&q[0]===S.bag['last-'+id])q.push(q.shift())}const i=q.shift();S.bag[id]=q;S.bag['last-'+id]=i;return i}
@@ -2032,31 +2059,45 @@ function dateLines(L,rep){
  if(rep)return K.length?K:M;if(K.length===M.length)return M;
  return K.some(l=>!l.cond)&&K[0].s==='n'?K:[{s:'n',t:'這裡只有你和{L}兩個人。'},...K]}
 const dateEv=e=>({...e,lines:dateLines(e.lines),...(e.choices?{choices:e.choices.map(c=>c.reply?{...c,reply:dateLines(c.reply,1)}:c)}:{})});
-const dateWith=l=>{const i=(U.loc[l.id]||[]).find(i=>S.route[i]==='love');return i&&(D.dates&&(D.dates[l.id]||[]).length||pxPick(pxMe('date',i),i,l.id))?i:null};
+// 劇情裡真的有這兩位：另一位要有台詞（或寫在 with），才算兩人一起的劇情
+const allSay=e=>[...(e.lines||[]),...(e.choices||[]).flatMap(c=>c.reply||[])];
+const bothIn=(e,o)=>e.type!=='date'&&(allSay(e).some(l=>l.s==='o'||l.s===o)||e.with==='all'||(Array.isArray(e.with)&&e.with.includes(o)));
+const locGain=(id,l)=>{const k=id+'-'+l.act;let v=Math.ceil(likeVal(C[id],l.act)*.7);if(S.used[k])v=Math.ceil(v/2);S.used[k]=1;return v+mod('meet')};
+const locCost=l=>{const ct={...l.cost};if(l.id==='studio'){ct.skill=(ct.skill||0)+mod('studioSkill');ct.stamina=(ct.stamina||0)+mod('studioStamina')}return ct};
+/* 單獨見面：戀人的約會、只有一位成員的專屬日常，都從這裡進，不佔地點卡片。一次最多兩個 */
+function rollDuo(){
+ const lv=IDS.find(i=>S.route[i]==='love'&&loveOk(i)),out=[],px=(D.pairEvents||[]).length>0,one=(i,ty)=>shuf([...D.locations]).map(l=>{const L=ty.flatMap(t=>pxMe(t,i)).filter(e=>e.type==='date'||!allSay(e).some(x=>x.s==='o'||C[x.s]&&x.s!==i&&x.s!==S.me)&&!(e.with||[]).length),e=pxPick(L,i,l.id);return e&&{i,lid:l.id,id:e.id,date:i===lv?1:0,p:(e.priority||0)+(seen(e)?-1e6:0)}}).filter(Boolean).sort((a,b)=>b.p-a.p)[0];
+ if(lv){const e=px&&one(lv,['date','daily']),ls=D.locations.filter(l=>D.dates&&(D.dates[l.id]||[]).length);
+  if(e)out.push(e);else if(ls.length)out.push({i:lv,lid:rnd(ls).id,date:1})}
+ if(px)shuf(IDS.filter(i=>i!==lv)).map(i=>one(i,['daily'])).filter(Boolean).sort((a,b)=>b.p-a.p||S.aff[b.i]-S.aff[a.i]).slice(0,2-out.length).forEach(x=>out.push(x));
+ return out}
+const duoNow=()=>(U.duo=U.duo||rollDuo()).filter(x=>C[x.i]&&x.i!==S.me&&D.locations.some(l=>l.id===x.lid));
+function doDuo(n){
+ const q=duoNow()[n];if(!q)return;const l=D.locations.find(x=>x.id===q.lid),i=q.i,e0=q.id&&(D.pairEvents||[]).find(x=>x.id===q.id),DS=(D.dates||{})[l.id]||[];if(!e0&&!DS.length)return;
+ const v=locGain(i,l);S.met=S.met||{};S.met[i]=1;const pre=snapOf(S);apply({...locCost(l),['aff.'+i]:v});FX=[];const nt=C[i].name+' +'+v;
+ if(e0){const x=pxEv(dateEv(e0),i);x.place=e0.place||l.place||l.id;x.pre=pre;x.with=[i];x.choices=(x.choices||[]).map(c=>({...c,note:nt}));if(!x.choices.length)x.note=x.note||nt;U={m:'ev',who:i,li:0,e:x}}
+ else{const d=DS[bagPick('date-'+l.id,DS.length)],o=IDS.find(z=>z!==i),it=/\{[ab]\}/.test(l.intro)?[]:[{s:'n',t:l.intro}];
+  U={m:'ev',li:0,e:{title:l.name+'・約會',with:[i],lines:[...it,...lLines(dateLines(d.lines),i,o)],choices:d.choices.map(c=>({text:lTxt(c.text,i,o),say:c.say&&lTxt(c.say,i,o),eff:lEff(c.eff,i),reply:[{s:'n',t:lTxt(c.res,i,o)}],note:nt})),pre}}}
+ draw()}
+// 地點卡片預告兩位成員，劇情就一定是這兩位一起
+const sceneBoth=t=>['a','b'].every(k=>t.lines.some(x=>x.s===k||String(x.t).includes('{'+k+'}')));
 function doLoc(lid,si){
- const l=D.locations.find(x=>x.id===lid),[a,b]=U.loc[lid],t=l.scenes[si??bagPick(lid,l.scenes.length)],pk='bond.'+a+'-'+b;
- const gain=id=>{const k=id+'-'+l.act;let v=Math.ceil(likeVal(C[id],l.act)*.7);if(S.used[k])v=Math.ceil(v/2);S.used[k]=1;return v+mod('meet')};
- const used0={...S.used},met0={...(S.met||{})},love0={...(S.love||{})},pend0=[...S.pending];
- const va=gain(a),vb=gain(b);
- const ct={...l.cost};if(l.id==='studio'){ct.skill+=mod('studioSkill');ct.stamina+=mod('studioStamina')}
- S.met=S.met||{};S.met[a]=S.met[b]=1;
- const pre=snapOf(S);apply({...ct,['aff.'+a]:va,['aff.'+b]:vb,[pk]:2});FX=[];
- const Lv=[a,b].find(i=>S.route[i]==='love'),DS=Lv&&D.dates&&D.dates[lid],nt0=C[a].name+' +'+va+'・'+C[b].name+' +'+vb;
- // 獨處的事件：另一位沒有說話、也沒列在 with 裡，就當作不在場，不加親密度和兩人羈絆
- const solo=(x,id,o)=>{const T=[...(x.lines||[]),...(x.choices||[]).flatMap(c=>c.reply||[])];if(T.some(l=>l.s===o)||(Array.isArray(x.with)&&x.with.includes(o))||x.with==='all')return nt0;
-  S.aff[o]=pre.aff[o];S.bond[pairKey(a+'-'+b)]=pre.bond[pairKey(a+'-'+b)];const k=o+'-'+l.act;if(!used0[k])delete S.used[k];if(!met0[o])delete S.met[o];if(love0[o]!==undefined)S.love[o]=love0[o];if(!pend0.includes(o))S.pending=S.pending.filter(i=>i!==o);return C[id].name+' +'+(id===a?va:vb)};
- // 專屬事件優先：交往對象的約會／日常 →（共用約會）→ 玩家和其中一位 → 旁觀這兩位
- const DW=dateWith(l),PXD=(D.pairEvents||[]).length&&si==null,dl=(e,id,o,ship)=>{const x=pxEv(e.type==='date'||(id&&id===Lv&&DW)?dateEv(e):e,id,o);x.place=e.place||l.place||lid;x.pre=pre;const nt=id?solo(x,id,o):nt0;x.choices=(x.choices||[]).map(c=>({...c,note:nt}));if(!x.choices.length)x.note=x.note||nt;if(ship&&shipOk(a,b)&&x.choices.length)x.choices.push(shipC(a,b,pk));U={m:'ev',who:id,li:0,e:x};draw()};
- if(PXD&&Lv){const e=pxPick([...pxMe('date',Lv),...pxMe('daily',Lv)],Lv,lid);if(e)return dl(e,Lv,Lv===a?b:a)}
- if(PXD&&!(DS&&DS.length)){const c=[a,b].map(i=>[pxPick(pxMe('daily',i),i,lid),i]).filter(x=>x[0]);if(c.length){const m=Math.max(...c.map(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0))),q=c.filter(x=>(seen(x[0])?-1e6:0)+(x[0].priority||0)===m),[e,i]=q.length<2?q[0]:rnd(q);if(!seen(e)||!pxPick(pxOb('daily',a+'-'+b),null,lid))return dl(e,i,i===a?b:a)}
-  const e=pxPick(pxOb('daily',a+'-'+b),null,lid);if(e)return dl(e,null,null,1)}
- if(DS&&DS.length){const o=Lv===a?b:a,d0=DS[bagPick('date-'+lid,DS.length)],d={...d0,lines:dateLines(d0.lines)},it=/\{[ab]\}/.test(l.intro)?[]:[{s:'n',t:l.intro}];const nt=solo({lines:lLines(d.lines,Lv,o)},Lv,o);U={m:'ev',li:0,e:{title:l.name+'・約會',lines:[...it,...lLines(d.lines,Lv,o)],choices:d.choices.map(c=>({text:c.text,say:c.say,eff:lEff(c.eff,Lv),reply:[{s:'n',t:lTxt(c.res,Lv,o)}],note:nt})),pre}};return draw()}
+ const l=D.locations.find(x=>x.id===lid),[a,b]=U.loc[lid],pk='bond.'+a+'-'+b;
+ S.met=S.met||{};
+ const PXD=(D.pairEvents||[]).length&&si==null,other=i=>i===a?b:a;let ev=null,who=null;
+ if(PXD){const c=[a,b].map(i=>[pxPick(pxMe('daily',i).filter(e=>bothIn(e,other(i))),i,lid),i]).filter(x=>x[0]),ob=pxPick(pxOb('daily',a+'-'+b),null,lid);
+  if(c.length){const p=x=>(seen(x[0])?-1e6:0)+(x[0].priority||0),m=Math.max(...c.map(p)),q=c.filter(x=>p(x)===m),x=q.length<2?q[0]:rnd(q);if(!seen(x[0])||!ob)[ev,who]=x}
+  if(!ev)ev=ob}
+ const va=locGain(a,l),vb=locGain(b,l);S.met[a]=S.met[b]=1;
+ const pre=snapOf(S);apply({...locCost(l),['aff.'+a]:va,['aff.'+b]:vb,[pk]:2});FX=[];
+ const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
+ if(ev){const x=pxEv(ev,who,who&&other(who));x.place=ev.place||l.place||lid;x.pre=pre;x.with=x.with==='all'?'all':[...new Set([a,b,...(x.with||[])])];x.choices=(x.choices||[]).map(c=>({...c,note}));if(!x.choices.length)x.note=x.note||note;if(!who&&shipOk(a,b)&&x.choices.length)x.choices.push(shipC(a,b,pk));U={m:'ev',who,li:0,e:x};return draw()}
+ const ok=l.scenes.map((t,i)=>i).filter(i=>sceneBoth(l.scenes[i])),pool=ok.length?ok:l.scenes.map((t,i)=>i),t=l.scenes[si??(ok.length&&ok.length<l.scenes.length?pool[bagPick(lid+'-2',pool.length)]:bagPick(lid,l.scenes.length))];
  const mp=x=>x.replace(/\{a\}/g,'{'+a+'}').replace(/\{b\}/g,'{'+b+'}');
  const conv=e=>{const o={};for(const k in e){if(k==='bond')o[pk]=e[k];else if(k==='both'){o['aff.'+a]=e[k];o['aff.'+b]=e[k]}else o[k]=e[k]}return o};
- const note=C[a].name+' +'+va+'・'+C[b].name+' +'+vb+'・兩人羈絆 +2';
  const chs=t.choices.map(c=>({text:mp(c.text),say:c.say&&mp(c.say),eff:conv(c.eff||{}),reply:[{s:'n',t:mp(c.res)}],note}));
  if(shipOk(a,b))chs.push(shipC(a,b,pk));
- U={m:'ev',li:0,e:{title:l.name,lines:[{s:'n',t:mp(l.intro)},...t.lines.map(x=>({s:x.s==='a'?a:x.s==='b'?b:x.s,t:mp(x.t)}))],choices:chs,pre}};draw();
+ U={m:'ev',li:0,e:{title:l.name,with:[a,b],lines:[{s:'n',t:mp(l.intro)},...t.lines.map(x=>({s:x.s==='a'?a:x.s==='b'?b:x.s,t:mp(x.t)}))],choices:chs,pre}};draw();
 }
 function likeVal(c,a){let v=(c.likes&&c.likes[a])??1;const up=c.likesUp&&c.likesUp[a];if(up&&S.aff[c.id]>=up.at)v=up.val;return v}
 function doAct(a){
@@ -2146,7 +2187,7 @@ const narJoin=(L,at)=>at.map((i,k)=>`<span>${tpl(L[i].t,1)}${k<at.length-1&&!/[�
 const logHtml=(L,n,bub)=>narGroup(L).map(g=>{const at=g.at.filter(i=>i<=n);return !at.length?'':!g.nar?bub(L[at[0]]):`<div class="nar${g.at.length>1||g.len>20?' para':''}">${narJoin(L,at)}</div>`}).join('');
 function resHtml(bub){
  const r=U.res,L=[...r.lines],tail=[];while(L.length&&L[L.length-1].s==='n')tail.unshift(L.pop());
- return `<div class="log after">${r.say?bub({s:'me',t:r.say}):''}${logHtml(L,L.length,bub)}</div>${tail.length||r.chips.length?`<div class="res-card">${narGroup(tail).map(g=>`<p>${narJoin(tail,g.at)}</p>`).join('')}${r.chips.length?`<div class="chips">${r.chips.map(x=>`<span class="rc" style="--c:${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div>`:''}`;
+ return `<div class="log after">${(x=>logHtml(x,x.length,bub))([...(r.sp||(r.say?talkParts(r.say,'me'):[])),...L])}</div>${tail.length||r.chips.length?`<div class="res-card">${narGroup(tail).map(g=>`<p>${narJoin(tail,g.at)}</p>`).join('')}${r.chips.length?`<div class="chips">${r.chips.map(x=>`<span class="rc" style="--c:${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div>`:''}`;
 }
 let SC=null,SC0=null;
 // 對話途中換場景：舊的圖疊在上面再淡出；black 會先全黑
@@ -2155,6 +2196,7 @@ function drawEv(){
  const e=U.e,L=e.lines||[],n=Math.min(U.li,L.length-1),end=U.li>=L.length-1,chs=e.choices||[];
  const ALLC=U.e.with==='all',cast=ALLC?ORD().filter(x=>x!==S.me):[...new Set([...(Array.isArray(U.e.with)?U.e.with:[]),...L.map(x=>x.s)].filter(x=>C[x]&&x!==S.me))];
  const bub=ln=>{
+  if(ln.s!=='n'&&ln.s!=='pick'&&!ln.p){const P=talkParts(ln.t,ln.s);if(P.length>1||P[0].s==='n')return P.map(x=>bub({...x,p:1})).join('')}
   if(ln.s==='n')return `<div class="nar">${tpl(ln.t,1)}</div>`;
   if(ln.s==='pick')return `<div class="pick">${tpl(ln.t)}</div>`;
   if(ln.s==='me'||ln.s===S.me)return `<div class="msg me" style="--c:#ff4f9a">${pf('me',44)}<div><div class="nm">${esc(S.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
@@ -2171,7 +2213,8 @@ function drawFree(){
  const left=seq(S.ch).slice(S.step).filter(x=>x.t==='free').length;
  return `<div><h2>今天去哪裡？</h2><div class="mute">${monthNow()} 月・今年還剩 ${left} 次・去哪裡，就會遇到誰</div></div>
  ${phBar()}
- <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id],dw=dateWith(l),P=dw?[dw]:[a,b];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(yearPlace(PLACE[l.place]?l.place:PLACE[l.id]?l.id:'living'))}<div class="who2">${P.map(i=>em(i)).join('')}</div></div><span class="in"><b>${esc(l.name)}${dw?'<i class="datet">♡ 約會</i>':''}</b><em>${P.map(i=>esc(C[i].name)).join('、')}</em><small>${P.map(i=>STG[stg(S.aff[i])]).join('・')}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
+ ${(q=>q.length?`<section class="duo"><h3>單獨見面</h3>${q.map((x,n)=>{const l=D.locations.find(z=>z.id===x.lid);return `<button data-a="duo" data-i="${n}">${em(x.i)}<span><b>${esc(C[x.i].name)}${x.date?'<i class="datet">♡ 約會</i>':''}</b><small>${esc(l.name)}・${esc(l.desc)}</small></span></button>`}).join('')}</section><h3 class="duoh">一次遇到兩位</h3>`:'')(duoNow())}
+ <div class="locs">${D.locations.map(l=>{const P=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(yearPlace(PLACE[l.place]?l.place:PLACE[l.id]?l.id:'living'))}<div class="who2">${P.map(i=>em(i)).join('')}</div></div><span class="in"><b>${esc(l.name)}</b><em>${P.map(i=>esc(C[i].name)).join('、')}</em><small>${P.map(i=>STG[stg(S.aff[i])]).join('・')}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
  ${(D.solo||[]).length?'<button class="btn w solo" data-a="soloui">一個人精進<br><span class="mute">練舞、發聲、寫歌、直播…自己選</span></button>':''}
  <div class="row"><button class="btn" data-a="party">${esc((D.party||{}).title||'全員聚餐')}<br><span class="mute">體力 -10</span></button><button class="btn" data-a="rest">好好休息<br><span class="mute">體力 +${30+mod('rest')}</span></button></div>`;
 }
@@ -2415,7 +2458,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.34.2',SCHEMA=1;
+const ENGINE='1.35.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2437,12 +2480,12 @@ const MEMRE=/你牽起的紅線|的心意|的回答|回宿舍的路上|的告白
 function memSave(c){if(!S||S.test||SIM||!U.e)return;const e=U.e,isC=(D.loveCrises||[]).some(x=>x.title===e.title);if(e.px?!e.mem:!e.mem&&!MEMRE.test(e.title)&&!isC)return;
  const nm=x=>x==='n'?'':x==='me'||x===S.me?S.name:C[x]?C[x].name:'';
  const L=(e.lines||[]).map(l=>[nm(l.s),tpl(l.t,1)]),R=(c.reply||[]).filter(l=>l.s!==S.me).map(l=>[nm(l.s),tpl(l.t,1)]);
- const m={k:Date.now(),y:yr(S.ch),t:tpl(e.title),w:U.br||'',L,say:[S.name,tpl(sayOf(c))],R};
+ const m={k:Date.now(),y:yr(S.ch),t:tpl(e.title),w:U.br||'',L,sp:sayParts(c).map(l=>[nm(l.s),tpl(l.t,1),l.s==='n'?0:1]),R};
  const a=LS.get(memK(),[]);a.unshift(m);LS.set(memK(),a.slice(0,80))}
 function galBox(t){const n=LS.get(memK(),[]).length;return `<div class="gtabs"><button class="btn s" data-a="galtab" data-id="end" aria-pressed="${t!=='mem'}">結局圖鑑</button><button class="btn s" data-a="galtab" data-id="mem" aria-pressed="${t==='mem'}">回想${n?' '+n:''}</button></div>`+(t==='mem'?memList():galHtml())}
 function memList(){const a=LS.get(memK(),[]);return a.length?`<h2>回想</h2><p class="mute">戀愛、約會和交往中的事件，看過就會收進這裡（最多 80 段）。</p><div class="memli">${a.map((m,i)=>`<button class="btn w mem" data-a="mem" data-id="${i}"><b>${m.t}</b><small>${m.y} 年</small></button>`).join('')}</div>`:`<h2>回想</h2><p class="mute">還沒有回想。和成員的心意、約會、交往中的事件，看過就會收進這裡。</p>`}
 function memHtml(i){const m=LS.get(memK(),[])[+i];if(!m)return memList();const ln=([n,t])=>n?`<p class="mline"><b>${esc(n)}</b>${t}</p>`:`<p class="mline nar">${t}</p>`;
- return `<button class="btn s" data-a="galtab" data-id="mem">← 回到回想</button><div class="mute" style="margin-top:12px">${m.y} 年</div><h2 style="margin:2px 0 12px">${m.t}</h2>${m.L.map(ln).join('')}<p class="mline me"><b>${esc(m.say[0])}</b>${m.say[1]}</p>${m.R.map(ln).join('')}`}
+ return `<button class="btn s" data-a="galtab" data-id="mem">← 回到回想</button><div class="mute" style="margin-top:12px">${m.y} 年</div><h2 style="margin:2px 0 12px">${m.t}</h2>${m.L.map(ln).join('')}${(m.sp||[[m.say[0],m.say[1],1]]).map(x=>x[2]?`<p class="mline me"><b>${esc(x[0])}</b>${x[1]}</p>`:ln(x)).join('')}${m.R.map(ln).join('')}`}
 const ngCount=()=>{try{return LS.get(galK(),[]).filter(x=>/^g-/.test(x)).length}catch(e){return 0}};
 const LISTS=['groupEndings','hiddenEnding'],BYID=['locations','careerEndings','extraEndings'];
 function applyPack(p){
@@ -2726,7 +2769,7 @@ ${D.chapters.map((c,i)=>`- ${yr(i)}：${c.title}（年末舞台：${c.stage}）`
 ## 事件格式
 - events：一定會發生。after：年末舞台之後才發生。random：每次隨機抽 randomPick 個（不寫就是 1 個），重玩時會不同。
 - title 標題、lines 對話、choices 2～4 個選項；沒有選項就不寫 choices。
-- 選項：text 文字（按鈕上的字，寫動作）、say 玩家點完後說出口的那句話（請都寫，口語、30 字以內；不想開口就寫「……」）、eff 數值變化、reply 後果（必填）、cond 條件（可不寫）。end 是提早結束的結局，我有指定時才用。
+- 選項：text 文字（按鈕上的字，寫動作）、say 玩家點完後說出口的那句話（只寫說出口的話，口語、30 字以內；只有動作就不要寫 say，動作和表情一律寫成旁白 n）、eff 數值變化、reply 後果（必填）、cond 條件（可不寫）。end 是提早結束的結局，我有指定時才用。
 - 某句台詞若在玩家扮演她時會說不通，寫成 {"s":"lu","t":"第二名。差一票。","skipMe":true}，那句就會跳過。
 - month 事件發生的月份 1～12，請每個事件都寫，並照時間排序；stageMonth 是舞台月份（寫在年份那層，不寫就是 12）。after 的事件不能早於舞台月份。
 - 每個事件至少要有一個沒有 cond 的選項。
@@ -2963,7 +3006,7 @@ function hcPlay(me,sg,r,R){
      if(sg==='careless')v-=(e.fate||0)*2+(e.bonds||0)*3;return v};
     const src=U.e.src;let ok=0;for(const[,i]of U.e.choices.map((x,i)=>[sc(x),i]).sort((a,b)=>b[0]-a[0])){act('ch',{i:String(i)});if(U.res){ok=1;if(src)R.picked[src+'#'+i]=1;break}}
     if(!ok){R.bad.push(`${C[me].name}：${yr(S.ch)} 年「${U.e.title}」沒有能選的選項`);return false}}}
-  else if(U.m==='free'){const ids=Object.keys(U.loc);if(S.st.stamina<25&&sg!=='random'&&sg!=='careless')act('rest',{});else if(sg==='careful'&&Math.random()<.4)act('party',{});else{const f=ids.find(i=>U.loc[i].includes(fav));act('loc',{id:(sg==='fav'||sg==='friend')&&f?f:sg==='career'&&ids.includes('studio')?'studio':ids[Math.floor(Math.random()*ids.length)]})}}
+  else if(U.m==='free'){const ids=Object.keys(U.loc);if(S.st.stamina<25&&sg!=='random'&&sg!=='careless')act('rest',{});else if(sg==='careful'&&Math.random()<.4)act('party',{});else{const dq=duoNow(),di=dq.findIndex(x=>x.i===fav);if(dq.length&&(di>=0?(sg==='fav'||Math.random()<.6):sg!=='career'&&Math.random()<.35)){act('duo',{i:Math.max(0,di)});continue}const f=ids.find(i=>U.loc[i].includes(fav));act('loc',{id:(sg==='fav'||sg==='friend')&&f?f:sg==='career'&&ids.includes('studio')?'studio':ids[Math.floor(Math.random()*ids.length)]})}}
   else if(U.m==='stage')act('stagego',{});else if(U.m==='sum')act('next',{});
   else{R.bad.push(`${C[me].name}：出現無法處理的畫面「${U.m}」`);return false}}
  if(U.m!=='end'){R.bad.push(`${C[me].name}：${yr(S.ch)} 年「${(U.e||{}).title||U.m}」可能無限循環`);return false}
@@ -3141,6 +3184,7 @@ function act(a,d){
  case 'unpick':U.pick=null;draw();break;
  case 'do':doAct(d.k);break;
  case 'loc':doLoc(d.id);break;
+ case 'duo':doDuo(+d.i);break;
  case 'resgo':fin();break;
  case 'skip':skip();break;
  case 'party':{apply({bonds:4,affs:2,stamina:-10});const P=D.party||{},L=(P.lines||[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}]).filter(l=>l.s==='n'||(C[l.s]&&l.s!==S.me));U={m:'ev',li:0,e:{title:P.title||'全員聚餐',lines:L.length?L:[{s:'n',t:'大家擠在客廳，吃宵夜吃到半夜。'}],note:'全員親密度 +2・成員間羈絆 +4'}};draw();break}
