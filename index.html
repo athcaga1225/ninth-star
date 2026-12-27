@@ -56,7 +56,7 @@ input::placeholder,textarea::placeholder{color:#a86483}textarea{min-height:130px
 /* 上方列 */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;position:sticky;top:0;z-index:5;margin:-10px -16px 0;padding:8px 14px 10px;background:var(--soft);border-bottom:3px dashed #fff}
 .logo{font-weight:900;color:var(--pink);font-size:20px}button.logo{background:none;border:0;padding:0 4px 0 0;min-height:44px}
-.top .t{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button.t{border:0;background:none;padding:10px 0;margin:-10px 0;text-align:left;color:inherit;font-family:inherit}.top .t{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
 .hs{background:#fff;border-radius:14px;padding:4px 3px;position:relative;display:grid;grid-template-columns:19px 33px;gap:0 2px;justify-content:center;align-items:center;justify-items:center;white-space:nowrap;line-height:1.3}
 .hs small{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mute)}.hs b{font-size:16px;font-weight:900;display:inline-block}
@@ -1949,7 +1949,7 @@ function drawTitle(){
 }
 function setupHtml(){
  const g=U.cfg,opt=(k,o,cur)=>`<button class="opt" data-a="set" data-k="${k}" data-id="${o.id}" aria-pressed="${cur===o.id}"><b>${esc(o.name)}</b><small>${tplN(o.desc)}</small></button>`;
- return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">初始設定</span><button class="btn s" data-a="dice">全部隨機</button></div>
+ return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><button class="t" data-a="totop" aria-label="初始設定，回到最上面">初始設定</button><button class="btn s" data-a="dice">全部隨機</button></div>
  <h2>你要成為誰？</h2>
  <div class="binder"><div class="opts nine">${ORD().map(i=>`<button class="pc" style="--c:${C[i].color}" data-a="set" data-k="me" data-id="${i}" aria-pressed="${g.me===i}">${em(i)}<span><b>${esc(C[i].name)}</b><small>${esc(C[i].role)}</small></span></button>`).join('')}</div></div>
  <div class="who-card" style="--c:${C[g.me].color}"><b><span data-nmo="${g.me}">${esc(C[g.me].name)}</span>・${esc(C[g.me].role)}</b><p>${esc(C[g.me].intro)}</p>${C[g.me].bio?`<p class="mute">${esc(C[g.me].bio)}</p>`:''}${(x=>x.length?`<p class="mute">${x.join('・')}</p>`:'')([C[g.me].since&&C[g.me].since+' 年進公司',C[g.me].home&&esc(C[g.me].home),/^\d\d-\d\d$/.test(C[g.me].birthday||'')&&`生日 ${+C[g.me].birthday.slice(0,2)} 月 ${+C[g.me].birthday.slice(3)} 日`].filter(Boolean))}${C[g.me].start&&Object.keys(C[g.me].start).length?`<p>開局加成：${Object.entries(C[g.me].start).map(([k,v])=>`${{bonds:'成員間羈絆',affs:'全員親密度'}[k]||D.statNames[k]} +${v}`).join('、')}</p>`:''}<button class="btn s" data-a="lkopen" data-id="${g.me}" aria-expanded="${U.lk===g.me}" style="margin-top:12px">${U.lk===g.me?'收起':'換名字、圖案、顏色'}</button>${U.lk===g.me?lookNm(g.me)+lookSw(g.me)+lookIc(g.me,lookUsed()):''}</div>
@@ -2228,7 +2228,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.28.0',SCHEMA=1;
+const ENGINE='1.28.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2582,11 +2582,15 @@ function toolCopy(t){
 
 /* ---------- 劇本工具畫面 ---------- */
 // iPhone 還在慣性捲動時，第一次回頂端可能被蓋掉，下一格再補一次
-function toTop(){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
+// 先鎖住捲動把慣性停掉，再多補幾次；手指一碰畫面就不再補，才不會跟使用者搶
+let topT=[],topRun=0;
+function toTop(){const h=document.documentElement,go=()=>{window.scrollTo(0,0);h.scrollTop=0;document.body.scrollTop=0};topT.forEach(clearTimeout);topRun++;const n=topRun;
+ h.style.overflowY='hidden';go();topT=[setTimeout(()=>{h.style.overflowY='';if(n===topRun)go()},40),...[100,200,350].map(t=>setTimeout(()=>{if(n===topRun)go()},t))]}
+['touchstart','pointerdown','wheel','keydown'].forEach(k=>document.addEventListener(k,()=>{topRun++},{passive:true}));
 function toolShow(msg,bad,tab){const o=U&&U.m==='tool'?U:{};U={m:'tool',tab:tab||o.tab||'write',tt:o.tt,te:o.te,msg,bad:!!bad};draw()}
 function drawTool(){
  const T=[['pack','劇本包'],['look','角色外觀'],['write','寫劇本'],['test','事件測試'],['end','結局模擬'],['check','健檢']];
- return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">劇本工具・${esc(D.meta.name)}</span></div>
+ return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><button class="t" data-a="totop" aria-label="回到最上面">劇本工具・${esc(D.meta.name)}</button></div>
  <div class="tabs" role="tablist">${T.map(([k,n])=>`<button role="tab" aria-selected="${U.tab===k}" data-a="ttab" data-k="${k}">${n}</button>`).join('')}</div>
  ${U.msg?`<div class="msgs ${U.bad?'bad':'ok'}" role="status">${esc(U.msg)}</div>`:''}
  ${({pack:tabPack,write:()=>toolHtml(),test:tabTest,end:tabEnd,check:tabCheck,look:tabLook}[U.tab]||tabPack)()}`;
@@ -2844,7 +2848,8 @@ function act(a,d){
  case 'galtab':ovShow(galBox(d.id));break;
  case 'mem':ovShow(memHtml(d.id));break;
  case 'close':ovHide();break;
- case 'home':U={m:'title'};ovHide();draw();break;
+ case 'totop':toTop();break;
+ case 'home':U={m:'title'};ovHide();draw();toTop();break;
  case 'copy':{const b=document.getElementById('copyb');try{navigator.clipboard.writeText(endText()).then(()=>b.textContent='已複製',()=>b.textContent='無法複製，請截圖')}catch(e){b.textContent='無法複製，請截圖'}break}
  case 'dbgset':ov.querySelectorAll('input[data-k]').forEach(el=>{const[a1,...r]=el.dataset.k.split('.'),k=r.join('.'),v=cl(+el.value);if(a1==='st')S.st[k]=v;else if(a1==='aff')S.aff[k]=v;else S.bond[k]=v});apply({});ovHide();draw();break;
  case 'jump':S.ch=+d.i;S.step=0;S.used={};S.pending=[];S.snap=snapOf(S);ovHide();go();break;
