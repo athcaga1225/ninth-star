@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>第九顆星</title>
+<title>第九顆星 測試版</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="第九顆星">
@@ -181,6 +181,17 @@ html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
 .lkp{width:58px;height:58px;flex:none}.lkp .em{width:100%;height:100%}
 #dbg{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:60;max-width:480px;margin:0 auto;background:#3b1229f2;color:#fff;border-radius:14px;padding:8px 10px;font-size:12px}#dbg button{border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#6b1d42;font-weight:700;font-size:13px}#dbg pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-all;font:12px/1.45 ui-monospace,monospace}
 .upd{background:#fff3b8;border-color:#f0c33c;box-shadow:0 3px 0 #f0c33c}.upd small{display:block;font-weight:400;color:var(--mute)}
+/* 手機訊息 */
+.phb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 14px;border-radius:20px;border:2.5px solid var(--line);background:#fff}.phb.on{border-color:var(--pink);box-shadow:0 4px 0 #f5a3c0}
+.phx{flex:1;min-width:0;display:grid}.phx b{font-size:15.5px}.phx small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.phb>i{min-width:26px;height:26px;border-radius:99px;background:var(--pink);color:#fff;font-style:normal;font-weight:900;font-size:14px;display:grid;place-items:center}.phi{width:30px;height:30px;color:var(--pink)}.phi svg{width:100%;height:100%}.phs{display:flex}.phs .pf+.pf{margin-left:-14px}
+.phone{width:100%;max-width:390px;height:min(660px,calc(100% - 70px));background:#fff;border:7px solid var(--ink);border-radius:38px;overflow:hidden;display:flex;flex-direction:column}
+.ov.on:has(.phone){flex-direction:column;gap:14px;padding:14px}.phq{min-width:150px}
+.phh{display:flex;align-items:baseline;gap:8px;padding:14px 18px 11px;background:var(--soft);flex:none}.phh b{font-size:19px;font-weight:900}.phh small{color:#75304f;font-size:13px}.phh button{border:0;background:none;display:grid;place-items:center;width:44px;height:44px;margin:-12px -4px -12px -14px;align-self:center;color:var(--pink);font-weight:900}
+.phl{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}.phl>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1.5px solid #fbe4ec;background:#fff;padding:11px 16px}.phl>.nw{background:#fff5f9}.phl>.nw .phx small{color:var(--ink);font-weight:700}.phr{display:grid;justify-items:end;gap:5px;min-height:34px}.phr small{color:var(--mute);font-size:12px}.phr i{width:11px;height:11px;border-radius:50%;background:var(--pink)}.phr em{font-style:normal;font-size:11.5px;color:#b0204f;background:#ffe3ec;border-radius:99px;padding:1px 8px}
+.phc{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:12px 12px 18px;display:flex;flex-direction:column;gap:6px;background:#fffafc}.phd{align-self:center;font-size:12.5px;color:var(--mute);margin:8px 0 4px;text-align:center}.phd.ok{background:#fff3b8;color:var(--ink);font-weight:700;border-radius:99px;padding:4px 14px}
+.phm{display:flex;gap:8px;align-items:flex-start;max-width:86%}.phm u{width:34px;flex:none}.phm>span{background:color-mix(in srgb,var(--c) 26%,#fff);border:2px solid color-mix(in srgb,var(--c) 55%,#e6cbd8);border-radius:6px 18px 18px 18px;padding:8px 13px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.phm.me{align-self:flex-end;margin:6px 0}.phm.me>span{background:var(--pink);border-color:var(--pink);color:#fff;border-radius:18px 6px 18px 18px}.phm.ty>span{display:flex;gap:5px;padding:13px 15px}.phm.ty i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.4;animation:dot 1s infinite}.phm.ty i:nth-child(2){animation-delay:.15s}.phm.ty i:nth-child(3){animation-delay:.3s}
+.pho{flex:none;display:grid;gap:7px;padding:11px 12px 14px;border-top:2px solid #fbe4ec;background:#fff}.pho button{min-height:44px;border:2.5px solid var(--candy);border-radius:18px;background:#fff;padding:7px 14px;font-weight:700;font-size:15.5px;text-align:left}.pho .no{border-color:transparent;color:var(--mute);text-align:center;min-height:38px;font-weight:500}
+body.pane .ov{position:absolute}.phh button svg{width:26px;height:26px}
 .lkn{display:grid;gap:4px;margin-top:12px;font-weight:700}.lkn input{width:100%}.lknw{margin:4px 0 0}.lknw:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.swb{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #e9c7d6;display:grid;place-items:center;font-weight:900;color:#6b1d42;position:relative;cursor:pointer}.swb.on{box-shadow:0 0 0 3px var(--pink)}.swb.cus{background:conic-gradient(#ff7fab,#ffb01f,#62c98a,#7ccff5,#a58cf0,#ff7fab)}.swb.cus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .lkd{margin:8px 0 0;min-height:3.2em;font-size:13.5px;line-height:1.6;color:var(--mute)}.lkd.bad{font-weight:700;color:#b0204f}
@@ -1362,7 +1373,7 @@ const app=document.getElementById('app'),ov=document.getElementById('ov');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const K={auto:'ninthstar-auto',slots:'ninthstar-slots',gal:'ninthstar-gallery',pack:'ninthstar-pack',play:'ninthstar-autoplay'};
+const K={auto:'ninthbeta-auto',slots:'ninthbeta-slots',gal:'ninthbeta-gallery',pack:'ninthbeta-pack',play:'ninthbeta-autoplay'};
 const debug=location.hash==='#debug';
 let S=null,U={m:'title'};
 
@@ -1811,7 +1822,7 @@ function go(){
  }
  const s=Q[S.step];
  if(s.t==='ev'){if(!meets(s.e.cond)||!playable(s.e,S.me)||loveWhy(s.e,s.e.month))return next();U={m:'ev',e:{...s.e,lines:s.e.lines.filter(l=>!(l.skipMe&&l.s===S.me)&&okLine(l))},li:0}}
- else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{...mapEv(sh('tired'),{}),mem:0,eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()}}
+ else if(s.t==='free'){U=S.st.stamina<=0?{m:'ev',li:0,e:{...mapEv(sh('tired'),{}),mem:0,eff:{stamina:40},note:'體力 +40'}}:{m:'free',loc:rollLoc()};if(U.m==='free')phIn()}
  else if(s.t==='stage')U={m:'stage',r:stage()};
  else if(s.t==='pro'){const c=C[S.me];U={m:'ev',li:0,e:{title:c.since?`序章・${c.since} 年進公司`:'序章',month:3,place:'studio',lines:[...(c.prologue||[{s:'n',t:'序章。'}]),...(S.ng?[sh('again').lines[S.ng>1?1:0]||sh('again').lines[0]]:[])]}}}
  else if(s.t==='past'){const e=pxPick(pxMe('past',S.fav),S.fav);if(!e)return next();U={m:'ev',who:S.fav,li:0,e:pxEv(e,S.fav)}}
@@ -1828,9 +1839,9 @@ function chartUp(){S.chart=S.chart||{};(D.disco||[]).forEach((x,i)=>{if(x.y!==yr
 const chartTxt=n=>n==null?'':n===0?'沒有進榜':n===1?'排行榜冠軍':'排行榜第 '+n+' 名';
 const fameOf=p=>(D.fame||[]).filter(x=>p>=x.at).pop();
 const chTitle=i=>{const c=D.chapters[i],a=c.alt;return a&&S&&i===S.ch&&(S.alt||{})[i]?a.title:c.title};
-function next(){S.step++;if(S.step>=seq(S.ch).length){S.ch++;S.step=0;S.used={};IDS.forEach(i=>{if(S.route[i]==='love')S.love[i]=cl((S.love[i]??50)-(S.met&&S.met[i]?6:18)*(S.easy?.5:1))});S.met={};if(S.ch>=D.chapters.length)return finish();loveCheck();crisisRoll();S.snap=snapOf(S);apply(D.yearly);if(D.popFade){const o=S.st.pop-D.popFade.over;if(o>0)S.st.pop=cl(S.st.pop-Math.round(o*D.popFade.rate))}FX=[];const ac=D.chapters[S.ch].alt;if(ac&&meets(ac.cond)){S.alt=S.alt||{};S.alt[S.ch]=1}}go()}
+function next(){S.step++;if(S.step>=seq(S.ch).length){phClose();S.ch++;S.step=0;S.used={};IDS.forEach(i=>{if(S.route[i]==='love')S.love[i]=cl((S.love[i]??50)-(S.met&&S.met[i]?6:18)*(S.easy?.5:1))});S.met={};if(S.ch>=D.chapters.length)return finish();loveCheck();crisisRoll();S.snap=snapOf(S);apply(D.yearly);if(D.popFade){const o=S.st.pop-D.popFade.over;if(o>0)S.st.pop=cl(S.st.pop-Math.round(o*D.popFade.rate))}FX=[];const ac=D.chapters[S.ch].alt;if(ac&&meets(ac.cond)){S.alt=S.alt||{};S.alt[S.ch]=1}}go()}
 // 已讀紀錄：每個劇本包分開存。看完整段的事件記為已讀，下次可以按「快轉」直接跳到選項
-const readK=()=>D.meta.id===DEFAULT.meta.id?'ninthstar-read':'ninthstar-read@'+D.meta.id;let READ=null;
+const readK=()=>D.meta.id===DEFAULT.meta.id?'ninthbeta-read':'ninthbeta-read@'+D.meta.id;let READ=null;
 const readSet=()=>READ&&READ.k===readK()?READ:(READ={k:readK(),v:new Set(LS.get(readK(),[]))});
 const evKey=e=>{const L=e.lines||[];return S.ch+'|'+e.title+'|'+String((L[1]||L[0]||{}).t||'').slice(0,16)};
 const isRead=e=>!!S&&!S.test&&readSet().v.has(evKey(e));
@@ -1961,7 +1972,7 @@ function drawTitle(){
  const auto=LS.get(autoK(),null),pos=[[5,5,-14],[77,4,12],[2,31,8],[80,33,-10],[3,60,-8],[79,61,14],[15,79,10],[41,82,-6],[65,79,8]];
  app.innerHTML=`<div class="poster"><div class="ray"></div><div class="sleeve"><div class="g">${esc(D.group)}</div><h1>${[...gameName()].map(x=>`<span>${x}</span>`).join('')}</h1><p>${D.startYear} – ${endYear()}</p></div>${ORD().map((id,i)=>`<div class="deco dot" style="left:${pos[i%9][0]+(i>8?6:0)}%;top:${pos[i%9][1]+(i>8?6:0)}%;rotate:${pos[i%9][2]}deg">${em(id)}</div>`).join('')}</div>
  <p style="margin:0">${esc(D.intro||`從 ${D.group} 的 ${ALL.length} 位成員裡選一位，成為她，走過 ${D.startYear} 到 ${endYear()} 年。`)}</p>
- ${updHtml()}<button class="btn p w" data-a="setup">開始新遊戲</button>
+ <button class="btn w upd" data-a="phtry"><b>直接試手機訊息</b><small>測試版・隨機一位成員，從 2016 年開始</small></button><button class="btn p w" data-a="setup">開始新遊戲</button>
  <div class="row">${auto&&auto.S?'<button class="btn" data-a="cont">繼續上次</button>':''}<button class="btn" data-a="loadui">讀取存檔</button><button class="btn" data-a="gal">結局圖鑑</button><button class="btn" data-a="pks">選劇本</button>${D.tools!==false||location.hash==='#tools'?'<button class="btn" data-a="tool">劇本工具</button>':''}</div>
  ${D.meta.id!==DEFAULT.meta.id?`<p class="mute" style="margin:0">目前劇本包：${esc(D.meta.name)} ${esc(D.meta.version)}</p>`:''}${D.notice?`<p class="mute" style="margin:0">${esc(D.notice)}</p>`:''}`;
 }
@@ -2021,6 +2032,7 @@ function drawEv(){
 function drawFree(){
  const left=seq(S.ch).slice(S.step).filter(x=>x.t==='free').length;
  return `<div><h2>今天去哪裡？</h2><div class="mute">${monthNow()} 月・今年還剩 ${left} 次・去哪裡，就會遇到誰</div></div>
+ ${phBar()}
  <div class="locs">${D.locations.map(l=>{const[a,b]=U.loc[l.id];return `<button class="loc" data-a="loc" data-id="${l.id}"><div class="art">${place(yearPlace(PLACE[l.place]?l.place:PLACE[l.id]?l.id:'living'))}<div class="who2">${em(a)}${em(b)}</div></div><span class="in"><b>${esc(l.name)}${[a,b].some(i=>S.route[i]==='love'&&(D.dates&&D.dates[l.id]||pxPick(pxMe('date',i),i,l.id)))?'<i class="datet">♡ 約會</i>':''}</b><em>${esc(C[a].name)}、${esc(C[b].name)}</em><small>${STG[stg(S.aff[a])]}・${STG[stg(S.aff[b])]}<br>${esc(l.desc)}</small></span></button>`}).join('')}</div>
  ${(D.solo||[]).length?'<button class="btn w solo" data-a="soloui">一個人精進<br><span class="mute">練舞、發聲、寫歌、直播…自己選</span></button>':''}
  <div class="row"><button class="btn" data-a="party">${esc((D.party||{}).title||'全員聚餐')}<br><span class="mute">體力 -10</span></button><button class="btn" data-a="rest">好好休息<br><span class="mute">體力 +${30+mod('rest')}</span></button></div>`;
@@ -2061,7 +2073,7 @@ function yearHi(){
 }
 function drawSum(){
  const rows=diffRows(),last=S.ch>=D.chapters.length-1,fb=S.fb===S.ch&&S.fbN?`<p class="mute" style="margin:8px 0 0">大家越來越信任你：${esc(D.statNames.fate)} +${S.fbN}</p>`:'';
- return `<div class="cal"><div class="hd"><div class="yr">${yr(S.ch)}</div><b>${esc(chTitle(S.ch))}</b></div>
+ return `${phWait().length?`<div>${phBar()}<p class="mute" style="margin:8px 0 0">跨年之後，今年的訊息就不能回了。</p></div>`:''}<div class="cal"><div class="hd"><div class="yr">${yr(S.ch)}</div><b>${esc(chTitle(S.ch))}</b></div>
  <div class="bd">${fameOf(S.st.pop)?`<div class="famel">現在的 ${esc(D.group)}：<b>${esc(fameOf(S.st.pop).name)}</b></div>`:''}${rows.length?rows.map(([n,d])=>`<div class="stat" style="grid-template-columns:minmax(0,1fr) 3em"><span>${esc(n)}</span><b style="text-align:right;color:${d>0?'var(--pink)':'#4a6bb8'}">${d>0?'+':''}${d}</b></div>`).join(''):'<span class="mute">這一年沒有數值變化。</span>'}${fb}${''}</div></div>${last?'':`<p class="mute" style="margin:0">跨年後，熱度會退、感情會淡、命運也會想回到原樣：${Object.entries(D.yearly).map(([k,v])=>(k==='bonds'?'成員間羈絆':D.statNames[k])+' '+v).join('・')}${D.popFade?'。越紅，熱度退得越快。':''}</p>`}
  ${(a=>a.length?`<div><h3 style="margin:0 0 8px">今年發行的專輯</h3>${discoLi(a)}</div>`:'')(discoOf(S.ch,1).filter(x=>x.y===yr(S.ch)))}
  ${yearHi()}
@@ -2216,10 +2228,10 @@ const b64=t=>{const u=new TextEncoder().encode(t);let r='';for(let i=0;i<u.lengt
 const moveOut=()=>'STAR9.'+b64(JSON.stringify({v:1,auto:LS.get(autoK(),null),slots:LS.get(K.slots,[null,null,null]),gal:LS.get(galK(),[])}));
 function moveIn(t){try{const m=String(t).replace(/\s+/g,'').match(/^STAR9\.([\w+/=]+)$/);if(!m)return null;const o=JSON.parse(unb64(m[1])),isO=x=>x&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===null||(isO(x)&&isO(x.S)&&isO(x.U));if(o.v!==1||!ok(o.auto)||!Array.isArray(o.slots)||o.slots.length!==3||!o.slots.every(ok)||!Array.isArray(o.gal))return null;return o}catch(e){return null}}
 // 備份檔：這個遊戲存在瀏覽器裡的全部東西（存檔、圖鑑、回想、劇本包、改過的外觀）
-const BKP='ninthstar-',bkKeys=()=>{const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(BKP))L.push(k)}}catch(e){}return L};
-const bkOut=()=>JSON.stringify({type:'ninthstar-backup',v:1,engine:ENGINE,at:new Date().toISOString(),data:Object.fromEntries(bkKeys().map(k=>[k,LS.get(k,null)]))});
+const BKP='ninthbeta-',bkKeys=()=>{const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(BKP))L.push(k)}}catch(e){}return L};
+const bkOut=()=>JSON.stringify({type:'ninthbeta-backup',v:1,engine:ENGINE,at:new Date().toISOString(),data:Object.fromEntries(bkKeys().map(k=>[k,LS.get(k,null)]))});
 // 讀備份：格式不對回傳 null；劇本或外觀有問題的那一份跳過，其他照常
-function bkRead(t){try{const o=JSON.parse(t),isO=x=>x&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===null||(isO(x)&&isO(x.S)&&isO(x.U));if(o.type!=='ninthstar-backup'||o.v!==1||!isO(o.data))return null;
+function bkRead(t){try{const o=JSON.parse(t),isO=x=>x&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===null||(isO(x)&&isO(x.S)&&isO(x.U));if(o.type!=='ninthbeta-backup'||o.v!==1||!isO(o.data))return null;
  const d={},skip=[];for(const k in o.data)if(k.startsWith(BKP)&&o.data[k]!==null)d[k]=o.data[k];
  if(d[K.slots]!==undefined&&(!Array.isArray(d[K.slots])||d[K.slots].length!==3||!d[K.slots].every(ok)))return null;
  for(const k in d)if((k===K.auto||k.startsWith(K.auto+'@'))&&!ok(d[k]))return null;else if((k===K.gal||k.startsWith(K.gal+'@'))&&!Array.isArray(d[k]))return null;
@@ -2265,9 +2277,67 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.31.0',SCHEMA=1;
+const ENGINE='1.31.0-beta2',SCHEMA=1;
+D.messages=D.messages||// 手機訊息範例（試玩用）。from 傳訊息的人；year 可以收到的年份；at 顯示的時間
+// late 隔了一次行動才回時，她先說的話；seen 已讀不回到年底，隔年她傳來的話；eff 只動親密度和體力
+[
+{id:'pm-rin',from:'rin',year:[2016,2018],at:'01:52',lines:['睡了嗎。','沒事。只是看到你房間的燈還亮著。','練習室的門我鎖了，明天不用早到。'],choices:[
+ {key:'care',text:'「你才是，怎麼還沒睡？」',eff:{'aff.rin':5},reply:['……在排下週的位置。','快好了。','你是第一個反問我的人。']},
+ {key:'help',text:'「位置表傳給我，我們一人一半。」',eff:{'aff.rin':7,stamina:-5},reply:['不用，我來就——','……好。你看後半段。','兩點半以前一定要睡，這是隊長的命令。']},
+ {key:'ok',text:'「知道了，晚安。」',eff:{'aff.rin':2},reply:['嗯。晚安。']}],
+ late:'原來你昨天就看到了。燈關了，我就猜你睡著了。',seen:['去年有天晚上傳過訊息給你。','你沒回，我就把位置表排完了。沒事，只是突然想到。']},
+{id:'pm-lu',from:'lu',year:[2016,2018],at:'22:14',lines:['喂','你今天副歌第二個八拍，手是不是抬太高','（影片 0:14）','自己看'],choices:[
+ {key:'fix',text:'「看到了。明天陪我對一次？」',eff:{'aff.lu':7,skill:2,stamina:-5},reply:['誰說要陪你了','……七點。帶水。','遲到我就自己先跳']},
+ {key:'tease',text:'「你怎麼一直在看我？」',eff:{'aff.lu':4},reply:['我是在看隊形！！','隊形裡剛好有你而已','影片刪掉，不給你了']},
+ {key:'tired',text:'「今天好累，明天再看可以嗎。」',eff:{'aff.lu':3,stamina:5},reply:['……隨便你','桌上有貼布，藍色那盒。別用錯']}],
+ late:'終於肯看手機了？',seen:['去年傳你的那支影片，你到底看了沒','算了。你後來自己改掉了，我有看到。']},
+{id:'pm-yuna',from:'yuna',year:[2016,2018],at:'23:40',lines:['欸欸你還醒著嗎～','問你一個超級不重要的問題！','如果有一首歌寫得很爛很爛，要留著還是刪掉呀 哈哈'],choices:[
+ {key:'keep',text:'「留著。我想聽。」',eff:{'aff.yuna':7},reply:['！！','誰說是我寫的啦','……','存檔名改成「不要刪」了。']},
+ {key:'ask',text:'「哪裡爛？你說說看。」',eff:{'aff.yuna':5},reply:['嗯…就是太像真心話了','這樣唱出來很丟臉吧 哈哈']},
+ {key:'joke',text:'「先刪掉，再後悔一個星期。」',eff:{'aff.yuna':3},reply:['好壞！！','你怎麼知道我都這樣～']}],
+ late:'你回了！我還以為我的問題真的太不重要了 哈哈',seen:['去年問你的那首歌，我後來刪掉了～','沒關係啦！真的是很不重要的問題。']},
+{id:'pm-man',from:'man',year:[2016,2018],at:'18:05',lines:['姐姐','家裡寄了箱子來','媽媽在裡面放了十個人的筷子','她記錯人數了'],choices:[
+ {key:'extra',text:'「第十雙留著，給來玩的人用。」',eff:{'aff.man':6},reply:['……好。','那以後要有人來玩才行。']},
+ {key:'mom',text:'「你想媽媽了吧？」',eff:{'aff.man':7},reply:['沒有','……有一點','姐姐今天可以晚一點關客廳的燈嗎']},
+ {key:'eat',text:'「箱子裡有吃的嗎？」',eff:{'aff.man':4},reply:['有','姐姐的重點永遠很清楚']}],
+ late:'姐姐，筷子我已經洗好了。十雙。',seen:['姐姐','第十雙筷子還在。','我把它放在最裡面了。']},
+{id:'pm-hana',from:'hana',year:[2016,2018],at:'07:31',lines:['早安～','我在電梯裡，已經五分鐘了','剛剛才發現我沒有按樓層'],choices:[
+ {key:'laugh',text:'「哈哈哈哈哈你還好嗎」',eff:{'aff.hana':5},reply:['很好喔，裡面滿涼的','啊，門開了。是一樓。我本來就在一樓。']},
+ {key:'come',text:'「在那邊等我，我下去找你。」',eff:{'aff.hana':7,stamina:-3},reply:['好～我不會亂跑的','我連樓層都沒有換過，很好找']},
+ {key:'sleep',text:'「你昨天是不是沒睡好？」',eff:{'aff.hana':6},reply:['……被你發現了','夢到大家先出發，沒有叫我','所以今天才這麼早下來。結果卡在電梯裡 哈哈']}],
+ late:'我已經到了喔。有人幫我按了樓層～',seen:['還記得我卡在電梯裡那次嗎','後來是警衛叔叔幫我按的。他說，你朋友呢？','我說她在睡覺。']},
+{id:'pm-kai',from:'kai',year:[2016,2018],at:'02:26',lines:['……','（語音檔 0:41）','第 27 秒','幫我聽'],choices:[
+ {key:'listen',text:'「27 秒那句，是在說你自己？」',eff:{'aff.kai':8},reply:['……','你是第一個聽出來的','那句留著。']},
+ {key:'loop',text:'「我聽了三遍。第四遍了。」',eff:{'aff.kai':6},reply:['太多了','……第五遍的時候跟我說感想']},
+ {key:'honest',text:'「拍子好像有點趕？」',eff:{'aff.kai':5,skill:1},reply:['嗯','我也覺得。','難怪找你。']}],
+ late:'……已經改完了。不過你的意見還是算數。',seen:['去年那個語音檔','我把第 27 秒剪掉了','現在比較短。']},
+{id:'pm-mio',from:'mio',year:[2016,2018],at:'20:58',lines:['緊急事件！！！！','宿舍冰箱裡的布丁不見了！！','本偵探目前鎖定三名嫌犯，其中一名是你！！'],choices:[
+ {key:'confess',text:'「……是我吃的。」',eff:{'aff.mio':5},reply:['竟然自首了！！','本庭宣判：明天賠兩個！一個給我，一個陪我吃！']},
+ {key:'frame',text:'「我看到{qiao}拿著湯匙睡著了。」',no:'qiao',eff:{'aff.mio':6,'bond.mio-qiao':3},reply:['天啊','真的','嘴角還有證據！！！','偵探助理，你被錄取了！']},
+ {key:'quiet',text:'「宿舍今天很安靜吧？」',eff:{'aff.mio':8},reply:['……','欸，你怎麼知道','大家都出去了。布丁其實還在。','你快點回來嘛。']}],
+ late:'本案已經偵破！犯人是我自己！！我忘記我吃過了！！',seen:['還記得去年的布丁失竊案嗎！','因為一直沒有人回，所以偵探自己在客廳開庭，自己判自己無罪！','哈哈！……其實有點冷清。']},
+{id:'pm-an',from:'an',year:[2016,2018],at:'21:00',lines:['明日行程，共三項。','1. 09:00 集合。2. 你上次遲到兩分鐘。3. 所以你的集合時間是 08:58。'],choices:[
+ {key:'early',text:'「那我 08:50 到，有獎勵嗎？」',eff:{'aff.an':6},reply:['提早八分鐘。','……有。我會多帶一杯熱的。','限前一名。']},
+ {key:'four',text:'「第四項：提醒{an}早點睡。」',eff:{'aff.an':7},reply:['這不在表上。','……加進去了。','執行者那一欄，我寫你的名字。']},
+ {key:'late',text:'「才兩分鐘，你也記？」',eff:{'aff.an':3},reply:['我記得的不只你遲到的時間。','你上週有三天沒吃早餐。']}],
+ late:'你的回覆晚了。已經記下來。……下不為例。',seen:['整理去年的紀錄時發現一則未回覆的訊息。','狀態：已讀。','我把它歸類在「她那天應該很累」。']},
+{id:'pm-qiao',from:'qiao',year:[2016,2018],at:'15:15',lines:['你今天不要走左邊的樓梯','不知道為什麼','還有，雲長得好像一隻在道歉的狗'],choices:[
+ {key:'trust',text:'「好，我走右邊。」',eff:{'aff.qiao':7,fate:1},reply:['嗯','剛剛左邊的燈管掉下來了。沒有人受傷。','你看，狗也不用道歉了']},
+ {key:'photo',text:'「狗在哪裡？拍給我看。」',eff:{'aff.qiao':6},reply:['來不及了，它變成一塊吐司','不過是很開心的吐司']},
+ {key:'why',text:'「你在哪裡？又睡在走廊？」',eff:{'aff.qiao':5},reply:['你怎麼知道','地板今天是暖的，留了一半給你']}],
+ late:'你走右邊了吧。我知道，因為你還會回訊息',seen:['去年叫你不要走左邊的樓梯','你沒回，所以我站在樓梯口站了一下午','還好你走了右邊。不用謝']},
+{id:'pm-man2',from:'man',year:[2017,2020],at:'19:22',cond:{'pick.pm-man':'extra'},lines:['姐姐','今天有人來宿舍吃飯','第十雙筷子用到了'],choices:[
+ {key:'who',text:'「誰來了？」',eff:{'aff.man':5},reply:['媽媽','她說筷子放得很整齊','她數了一下，說這次沒有記錯人數']},
+ {key:'told',text:'「我就說會有人來玩吧。」',eff:{'aff.man':6},reply:['嗯。','姐姐說的話，偶爾會準']}]},
+{id:'pm-yuna2',from:'yuna',year:[2017,2020],at:'00:12',cond:{'pick.pm-yuna':'keep'},lines:['還記得「不要刪」嗎～','今天唱給製作人聽了','他說……等一下，我先深呼吸'],choices:[
+ {key:'wait',text:'「慢慢來，我在。」',eff:{'aff.yuna':7},reply:['他說，留著。','跟你說的一樣耶']},
+ {key:'good',text:'「不管他說什麼，我都覺得好聽。」',eff:{'aff.yuna':8},reply:['……你不要這樣','我會真的哭喔，現在很晚耶']}]},
+{id:'pm-kai2',from:'kai',year:[2017,2020],at:'03:03',cond:{'pick.pm-kai':'listen'},lines:['第 27 秒那句','今天在台下，有人跟著唱','……','睡不著'],choices:[
+ {key:'proud',text:'「因為那句是真的。」',eff:{'aff.kai':8},reply:['嗯','耳機借你一半。出來陽台。']},
+ {key:'more',text:'「下一句也寫出來吧。」',eff:{'aff.kai':6},reply:['在寫了','這次在第 1 秒。']}]}
+];
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
-const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
+const PK={lib:'ninthbeta-packs',active:'ninthbeta-active',over:'ninthbeta-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
 const lib=()=>LS.get(PK.lib,{})||{};
 const activeId=()=>{const a=LS.get(PK.active,DEFAULT.meta.id);return a===DEFAULT.meta.id||lib()[a]?a:DEFAULT.meta.id};
@@ -2617,6 +2687,42 @@ function toolCopy(t){
  try{navigator.clipboard.writeText(t).then(()=>toolSay('已複製。'),fail)}catch(e){fail()}
 }
 
+/* ---------- 手機訊息 ----------
+   D.messages：每則有 from、year:[從,到]、at、lines、choices（text、eff、reply、key）、late、seen。
+   S.ph.got[id]={y,k,at:'new'|'read'|'done'|'seen'|'miss',c:選了第幾個,late:1}；選了什麼也記進 S.done，之後的劇情用 pick.訊息id 判斷 */
+const phS=()=>{const p=S.ph=S.ph&&typeof S.ph==='object'?S.ph:{};p.got=p.got||{};p.order=p.order||[];p.q=p.q||[];return p};
+const phMsg=k=>{const base=k.replace(/~$/,''),m=(D.messages||[]).find(x=>x.id===base);return !m?null:base===k?m:{id:k,from:m.from,at:'21:30',lines:m.seen,choices:[]}};
+const phOpen=g=>g&&(g.at==='new'||g.at==='read');
+const phNew=()=>S?phS().order.filter(k=>phMsg(k)&&S.ph.got[k].at==='new'):[];
+const phWait=()=>S?phS().order.filter(k=>phMsg(k)&&phOpen(S.ph.got[k])&&(phMsg(k).choices||[]).length):[];
+function phPut(k){const p=phS();p.got[k]={y:yr(S.ch),mo:monthNow(),k:S.ch+'-'+S.step,at:'new'};p.order.push(k)}
+// 每次輪到自由行動時收訊息：先送「已讀不回」的後續，再送新的，最多兩則
+function phIn(){if(SIM||S.test||!(D.messages||[]).length)return;const p=phS(),k=S.ch+'-'+S.step;if(p.last===k)return;p.last=k;let n=0;
+ while(p.q.length&&n<1){const id=p.q.shift();if(phMsg(id)&&!p.got[id]){phPut(id);n++}}
+ const y=yr(S.ch),busy=new Set(p.order.filter(x=>p.got[x].y===y&&p.got[x].at!=='done').map(x=>phMsg(x)&&phMsg(x).from));
+ const ok=shuf(D.messages.filter(m=>m.from!==S.me&&C[m.from]&&!p.got[m.id]&&!busy.has(m.from)&&y>=m.year[0]&&y<=m.year[1]&&meets(m.cond))).sort((a,b)=>(b.cond?1:0)-(a.cond?1:0));
+ const from=new Set();for(const m of ok){if(n>=2)break;if(from.has(m.from))continue;from.add(m.from);phPut(m.id);n++}}
+// 一年結束：已讀沒回的，明年她會再提起；沒點開的，只少一點親密度
+function phClose(){if(SIM||S.test||!S.ph)return;const p=phS();p.order.forEach(k=>{const g=p.got[k],m=phMsg(k);if(!m||!phOpen(g)||!(m.choices||[]).length)return;if(g.at==='read'){g.at='seen';apply({['aff.'+m.from]:-3});if(m.seen)p.q.push(k+'~')}else{g.at='miss';apply({['aff.'+m.from]:-1})}});FX=[]}
+let PV=null,phT=0;
+const phKeep=()=>{if(S&&!S.test&&U&&U.m!=='end')LS.set(autoK(),{S,U})};
+const phIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M10.500 18.500H13.500" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'.replace(/00"/g,'"');
+// 自由行動畫面最上面：有新訊息就顯示預覽，沒有就是一顆小按鈕
+function phBar(){if(!(D.messages||[]).length||!phS().order.length)return'';const n=phNew(),w=phWait();
+ if(n.length)return `<button class="phb on" data-a="phone"><span class="phs">${n.map(k=>pf(phMsg(k).from,42)).join('')}</span><span class="phx"><b>${n.map(k=>esc(C[phMsg(k).from].name)).join('、')}傳來訊息</b><small>${tpl(phMsg(n[0]).lines[0])}</small></span><i>${n.length}</i></button>`;
+ return `<button class="phb" data-a="phone"><span class="phi">${phIcon}</span><span class="phx"><b>手機</b><small>${w.length?`還有 ${w.length} 則沒有回`:'沒有新訊息'}</small></span></button>`}
+function phList(){const p=phS(),by=[...new Set([...p.order].reverse().filter(phMsg).map(k=>phMsg(k).from))];
+ return `<div class="phh"><b>訊息</b><small>${yr(S.ch)} 年</small></div><div class="phl">${by.map(id=>{const L=p.order.filter(k=>phMsg(k)&&phMsg(k).from===id),k=L[L.length-1],m=phMsg(k),g=p.got[k],nw=L.some(x=>p.got[x].at==='new'),r=g.c!=null&&m.choices[g.c],t=r?(r.reply||[]).slice(-1)[0]:m.lines[m.lines.length-1];return `<button data-a="phchat" data-id="${id}" class="${nw?'nw':''}">${pf(id,48)}<span class="phx"><b>${esc(C[id].name)}</b><small>${tpl(t)}</small></span><span class="phr"><small>${esc(m.at)}</small>${nw?'<i></i>':g.at==='read'&&(m.choices||[]).length?'<em>未回</em>':''}</span></button>`}).join('')}</div>`}
+// 把和一個人的所有訊息排成一條：d 日期、h 她、m 我、r 已讀
+function phFlow(id){const p=phS(),F=[];p.order.forEach(k=>{const m=phMsg(k),g=p.got[k];if(!m||m.from!==id)return;F.push({d:`${g.y} 年 ${g.mo} 月・${m.at}`,k});(m.lines||[]).forEach(t=>F.push({h:t,k}));const c=g.c!=null&&m.choices[g.c];if(c){F.push({m:c.text.replace(/^「(.*)」$/,'$1'),k});if(g.late&&m.late)F.push({h:m.late,k,re:1});(c.reply||[]).forEach(t=>F.push({h:t,k,re:1}))}else if(g.at==='seen')F.push({r:'已讀，沒有回覆',k});else if(g.at==='miss')F.push({r:'那一年一直沒有點開',k})});return F}
+function phChat(){const id=PV.id,F=phFlow(id),n=Math.min(PV.n,F.length),more=n<F.length,p=phS(),w=p.order.find(k=>phMsg(k)&&phMsg(k).from===id&&phOpen(p.got[k])&&phMsg(k).choices.length),m=w&&phMsg(w);
+ const row=(x,i)=>x.d?`<div class="phd">${esc(x.d)}</div>`:x.r?`<div class="phd">${esc(x.r)}</div>`:x.m?`<div class="phm me"><span>${tpl(x.m)}</span></div>`:`<div class="phm" style="--c:${C[id].color}">${i&&F[i-1].h?'<u></u>':pf(id,34)}<span>${tpl(x.h)}</span></div>`;
+ return `<div class="phh"><button data-a="phone" aria-label="回到訊息列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L7 12L15 20"/></svg></button><b>${esc(C[id].name)}</b><small>${more&&F[n].h?'輸入中…':STG[stg(S.aff[id])]}</small></div><div class="phc" id="phc" role="log">${F.slice(0,n).map(row).join('')}${more&&F[n].h?`<div class="phm ty" style="--c:${C[id].color}">${n&&F[n-1].h?'<u></u>':pf(id,34)}<span><i></i><i></i><i></i></span></div>`:''}${!more&&PV.chips?`<div class="phd ok">${PV.chips.map(esc).join('・')}</div>`:''}</div>${m&&!more?`<div class="pho">${m.choices.map((c,i)=>c.no===S.me?'':`<button data-a="phsay" data-k="${w}" data-i="${i}">${tpl(c.text.replace(/^「(.*)」$/,'$1'))}</button>`).join('')}<button class="no" data-a="phone">先不回</button></div>`:''}`}
+function phShow(h){const was=ov.querySelector('.phone');if(was)was.innerHTML=h;else{ov.innerHTML=`<div class="phone" role="dialog" aria-label="手機">${h}</div><button class="btn phq" data-a="phoff">放下手機</button>`;ov.classList.add('on');const g=G();if(g){g.from(ov,{opacity:0,duration:.2});g.from(ov.querySelector('.phone'),{y:60,rotate:3,duration:.4,ease:'back.out(1.4)'})}}const b=document.getElementById('phc');if(b)b.scrollTop=1e6}
+function phTick(){clearTimeout(phT);if(!PV||!PV.id)return;phShow(phChat());const F=phFlow(PV.id);if(PV.n>=F.length)return;const x=F[PV.n],ms=RM?0:x.h?Math.min(1500,500+String(x.h).length*45):250;phT=setTimeout(()=>{if(!PV||!PV.id)return;PV.n++;phTick()},ms)}
+function phGo(id){const p=phS(),F0=phFlow(id),nw=p.order.filter(k=>phMsg(k)&&phMsg(k).from===id&&p.got[k].at==='new');let n=F0.length;if(nw.length){n=F0.findIndex(x=>x.k===nw[0])+1;nw.forEach(k=>{p.got[k].at=phMsg(k).choices.length?'read':'done'});phKeep()}PV={id,n};phTick()}
+function phSay(k,i){const p=phS(),g=p.got[k],m=phMsg(k),c=m&&m.choices[i];if(!c||!phOpen(g)||c.no===S.me)return;const n=phFlow(m.from).length;g.at='done';g.c=i;if(g.k!==S.ch+'-'+S.step)g.late=1;S.done=S.done||{};S.done[k]=c.key||i+1;const out=apply(c.eff);FX=[];phKeep();PV={id:m.from,n:n+1,chips:out.map(x=>x.t)};phTick()}
+function phOff(){clearTimeout(phT);PV=null;ovHide();if(U&&(U.m==='free'||U.m==='sum'))draw()}
 /* ---------- 劇本工具畫面 ---------- */
 // 捲動位置：固定頁面讀寫 #app，其他頁面讀寫視窗
 let PANE=false;const inPane=()=>PANE,getY=()=>inPane()?app.scrollTop:scrollY,setY=y=>{if(inPane())app.scrollTop=y;else window.scrollTo(0,y)};
@@ -2903,6 +3009,11 @@ function act(a,d){
  case 'galtab':ovShow(galBox(d.id));break;
  case 'mem':ovShow(memHtml(d.id));break;
  case 'close':ovHide();break;
+ case 'phone':clearTimeout(phT);PV={};phShow(phList());break;
+ case 'phchat':phGo(d.id);break;
+ case 'phsay':phSay(d.k,+d.i);break;
+ case 'phoff':phOff();break;
+ case 'phtry':{const m=rnd(ALL);setS(fresh('',m));S.bg=D.setup.bg[0].id;S.trait=D.setup.trait[0].id;S.fav=rnd(ORD().filter(x=>x!==m));S.ch=1;S.step=seq(1).findIndex(x=>x.t==='free');S.snap=snapOf(S);FX=[];go();break}
  case 'dbg':DBG.on=!DBG.on;if(DBG.on)DBG.log=[];dbgDraw();if(U.m==='tool')draw();break;
  case 'dbgcopy':dbgCopy();break;
  case 'totop':toTop();break;
@@ -2912,7 +3023,7 @@ function act(a,d){
  case 'jump':S.ch=+d.i;S.step=0;S.used={};S.pending=[];S.snap=snapOf(S);ovHide();go();break;
  }
 }
-document.addEventListener('click',e=>{if(e.target===ov)return ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
+document.addEventListener('click',e=>{if(e.target===ov)return PV?phOff():ovHide();const b=e.target.closest('[data-a]');if(b){if(!b.disabled&&!b.getAttribute('aria-disabled'))act(b.dataset.a,b.dataset);return}
  if(U.m==='ev'&&!U.res&&!ov.classList.contains('on')&&!e.target.closest('.top,button'))adv()});
 // iPhone Safari 只有在頁面註冊了 touchstart 時才會套用按鈕的 :active 按壓效果
 document.addEventListener('touchstart',()=>{},{passive:true});
