@@ -209,7 +209,7 @@ body.talk #app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 body.talk{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-height:0;gap:9px}
 /* 劇本工具和初始設定：頁面固定，內容在 #app 裡捲。iPhone 上叫整頁捲回頂端會沒反應，自己的捲動區才可靠 */
-body.pane{position:fixed;inset:0;overflow:hidden}
+body.pane{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
 body.pane #app{height:100%;min-height:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.pane #app>*{flex-shrink:0}
 body.pane #app{padding-top:0;padding-bottom:0}body.pane .top{margin-top:0}body.pane #app::after{content:'';flex:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
@@ -2108,7 +2108,7 @@ function draw(){
  clearTimeout(playT);
  const key=U.m+'|'+(S?S.ch+'-'+S.step:'')+'|'+(U.e?U.e.title+(U.br||'')+(U.e.lines&&U.e.lines[0]?U.e.lines[0].t:''):'')+'|'+(U.pick||'')+(U.m==='tool'?'|'+U.tab+'|'+(U.msg||''):'');
  const same=key===lastKey;lastKey=key;
- const pane=U.m==='tool'||U.m==='setup',keep=same&&pane?app.scrollTop:0;PANE=pane;document.body.classList.toggle('pane',pane);
+ const pane=U.m==='tool'||U.m==='setup',keep=same&&pane?app.scrollTop:0;PANE=pane;document.body.classList.toggle('pane',pane);fitPane();
  if(U.m==='title'||U.m==='setup'||U.m==='tool')document.body.classList.remove('talk');
  if(U.m==='tool'){app.innerHTML=drawTool();app.scrollTop=keep;return}
  if(U.m==='title'){drawTitle();anim(false);return}
@@ -2240,7 +2240,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.30.1',SCHEMA=1;
+const ENGINE='1.30.2',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2595,12 +2595,15 @@ function toolCopy(t){
 /* ---------- 劇本工具畫面 ---------- */
 // 捲動位置：固定頁面讀寫 #app，其他頁面讀寫視窗
 let PANE=false;const inPane=()=>PANE,getY=()=>inPane()?app.scrollTop:scrollY,setY=y=>{if(inPane())app.scrollTop=y;else window.scrollTo(0,y)};
+// iPhone 的固定頁面會比看得到的範圍高，底部被工具列蓋住、上面被切掉；跟著實際可見範圍調整。放大看圖時不動
+function fitPane(){const v=window.visualViewport,b=document.body.style;if(!b)return;if(!PANE){b.top=b.height='';return}if(!v||Math.abs(v.scale-1)>.01)return;b.top=Math.max(0,Math.round(v.offsetTop))+'px';b.height=Math.round(v.height)+'px'}
+if(window.visualViewport&&window.visualViewport.addEventListener)['resize','scroll'].forEach(k=>window.visualViewport.addEventListener(k,fitPane));
 let topRun=0;
 function toTop(){const n=++topRun;setY(0);[60,200].forEach(t=>setTimeout(()=>{if(n===topRun)setY(0)},t))}
 ['touchstart','pointerdown','wheel','keydown'].forEach(k=>document.addEventListener(k,()=>{topRun++},{passive:true}));
 /* 手機偵錯：記下每次按鈕前後的捲動位置和錯誤，讓使用者複製回報 */
 const DBG={on:false,log:[],err:[]};
-const dbgPos=()=>{const v=window.visualViewport;return `頁${Math.round(scrollY)} 內${Math.round(app.scrollTop)} 視${v?Math.round(v.offsetTop)+'/'+Math.round(v.pageTop):'-'}`};
+const dbgPos=()=>{const v=window.visualViewport;return `頁${Math.round(scrollY)} 內${Math.round(app.scrollTop)} 視${v?Math.round(v.offsetTop)+'/'+Math.round(v.pageTop)+' 高'+Math.round(v.height)+'/'+innerHeight:'-'}`};
 const dbgText=()=>`第九顆星 偵錯紀錄\n遊戲 ${ENGINE}・劇本 ${D.meta.name} ${D.meta.version||''}\n畫面 ${U?U.m+(U.tab?'/'+U.tab:''):'-'}・${innerWidth}×${innerHeight}・${dbgPos()}\n${navigator.userAgent}\n操作：\n${DBG.log.join('\n')||'（還沒有）'}\n錯誤：\n${DBG.err.join('\n')||'沒有'}`;
 function dbgDraw(){let b=document.getElementById('dbg');if(!DBG.on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='dbg';document.body.appendChild(b)}
  b.innerHTML=`<div class="row" style="align-items:center;gap:8px"><b style="flex:1">偵錯中 ${ENGINE}</b><button data-a="dbgcopy">複製紀錄</button><button data-a="dbg">關閉</button></div><pre>${esc(dbgPos())}\n${DBG.log.slice(-3).map(esc).join('\n')}${DBG.err.length?'\n錯誤：'+esc(DBG.err[DBG.err.length-1]):''}</pre>`}
