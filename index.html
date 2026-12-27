@@ -117,6 +117,7 @@ body.talk .shead .banner{height:clamp(84px,14vh,128px)}body.talk .cast{top:auto;
 .msg .bd{background:color-mix(in srgb,var(--c) 24%,#fff);border:2.5px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:6px 20px 20px 20px;padding:9px 15px;font-size:17px;line-height:1.5}
 .msg.me{align-self:flex-end;flex-direction:row-reverse;text-align:right}.msg.me .nm{margin:0 6px 3px 0}
 .msg.me .bd{border-radius:20px 6px 20px 20px;background:var(--pink);border-color:var(--pink);color:#fff;text-align:left}
+.nar.para{align-self:stretch!important;max-width:none!important;text-align:left!important;line-height:1.75;padding:2px 6px!important}
 .nar{align-self:center;text-align:center;font-size:16px;max-width:94%;padding:2px 8px;color:#75304f}
 .pick{align-self:flex-end;background:var(--pink);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px}
 .ctl{display:flex;gap:10px;align-items:center;justify-content:center}.tap{border:0;background:none;padding:0}
@@ -2064,9 +2065,14 @@ function hud(){
  return `<div class="hud">${['skill','pop','stamina','fate'].map(k=>{const v=LASTD[k];return `<span class="hs${v?' on':''}"><small>${esc((D.statShort||{})[k]||(D.statNames[k].length>4?D.statNames[k].slice(0,4):D.statNames[k]))}</small>${ico(k)}<b>${S.st[k]}</b>${v?`<span class="${v>0?'up':'dn'}" role="img" aria-label="${v>0?'增加':'減少'}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 8.5H.5Z"/></svg></span>`:''}</span>`}).join('')}<span class="hs"><small>最親</small>${em(t,'flat')}<b style="font-size:14px">${esc(C[t].name)}</b></span></div>`;
 }
 // 選完之後：我說的話 → 成員回話 → 票根（最後的旁白和數值）
+// 連續的旁白接成一段（一段約 72 字，換場景就另起一段）。先用整段劇情分好組，再顯示到目前這句，排版才不會邊點邊跳
+const NB=['place','placeWant','time','weather','mode','transition'];
+function narGroup(L){const G=[];L.forEach((l,i)=>{const g=G[G.length-1],len=x=>[...tpl(x.t,1)].length;if(l.s==='n'&&g&&g.nar&&!NB.some(k=>l[k]!==undefined)&&g.len+len(l)<=72){g.at.push(i);g.len+=len(l)}else G.push({nar:l.s==='n',at:[i],len:l.s==='n'?len(l):0})});return G}
+const narJoin=(L,at)=>at.map((i,k)=>`<span>${tpl(L[i].t,1)}${k<at.length-1&&!/[。！？…—～」』）.!?~)]$/.test(L[i].t)?'　':''}</span>`).join('');
+const logHtml=(L,n,bub)=>narGroup(L).map(g=>{const at=g.at.filter(i=>i<=n);return !at.length?'':!g.nar?bub(L[at[0]]):`<div class="nar${g.at.length>1||g.len>20?' para':''}">${narJoin(L,at)}</div>`}).join('');
 function resHtml(bub){
  const r=U.res,L=[...r.lines],tail=[];while(L.length&&L[L.length-1].s==='n')tail.unshift(L.pop());
- return `<div class="log after">${r.say?bub({s:'me',t:r.say}):''}${L.map(bub).join('')}</div>${tail.length||r.chips.length?`<div class="res-card">${tail.map(l=>`<p>${tpl(l.t,1)}</p>`).join('')}${r.chips.length?`<div class="chips">${r.chips.map(x=>`<span class="rc" style="--c:${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div>`:''}`;
+ return `<div class="log after">${r.say?bub({s:'me',t:r.say}):''}${logHtml(L,L.length,bub)}</div>${tail.length||r.chips.length?`<div class="res-card">${narGroup(tail).map(g=>`<p>${narJoin(tail,g.at)}</p>`).join('')}${r.chips.length?`<div class="chips">${r.chips.map(x=>`<span class="rc" style="--c:${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div>`:''}`;
 }
 let SC=null,SC0=null;
 // 對話途中換場景：舊的圖疊在上面再淡出；black 會先全黑
@@ -2081,7 +2087,7 @@ function drawEv(){
   const c=C[ln.s];return `<div class="msg" style="--c:${c.color}">${pf(ln.s,44)}<div><div class="nm">${esc(c.name)}</div><div class="bd">${tpl(ln.t)}</div></div></div>`;
  };
  return `<div class="scene"><div class="shead"><div class="mon"><i>${yr(S.ch)}</i><b>${monthNow()}</b>月</div>${(x=>{SC=x;return place(x.k,'',x.mem)})(sceneAt(e,n,U.res))}<div class="cap">${ALLC?'':`<div class="cast${cast.length>6?' many':''}">${cast.map(x=>em(x)).join('')}</div>`}<div class="mute">${yr(S.ch)} 年 ${monthNow()} 月${ALLC?'・全員':cast.length?'・'+cast.map(x=>`<span class="nw">${esc(C[x].name)}</span>`).join('、'):''}</div><h2>${tpl(e.title)}</h2></div></div>
- <div class="talkbox" tabindex="0" role="log" aria-label="對話"><div class="log">${L.slice(0,n+1).map(bub).join('')}</div>${playOn&&!end&&L[n+1].s!=='n'&&L[n+1].s!=='me'&&L[n+1].s!==S.me?(x=>{const mine=false;return `<div class="msg typing${mine?' me':''}" style="--c:${mine?'#ff4f9a':C[x].color};animation-delay:${Math.max(250,waitOf(n)-600)}ms" aria-hidden="true">${pf(mine?'me':x,44)}<div><div class="nm">${esc(C[x].name)}</div><div class="bd"><i></i><i></i><i></i></div></div></div>`})(L[n+1].s):''}
+ <div class="talkbox" tabindex="0" role="log" aria-label="對話"><div class="log">${logHtml(L,n,bub)}</div>${playOn&&!end&&L[n+1].s!=='n'&&L[n+1].s!=='me'&&L[n+1].s!==S.me?(x=>{const mine=false;return `<div class="msg typing${mine?' me':''}" style="--c:${mine?'#ff4f9a':C[x].color};animation-delay:${Math.max(250,waitOf(n)-600)}ms" aria-hidden="true">${pf(mine?'me':x,44)}<div><div class="nm">${esc(C[x].name)}</div><div class="bd"><i></i><i></i><i></i></div></div></div>`})(L[n+1].s):''}
  ${e.note&&end&&!chs.length?`<div class="toast">${esc(e.note)}</div>`:''}
  ${end&&chs.length?`<div class="ch${U.picked!=null?' done':''}">${chs.map((c,i)=>{if(!shown(c))return'';const o=meets(c.cond),pk=U.picked===i,dim=U.picked!=null&&!pk;return `<button data-a="ch" data-i="${i}" class="${o?'':'lock'}${pk?' sel':''}${dim?' dim':''}"${o&&U.picked==null?'':' aria-disabled="true"'}><span class="num">${chs.slice(0,i+1).filter(shown).length}</span>${own(c)?`<span class="tag" style="--c:var(--gold);margin:0 6px 0 0">${esc(own(c))}</span>`:''}<span class="tx">${tpl(c.text)}</span>${o?'':`<small>需要：${esc(condText(c.cond))}</small>`}</button>`}).join('')}</div>`:''}
  ${U.res?resHtml(bub):''}
@@ -2228,10 +2234,10 @@ function anim(same){
  }
  if(U.m==='ev'){
   const L=U.e.lines||[],ln=L[Math.min(U.li,L.length-1)],spk=ln?ln.s:'';
-  const last=app.querySelector('.log>.msg:last-of-type,.log>.nar:last-of-type'),items=[...app.querySelectorAll('.log>.msg,.log>.nar,.log>.pick')],lb=items[items.length-1];
+  const last=app.querySelector('.log>.msg:last-of-type,.log>.nar:last-of-type'),items=[...app.querySelectorAll('.log>.msg,.log>.nar,.log>.pick')],lb0=items[items.length-1],lb=lb0&&lb0.classList.contains('nar')&&lb0.children.length>1?lb0.lastElementChild:lb0;
   if(!same){TL.from(q('.shead>*'),{y:10,opacity:0,stagger:.05});if(q('.cast .em').length)TL.from(q('.cast .em'),{y:8,opacity:0,stagger:.1,duration:.45,ease:'power2.out'},.15);}
   {const pk=app.querySelector('.log>.pick:nth-last-child(3)');}
-  if(lb&&!U.res&&same&&tyWas&&tyWas===spk){}else if(lb&&!U.res){const me=lb.classList.contains('me');TL.from(lb,{y:14,x:lb.classList.contains('nar')?0:(me?16:-16),opacity:0,duration:.35,ease:'back.out(1.6)'},same?0:.4);const p=lb.querySelector('.pf');if(p&&spk!==lastSpk)TL.from(p,{scale:.4,duration:.4,ease:'back.out(2.5)'},'<');}
+  if(lb&&!U.res&&same&&tyWas&&tyWas===spk){}else if(lb&&!U.res){const me=lb.classList.contains('me');TL.from(lb,{y:14,x:lb0.classList.contains('nar')?0:(me?16:-16),opacity:0,duration:.35,ease:'back.out(1.6)'},same?0:.4);const p=lb.querySelector('.pf');if(p&&spk!==lastSpk)TL.from(p,{scale:.4,duration:.4,ease:'back.out(2.5)'},'<');}
   if(U.res){TL.from(q('.ch button.dim'),{opacity:1,duration:.3},0);TL.from(q('.ch button.sel'),{scale:.96,duration:.3,ease:'back.out(3)'},0);TL.from(q('.after>*'),{y:16,scale:.92,opacity:0,stagger:.55,duration:.4,ease:'back.out(1.7)'},.2);if(has('.res-card'))TL.from(q('.res-card'),{y:16,opacity:0,duration:.4},'>.15');if(has('.res-card p'))TL.from(q('.res-card p'),{opacity:0,y:6,stagger:.15,duration:.3},'<.1');if(has('.rc'))TL.from(q('.rc'),{scale:0,stagger:.08,duration:.35,ease:'back.out(3)'});}
   else if(has('.ch button'))TL.from(q('.ch button'),{x:-18,opacity:0,stagger:.08,duration:.3},'>-0.05');
   if(has('.toast'))TL.from(q('.toast'),{scale:0,duration:.45,ease:'back.out(3)'},'>-0.1');
@@ -2335,7 +2341,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.33.1',SCHEMA=1;
+const ENGINE='1.33.2',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
