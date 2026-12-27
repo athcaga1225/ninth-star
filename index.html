@@ -236,7 +236,7 @@ body.talk .shead .banner{height:clamp(58px,10.5vh,100px)}
 body.talk .mon{top:auto;right:12px;bottom:50%;transform:translateY(50%);rotate:4deg;min-width:47px;font-size:11.5px;line-height:1.1;padding-bottom:1px}body.talk .mon i{font-size:11px;line-height:14px}body.talk .mon b{font-size:18px}
 .sx{position:absolute;left:0;right:0;top:0;overflow:hidden;border-radius:18px 18px 0 0;pointer-events:none;animation:sxo .7s ease-in forwards}.sx .banner{height:100%!important}.sx.bk{background:#1d1240;animation:sxb 1.2s ease-in-out forwards}.sx.bk .banner{animation:sxo .45s ease-in forwards}
 @keyframes sxo{to{opacity:0}}@keyframes sxb{0%,50%{opacity:1}to{opacity:0}}
-body.talk .cast.many .em{width:38px!important}body.talk .cast.many .em+.em{margin-left:-11px}
+body.talk .cast .em{width:32px!important;padding:2px;border-width:2px}body.talk .cast{gap:3px}body.talk .cast.many .em{width:30px!important}body.talk .cast.many .em+.em{margin-left:-5px}
 body.talk .shead .cap{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;column-gap:10px;padding:6px 74px 7px 14px;min-height:47px;box-sizing:border-box}
 body.talk .shead .cap h2{order:1;font-size:20px;line-height:1.35}
 body.talk .shead .cap>.mute{order:2;font-size:13.5px}
@@ -2342,7 +2342,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.33.4',SCHEMA=1;
+const ENGINE='1.33.5',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
