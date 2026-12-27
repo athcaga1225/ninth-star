@@ -2407,7 +2407,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.34.0',SCHEMA=1;
+const ENGINE='1.34.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2999,6 +2999,25 @@ const ICON_NAME={crown:'皇冠',drop:'水滴',ribbon:'蝴蝶結',flower:'花',st
 const SWATCH=['#a2d7ed','#f08584','#83aadf','#f5aab8','#b4a2cd','#c7dc93','#f5d3a7','#9dd5ca','#f7eef3','#ff7fab','#ff5f93','#ff9d6b','#ffb01f','#f2c94c','#62c98a','#3fbfb0','#7ccff5','#4a9fe8','#a58cf0','#c77dde','#b08968','#8a8a9e','#f3f3f3'];
 // 改外觀＝把 color / icon 存成目前劇本包的部分修改
 function stay(d,fn){const q=()=>[...app.querySelectorAll('[data-a]')].find(e=>['a','id','i','c'].every(k=>e.dataset[k]===d[k])),a=q(),y=a?a.getBoundingClientRect().top:0;fn();const b=a&&q();if(b){const m=Math.round(b.getBoundingClientRect().top-y);if(m)setY(getY()+m)}}
+// 自訂顏色：iPhone 的調色面板開著時，不能換掉畫面上的 <input>，不然面板會斷線、只收到第一下
+// 所以拖拉時只就地更新畫面，停下來（或做下一個動作）才存檔
+let lkT=0,lkP=null;
+function morph(a,b,hold){
+ if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){if(!(a.contains&&a.contains(hold)))a.replaceWith(b.cloneNode(true));return}
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ if(a===hold)return;
+ for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+ for(const x of [...b.attributes])if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+ const A=[...a.childNodes],B=[...b.childNodes];
+ if(A.length!==B.length&&!a.contains(hold)){a.replaceChildren(...B.map(x=>x.cloneNode(true)));return}
+ A.forEach((x,i)=>B[i]&&morph(x,B[i],hold))}
+function lkLive(t){
+ const id=t.dataset.lkc,v=t.value.toLowerCase();if(!C[id]||C[id].color===v)return;
+ C[id].color=v;lkP={id,color:v};
+ const n=app.cloneNode(false);n.innerHTML=U.m==='setup'?setupHtml():drawTool();morph(app,n,t);
+ clearTimeout(lkT);lkT=setTimeout(lkSave,400)}
+function lkSave(){clearTimeout(lkT);if(!lkP)return;const p=lkP;lkP=null;const pid=activeId(),m=mergePack(overOf(pid),{chars:[p]});setOver(pid,m);applyPack(m)}
+document.addEventListener('click',()=>lkSave(),true);addEventListener('pagehide',()=>lkSave());
 function setLook(id,o){if(!C[id])return;const pid=activeId(),m=mergePack(overOf(pid),{chars:[{id,...o}]});setOver(pid,m);applyPack(m);const y=getY();U=U.m==='setup'?U:{...U,m:'tool',tab:'look',msg:''};draw();setY(y)}
 function resetLook(){const pid=activeId(),o=overOf(pid);if(o&&o.chars){o.chars=o.chars.map(c=>{const{color,icon,name,...r}=c;return r}).filter(c=>Object.keys(c).length>1);if(!o.chars.length)delete o.chars}
  if(o)delete o.group;const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原團名，還有所有成員的名字、代表色和圖案。',0,'look')}
@@ -3159,13 +3178,13 @@ document.addEventListener('change',e=>{
  if(t.id==='bkfile'&&t.files&&t.files[0]){t.files[0].text().then(bkPick,()=>ovShow(moveHtml('讀不到這個檔案，請再選一次。')));return}
  if(t.id==='hfile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{ovHide();homeImport(x)},()=>ovShow(packBox('讀不到這個檔案，請再選一次。')));return}
  if(t.id==='pfile'&&t.files&&t.files[0]){const f=t.files[0];f.text().then(x=>importText(x),()=>toolShow('讀不到這個檔案。',1,'pack'));return}
- if(t.dataset.lkc&&/^#[0-9a-f]{6}$/i.test(t.value)){setLook(t.dataset.lkc,{color:t.value});return}
+ if(t.dataset.lkc&&/^#[0-9a-f]{6}$/i.test(t.value)){lkLive(t);return}
  const k=t.dataset.tt||t.dataset.te;if(!k||U.m!=='tool')return;
  const o=t.dataset.tt?(U.tt=U.tt||ttInit()):(U.te=U.te||teInit()),v=t.type==='number'?Math.max(0,Math.min(100,+t.value||0)):t.value;o[k]=k==='year'?+v:v;
  const y=getY();draw();setY(y);
 });
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});
-document.addEventListener('input',e=>{if(e.target.id==='gname'){setGroup(e.target);return}if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd();else lkSave()});
+document.addEventListener('input',e=>{if(e.target.dataset.lkc){lkLive(e.target);return}if(e.target.id==='gname'){setGroup(e.target);return}if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
 document.addEventListener('keydown',e=>{if(ov.classList.contains('on')||e.target.tagName==='INPUT')return;if(U.m==='ev'){if(e.key===' '||e.key==='Enter'){e.preventDefault();U.res?fin():adv()}else if(/^[1-9]$/.test(e.key)&&U.e.choices&&U.li>=(U.e.lines||[]).length-1){const c=U.e.choices.filter(shown)[+e.key-1];if(c)choose(U.e.choices.indexOf(c))}}});
 
 applyPack(overOf(activeId()));
