@@ -180,6 +180,7 @@ html.gs .meter i{animation:none}@keyframes grow{from{width:0}}
 .msgs{white-space:pre-wrap;border-radius:16px;padding:12px 14px;font-size:15px;margin-top:10px;overflow-wrap:anywhere;background:#fff3b8}.msgs.bad{background:#ffd9e1}
 .lkp{width:58px;height:58px;flex:none}.lkp .em{width:100%;height:100%}
 #dbg{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:60;max-width:480px;margin:0 auto;background:#3b1229f2;color:#fff;border-radius:14px;padding:8px 10px;font-size:12px}#dbg button{border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#6b1d42;font-weight:700;font-size:13px}#dbg pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-all;font:12px/1.45 ui-monospace,monospace}
+.upd{background:#fff3b8;border-color:#f0c33c;box-shadow:0 3px 0 #f0c33c}.upd small{display:block;font-weight:400;color:var(--mute)}
 .lkn{display:grid;gap:4px;margin-top:12px;font-weight:700}.lkn input{width:100%}.lknw{margin:4px 0 0}.lknw:empty{display:none}
 .sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.swb{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #e9c7d6;display:grid;place-items:center;font-weight:900;color:#6b1d42;position:relative;cursor:pointer}.swb.on{box-shadow:0 0 0 3px var(--pink)}.swb.cus{background:conic-gradient(#ff7fab,#ffb01f,#62c98a,#7ccff5,#a58cf0,#ff7fab)}.swb.cus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .lkd{margin:8px 0 0;min-height:3.2em;font-size:13.5px;line-height:1.6;color:var(--mute)}.lkd.bad{font-weight:700;color:#b0204f}
@@ -208,11 +209,12 @@ body.talk #app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .dock::before{content:'';position:absolute;left:-16px;right:-16px;top:-22px;bottom:-14px;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--cream) 22px);z-index:-1;pointer-events:none}
 body.talk{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 body.talk #app{height:100vh;height:-webkit-fill-available;height:100svh;min-height:0;gap:9px}
-/* 劇本工具和初始設定：頁面固定，內容在 #app 裡捲。iPhone 上叫整頁捲回頂端會沒反應，自己的捲動區才可靠 */
+/* 對話以外的每一頁：頁面固定，內容在 #app 裡捲。iPhone 上叫整頁捲回頂端會沒反應，自己的捲動區才可靠 */
 body.pane{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
 body.pane #app{height:100%;min-height:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.pane #app>*{flex-shrink:0}
-body.pane #app{padding-top:0;padding-bottom:0}body.pane .top{margin-top:0}body.pane #app::after{content:'';flex:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
+@media(max-width:500px){body.pane::before{display:none}}
+body.pane #app{padding-top:0;padding-bottom:0}body.pane .top,body.pane .poster{margin-top:0}body.pane #app::after{content:'';flex:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
 /* 對話畫面：場景卡縮矮、標題和日期排同一行，空間讓給對話框 */
 body.talk .scene{gap:9px}
 body.talk .shead .banner{height:clamp(58px,10.5vh,100px)}
@@ -1950,11 +1952,16 @@ function finish(){
 
 /* ---------- 畫面 ---------- */
 
+// 檢查新版：只在正式網站上做，讀一個很小的 version.json
+let NEWV='',updAt=0;
+const newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
+async function checkUpd(){try{if(window.claude||location.protocol!=='https:'||Date.now()-updAt<6e5)return;updAt=Date.now();const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v;if(/^\d+\.\d+\.\d+$/.test(v)&&newer(v,ENGINE)&&v!==NEWV){NEWV=v;if(U&&U.m==='title')draw()}}catch(e){}}
+const updHtml=()=>NEWV?`<button class="btn w upd" data-a="upd"><b>有新版 ${NEWV}</b>，點一下更新<small>存檔不會不見</small></button>`:'';
 function drawTitle(){
  const auto=LS.get(autoK(),null),pos=[[5,5,-14],[77,4,12],[2,31,8],[80,33,-10],[3,60,-8],[79,61,14],[15,79,10],[41,82,-6],[65,79,8]];
  app.innerHTML=`<div class="poster"><div class="ray"></div><div class="sleeve"><div class="g">${esc(D.group)}</div><h1>${[...gameName()].map(x=>`<span>${x}</span>`).join('')}</h1><p>${D.startYear} – ${endYear()}</p></div>${ORD().map((id,i)=>`<div class="deco dot" style="left:${pos[i%9][0]+(i>8?6:0)}%;top:${pos[i%9][1]+(i>8?6:0)}%;rotate:${pos[i%9][2]}deg">${em(id)}</div>`).join('')}</div>
  <p style="margin:0">${esc(D.intro||`從 ${D.group} 的 ${ALL.length} 位成員裡選一位，成為她，走過 ${D.startYear} 到 ${endYear()} 年。`)}</p>
- <button class="btn p w" data-a="setup">開始新遊戲</button>
+ ${updHtml()}<button class="btn p w" data-a="setup">開始新遊戲</button>
  <div class="row">${auto&&auto.S?'<button class="btn" data-a="cont">繼續上次</button>':''}<button class="btn" data-a="loadui">讀取存檔</button><button class="btn" data-a="gal">結局圖鑑</button><button class="btn" data-a="pks">選劇本</button>${D.tools!==false||location.hash==='#tools'?'<button class="btn" data-a="tool">劇本工具</button>':''}</div>
  ${D.meta.id!==DEFAULT.meta.id?`<p class="mute" style="margin:0">目前劇本包：${esc(D.meta.name)} ${esc(D.meta.version)}</p>`:''}${D.notice?`<p class="mute" style="margin:0">${esc(D.notice)}</p>`:''}`;
 }
@@ -2108,17 +2115,17 @@ function draw(){
  clearTimeout(playT);
  const key=U.m+'|'+(S?S.ch+'-'+S.step:'')+'|'+(U.e?U.e.title+(U.br||'')+(U.e.lines&&U.e.lines[0]?U.e.lines[0].t:''):'')+'|'+(U.pick||'')+(U.m==='tool'?'|'+U.tab+'|'+(U.msg||''):'');
  const same=key===lastKey;lastKey=key;
- const pane=U.m==='tool'||U.m==='setup',keep=same&&pane?app.scrollTop:0;PANE=pane;document.body.classList.toggle('pane',pane);fitPane();
+ const pane=U.m!=='ev',keep=same&&pane?app.scrollTop:0;PANE=pane;document.body.classList.toggle('pane',pane);fitPane();
  if(U.m==='title'||U.m==='setup'||U.m==='tool')document.body.classList.remove('talk');
  if(U.m==='tool'){app.innerHTML=drawTool();app.scrollTop=keep;return}
- if(U.m==='title'){drawTitle();anim(false);return}
+ if(U.m==='title'){drawTitle();app.scrollTop=keep;anim(false);return}
  if(U.m==='setup'){drawSetup();app.scrollTop=keep;if(!same){const g=G();if(g)g.from(app.children,{y:14,opacity:0,stagger:.04,duration:.35,ease:'power2.out'})}return}
  {const b=app.querySelector('.talkbox');talkY=b?b.scrollTop:0}
  document.body.classList.toggle('talk',U.m==='ev');
  app.innerHTML=topbar()+({ev:drawEv,free:drawFree,stage:drawStage,sum:drawSum,end:drawEnd}[U.m])();
  if(!S.test)LS.set(autoK(),U.m==='end'?null:{S,U});
  if(U.m==='ev'&&!U.pv&&U.li>=(U.e.lines||[]).length-1)markRead();
- if(!same)window.scrollTo(0,0);
+ if(pane)app.scrollTop=keep;else window.scrollTo(0,0);
  if(U.m==='ev')sceneFx(same);else SC0=null;
  anim(same);showFx();toEnd(same);autoplay();
 }
@@ -2208,10 +2215,28 @@ function statusHtml(){
 const b64=t=>{const u=new TextEncoder().encode(t);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)},unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
 const moveOut=()=>'STAR9.'+b64(JSON.stringify({v:1,auto:LS.get(autoK(),null),slots:LS.get(K.slots,[null,null,null]),gal:LS.get(galK(),[])}));
 function moveIn(t){try{const m=String(t).replace(/\s+/g,'').match(/^STAR9\.([\w+/=]+)$/);if(!m)return null;const o=JSON.parse(unb64(m[1])),isO=x=>x&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===null||(isO(x)&&isO(x.S)&&isO(x.U));if(o.v!==1||!ok(o.auto)||!Array.isArray(o.slots)||o.slots.length!==3||!o.slots.every(ok)||!Array.isArray(o.gal))return null;return o}catch(e){return null}}
-function moveHtml(msg){return `<h2>存檔搬家</h2>${msg?`<p class="toast" style="text-align:center">${msg}</p>`:''}<h3>1. 在舊的地方複製</h3><p class="mute" style="margin:0 0 8px">包含「繼續上次」、三個存檔欄位和結局圖鑑，不包含回想。</p><button class="btn p w" data-a="mvcopy" id="mvc">複製存檔碼</button><h3>2. 在新的地方貼上</h3><textarea id="mvt" aria-label="存檔碼" placeholder="把 STAR9. 開頭的存檔碼貼在這裡" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:16px;min-height:96px"></textarea><button class="btn w" data-a="mvin" style="margin-top:8px">匯入存檔</button><p class="mute" style="margin:8px 0 0">匯入後，這裡原本的存檔會被換掉。結局圖鑑會合併，不會變少。</p>`}
+// 備份檔：這個遊戲存在瀏覽器裡的全部東西（存檔、圖鑑、回想、劇本包、改過的外觀）
+const BKP='ninthstar-',bkKeys=()=>{const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(BKP))L.push(k)}}catch(e){}return L};
+const bkOut=()=>JSON.stringify({type:'ninthstar-backup',v:1,engine:ENGINE,at:new Date().toISOString(),data:Object.fromEntries(bkKeys().map(k=>[k,LS.get(k,null)]))});
+// 讀備份：格式不對回傳 null；劇本或外觀有問題的那一份跳過，其他照常
+function bkRead(t){try{const o=JSON.parse(t),isO=x=>x&&typeof x==='object'&&!Array.isArray(x),ok=x=>x===null||(isO(x)&&isO(x.S)&&isO(x.U));if(o.type!=='ninthstar-backup'||o.v!==1||!isO(o.data))return null;
+ const d={},skip=[];for(const k in o.data)if(k.startsWith(BKP)&&o.data[k]!==null)d[k]=o.data[k];
+ if(d[K.slots]!==undefined&&(!Array.isArray(d[K.slots])||d[K.slots].length!==3||!d[K.slots].every(ok)))return null;
+ for(const k in d)if((k===K.auto||k.startsWith(K.auto+'@'))&&!ok(d[k]))return null;else if((k===K.gal||k.startsWith(K.gal+'@'))&&!Array.isArray(d[k]))return null;
+ if(d[PK.lib]!==undefined){if(!isO(d[PK.lib]))return null;for(const i in d[PK.lib]){let bad=true;try{bad=checkFull(d[PK.lib][i]).length>0}catch(e){}if(bad){skip.push((d[PK.lib][i]&&d[PK.lib][i].meta||{}).name||i);delete d[PK.lib][i]}}}
+ if(d[PK.over]!==undefined&&!isO(d[PK.over]))return null;
+ return{d,skip,at:o.at,n:[...(d[K.slots]||[]),...Object.keys(d).filter(k=>k===K.auto||k.startsWith(K.auto+'@')).map(k=>d[k])].filter(Boolean).length,packs:Object.keys(d[PK.lib]||{}).length}}catch(e){return null}}
+// 全部寫入；空間不夠就整批退回原樣
+function bkIn(d){const old=bkKeys().map(k=>[k,localStorage.getItem(k)]);try{old.forEach(([k])=>localStorage.removeItem(k));for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]));return true}catch(e){try{bkKeys().forEach(k=>localStorage.removeItem(k));old.forEach(([k,v])=>localStorage.setItem(k,v))}catch(x){}return false}}
+let BK=null;
+async function bkSave(btn){const t=bkOut(),n=new Date(),name=`第九顆星備份_${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.json`,say=x=>{if(btn&&btn.isConnected)btn.textContent=x};
+ try{const f=new File([t],name,{type:'application/json'});if(navigator.maxTouchPoints>0&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return say('已交給手機儲存')}catch(e){if(e&&e.name==='AbortError')return say('下載備份檔')}}}catch(e){}
+ say(await download(name,t)==='ok'?'已下載':'這裡不能下載，請改用下面的存檔碼')}
+function bkPick(t){BK=bkRead(t);if(!BK){ovShow(moveHtml('這不是第九顆星的備份檔，或檔案不完整。'));return}const w=new Date(BK.at);ovShow(`<h2>還原這份備份？</h2><p>備份時間：${isNaN(w)?'不明':esc(w.toLocaleString('zh-TW'))}<br>存檔 ${BK.n} 個・另外安裝的劇本 ${BK.packs} 份</p>${BK.skip.length?`<p class="mute">這幾份劇本格式有問題，不會還原：${BK.skip.map(esc).join('、')}</p>`:''}<p><b>這支裝置上現有的存檔、圖鑑、劇本和外觀，都會換成備份裡的。</b></p><button class="btn p w" data-a="bkgo">還原</button><button class="btn w" data-a="move" style="margin-top:8px">取消</button>`)}
+function moveHtml(msg){return `<h2>備份與搬家</h2>${msg?`<p class="toast" style="text-align:center">${msg}</p>`:''}<p class="mute" style="margin:0 0 10px">進度只存在這個瀏覽器裡，清掉瀏覽資料就會不見。建議偶爾備份一次。</p><button class="btn p w" data-a="bksave">下載備份檔</button><p class="mute" style="margin:8px 0">包含存檔、結局圖鑑、回想、裝的劇本，還有改過的名字和外觀。</p><label class="btn w" style="display:grid;place-items:center;cursor:pointer">從備份檔還原<input type="file" id="bkfile" accept=".json,application/json" hidden></label><details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">不能用檔案？改用存檔碼</summary><h3>1. 在舊的地方複製</h3><p class="mute" style="margin:0 0 8px">包含「繼續上次」、三個存檔欄位和結局圖鑑，不包含回想。</p><button class="btn p w" data-a="mvcopy" id="mvc">複製存檔碼</button><h3>2. 在新的地方貼上</h3><textarea id="mvt" aria-label="存檔碼" placeholder="把 STAR9. 開頭的存檔碼貼在這裡" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:16px;min-height:96px"></textarea><button class="btn w" data-a="mvin" style="margin-top:8px">匯入存檔</button><p class="mute" style="margin:8px 0 0">匯入後，這裡原本的存檔會被換掉。結局圖鑑會合併，不會變少。</p></details>`}
 function slotsHtml(mode){
  const sl=LS.get(K.slots,[null,null,null]);
- return `<h2>${mode==='saveto'?'存檔':'讀取存檔'}</h2><div class="cards" style="margin-top:12px">${[0,1,2].map(i=>{const v=sl[i];const pi=v&&packOf(v.S.pack||DEFAULT.meta.id),t=v?(pi?`${esc(v.S.name)}・${v.S.v===5?pi.s+v.S.ch:'舊版'} 年<div class="g">${esc(pi.n)}・${esc(v.at)}</div>`:`${esc(v.S.name)}<div class="g">劇本包「${esc(v.S.pack)}」沒有安裝・${esc(v.at)}</div>`):'<span class="mute">空欄位</span>';const dis=mode==='loadfrom'&&!v;return `<button class="card" data-a="${mode}" data-i="${i}"${dis?' disabled aria-disabled="true"':''}><b>${i+1}</b><div style="flex:1">${t}</div></button>`}).join('')}</div><button class="btn w" data-a="move" style="margin-top:14px">存檔搬家（換手機或主畫面版）</button>`;
+ return `<h2>${mode==='saveto'?'存檔':'讀取存檔'}</h2><div class="cards" style="margin-top:12px">${[0,1,2].map(i=>{const v=sl[i];const pi=v&&packOf(v.S.pack||DEFAULT.meta.id),t=v?(pi?`${esc(v.S.name)}・${v.S.v===5?pi.s+v.S.ch:'舊版'} 年<div class="g">${esc(pi.n)}・${esc(v.at)}</div>`:`${esc(v.S.name)}<div class="g">劇本包「${esc(v.S.pack)}」沒有安裝・${esc(v.at)}</div>`):'<span class="mute">空欄位</span>';const dis=mode==='loadfrom'&&!v;return `<button class="card" data-a="${mode}" data-i="${i}"${dis?' disabled aria-disabled="true"':''}><b>${i+1}</b><div style="flex:1">${t}</div></button>`}).join('')}</div><button class="btn w" data-a="move" style="margin-top:14px">備份與搬家</button>`;
 }
 // 結局圖鑑：沒拿到的結局顯示「？？？」和模糊提示
 function galHint(id){
@@ -2240,7 +2265,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.30.3',SCHEMA=1;
+const ENGINE='1.31.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2598,6 +2623,8 @@ let PANE=false;const inPane=()=>PANE,getY=()=>inPane()?app.scrollTop:scrollY,set
 // iPhone 的固定頁面會比看得到的範圍高，底部被工具列蓋住、上面被切掉；跟著實際可見範圍調整。放大看圖時不動
 function fitPane(){const v=window.visualViewport,b=document.body.style;if(!b)return;if(!PANE){b.top=b.height='';return}if(!v||Math.abs(v.scale-1)>.01)return;b.top=Math.max(0,Math.round(v.offsetTop))+'px';b.height=Math.round(v.height)+'px'}
 if(window.visualViewport&&window.visualViewport.addEventListener)['resize','scroll'].forEach(k=>window.visualViewport.addEventListener(k,fitPane));
+// 電腦上滑鼠在兩側空白處滾動，也要捲得動
+document.addEventListener('wheel',e=>{if(PANE&&e.target&&e.target.closest&&!e.target.closest('#app,#ov,#dbg'))app.scrollTop+=e.deltaY},{passive:true});
 let topRun=0;
 function toTop(){const n=++topRun;setY(0);[60,200].forEach(t=>setTimeout(()=>{if(n===topRun)setY(0)},t))}
 ['touchstart','pointerdown','wheel','keydown'].forEach(k=>document.addEventListener(k,()=>{topRun++},{passive:true}));
@@ -2862,7 +2889,10 @@ function act(a,d){
  case 'stagego':if(U.r.r==='fail'){const t=top();U={m:'ev',li:0,e:{...mapEv(sh('afterStage'),{id:t}),mem:0,lines:[...mapEv(sh('afterStage'),{id:t}).lines,{s:t,t:C[t].comfort}],eff:{['aff.'+t]:5},note:C[t].name+' 親密度 +5'}};draw()}else next();break;
  case 'next':next();break;
  case 'status':ovShow(statusHtml());break;
- case 'move':ovShow(moveHtml());break;
+ case 'move':BK=null;ovShow(moveHtml());break;
+ case 'bksave':bkSave(document.querySelector('[data-a=bksave]'));break;
+ case 'bkgo':{if(!BK)break;const x=BK;BK=null;if(!bkIn(x.d)){ovShow(moveHtml('空間不夠，沒有還原，原本的存檔都還在。'));break}setS(null);applyPack(overOf(activeId()));U={m:'title'};draw();ovShow(slotsHtml('loadfrom')+'<p class="toast" style="text-align:center">還原完成</p>');break}
+ case 'upd':location.replace(location.pathname+'?v='+NEWV+'-'+Date.now().toString(36)+location.hash);break;
  case 'mvcopy':{const b=document.getElementById('mvc'),c=moveOut(),bad=()=>{const t=document.getElementById('mvt');t.value=c;t.focus();t.select();b.textContent='請長按下面的文字，手動複製'};try{navigator.clipboard.writeText(c).then(()=>b.textContent='已複製，到新的地方貼上',bad)}catch(e){bad()}break}
  case 'mvin':{const t=document.getElementById('mvt').value,o=moveIn(t),b=document.querySelector('[data-a=mvin]');if(!o){ovShow(moveHtml('這段文字不是完整的存檔碼，請重新複製一次'));break}if(b.dataset.ok!=='1'){b.dataset.ok='1';b.classList.add('p');b.textContent='確定換掉這裡的存檔？再按一次';break}LS.set(autoK(),o.auto);LS.set(K.slots,o.slots);LS.set(galK(),[...new Set([...LS.get(galK(),[]),...o.gal.filter(x=>typeof x==='string')])]);U={m:'title'};draw();ovShow(slotsHtml('loadfrom')+'<p class="toast" style="text-align:center">匯入完成</p>');break}
  case 'saveui':ovShow(slotsHtml('saveto'));break;
@@ -2888,6 +2918,7 @@ document.addEventListener('click',e=>{if(e.target===ov)return ovHide();const b=e
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='bkfile'&&t.files&&t.files[0]){t.files[0].text().then(bkPick,()=>ovShow(moveHtml('讀不到這個檔案，請再選一次。')));return}
  if(t.id==='hfile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{ovHide();homeImport(x)},()=>ovShow(packBox('讀不到這個檔案，請再選一次。')));return}
  if(t.id==='pfile'&&t.files&&t.files[0]){const f=t.files[0];f.text().then(x=>importText(x),()=>toolShow('讀不到這個檔案。',1,'pack'));return}
  if(t.dataset.lkc&&/^#[0-9a-f]{6}$/i.test(t.value)){setLook(t.dataset.lkc,{color:t.value});return}
@@ -2895,12 +2926,14 @@ document.addEventListener('change',e=>{
  const o=t.dataset.tt?(U.tt=U.tt||ttInit()):(U.te=U.te||teInit()),v=t.type==='number'?Math.max(0,Math.min(100,+t.value||0)):t.value;o[k]=k==='year'?+v:v;
  const y=getY();draw();setY(y);
 });
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});
 document.addEventListener('input',e=>{if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
 document.addEventListener('keydown',e=>{if(ov.classList.contains('on')||e.target.tagName==='INPUT')return;if(U.m==='ev'){if(e.key===' '||e.key==='Enter'){e.preventDefault();U.res?fin():adv()}else if(/^[1-9]$/.test(e.key)&&U.e.choices&&U.li>=(U.e.lines||[]).length-1){const c=U.e.choices.filter(shown)[+e.key-1];if(c)choose(U.e.choices.indexOf(c))}}});
 
 applyPack(overOf(activeId()));
 window.claude?.hot?.snapshot?.(()=>({S,U}));
 function start(d){if(d&&d.U&&d.U.m){if(d.U.m!=='end'&&d.U.m!=='title')upg(d);setS(d.S);U=d.U;if(U.m==='setup'&&!U.cfg.me)U={m:'title'};if(d.redo)return go()}draw()}
+checkUpd();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
