@@ -56,7 +56,8 @@ input::placeholder,textarea::placeholder{color:#a86483}textarea{min-height:130px
 /* 上方列 */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;position:sticky;top:0;z-index:5;margin:-10px -16px 0;padding:8px 14px 10px;background:var(--soft);border-bottom:3px dashed #fff}
 .logo{font-weight:900;color:var(--pink);font-size:20px}button.logo{background:none;border:0;padding:0 4px 0 0;min-height:44px}
-.top button.t{border:0;background:none;padding:10px 0;margin:-10px 0;text-align:left;color:inherit;font-family:inherit}.top .t{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button.t{border:0;background:none;padding:10px 0;margin:-10px 0;text-align:left;color:inherit;font-family:inherit}.logo{max-width:min(36vw,190px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.top .t{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
 .hs{background:#fff;border-radius:14px;padding:4px 3px;position:relative;display:grid;grid-template-columns:19px 33px;gap:0 2px;justify-content:center;align-items:center;justify-items:center;white-space:nowrap;line-height:1.3}
 .hs small{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mute)}.hs b{font-size:16px;font-weight:900;display:inline-block}
@@ -326,12 +327,12 @@ messages:[
  {key:'proud',text:'「因為那句是真的。」',eff:{'aff.kai':8},reply:['嗯','耳機借你一半。出來陽台。']},
  {key:'more',text:'「下一句也寫出來吧。」',eff:{'aff.kai':6},reply:['在寫了','這次在第 1 秒。']}]}
 ],
-meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.16.0',schema:1,author:'第九顆星'},
+meta:{id:'lumi-default',name:'LUMI 原創劇本',version:'1.17.0',schema:1,author:'第九顆星'},
 gameTitle:'第九顆星',
-intro:'回到 2015 年，生存節目開錄前一個月。從九人女團 LUMI 裡選一位，成為她。你知道 2026 年的第二次續約日，九個人會各自離開。這一次，你能改寫結局嗎？',
+intro:'回到 2015 年，生存節目開錄前一個月。從九人女團 {group} 裡選一位，成為她。你知道 2026 年的第二次續約日，九個人會各自離開。這一次，你能改寫結局嗎？',
 notice:'原創虛構故事，所有角色從 2015 年開場時就已成年，與任何真實人物或團體無關。',
 party:{title:'全員聚餐',lines:[{s:'n',t:'你訂了一大桌炸雞，九個人擠在客廳吃到半夜。'},{s:'yuna',t:'以後每個月都要來一次！'}]},
-world:["合約有兩次續約：2022 年 8 月第一次（七年約到期，九個人都會續），2026 年 8 月第二次（決定結局）。玩家從 2026 年的續約日回到 2015 年春天，生存節目開錄前一個月，知道團體原本會在 2026 年解散，想改變結局。只有玩家知道這件事。", "2005～2014 的練習生時期不另設年份，用序章（角色的 prologue）、回憶和頂樓談心帶出。每年流程：events（隨機事件依月份穿插）→ 自由行動 → 舞台 → 夜晚的頂樓（talks）→ after 事件 → 年末結算。2015 年的 talks 排在 after 之後，也就是出道以後。", "住宿：2015 年節目期間住錄影宿舍，四人房和六人房、上下舖，跟其他參賽者同住；10 月出道後，九個人搬進同一間宿舍。", "2015 年是原創生存節目《最後九席》：二十個練習生搶九個出道席位，每週公布排名並淘汰，8 月決賽、玩家是最後唸到的第九席，10 月以 LUMI 出道。不要用真實節目的名稱和情節。", "節目和練習生生活很嚴格：六點點名、訓練到深夜、門禁十點、手機每週一小時、缺席記點、評分公開張貼、隨時有人被淘汰。寫出疲累、競爭和不安，再用成員之間的小事帶出溫度。不要寫節食、體重或打罵。", "所有角色從 2015 年開場時就已成年，序章回憶也一樣。全部是原創角色，不可使用或影射真實藝人、團體、公司和歌曲。"],
+world:["合約有兩次續約：2022 年 8 月第一次（七年約到期，九個人都會續），2026 年 8 月第二次（決定結局）。玩家從 2026 年的續約日回到 2015 年春天，生存節目開錄前一個月，知道團體原本會在 2026 年解散，想改變結局。只有玩家知道這件事。", "2005～2014 的練習生時期不另設年份，用序章（角色的 prologue）、回憶和頂樓談心帶出。每年流程：events（隨機事件依月份穿插）→ 自由行動 → 舞台 → 夜晚的頂樓（talks）→ after 事件 → 年末結算。2015 年的 talks 排在 after 之後，也就是出道以後。", "住宿：2015 年節目期間住錄影宿舍，四人房和六人房、上下舖，跟其他參賽者同住；10 月出道後，九個人搬進同一間宿舍。", "2015 年是原創生存節目《最後九席》：二十個練習生搶九個出道席位，每週公布排名並淘汰，8 月決賽、玩家是最後唸到的第九席，10 月以 {group} 出道。不要用真實節目的名稱和情節。", "節目和練習生生活很嚴格：六點點名、訓練到深夜、門禁十點、手機每週一小時、缺席記點、評分公開張貼、隨時有人被淘汰。寫出疲累、競爭和不安，再用成員之間的小事帶出溫度。不要寫節食、體重或打罵。", "所有角色從 2015 年開場時就已成年，序章回憶也一樣。全部是原創角色，不可使用或影射真實藝人、團體、公司和歌曲。"],
 group:'LUMI',
 start:{skill:20,stamina:100,pop:10,fate:0},
 startAff:10,
@@ -382,7 +383,7 @@ chars:[
  endings:{
   friend:{title:'交給你保管的徽章',text:'十一週年演唱會結束後，{rin}把隊長徽章別在你的外套上：「這次換我依賴你。以後的路，我們一起帶。」'},
   love:{title:'不用再逞強的地方',text:'謝幕後的走廊，{rin}第一次在別人面前放下所有重量。她牽起你的手：「在你身邊，我可以只當{rin}，不用當隊長。」'}},
- path:'{rin}在老家的早餐店旁邊，開了一間小小的練習室，教想當偶像的孩子。門口的公休表上寫著：LUMI 回歸期間，休息。',
+ path:'{rin}在老家的早餐店旁邊，開了一間小小的練習室，教想當偶像的孩子。門口的公休表上寫著：{group} 回歸期間，休息。',
  epilogue:{low:'{rin}依舊是可靠的隊長，只是偶爾會在深夜一個人盯著行程表。',mid:'{rin}學會把工作分給大家，終於有時間去學她一直想學的鋼琴。',high:'{rin}說，這些年最好的事，是有人教會她「累了可以說」。'}},
 
 {id:'lu',name:'白露',role:'主舞',color:'#a2d7ed',icon:'rabbit',initial:'露',
@@ -420,7 +421,7 @@ chars:[
  endings:{
   friend:{title:'凌晨的練習室',text:'演唱會後，{lu}拉著你回到當年的練習室，放起出道曲：「最後一支舞，只跳給我們兩個看。」'},
   love:{title:'不再一個人跳的舞',text:'鏡子前，{lu}第一次沒有數拍子。她看著你說：「以前跳舞是為了不被淘汰，現在是為了站在你旁邊。」'}},
- path:'{lu}成了編舞家，很多團都跳她編的舞。但她最喜歡的那一支，只留給 LUMI。',
+ path:'{lu}成了編舞家，很多團都跳她編的舞。但她最喜歡的那一支，只留給 {group}。',
  epilogue:{low:'{lu}還是每天第一個到練習室，只是話變得更少了。',mid:'{lu}開了自己的舞蹈教室，牆上掛著九個人的合照。',high:'{lu}說，如果落選那年的自己知道後來會遇見你，一定能撐得輕鬆一點。'}},
 
 {id:'yuna',name:'宥娜',role:'主唱',color:'#f5aab8',icon:'ribbon',initial:'宥',
@@ -611,7 +612,7 @@ chars:[
  endings:{
   friend:{title:'最吵的好朋友',text:'{mio}的個人綜藝第一集，特別來賓是你：「我最好的朋友，也是最強的吐槽搭檔！」'},
   love:{title:'安靜的夜晚',text:'演唱會後的深夜，{mio}難得一句話也沒說，只是靠在你肩上：「原來不用說話，也不會寂寞。」'}},
- path:'{mio}主持的節目做到第一百集，特別來賓是 LUMI 全員。她從開場哭到結束。',
+ path:'{mio}主持的節目做到第一百集，特別來賓是 {group} 全員。她從開場哭到結束。',
  epilogue:{low:'{mio}還是很吵，但偶爾會一個人在頂樓發呆。',mid:'{mio}有了自己的節目，收視很好。',high:'{mio}說，她不再怕安靜了，因為知道有人會一直在。'}},
 
 {id:'an',name:'安芮',role:'副隊長',color:'#9dd5ca',icon:'penguin',initial:'芮',
@@ -707,7 +708,7 @@ setup:{
  ],
  favBonus:8
 },
-loveCrises:[{"id": "photo", "title": "被拍到了", "lines": [{"s": "n", "t": "經紀人把手機丟在桌上。照片有點模糊，但看得出是你和{L}，在便利商店門口。"}, {"s": "n", "t": "標題寫著：「LUMI 成員深夜密會？」"}, {"s": "L", "t": "……對不起，是我說想吃冰的。"}], "choices": [{"text": "說是隊友一起去買宵夜，保護她", "say": "我們只是去買宵夜。這是事實。", "eff": {"love": 6, "pop": -2}, "res": "公司發了聲明。{L}那天晚上傳來一句：「謝謝你站在我前面。」"}, {"text": "交給公司處理，這陣子先少見面", "say": "……這陣子，我們先不要單獨出門吧。", "eff": {"love": -8, "pop": 2}, "res": "風波很快就過去了。可是{L}好幾天都沒有再傳訊息來。"}, {"text": "跟她說：不管怎樣，我都不會躲", "say": "被拍到也沒關係。我不想假裝不認識你。", "need": "pub", "eff": {"love": 12, "pop": -5, "fate": 2}, "res": "{L}愣了很久，然後笑了：「你很笨耶。……可是我好開心。」"}]}, {"id": "clash", "title": "撞期", "lines": [{"s": "n", "t": "{L}的生日那天，你剛好排到一個很重要的單人通告。"}, {"s": "L", "t": "沒關係啦，工作要緊。我、我真的沒關係。"}, {"s": "n", "t": "她說了兩次「沒關係」。"}], "choices": [{"text": "跟經紀人商量，把通告改期", "say": "我去拜託經紀人。那天我想陪你。", "eff": {"love": 10, "pop": -3}, "res": "經紀人嘆了好長一口氣。那天晚上，{L}吹蠟燭吹了三次才吹熄，因為一直在笑。"}, {"text": "去上通告，結束後再趕回來", "say": "我收工就馬上回來，等我。", "eff": {"love": 3, "skill": 2, "stamina": -10}, "res": "你趕回宿舍時已經十一點五十分。{L}坐在門口，蛋糕上的蠟燭還沒點。"}, {"text": "工作優先，改天再補過", "say": "對不起……我們改天再補過，好嗎？", "eff": {"love": -8, "skill": 4, "pop": 2}, "res": "「嗯，改天。」{L}說。那個改天，後來一直沒有來。"}]}, {"id": "found", "title": "被團員發現", "need": "secret", "lines": [{"s": "n", "t": "你和{L}在廚房，手才剛牽上，{o}就走了進來。"}, {"s": "o", "t": "……喔。喔——原來是這樣。"}, {"s": "o", "t": "你們瞞了多久？"}], "choices": [{"text": "老實說出來，跟大家道歉", "say": "對不起，我們不是故意瞞著大家的。", "eff": {"love": 4, "bonds": 2}, "pub": 1, "res": "那天晚上，八個人在客廳把你們圍住，問了三個小時的問題。沒有人生氣，只有人吃醋。"}, {"text": "請她先幫忙保密", "say": "拜託你，先不要跟別人說好不好？", "eff": {"love": -2, "bonds": -3}, "res": "{o}答應了。只是之後每次看到你們，表情都有點複雜。"}]}, {"id": "fight", "title": "第一次吵架", "lines": [{"s": "n", "t": "連續兩週的行程，你回宿舍倒頭就睡。"}, {"s": "L", "t": "你最近跟我說的話，比跟經紀人說的還少。"}, {"s": "L", "t": "……我不是要你陪我，我只是想知道，你累的時候會不會想到我。"}], "choices": [{"text": "先道歉，抱抱她", "say": "對不起。我太累了，可是我不該讓你一個人等。", "eff": {"love": 8}, "res": "{L}把臉埋在你肩膀上，悶悶地說：「下次累了，要先跟我說。」"}, {"text": "說出自己的壓力", "say": "我真的好累……我怕跟你說了，你會擔心。", "eff": {"love": 5, "aff": 3}, "res": "{L}聽完，把你的頭按到她腿上：「擔心是我的工作。你的工作是休息。」"}, {"text": "說現在不想談", "say": "我現在真的沒力氣吵架。", "eff": {"love": -10}, "res": "{L}沒有再說話。那天晚上，她的房門一直關著。"}]}, {"id": "rumor", "title": "網路上的謠言", "lines": [{"s": "n", "t": "網路上開始有人說，{L}最近表現變差，是因為「談戀愛分心」。"}, {"s": "L", "t": "……我是不是真的變差了？"}], "choices": [{"text": "陪她一起加練，用舞台證明", "say": "那我們就練到沒有人能說話。", "eff": {"love": 5, "skill": 3, "stamina": -10}, "res": "下一次舞台，{L}的直拍上了熱門。留言區沒有人再提那件事。"}, {"text": "叫她不要看留言", "say": "不要看那些。你知道自己有多努力就好。", "eff": {"love": 3, "aff": 2}, "res": "你把她的手機收進自己口袋。{L}說：「那你要負責每天告訴我，我今天很好。」"}]}, {"id": "far", "title": "隔著時差", "lines": [{"s": "n", "t": "你一個人出國工作兩個星期。你這裡是早上，{L}那裡是深夜。"}, {"s": "L", "t": "我沒有在等你電話喔。我只是……剛好還醒著。"}], "choices": [{"text": "每天在她睡前打給她", "say": "以後你睡覺前，我都會打給你。", "eff": {"love": 9, "stamina": -6}, "res": "第十四天，電話接通後沒有人說話。{L}睡著了，你聽著她的呼吸聲，捨不得掛掉。"}, {"text": "跟她說早點睡，不用等", "say": "很晚了，你先睡，不用等我。", "eff": {"love": -5, "stamina": 4}, "res": "「好。」{L}說。之後的幾天，她真的沒有再等。"}]}, {"id": "gift", "title": "忘記的紀念日", "lines": [{"s": "n", "t": "{L}今天特別安靜。晚上十一點，你才想起來，今天是你們在一起的紀念日。"}, {"s": "L", "t": "沒事啦。我也是剛剛才想到的。"}, {"s": "n", "t": "她背後藏著一個包裝好的盒子。"}], "choices": [{"text": "老實承認忘了，現在就補過", "say": "對不起，我忘了。還有一個小時，我們現在開始過，好嗎？", "eff": {"love": 7}, "res": "你們在便利商店買了最後一塊蛋糕。{L}說，十一點五十九分也算準時。"}, {"text": "假裝早就準備好了", "say": "我當然記得啊！我……正準備要說。", "eff": {"love": -6}, "res": "「那禮物呢？」{L}問。你沉默了三秒，她就懂了。"}]}, {"id": "jealous", "title": "節目上的搭檔", "lines": [{"s": "n", "t": "你在節目上和{o}被選為「最佳搭檔」，片段在網路上瘋傳。"}, {"s": "L", "t": "你們很配啊，大家都這麼說。……我也看了三遍。"}], "choices": [{"text": "告訴她，誰才是你的搭檔", "say": "節目上的搭檔是節目選的。我的搭檔，是我自己選的。", "eff": {"love": 9}, "res": "{L}把臉轉開：「……那個影片，我可以把它關掉了。」"}, {"text": "開玩笑說她在吃醋", "say": "你在吃醋喔？", "eff": {"love": -3, "aff": 2}, "res": "「才沒有。」{L}說。然後那天的晚餐，你的碗裡只有青菜。"}]}],
+loveCrises:[{"id": "photo", "title": "被拍到了", "lines": [{"s": "n", "t": "經紀人把手機丟在桌上。照片有點模糊，但看得出是你和{L}，在便利商店門口。"}, {"s": "n", "t": "標題寫著：「{group} 成員深夜密會？」"}, {"s": "L", "t": "……對不起，是我說想吃冰的。"}], "choices": [{"text": "說是隊友一起去買宵夜，保護她", "say": "我們只是去買宵夜。這是事實。", "eff": {"love": 6, "pop": -2}, "res": "公司發了聲明。{L}那天晚上傳來一句：「謝謝你站在我前面。」"}, {"text": "交給公司處理，這陣子先少見面", "say": "……這陣子，我們先不要單獨出門吧。", "eff": {"love": -8, "pop": 2}, "res": "風波很快就過去了。可是{L}好幾天都沒有再傳訊息來。"}, {"text": "跟她說：不管怎樣，我都不會躲", "say": "被拍到也沒關係。我不想假裝不認識你。", "need": "pub", "eff": {"love": 12, "pop": -5, "fate": 2}, "res": "{L}愣了很久，然後笑了：「你很笨耶。……可是我好開心。」"}]}, {"id": "clash", "title": "撞期", "lines": [{"s": "n", "t": "{L}的生日那天，你剛好排到一個很重要的單人通告。"}, {"s": "L", "t": "沒關係啦，工作要緊。我、我真的沒關係。"}, {"s": "n", "t": "她說了兩次「沒關係」。"}], "choices": [{"text": "跟經紀人商量，把通告改期", "say": "我去拜託經紀人。那天我想陪你。", "eff": {"love": 10, "pop": -3}, "res": "經紀人嘆了好長一口氣。那天晚上，{L}吹蠟燭吹了三次才吹熄，因為一直在笑。"}, {"text": "去上通告，結束後再趕回來", "say": "我收工就馬上回來，等我。", "eff": {"love": 3, "skill": 2, "stamina": -10}, "res": "你趕回宿舍時已經十一點五十分。{L}坐在門口，蛋糕上的蠟燭還沒點。"}, {"text": "工作優先，改天再補過", "say": "對不起……我們改天再補過，好嗎？", "eff": {"love": -8, "skill": 4, "pop": 2}, "res": "「嗯，改天。」{L}說。那個改天，後來一直沒有來。"}]}, {"id": "found", "title": "被團員發現", "need": "secret", "lines": [{"s": "n", "t": "你和{L}在廚房，手才剛牽上，{o}就走了進來。"}, {"s": "o", "t": "……喔。喔——原來是這樣。"}, {"s": "o", "t": "你們瞞了多久？"}], "choices": [{"text": "老實說出來，跟大家道歉", "say": "對不起，我們不是故意瞞著大家的。", "eff": {"love": 4, "bonds": 2}, "pub": 1, "res": "那天晚上，八個人在客廳把你們圍住，問了三個小時的問題。沒有人生氣，只有人吃醋。"}, {"text": "請她先幫忙保密", "say": "拜託你，先不要跟別人說好不好？", "eff": {"love": -2, "bonds": -3}, "res": "{o}答應了。只是之後每次看到你們，表情都有點複雜。"}]}, {"id": "fight", "title": "第一次吵架", "lines": [{"s": "n", "t": "連續兩週的行程，你回宿舍倒頭就睡。"}, {"s": "L", "t": "你最近跟我說的話，比跟經紀人說的還少。"}, {"s": "L", "t": "……我不是要你陪我，我只是想知道，你累的時候會不會想到我。"}], "choices": [{"text": "先道歉，抱抱她", "say": "對不起。我太累了，可是我不該讓你一個人等。", "eff": {"love": 8}, "res": "{L}把臉埋在你肩膀上，悶悶地說：「下次累了，要先跟我說。」"}, {"text": "說出自己的壓力", "say": "我真的好累……我怕跟你說了，你會擔心。", "eff": {"love": 5, "aff": 3}, "res": "{L}聽完，把你的頭按到她腿上：「擔心是我的工作。你的工作是休息。」"}, {"text": "說現在不想談", "say": "我現在真的沒力氣吵架。", "eff": {"love": -10}, "res": "{L}沒有再說話。那天晚上，她的房門一直關著。"}]}, {"id": "rumor", "title": "網路上的謠言", "lines": [{"s": "n", "t": "網路上開始有人說，{L}最近表現變差，是因為「談戀愛分心」。"}, {"s": "L", "t": "……我是不是真的變差了？"}], "choices": [{"text": "陪她一起加練，用舞台證明", "say": "那我們就練到沒有人能說話。", "eff": {"love": 5, "skill": 3, "stamina": -10}, "res": "下一次舞台，{L}的直拍上了熱門。留言區沒有人再提那件事。"}, {"text": "叫她不要看留言", "say": "不要看那些。你知道自己有多努力就好。", "eff": {"love": 3, "aff": 2}, "res": "你把她的手機收進自己口袋。{L}說：「那你要負責每天告訴我，我今天很好。」"}]}, {"id": "far", "title": "隔著時差", "lines": [{"s": "n", "t": "你一個人出國工作兩個星期。你這裡是早上，{L}那裡是深夜。"}, {"s": "L", "t": "我沒有在等你電話喔。我只是……剛好還醒著。"}], "choices": [{"text": "每天在她睡前打給她", "say": "以後你睡覺前，我都會打給你。", "eff": {"love": 9, "stamina": -6}, "res": "第十四天，電話接通後沒有人說話。{L}睡著了，你聽著她的呼吸聲，捨不得掛掉。"}, {"text": "跟她說早點睡，不用等", "say": "很晚了，你先睡，不用等我。", "eff": {"love": -5, "stamina": 4}, "res": "「好。」{L}說。之後的幾天，她真的沒有再等。"}]}, {"id": "gift", "title": "忘記的紀念日", "lines": [{"s": "n", "t": "{L}今天特別安靜。晚上十一點，你才想起來，今天是你們在一起的紀念日。"}, {"s": "L", "t": "沒事啦。我也是剛剛才想到的。"}, {"s": "n", "t": "她背後藏著一個包裝好的盒子。"}], "choices": [{"text": "老實承認忘了，現在就補過", "say": "對不起，我忘了。還有一個小時，我們現在開始過，好嗎？", "eff": {"love": 7}, "res": "你們在便利商店買了最後一塊蛋糕。{L}說，十一點五十九分也算準時。"}, {"text": "假裝早就準備好了", "say": "我當然記得啊！我……正準備要說。", "eff": {"love": -6}, "res": "「那禮物呢？」{L}問。你沉默了三秒，她就懂了。"}]}, {"id": "jealous", "title": "節目上的搭檔", "lines": [{"s": "n", "t": "你在節目上和{o}被選為「最佳搭檔」，片段在網路上瘋傳。"}, {"s": "L", "t": "你們很配啊，大家都這麼說。……我也看了三遍。"}], "choices": [{"text": "告訴她，誰才是你的搭檔", "say": "節目上的搭檔是節目選的。我的搭檔，是我自己選的。", "eff": {"love": 9}, "res": "{L}把臉轉開：「……那個影片，我可以把它關掉了。」"}, {"text": "開玩笑說她在吃醋", "say": "你在吃醋喔？", "eff": {"love": -3, "aff": 2}, "res": "「才沒有。」{L}說。然後那天的晚餐，你的碗裡只有青菜。"}]}],
 solo:[{"id": "dance", "name": "自主練舞", "place": "studio", "cost": {"stamina": -12, "skill": 4}, "lines": [{"s": "n", "t": "晚上十點，練習室只剩你一個人。鏡子裡的自己，動作比白天慢了半拍。"}, {"s": "me", "t": "……再一次。從副歌開始。"}], "choices": [{"text": "練到動作完全對拍為止", "eff": {"skill": 3, "stamina": -8}, "res": "凌晨一點，你終於跳出一次完美的版本。腿在發抖，但你在笑。"}, {"text": "錄下來，回宿舍慢慢看", "eff": {"skill": 2, "pop": 1}, "res": "你在被窩裡重看了七次，在筆記本上寫滿要改的地方。"}]}, {"id": "vocal", "name": "發聲練習", "place": "recording", "cost": {"stamina": -8, "skill": 3}, "lines": [{"s": "n", "t": "錄音室借到一小時。你戴上耳機，聽見自己有點發抖的呼吸聲。"}], "choices": [{"text": "挑戰一直唱不上去的那個高音", "eff": {"skill": 3, "stamina": -6}, "res": "第十二次，聲音終於穩穩地站上去了。錄音師在玻璃外對你比了個讚。"}, {"text": "把基本的中音練到最穩", "eff": {"skill": 2, "stamina": 3}, "res": "沒有華麗的音，但每一個都很穩。老師說過，舞台上最需要的就是這個。"}]}, {"id": "write", "name": "寫歌作詞", "place": "dorm", "cost": {"stamina": -5, "skill": 2}, "lines": [{"s": "n", "t": "你翻開筆記本。上面寫滿零碎的句子，還有一些只有你知道的「未來」。"}], "choices": [{"text": "把今天的心情寫成一段歌詞", "eff": {"skill": 2, "fate": 1}, "res": "寫完才發現，這段詞寫的是十一年後的你們。你把它折好，夾進筆記本最後一頁。"}, {"text": "寫一首給粉絲的歌", "eff": {"pop": 3}, "res": "副歌只有一句：「謝謝你們，一直都在。」你唱了一遍，自己先紅了眼眶。"}]}, {"id": "live", "name": "開直播", "place": "dorm", "from": 2016, "cost": {"stamina": -6, "pop": 3}, "lines": [{"s": "n", "t": "你一個人開了直播。觀看人數從十幾個，慢慢跳到幾千。"}, {"s": "me", "t": "大家晚安～今天不是團體直播，只有我喔。"}], "choices": [{"text": "跟大家聊天聊到很晚", "eff": {"pop": 3, "stamina": -6}, "res": "有人留言：「今天被主管罵了，看到你就好多了。」你記住了那個名字。"}, {"text": "清唱一首歌", "eff": {"pop": 2, "skill": 1}, "res": "唱到一半，彈幕安靜了。唱完才湧出一整片愛心。"}]}, {"id": "gym", "name": "健身與伸展", "place": "street", "cost": {"stamina": 5}, "lines": [{"s": "n", "t": "清晨五點，街上還沒有人。你綁好鞋帶，深吸一口冷冷的空氣。"}], "choices": [{"text": "沿著河邊慢跑", "eff": {"stamina": 8}, "res": "跑回宿舍時太陽剛出來。今天的身體，好像比昨天輕一點。"}, {"text": "回房間做伸展", "eff": {"stamina": 4, "skill": 1}, "res": "上次扭到的腳踝鬆開了。下一支舞的劈腿，應該可以再低一點。"}]}, {"id": "lang", "name": "學外語", "place": "dorm", "from": 2017, "cost": {"stamina": -4, "pop": 2}, "lines": [{"s": "n", "t": "下個月要去海外宣傳。你把單字卡貼滿房間的牆。"}], "choices": [{"text": "一個一個背單字", "eff": {"pop": 2, "skill": 1}, "res": "背到「謝謝你們等我們」那一句時，你多念了好幾次。"}, {"text": "看沒有字幕的節目", "eff": {"pop": 3}, "res": "一開始只聽得懂一成。看到第三集，你跟著主持人笑了出來。"}]}, {"id": "fancam", "name": "研究自己的直拍", "place": "dorm", "from": 2016, "cost": {"stamina": -3, "skill": 2}, "lines": [{"s": "n", "t": "粉絲拍的直拍上傳了。你戴上耳機，按下播放。"}], "choices": [{"text": "一格一格找出自己的缺點", "eff": {"skill": 3}, "res": "第二段的轉身慢了半拍，表情也太僵。你全部記下來，明天就改。"}, {"text": "看看留言區", "eff": {"pop": 1, "stamina": 4}, "res": "「她跳舞的時候，好像真的很快樂。」你看著這一句，看了很久。"}]}, {"id": "note", "name": "寫下記得的未來", "place": "dorm", "cost": {"stamina": -5, "fate": 1}, "lines": [{"s": "n", "t": "你把記得的事一條一條寫下來。哪一年發生什麼、誰在什麼時候哭過。"}, {"s": "me", "t": "……這一次，不能再讓那些事發生。"}], "choices": [{"text": "把可能出事的日子圈起來", "eff": {"fate": 2}, "res": "筆記本上多了好幾個紅圈。你知道，每一個圈，都是一次改寫的機會。"}, {"text": "寫一封信給未來的自己", "eff": {"fate": 1, "stamina": 5}, "res": "「不管結局怎樣，你都盡力了。」寫完這句，你突然覺得沒那麼害怕了。"}]}],
 soloMeet:{"dance": [[{"s": "n", "t": "門突然開了。{m}探頭進來，手上還拿著兩瓶水。"}, {"s": "m", "t": "我就知道你在這裡。……一瓶給你，練完要喝。"}], [{"s": "n", "t": "你跳到一半，鏡子裡多了一個人。{m}不知道什麼時候站在後面，跟著你一起跳。"}, {"s": "m", "t": "別停，我陪你跳完這一段。"}]], "vocal": [[{"s": "n", "t": "玻璃外，{m}抱著膝蓋坐在沙發上，不知道聽了多久。"}, {"s": "m", "t": "剛剛那一句好好聽。再唱一次給我聽？"}]], "write": [[{"s": "n", "t": "{m}敲了敲你的房門，探頭看見攤開的筆記本。"}, {"s": "m", "t": "你在寫歌？……可以借我看一句就好嗎？"}]], "live": [[{"s": "n", "t": "直播開到一半，{m}穿著睡衣闖進鏡頭。"}, {"s": "m", "t": "欸你在直播？大家好～我只是來借充電線的！"}, {"s": "n", "t": "留言瞬間多了十倍。"}]], "gym": [[{"s": "n", "t": "跑到河邊時，有人從後面追了上來。是{m}。"}, {"s": "m", "t": "等、等我一下……你每天都這麼早嗎？"}]], "lang": [[{"s": "n", "t": "{m}經過你的房間，看見滿牆的單字卡，停了下來。"}, {"s": "m", "t": "考我考我！我也想學這句。"}]], "fancam": [[{"s": "n", "t": "{m}從背後湊過來，下巴靠在你肩膀上一起看。"}, {"s": "m", "t": "這裡你跳得很好啊。……我比較喜歡看你的表情。"}]], "note": [[{"s": "n", "t": "你急忙闔上筆記本。{m}站在門口，一臉好奇。"}, {"s": "m", "t": "你最近常常寫東西耶。……沒關係，不用給我看。我只是想說，晚安。"}]]},
 // 作品集：每年發行的專輯，cond 沒達成就不會出現（日本專輯要先答應日本出道）
@@ -724,12 +725,12 @@ disco:[{y:2015,m:10,type:'迷你專輯',title:'FIRST LIGHT'},
  {y:2019,m:6,type:'日本正規專輯',title:'WONDER NOTE',cond:{'flag.jp':'>=1'}},
  {y:2019,m:9,type:'迷你專輯',title:'Summer Rain'},
  {y:2020,m:6,type:'迷你專輯',title:'ON AIR'},
- {y:2020,m:9,type:'日本精選輯',title:'LUMI BEST: See You Soon',cond:{'flag.jp':'>=1'}},
+ {y:2020,m:9,type:'日本精選輯',title:'{group} BEST: See You Soon',cond:{'flag.jp':'>=1'}},
  {y:2020,m:11,type:'正規專輯',title:'EMPTY SEATS'},
  {y:2021,m:2,type:'迷你專輯',title:'Wait for Us'},
  {y:2021,m:7,type:'日本正規專輯',title:'SUNNY SIDE',cond:{'flag.jp':'>=1'}},
  {y:2021,m:10,type:'正規專輯',title:'NINE NOTES'},
- {y:2022,m:3,type:'日本精選輯',title:'LUMI BEST 2',cond:{'flag.jp':'>=1'}},
+ {y:2022,m:3,type:'日本精選輯',title:'{group} BEST 2',cond:{'flag.jp':'>=1'}},
  {y:2022,m:8,type:'迷你專輯',title:'SIGN AGAIN'},
  {y:2023,m:3,type:'迷你專輯',title:'MY ROOM'},
  {y:2023,m:6,type:'日本迷你專輯',title:'LETTERS',cond:{'flag.jp':'>=1'}},
@@ -919,7 +920,7 @@ chapters:[
   {text:'先轉身，向沒被唸到的三個人鞠躬',say:'謝謝你們。這個位子，也有你們的份。',eff:{fate:7,pop:4},reply:[{s:'n',t:'她們哭著對你揮手，用嘴型說：「等一下見。」'}]},
   {text:'站在原地，一步也走不動',say:'……是我嗎？真的是我嗎？',eff:{affs:4},reply:[{s:'rin',t:'是你。過來，我們少一個人。'},{s:'n',t:'八隻手同時伸過來。你跨過了那條發光的線，剛好三步。'}]}]},
  {title:'團名的意義',with:'all',month:9,lines:[
-  {s:'n',t:'節目結束後，團名定為 LUMI。公司讓大家投票，決定官方介紹要怎麼寫。'},
+  {s:'n',t:'節目結束後，團名定為 {group}。公司讓大家投票，決定官方介紹要怎麼寫。'},
   {s:'yuna',t:'要寫得讓人一看就記住！'}],
   choices:[
   {text:'「一起發光」',eff:{bonds:3,pop:2},reply:[{s:'n',t:'{mio}當場把四個字寫在白板上，旁邊畫了九顆歪歪的星星。'}]},
@@ -958,7 +959,7 @@ chapters:[
   {text:'跟著一起唱',say:'那我唱第二聲部！',eff:{bonds:4},reply:[{s:'n',t:'九個人的歌聲在黑暗裡，比任何一次錄音都好聽。'}]},
   {text:'陪{man}去找蠟燭',say:'等等我，我怕黑……不是，我怕你怕黑。',eff:{'aff.man':4,'bond.yuna-kai':3},reply:[{s:'n',t:'回來時，{kai}和{yuna}已經即興出一首歌了。'}]}]},
  {title:'惡評',with:'all',month:10,lines:[
-  {s:'n',t:'網路上出現一篇罵 LUMI 的文章，留言很難聽。'},{s:'hana',t:'大家不要看。'},{s:'lu',t:'我已經看完了。'},{s:'rin',t:'……我們開個會。'}],
+  {s:'n',t:'網路上出現一篇罵 {group} 的文章，留言很難聽。'},{s:'hana',t:'大家不要看。'},{s:'lu',t:'我已經看完了。'},{s:'rin',t:'……我們開個會。'}],
   choices:[
   {text:'提議一起寫卡片給支持的粉絲',say:'罵我們的只有一篇，喜歡我們的有好幾萬人。寫給他們吧。',eff:{pop:3,bonds:2,fate:3},reply:[{s:'n',t:'那晚大家寫了九張手寫卡。隔天上傳後，留言區一片溫暖。'}]},
   {text:'把手機收起來，拉大家去吃宵夜',say:'手機全部交出來！今晚只准看菜單！',eff:{bonds:3,stamina:5},reply:[{s:'mio',t:'收手機！吃炸雞！今晚不准看網路！'}]}]}
@@ -966,10 +967,10 @@ chapters:[
 {"title": "第一次進錄音室", "month": 6, "place": "recording", "lines": [{"s": "n", "t": "第三張專輯的錄音。玻璃窗另一邊，製作人戴著耳機，表情看不出好壞。"}, {"s": "yuna", "t": "我、我先唱嗎？……我先唱。"}, {"s": "kai", "t": "……妳拿反了，那是歌詞第二頁。"}, {"s": "an", "t": "每人錄音時間平均四十分鐘。照這個速度，我們會超時兩小時。"}, {"s": "n", "t": "製作人按下對講鍵：「下一位，準備。」"}], "choices": [{"text": "在玻璃外對唱歌的人比愛心", "say": "我在外面幫你們打氣，別緊張！", "eff": {"bonds": 3, "stamina": -3}, "reply": [{"s": "n", "t": "{yuna}笑到破音，重錄了三次。但第四次，是那天錄得最好的一次。"}]}, {"text": "先在走廊把自己的段落練到熟", "say": "我先去走廊練，輪到我就不會拖時間。", "eff": {"skill": 4, "aff.an": 2}, "reply": [{"s": "an", "t": "你只用了二十八分鐘。我記下來了。"}]}]},
 
  {title:'喊團名練習',with:'all',month:1,lines:[
-  {s:'hana',t:'自我介紹要一起喊團名，我們來練。'},{s:'mio',t:'大家好！我們是——'},{s:'kai',t:'（小聲）LUMI。'},{s:'lu',t:'太小聲了！'}],
+  {s:'hana',t:'自我介紹要一起喊團名，我們來練。'},{s:'mio',t:'大家好！我們是——'},{s:'kai',t:'（小聲）{group}。'},{s:'lu',t:'太小聲了！'}],
   choices:[
-  {text:'帶頭大喊',say:'大家好！我們是——LUMI！！！',eff:{pop:3,bonds:2},reply:[{s:'n',t:'喊到第十次，隔壁練習室來敲門。'}]},
-  {text:'陪{kai}慢慢放大音量',say:'先用說話的音量就好，我跟你一起喊。',eff:{'aff.kai':4},reply:[{s:'kai',t:'……LUMI。這樣可以嗎？'},{s:'n',t:'{hana}在旁邊偷偷拍手。'}]}]},
+  {text:'帶頭大喊',say:'大家好！我們是——{group}！！！',eff:{pop:3,bonds:2},reply:[{s:'n',t:'喊到第十次，隔壁練習室來敲門。'}]},
+  {text:'陪{kai}慢慢放大音量',say:'先用說話的音量就好，我跟你一起喊。',eff:{'aff.kai':4},reply:[{s:'kai',t:'……{group}。這樣可以嗎？'},{s:'n',t:'{hana}在旁邊偷偷拍手。'}]}]},
  {title:'第一次簽名會',month:3,lines:[
   {s:'mio',t:'我的簽名好醜！'},{s:'kai',t:'我的只有一個圈。'},{s:'lu',t:'練一百次就好了。'}],
   choices:[
@@ -1012,14 +1013,14 @@ chapters:[
   {text:'支持{yuna}',say:'這首歌要靠聲音帶，我選{yuna}。',eff:{'aff.yuna':6,'aff.lu':-2,'bond.lu-yuna':-6},reply:[{s:'n',t:'{yuna}站上 Center。{lu}那天練到凌晨三點，練習室的燈一直沒關。'}]},
   {text:'提議雙 Center，並重編隊形',say:'為什麼只能有一個？中間站兩個人也很好看啊。',eff:{'bond.lu-yuna':10,fate:5,stamina:-25},reply:[{s:'lu',t:'……兩個人站中間，也不錯。'},{s:'yuna',t:'嘿嘿，那我們要練到比誰都整齊！'}]}]},
  {title:'差一點的一位',with:'all',month:9,cond:{pop:'<35'},lines:[
-  {s:'n',t:'LUMI 第一次進到音樂節目的一位候補。主持人念出名字……是另一個團體。'},
+  {s:'n',t:'{group} 第一次進到音樂節目的一位候補。主持人念出名字……是另一個團體。'},
   {s:'mio',t:'哈哈，差一點點耶。……真的只差一點點。'},
   {s:'rin',t:'能站在那裡就很好了。明年再來。'}],
   choices:[
   {text:'買九支冰棒，當作慶功',say:'候補也要慶祝！一人一支，我請客。',eff:{bonds:4,fate:2},reply:[{s:'n',t:'九個人蹲在電視台後門吃冰棒。{yuna}說，這支比一位還甜。她的眼睛是紅的。'}]},
   {text:'當晚就回練習室',say:'差一點點，那就把那一點點補起來。',eff:{skill:5,stamina:-10},reply:[{s:'n',t:'{lu}已經在那裡了。「我就知道你會來。」'}]}]},
  {title:'第一個一位',with:'all',month:9,cond:{pop:'>=35'},lines:[
-  {s:'n',t:'LUMI 第一次拿到音樂節目一位。'},{s:'rin',t:'我、我說不出話……'},{s:'hana',t:'你不用說，哭就好。'}],
+  {s:'n',t:'{group} 第一次拿到音樂節目一位。'},{s:'rin',t:'我、我說不出話……'},{s:'hana',t:'你不用說，哭就好。'}],
   choices:[
   {text:'舉杯敬每一個人',say:'來，我一個一個敬！先從最會哭的開始。',eff:{bonds:3,'aff.rin':2},reply:[{s:'n',t:'輪到敬{rin}時，她已經哭到妝都花了。'}]},
   {text:'偷偷打電話向姜姐道謝',say:'姜姐，我們拿一位了。……謝謝你沒有放棄我們。',eff:{fate:3},reply:[{s:'n',t:'姜姐在電話那頭沉默很久：「……你們做得很好。」'}]}]}
@@ -1118,7 +1119,7 @@ chapters:[
   {s:'mio',t:'我、我只是想吃茶葉蛋……'},
   {s:'qiao',t:'外面好亮喔。是流星嗎？……啊，是手機。'}],
   choices:[
-  {text:'出去好好打招呼，請大家早點回家',say:'謝謝大家！很晚了，大家也要早點回家喔。',eff:{pop:5,stamina:-5},reply:[{s:'n',t:'人群真的讓出一條路。隔天的新聞標題是：「LUMI 催粉絲回家」。'}]},
+  {text:'出去好好打招呼，請大家早點回家',say:'謝謝大家！很晚了，大家也要早點回家喔。',eff:{pop:5,stamina:-5},reply:[{s:'n',t:'人群真的讓出一條路。隔天的新聞標題是：「{group} 催粉絲回家」。'}]},
   {text:'從後門溜走',say:'店長，請問有後門嗎？',eff:{'aff.mio':3,'aff.qiao':3},reply:[{s:'n',t:'你們從後門一路跑回宿舍，才發現茶葉蛋忘了拿。'}]}]},
  {title:'下雨的音樂祭',with:'all',month:8,lines:[
   {s:'n',t:'上台前十分鐘，下起了大雨。工作人員問要不要取消。'},
@@ -1163,7 +1164,7 @@ chapters:[
   {s:'yuna',t:'唱完之後好安靜。我不知道眼睛要看哪裡。'},
   {s:'man',t:'……我可以坐在下面看嗎？這樣就有一個人了。'}],
   choices:[
-  {text:'輪流下去當觀眾，喊到沒聲音',say:'我也下去！我們輪流當觀眾！',eff:{bonds:5,stamina:-6,fate:4},reply:[{s:'n',t:'你第一次從台下看 LUMI。原來她們發光的時候，是這個樣子。'}]},
+  {text:'輪流下去當觀眾，喊到沒聲音',say:'我也下去！我們輪流當觀眾！',eff:{bonds:5,stamina:-6,fate:4},reply:[{s:'n',t:'你第一次從台下看 {group}。原來她們發光的時候，是這個樣子。'}]},
   {text:'請粉絲寄聲音來，正式演出時播放',say:'人不能來，聲音可以啊。請大家錄給我們吧。',cond:{pop:'>=50'},eff:{pop:6,fate:5},reply:[{s:'n',t:'收到四萬多段錄音。演出那晚，空蕩的會場響起了四萬人的歡呼，{rin}第一個哭出來。'}]},
   {text:'把座位號碼唸給大家聽',say:'A 區 12 排 8 號，你好。今天有點遠，但我看到你了。',eff:{'aff.man':4,'aff.yuna':4},reply:[{s:'n',t:'「A 區 12 排 8 號，明年見。」你們唸了一整晚，說好每一個位子都要等到人。'}]}]}
 ]},
@@ -1249,7 +1250,7 @@ chapters:[
   {text:'拍一部九個人的紀錄片',say:'把我們現在的樣子留下來吧。',eff:{pop:5,fate:2},reply:[{s:'n',t:'導演跟拍了三個月。最後剪進去最多的畫面，是九個人在等電梯。'}]}]},
  {title:'第一次一個人',month:4,cond:{me:'!hana'},lines:[
   {s:'n',t:'續約之後，大家開始有自己的工作。{hana}第一天去劇組，八個人在群組裡等消息。'},
-  {s:'hana',t:'（訊息）導演叫我自我介紹，我喊了「大家好，我們是 LUMI」。'},
+  {s:'hana',t:'（訊息）導演叫我自我介紹，我喊了「大家好，我們是 {group}」。'},
   {s:'lu',t:'「我們」？'},
   {s:'hana',t:'（訊息）我一個人，還鞠了躬，等你們一起起來。'}],
   choices:[
@@ -1349,7 +1350,7 @@ chapters:[
   {text:'半夜去舊公司挖',say:'鏟子呢？我們現在就去挖。',eff:{bonds:5,stamina:-10,fate:4},reply:[{s:'n',t:'警衛還認得你們，多拿了兩支鏟子來。盒子裡的九張紙條，有八張寫著：「希望十年後還在一起」。{mio}的寫著：「希望還有炸雞」。'}]},
   {text:'憑記憶，再寫一次當年的紙條',say:'那就再寫一次吧。說不定答案一樣。',eff:{bonds:3,'aff.an':4},reply:[{s:'n',t:'後來舊公司寄來了盒子。拿來一比，九個人寫的，跟十年前幾乎一樣。'}]}]},
  {title:'下一個十年',with:'all',month:10,lines:[
-  {s:'n',t:'記者會上，有人問：「明年合約到期，LUMI 還會繼續嗎？」'},
+  {s:'n',t:'記者會上，有人問：「明年合約到期，{group} 還會繼續嗎？」'},
   {s:'n',t:'空氣停了一下。你知道，原本的歷史裡，這個問題沒有人回答。'}],
   choices:[
   {text:'拿起麥克風：「會。」',cond:{fate:'>=45'},eff:{fate:8,pop:4,bonds:2},reply:[{s:'n',t:'只有一個字。你旁邊的八個人，一個接一個拿起了麥克風：「會。」'}]},
@@ -1362,11 +1363,11 @@ chapters:[
   {s:'an',t:'也就是說，團體的約和個人的約，可以分開簽。'},
   {s:'mio',t:'那個……我其實一直想主持自己的節目。'},
   {s:'kai',t:'……我想出一張自己的專輯。'},
-  {s:'man',t:'如果大家都有自己的事，我們還會是 LUMI 嗎？'}],
+  {s:'man',t:'如果大家都有自己的事，我們還會是 {group} 嗎？'}],
   choices:[
   {text:'先把團體放在第一位',say:'這幾年，我想先把九個人的舞台做到最好。自己的夢想，我們一個一個慢慢來。',eff:{'flag.path':1,bonds:3},reply:[{s:'n',t:'大家想了想，在空白的地方寫下同一句話：「以團體活動優先。」'}]},
-  {text:'團體一起留，個人的路各自去走',say:'留在一起，不代表只能走同一條路。想做什麼就去做，LUMI 一直都在。',eff:{'flag.path':2,bonds:2,fate:2},reply:[{s:'mio',t:'真的可以嗎？那我要去試鏡主持了喔！'},{s:'n',t:'那天晚上，九個人在第二頁寫下九個不一樣的夢想。'}]},
-  {text:'說出自己也想一個人站上舞台',say:'其實……我也想試一次，一個人站在舞台上。但我不想離開 LUMI。',eff:{'flag.path':3,skill:2,pop:2},reply:[{s:'n',t:'會議室安靜了三秒。然後八個人同時開始吵，誰可以坐第一排。'}]}]},
+  {text:'團體一起留，個人的路各自去走',say:'留在一起，不代表只能走同一條路。想做什麼就去做，{group} 一直都在。',eff:{'flag.path':2,bonds:2,fate:2},reply:[{s:'mio',t:'真的可以嗎？那我要去試鏡主持了喔！'},{s:'n',t:'那天晚上，九個人在第二頁寫下九個不一樣的夢想。'}]},
+  {text:'說出自己也想一個人站上舞台',say:'其實……我也想試一次，一個人站在舞台上。但我不想離開 {group}。',eff:{'flag.path':3,skill:2,pop:2},reply:[{s:'n',t:'會議室安靜了三秒。然後八個人同時開始吵，誰可以坐第一排。'}]}]},
  {title:'第二次續約日',with:'all',month:8,lines:[
   {s:'n',t:'2026 年 8 月，第二次續約日。跟四年前同一張桌子，九份合約，筆就擺在旁邊。'},
   {s:'n',t:'你知道，這一刻會決定一切。'}],
@@ -1384,17 +1385,17 @@ chapters:[
 ],
 
 groupEndings:{
- split:{title:'各自的天空',text:'續約日之後，LUMI 宣布結束團體活動。九個人各自走上不同的路，但每年的出道紀念日，群組裡還是會跳出同一句：「今天也辛苦了。」'},
- renew:{title:'下一個春天',text:'九份合約都簽上了名字。LUMI 沒有成為最大的團，卻成了九個人都想留下來的地方。'},
- each:{title:'九條路，同一個家',text:'團體的約，九個人一起簽；個人的約，每個人自己決定。有人主持，有人演戲，有人發了自己的專輯。但每年春天，九個人的行程表都會空出同一個月，上面只寫了四個字母：LUMI。'},
- topEach:{title:'巨蛋的燈，九條路',text:'LUMI 站上了巨蛋。散場以後，九個人各自走向不同的地方：片場、錄音室、大學、海邊的小鎮。隔年同一天，巨蛋的燈又亮了，九個人一個都沒少。'},
- top:{title:'最亮的那顆星',text:'LUMI 站上了巨蛋，台下是一片星海。歷史徹底改寫：沒有人離開，而且她們比任何時候都耀眼。'}
+ split:{title:'各自的天空',text:'續約日之後，{group} 宣布結束團體活動。九個人各自走上不同的路，但每年的出道紀念日，群組裡還是會跳出同一句：「今天也辛苦了。」'},
+ renew:{title:'下一個春天',text:'九份合約都簽上了名字。{group} 沒有成為最大的團，卻成了九個人都想留下來的地方。'},
+ each:{title:'九條路，同一個家',text:'團體的約，九個人一起簽；個人的約，每個人自己決定。有人主持，有人演戲，有人發了自己的專輯。但每年春天，九個人的行程表都會空出同一個月，上面只寫了一個名字：{group}。'},
+ topEach:{title:'巨蛋的燈，九條路',text:'{group} 站上了巨蛋。散場以後，九個人各自走向不同的地方：片場、錄音室、大學、海邊的小鎮。隔年同一天，巨蛋的燈又亮了，九個人一個都沒少。'},
+ top:{title:'最亮的那顆星',text:'{group} 站上了巨蛋，台下是一片星海。歷史徹底改寫：沒有人離開，而且她們比任何時候都耀眼。'}
 },
 hiddenEnding:{title:'九顆星連成一線',text:'演唱會最後，大家把你推到舞台中央。{top}說：「原本的我們，會在今天散成九個方向。是你把九顆星重新串在一起。」你終於明白，回到過去，就是為了這一刻。'},
 careerEndings:[
- {id:'ace',cond:{skill:'>=78',pop:'>=75'},title:'雙料王牌',text:'實力和人氣都站上頂點。年末大賞的頒獎台上，主持人念出 LUMI 時，鏡頭第一個帶到的是你。'},
+ {id:'ace',cond:{skill:'>=78',pop:'>=75'},title:'雙料王牌',text:'實力和人氣都站上頂點。年末大賞的頒獎台上，主持人念出 {group} 時，鏡頭第一個帶到的是你。'},
  {id:'solo',cond:{'flag.path':'>=3'},title:'一個人的舞台',text:'你發行了第一張個人專輯，第一次一個人站上舞台。唱到最後一首時，你看見第一排有八個人舉著手燈，喊得比誰都大聲。'},
- {id:'focus',cond:{focus:'>=3',skill:'>=60'},title:'只為舞台而生',text:'有好幾次，你可以讓某個人走進心裡，但你都把那份心意留給了舞台。到了 2026 年，大家都說你是 LUMI 最拚的那一個。'},
+ {id:'focus',cond:{focus:'>=3',skill:'>=60'},title:'只為舞台而生',text:'有好幾次，你可以讓某個人走進心裡，但你都把那份心意留給了舞台。到了 2026 年，大家都說你是 {group} 最拚的那一個。'},
  {id:'stage',cond:{skill:'>=75'},title:'舞台上的實力派',text:'你不是最常上綜藝的那個，但每次直拍一出來，留言都是同一句：「這個人到底練了多久？」'},
  {id:'variety',cond:{pop:'>=68'},title:'綜藝寵兒',text:'舞台上你不是最亮眼的，但打開電視，總能看到你在節目裡把大家逗笑。'},
  {id:'team',cond:{affAvg:'>=45'},title:'最佳隊友',text:'你沒有成為最耀眼的那顆星，卻是讓九顆星都亮著的人。每個成員被問到最信任誰，答案都一樣。'},
@@ -1478,7 +1479,7 @@ function loveWhy(o,m){if(!o)return '';const ids=[...loveIds(o.love),...Object.en
  if(!ids.length&&o.love===undefined)return '';const[y,mm]=nowYM(m);const who=[S.me,...ids.filter(i=>i!==S.me)].filter(i=>!adultAt(i,y,mm));
  return who.length?'戀愛內容：'+who.map(i=>`${C[i].name} ${ageOf(i,y,mm)} 歲`).join('、')+'，未滿 18 歲不會出現':''}
 function top(){return IDS.reduce((a,b)=>S.aff[b]>S.aff[a]?b:a)}
-function tpl(t,nar){return esc(t||'').replace(/\{(\w+)\}/g,(m,k)=>S&&k===S.me?(nar?'你':esc(S.name)):k==='me'?esc(S.name):k==='top'?esc(C[top()].name):C[k]?esc(C[k].name):m)}
+function tpl(t,nar){return esc(t||'').replace(/\{(\w+)\}/g,(m,k)=>S&&k===S.me?(nar?'你':esc(S.name)):k==='me'?esc(S.name):k==='top'?esc(C[top()].name):k==='group'?esc(D.group):C[k]?esc(C[k].name):m)}
 function pairKey(p){if(PAIRS.includes(p))return p;const[x,y]=p.split('-');return y+'-'+x}
 function ref(k){const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(a==='aff')return[S.aff,b];if(a==='bond')return[S.bond,pairKey(b)];if(a==='flag')return[S.flags,b];return[S.st,a]}
 // 擴充條件：年月、看過的事件、戀愛狀態、牽線、住宿
@@ -1686,7 +1687,7 @@ Object.assign(PLACE,{
  "vocal":"<rect width=\"400\" height=\"200\" fill=\"#dcebe6\"/><path d=\"M0 0H400V96H0Z\" fill=\"#c9dfd8\"/><rect x=\"-6\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#d7e8e2\"/><rect x=\"54\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#b7d2ca\"/><rect x=\"114\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#d7e8e2\"/><rect x=\"174\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#b7d2ca\"/><rect x=\"234\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#d7e8e2\"/><rect x=\"294\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#b7d2ca\"/><rect x=\"354\" y=\"38\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#d7e8e2\"/><path d=\"M0 96H400\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M0 140H400V200H0Z\" fill=\"#e6c49c\"/><path d=\"M0 140H400\" stroke=\"#cfa777\" stroke-width=\"3\"/><rect x=\"112\" y=\"72\" width=\"116\" height=\"69\" rx=\"5\" fill=\"#8c5a4a\"/><path d=\"M106 67H234V76H106Z\" fill=\"#a56d5a\"/><rect x=\"122\" y=\"82\" width=\"96\" height=\"20\" rx=\"4\" fill=\"#a56d5a\"/><path d=\"M151 99V84H168V99ZM171 99V84H188V99Z\" fill=\"#fff\"/><path d=\"M155 89H164M155 94H161M175 89H184M175 94H181\" stroke=\"#a58cf0\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M104 106H236V118H104Z\" fill=\"#a56d5a\"/><path d=\"M110 107H230V115H110Z\" fill=\"#fff\"/><path d=\"M118 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M126 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M138 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M146 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M154 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M166 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M174 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M186 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M194 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M202 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M214 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M222 107V112\" stroke=\"#4a3550\" stroke-width=\"4\"/><path d=\"M110 118H120V141H110ZM220 118H230V141H220Z\" fill=\"#744638\"/><path d=\"M146 134H194V142H146Z\" fill=\"#ff9dbd\"/><path d=\"M153 142V158M187 142V158\" stroke=\"#744638\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M120 67L125 50H135L140 67Z\" fill=\"#ffd98a\"/><path d=\"M130 63L135 53\" stroke=\"#8c5a4a\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"206\" y=\"55\" width=\"14\" height=\"12\" rx=\"3\" fill=\"#7ccff5\"/><path d=\"M282 104V146M268 148L282 138L296 148\" fill=\"none\" stroke=\"#6b6590\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M260 74H304L299 106H265Z\" fill=\"#6b6590\"/><path d=\"M267 78H297L293 101H271Z\" fill=\"#fff\"/><path d=\"M274 85H291M274 92H287\" stroke=\"#ff9dbd\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M65 126H83L80 142H68Z\" fill=\"#fff\"/><path d=\"M74 126Q58 118 60 102Q73 106 74 122Q75 102 89 100Q90 117 74 126Z\" fill=\"#62c98a\"/>",
  "final":"<rect width=\"400\" height=\"200\" fill=\"#33246e\"/><path d=\"M0 0H52V140H0ZM348 0H400V140H348Z\" fill=\"#281b59\"/><path d=\"M200 -30L96 140H304Z\" fill=\"#fff3b8\" opacity=\".12\"/><path d=\"M0 140H400V200H0Z\" fill=\"#1d1240\"/><path d=\"M36 136H364L378 148H22Z\" fill=\"#ff7fab\"/><path d=\"M22 148H378V155H22Z\" fill=\"#d6467f\"/><path d=\"M57 120H87V136H57Z\" fill=\"#7a63d0\"/><path d=\"M57 120H87V125H57Z\" fill=\"#a58cf0\"/><path d=\"M61 120V96Q61 86 72 86T83 96V120Z\" fill=\"#fff\"/><path d=\"M65 112V97Q65 91 72 91T79 97V112Z\" fill=\"#ff9dbd\"/><path d=\"M89 115H119V136H89Z\" fill=\"#7a63d0\"/><path d=\"M89 115H119V120H89Z\" fill=\"#a58cf0\"/><path d=\"M93 115V91Q93 81 104 81T115 91V115Z\" fill=\"#fff\"/><path d=\"M97 107V92Q97 86 104 86T111 92V107Z\" fill=\"#ff9dbd\"/><path d=\"M121 109H151V136H121Z\" fill=\"#7a63d0\"/><path d=\"M121 109H151V114H121Z\" fill=\"#a58cf0\"/><path d=\"M125 109V85Q125 75 136 75T147 85V109Z\" fill=\"#fff\"/><path d=\"M129 101V86Q129 80 136 80T143 86V101Z\" fill=\"#ff9dbd\"/><path d=\"M153 103H183V136H153Z\" fill=\"#7a63d0\"/><path d=\"M153 103H183V108H153Z\" fill=\"#a58cf0\"/><path d=\"M157 103V79Q157 69 168 69T179 79V103Z\" fill=\"#fff\"/><path d=\"M161 95V80Q161 74 168 74T175 80V95Z\" fill=\"#ff9dbd\"/><path d=\"M185 96H215V136H185Z\" fill=\"#ffd34f\"/><path d=\"M185 96H215V101H185Z\" fill=\"#fff3b8\"/><path d=\"M189 96V72Q189 62 200 62T211 72V96Z\" fill=\"#fff\"/><path d=\"M193 88V73Q193 67 200 67T207 73V88Z\" fill=\"#ffc94d\"/><path d=\"M217 103H247V136H217Z\" fill=\"#7a63d0\"/><path d=\"M217 103H247V108H217Z\" fill=\"#a58cf0\"/><path d=\"M221 103V79Q221 69 232 69T243 79V103Z\" fill=\"#fff\"/><path d=\"M225 95V80Q225 74 232 74T239 80V95Z\" fill=\"#ff9dbd\"/><path d=\"M249 109H279V136H249Z\" fill=\"#7a63d0\"/><path d=\"M249 109H279V114H249Z\" fill=\"#a58cf0\"/><path d=\"M253 109V85Q253 75 264 75T275 85V109Z\" fill=\"#fff\"/><path d=\"M257 101V86Q257 80 264 80T271 86V101Z\" fill=\"#ff9dbd\"/><path d=\"M281 115H311V136H281Z\" fill=\"#7a63d0\"/><path d=\"M281 115H311V120H281Z\" fill=\"#a58cf0\"/><path d=\"M285 115V91Q285 81 296 81T307 91V115Z\" fill=\"#fff\"/><path d=\"M289 107V92Q289 86 296 86T303 92V107Z\" fill=\"#ff9dbd\"/><path d=\"M313 120H343V136H313Z\" fill=\"#7a63d0\"/><path d=\"M313 120H343V125H313Z\" fill=\"#a58cf0\"/><path d=\"M317 120V96Q317 86 328 86T339 96V120Z\" fill=\"#fff\"/><path d=\"M321 112V97Q321 91 328 91T335 97V112Z\" fill=\"#ff9dbd\"/><text x=\"72\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#fff\" >8</text><text x=\"104\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#fff\" >6</text><text x=\"136\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#fff\" >4</text><text x=\"168\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" >2</text><text x=\"200\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#6b1d42\" >1</text><text x=\"232\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" >3</text><text x=\"264\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#fff\" >5</text><text x=\"296\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#fff\" >7</text><text x=\"328\" y=\"133\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#fff\" >9</text>",
  "store":"<rect width=\"400\" height=\"200\" fill=\"#f4f7f4\"/><path d=\"M0 40H400V50H0Z\" fill=\"#62c98a\"/><path d=\"M0 50H400V54H0Z\" fill=\"#ff9dbd\"/><path d=\"M0 140H400V200H0Z\" fill=\"#dfe6ea\"/><path d=\"M0 140H400\" stroke=\"#c3ced6\" stroke-width=\"3\"/><rect x=\"196\" y=\"62\" width=\"146\" height=\"79\" rx=\"4\" fill=\"#8aa0b8\"/><rect x=\"202\" y=\"67\" width=\"42\" height=\"68\" rx=\"2\" fill=\"#dff3fb\"/><path d=\"M207 86V76Q207 73 209 72V70H213V72Q215 73 215 76V86Z\" fill=\"#ff9dbd\"/><path d=\"M219 86V76Q219 73 221 72V70H225V72Q227 73 227 76V86Z\" fill=\"#ffd34f\"/><path d=\"M231 86V76Q231 73 233 72V70H237V72Q239 73 239 76V86Z\" fill=\"#7ccff5\"/><path d=\"M202 88H244\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M207 108V98Q207 95 209 94V92H213V94Q215 95 215 98V108Z\" fill=\"#62c98a\"/><path d=\"M219 108V98Q219 95 221 94V92H225V94Q227 95 227 98V108Z\" fill=\"#62c98a\"/><path d=\"M231 108V98Q231 95 233 94V92H237V94Q239 95 239 98V108Z\" fill=\"#62c98a\"/><path d=\"M202 110H244\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><rect x=\"206\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#7ccff5\"/><rect x=\"218\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#ff9dbd\"/><rect x=\"230\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#a58cf0\"/><path d=\"M202 132H244\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M240 92V108\" stroke=\"#8aa0b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"248\" y=\"67\" width=\"42\" height=\"68\" rx=\"2\" fill=\"#dff3fb\"/><path d=\"M253 86V76Q253 73 255 72V70H259V72Q261 73 261 76V86Z\" fill=\"#62c98a\"/><path d=\"M265 86V76Q265 73 267 72V70H271V72Q273 73 273 76V86Z\" fill=\"#ff9d6b\"/><path d=\"M277 86V76Q277 73 279 72V70H283V72Q285 73 285 76V86Z\" fill=\"#ffd34f\"/><path d=\"M248 88H290\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M253 108V98Q253 95 255 94V92H259V94Q261 95 261 98V108Z\" fill=\"#7ccff5\"/><path d=\"M265 108V98Q265 95 267 94V92H271V94Q273 95 273 98V108Z\" fill=\"#7ccff5\"/><path d=\"M277 108V98Q277 95 279 94V92H283V94Q285 95 285 98V108Z\" fill=\"#7ccff5\"/><path d=\"M248 110H290\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><rect x=\"252\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#ff9dbd\"/><rect x=\"264\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#ffd34f\"/><rect x=\"276\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#7ccff5\"/><path d=\"M248 132H290\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M286 92V108\" stroke=\"#8aa0b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"294\" y=\"67\" width=\"42\" height=\"68\" rx=\"2\" fill=\"#dff3fb\"/><path d=\"M299 86V76Q299 73 301 72V70H305V72Q307 73 307 76V86Z\" fill=\"#7ccff5\"/><path d=\"M311 86V76Q311 73 313 72V70H317V72Q319 73 319 76V86Z\" fill=\"#ff9dbd\"/><path d=\"M323 86V76Q323 73 325 72V70H329V72Q331 73 331 76V86Z\" fill=\"#a58cf0\"/><path d=\"M294 88H336\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M299 108V98Q299 95 301 94V92H305V94Q307 95 307 98V108Z\" fill=\"#ff9dbd\"/><path d=\"M311 108V98Q311 95 313 94V92H317V94Q319 95 319 98V108Z\" fill=\"#ff9dbd\"/><path d=\"M323 108V98Q323 95 325 94V92H329V94Q331 95 331 98V108Z\" fill=\"#ff9dbd\"/><path d=\"M294 110H336\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><rect x=\"298\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#62c98a\"/><rect x=\"310\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#ff9d6b\"/><rect x=\"322\" y=\"117\" width=\"9\" height=\"13\" rx=\"2.5\" fill=\"#ffd34f\"/><path d=\"M294 132H336\" stroke=\"#a9c3d6\" stroke-width=\"3\"/><path d=\"M332 92V108\" stroke=\"#8aa0b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M60 108H174V141H60Z\" fill=\"#fff\"/><path d=\"M54 101H180V110H54Z\" fill=\"#62c98a\"/><path d=\"M60 122H174V128H60Z\" fill=\"#ff9dbd\"/><rect x=\"68\" y=\"66\" width=\"44\" height=\"35\" rx=\"5\" fill=\"#ff9d6b\"/><rect x=\"73\" y=\"71\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fff3d6\"/><path d=\"M76 94Q76 84 82 84T88 94ZM92 94Q92 84 98 84T104 94Z\" fill=\"#fff\" stroke=\"#f0c79a\" stroke-width=\"2\"/><path d=\"M130 101V88H164V101Z\" fill=\"#6b6590\"/><path d=\"M134 88L138 72H160L164 88Z\" fill=\"#8a84b0\"/><path d=\"M141 76H157L159 84H139Z\" fill=\"#9fdcff\"/><path d=\"M136 95H158\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>",
- "waiting":"<rect width=\"400\" height=\"200\" fill=\"#e3e6f3\"/><path d=\"M0 108H400V140H0Z\" fill=\"#cdd3e8\"/><path d=\"M0 108H400\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0 140H400V200H0Z\" fill=\"#b9b4cf\"/><path d=\"M0 140H400\" stroke=\"#a09abb\" stroke-width=\"3\"/><path d=\"M58 48H116V141H58Z\" fill=\"#fff\"/><path d=\"M63 53H111V141H63Z\" fill=\"#f29cba\"/><rect x=\"69\" y=\"64\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#fff\"/><text x=\"87\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#d6265f\" >LUMI</text><circle cx=\"104\" cy=\"104\" r=\"4\" fill=\"#ffd98a\"/><rect x=\"156\" y=\"46\" width=\"88\" height=\"48\" rx=\"5\" fill=\"#4a4566\"/><rect x=\"161\" y=\"51\" width=\"78\" height=\"38\" rx=\"2\" fill=\"#5b43a8\"/><path d=\"M182 82V76A18 17 0 0 1 218 76V82Z\" fill=\"#ff9dbd\"/><path d=\"M190 82V77A10 10 0 0 1 210 77V82Z\" fill=\"#fff3b8\"/><path d=\"M161 82H239V89H161Z\" fill=\"#ffc4d8\"/><path d=\"M146 134V112Q146 104 155 104H245Q254 104 254 112V134Z\" fill=\"#7fa7c9\"/><path d=\"M134 143V122Q134 115 142 115T150 122V130H250V122Q250 115 258 115T266 122V143Z\" fill=\"#9cc1e0\"/><rect x=\"160\" y=\"112\" width=\"24\" height=\"17\" rx=\"6\" fill=\"#fff3b8\"/><path d=\"M280 116H342V123H280Z\" fill=\"#fff\"/><path d=\"M286 123V144M336 123V144\" stroke=\"#fff\" stroke-width=\"5\"/><rect x=\"284\" y=\"107\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#ff9d6b\"/><rect x=\"284\" y=\"98\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#ffc29a\"/><path d=\"M315 116V99Q315 96 317 95V91H322V95Q324 96 324 99V116Z\" fill=\"#7ccff5\"/><path d=\"M328 116V99Q328 96 330 95V91H335V95Q337 96 337 99V116Z\" fill=\"#7ccff5\"/><rect x=\"290\" y=\"62\" width=\"42\" height=\"28\" rx=\"3\" fill=\"#fff\"/><path d=\"M297 71H325M297 80H317\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+ "waiting":"<rect width=\"400\" height=\"200\" fill=\"#e3e6f3\"/><path d=\"M0 108H400V140H0Z\" fill=\"#cdd3e8\"/><path d=\"M0 108H400\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0 140H400V200H0Z\" fill=\"#b9b4cf\"/><path d=\"M0 140H400\" stroke=\"#a09abb\" stroke-width=\"3\"/><path d=\"M58 48H116V141H58Z\" fill=\"#fff\"/><path d=\"M63 53H111V141H63Z\" fill=\"#f29cba\"/><rect x=\"69\" y=\"64\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#fff\"/><text x=\"87\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#d6265f\" >{group}</text><circle cx=\"104\" cy=\"104\" r=\"4\" fill=\"#ffd98a\"/><rect x=\"156\" y=\"46\" width=\"88\" height=\"48\" rx=\"5\" fill=\"#4a4566\"/><rect x=\"161\" y=\"51\" width=\"78\" height=\"38\" rx=\"2\" fill=\"#5b43a8\"/><path d=\"M182 82V76A18 17 0 0 1 218 76V82Z\" fill=\"#ff9dbd\"/><path d=\"M190 82V77A10 10 0 0 1 210 77V82Z\" fill=\"#fff3b8\"/><path d=\"M161 82H239V89H161Z\" fill=\"#ffc4d8\"/><path d=\"M146 134V112Q146 104 155 104H245Q254 104 254 112V134Z\" fill=\"#7fa7c9\"/><path d=\"M134 143V122Q134 115 142 115T150 122V130H250V122Q250 115 258 115T266 122V143Z\" fill=\"#9cc1e0\"/><rect x=\"160\" y=\"112\" width=\"24\" height=\"17\" rx=\"6\" fill=\"#fff3b8\"/><path d=\"M280 116H342V123H280Z\" fill=\"#fff\"/><path d=\"M286 123V144M336 123V144\" stroke=\"#fff\" stroke-width=\"5\"/><rect x=\"284\" y=\"107\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#ff9d6b\"/><rect x=\"284\" y=\"98\" width=\"24\" height=\"9\" rx=\"2\" fill=\"#ffc29a\"/><path d=\"M315 116V99Q315 96 317 95V91H322V95Q324 96 324 99V116Z\" fill=\"#7ccff5\"/><path d=\"M328 116V99Q328 96 330 95V91H335V95Q337 96 337 99V116Z\" fill=\"#7ccff5\"/><rect x=\"290\" y=\"62\" width=\"42\" height=\"28\" rx=\"3\" fill=\"#fff\"/><path d=\"M297 71H325M297 80H317\" stroke=\"#a58cf0\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
  "hotelhall":"<rect width=\"400\" height=\"200\" fill=\"#efd9bf\"/><path d=\"M0 112H400V140H0Z\" fill=\"#dfc09c\"/><path d=\"M0 112H400\" stroke=\"#fff6e6\" stroke-width=\"4\"/><path d=\"M0 134H400V141H0Z\" fill=\"#fff6e6\"/><path d=\"M0 141H400V200H0Z\" fill=\"#a8445f\"/><path d=\"M0 149H400M0 192H400\" stroke=\"#e8b98a\" stroke-width=\"4\"/><path d=\"M2 170L16 160L30 170L16 180Z\" fill=\"#c45f7a\"/><path d=\"M68 170L82 160L96 170L82 180Z\" fill=\"#c45f7a\"/><path d=\"M134 170L148 160L162 170L148 180Z\" fill=\"#c45f7a\"/><path d=\"M200 170L214 160L228 170L214 180Z\" fill=\"#c45f7a\"/><path d=\"M266 170L280 160L294 170L280 180Z\" fill=\"#c45f7a\"/><path d=\"M332 170L346 160L360 170L346 180Z\" fill=\"#c45f7a\"/><path d=\"M398 170L412 160L426 170L412 180Z\" fill=\"#c45f7a\"/><path d=\"M63 46H121V140H63Z\" fill=\"#fff6e6\"/><path d=\"M69 52H115V140H69Z\" fill=\"#a8694f\"/><rect x=\"76\" y=\"88\" width=\"32\" height=\"42\" rx=\"3\" fill=\"#bb7d61\"/><rect x=\"78\" y=\"64\" width=\"28\" height=\"15\" rx=\"3\" fill=\"#ffe3a3\"/><text x=\"92\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#6b3b2c\" >1207</text><path d=\"M109 94V104\" stroke=\"#ffe3a3\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M171 46H229V140H171Z\" fill=\"#fff6e6\"/><path d=\"M177 52H223V140H177Z\" fill=\"#a8694f\"/><rect x=\"184\" y=\"88\" width=\"32\" height=\"42\" rx=\"3\" fill=\"#bb7d61\"/><rect x=\"186\" y=\"64\" width=\"28\" height=\"15\" rx=\"3\" fill=\"#ffe3a3\"/><text x=\"200\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#6b3b2c\" >1208</text><path d=\"M217 94V104\" stroke=\"#ffe3a3\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M279 46H337V140H279Z\" fill=\"#fff6e6\"/><path d=\"M285 52H331V140H285Z\" fill=\"#a8694f\"/><rect x=\"292\" y=\"88\" width=\"32\" height=\"42\" rx=\"3\" fill=\"#bb7d61\"/><rect x=\"294\" y=\"64\" width=\"28\" height=\"15\" rx=\"3\" fill=\"#ffe3a3\"/><text x=\"308\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#6b3b2c\" >1209</text><path d=\"M325 94V104\" stroke=\"#ffe3a3\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M146 86V98\" stroke=\"#b8894f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M136 87L140 70H152L156 87Z\" fill=\"#fff3b8\"/><path d=\"M254 86V98\" stroke=\"#b8894f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M244 87L248 70H260L264 87Z\" fill=\"#fff3b8\"/><path d=\"M38 86V98\" stroke=\"#b8894f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M28 87L32 70H44L48 87Z\" fill=\"#fff3b8\"/><path d=\"M362 86V98\" stroke=\"#b8894f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M352 87L356 70H368L372 87Z\" fill=\"#fff3b8\"/>",
  "mystudio":"<rect width=\"400\" height=\"200\" fill=\"#c7dbe0\"/><path d=\"M0 140H400V200H0Z\" fill=\"#d8b48f\"/><path d=\"M0 140H400\" stroke=\"#be9670\" stroke-width=\"3\"/><g transform=\"translate(-3 14)\"><path d=\"M62 78H114\" stroke=\"#a9774f\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M68 76Q66 58 79 57Q92 58 90 76Z\" fill=\"#fff\"/><path d=\"M71 60Q69 46 75 46T78 58ZM80 58Q80 46 85 46T87 60Z\" fill=\"#fff\"/><circle cx=\"75\" cy=\"66\" r=\"1.8\" fill=\"#6b1d42\"/><circle cx=\"83\" cy=\"66\" r=\"1.8\" fill=\"#6b1d42\"/><rect x=\"95\" y=\"54\" width=\"18\" height=\"22\" rx=\"2\" fill=\"#ff9dbd\"/><rect x=\"99\" y=\"58\" width=\"10\" height=\"14\" fill=\"#fff\"/></g><path d=\"M84 112H318V120H84Z\" fill=\"#b98258\"/><path d=\"M96 120V146M306 120V146\" stroke=\"#9a6a45\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"154\" y=\"54\" width=\"92\" height=\"50\" rx=\"5\" fill=\"#4a4566\"/><rect x=\"159\" y=\"59\" width=\"82\" height=\"40\" rx=\"2\" fill=\"#efe9ff\"/><path d=\"M164 63H200V71H164ZM206 63H236V71H206Z\" fill=\"#ff9dbd\"/><path d=\"M164 75H184V83H164ZM190 75H226V83H190Z\" fill=\"#7ccff5\"/><path d=\"M172 87H214V95H172Z\" fill=\"#a58cf0\"/><path d=\"M194 104H206V112H194Z\" fill=\"#4a4566\"/><rect x=\"119\" y=\"70\" width=\"28\" height=\"42\" rx=\"4\" fill=\"#5d5779\"/><circle cx=\"133\" cy=\"97\" r=\"9\" fill=\"#cfc6ff\"/><circle cx=\"133\" cy=\"97\" r=\"4\" fill=\"#5d5779\"/><circle cx=\"133\" cy=\"80\" r=\"4.5\" fill=\"#cfc6ff\"/><rect x=\"253\" y=\"70\" width=\"28\" height=\"42\" rx=\"4\" fill=\"#5d5779\"/><circle cx=\"267\" cy=\"97\" r=\"9\" fill=\"#cfc6ff\"/><circle cx=\"267\" cy=\"97\" r=\"4\" fill=\"#5d5779\"/><circle cx=\"267\" cy=\"80\" r=\"4.5\" fill=\"#cfc6ff\"/><path d=\"M166 122H250V132H166Z\" fill=\"#fff\"/><path d=\"M174 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M182 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M194 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M202 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M210 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M222 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M230 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M242 122V128\" stroke=\"#4a4566\" stroke-width=\"4\"/><path d=\"M162 132H254V137H162Z\" fill=\"#8a84b0\"/><path d=\"M296 112V99H308V112Z\" fill=\"#ff9dbd\"/><path d=\"M308 102Q314 102 314 105T308 108\" fill=\"none\" stroke=\"#ff9dbd\" stroke-width=\"3\"/><path d=\"M334 140V94\" stroke=\"#8a6a4f\" stroke-width=\"4\"/><path d=\"M320 96L326 74H342L348 96Z\" fill=\"#fff3b8\"/><path d=\"M324 141H344\" stroke=\"#8a6a4f\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
  "abroad":"<rect width=\"400\" height=\"200\" fill=\"#c5e8fa\"/><ellipse cx=\"318\" cy=\"38\" rx=\"26\" ry=\"8\" fill=\"#fff\"/><path d=\"M0 140H400V200H0Z\" fill=\"#ddd0c4\"/><path d=\"M0 140H400\" stroke=\"#fff\" stroke-width=\"5\"/><rect x=\"-10\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"16\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"44\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"70\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"98\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"124\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"152\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"178\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"206\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"232\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"260\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"286\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"314\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"340\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"368\" y=\"152\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><rect x=\"394\" y=\"172\" width=\"44\" height=\"13\" rx=\"5\" fill=\"#cfbfb1\"/><path d=\"M-12 78H50V140H-12Z\" fill=\"#f2d3c4\"/><path d=\"M-16 80L19 52L54 80Z\" fill=\"#b9705c\"/><path d=\"M350 76H416V140H350Z\" fill=\"#f2d3c4\"/><path d=\"M346 78L383 50L420 78Z\" fill=\"#b9705c\"/><path d=\"M54 72H116V140H54Z\" fill=\"#f8ead2\"/><path d=\"M50 74L85 46L120 74Z\" fill=\"#c47a63\"/><rect x=\"68\" y=\"78\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M66 95H83\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"90\" y=\"78\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M88 95H105\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M74 140V116Q74 108 85 108T96 116V140Z\" fill=\"#8f6a56\"/><path d=\"M124 58H164V140H124Z\" fill=\"#efe2d2\"/><path d=\"M119 60L144 22L169 60Z\" fill=\"#6f93b5\"/><circle cx=\"144\" cy=\"78\" r=\"12\" fill=\"#fff\" stroke=\"#6f93b5\" stroke-width=\"4\"/><path d=\"M144 71V78L149 81\" fill=\"none\" stroke=\"#4a4566\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M134 140V118Q134 107 144 107T154 118V140Z\" fill=\"#6f93b5\"/><path d=\"M172 70H270V140H172Z\" fill=\"#f3c6bd\"/><path d=\"M166 72L180 46H262L276 72Z\" fill=\"#c47a63\"/><rect x=\"188\" y=\"76\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M186 93H203\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"214\" y=\"76\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M212 93H229\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"240\" y=\"76\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M238 93H255\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M180 110H262V140H180Z\" fill=\"#8c5a4a\"/><path d=\"M186 114H256V140H186Z\" fill=\"#fff3d6\"/><path d=\"M174 102H268L274 116H168Z\" fill=\"#fff\"/><path d=\"M174 102H190L186 116H168ZM206 102H221V116H204ZM237 102H252L257 116H240Z\" fill=\"#e87f93\"/><path d=\"M278 74H340V140H278Z\" fill=\"#d5e3e6\"/><path d=\"M274 76L309 48L344 76Z\" fill=\"#c47a63\"/><rect x=\"292\" y=\"80\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M290 97H307\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"314\" y=\"80\" width=\"13\" height=\"17\" rx=\"6\" fill=\"#7fa7c9\"/><path d=\"M312 97H329\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M298 140V116Q298 108 309 108T320 116V140Z\" fill=\"#8f6a56\"/><path d=\"M206 134H238\" stroke=\"#6f93b5\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M222 136V151M213 152H231\" stroke=\"#6f93b5\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M190 126V152M190 140H201V152M254 126V152M254 140H243V152\" fill=\"none\" stroke=\"#8f6a56\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
@@ -1739,7 +1740,7 @@ function yearPlace(p,who){
  const L=(D.placeYears||{})[p];if(!L||!S)return p;const y=D.startYear+S.ch;let r=p;L.forEach(([from,q])=>{if(y>=from&&PLACE[q])r=q});return r}
 // 年末舞台的場景：年份可以用 stagePlace 指定，沒寫就看舞台名稱
 function stagePlace(c){if(c&&PLACE[c.stagePlace])return c.stagePlace;const n=(c&&c.stage)||'';return /頒獎|典禮|大賞/.test(n)?'awards':/演唱會|巡演/.test(n)?'concert':/打歌|回歸|音樂節目/.test(n)?'musicshow':'stage'}
-const place=(p,inner='',memo)=>`<svg class="banner${memo?' memo':''}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[p]}${inner}</svg>`;
+const place=(p,inner='',memo)=>`<svg class="banner${memo?' memo':''}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLACE[p].replace(/>\{group\}</,()=>(D.group.length>5?' textLength="33" lengthAdjust="spacingAndGlyphs">':'>')+esc(D.group)+'<')}${inner}</svg>`;
 const ICON={skill:'<path d="'+starD(12,12.5,10.5)+'"/>',pop:'<path d="M12 21C4 15 2 11 2 8A5.2 5.2 0 0 1 12 6A5.2 5.2 0 0 1 22 8C22 11 20 15 12 21Z"/>',stamina:'<path d="M14 2L4 14H11L9 22L20 9H13Z"/>',fate:'<path d="M15 2A10 10 0 1 0 22 15A8 8 0 0 1 15 2Z"/>'};
 const ico=k=>`<svg class="ic ${k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 function pf(id,z){const i=id==='me'?S.me:id;return `<div class="pf" style="--c:${C[i].color};--z:${z}px">${em(i,'flat')}</div>`}
@@ -2052,7 +2053,7 @@ function packBox(msg){const cur=activeId(),row=(id,p)=>`<div class="card" style=
  <label class="btn w" style="display:grid;place-items:center;cursor:pointer;margin-top:14px">選擇 JSON 檔案<input type="file" id="hfile" accept=".json,application/json" hidden></label><p class="mute" style="margin:8px 0 0">完整劇本會加進上面的清單；只有部分內容的 JSON，會合併進使用中的劇本。</p>`}
 function homeImport(x){importText(x);if(U.bad)return;const msg=U.msg.replace('按「使用」','按「玩這個」');U={m:'title'};draw();ovShow(packBox(msg))}
 function drawSetup(){app.innerHTML=setupHtml()}
-const tplN=t=>esc(t).replace(/\{(\w+)\}/g,(m,k)=>C[k]?esc(C[k].name):m);
+const tplN=t=>esc(t).replace(/\{(\w+)\}/g,(m,k)=>k==='group'?esc(D.group):C[k]?esc(C[k].name):m);
 function topbar(){
  const c=D.chapters[S.ch];
  return `<div class="top"><button class="logo" data-a="home" aria-label="回首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12H4V21H10V15H14V21H20V12H23Z"/></svg>${esc(D.group)}</button><span class="t">${S.test?'試玩 ':''}${U.m==='end'?yr(S.ch)+'・結局':`${yr(S.ch)}・${esc(chTitle(S.ch))}`}</span><button class="btn s" data-a="status">狀態</button>${U.m==='end'?'':'<button class="btn s" data-a="saveui">存檔</button>'}${hud()}</div>`;
@@ -2333,7 +2334,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.32.0',SCHEMA=1;
+const ENGINE='1.33.0',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2377,8 +2378,13 @@ function applyPack(p){
   (p.messages||[]).forEach(n=>{D.messages=D.messages||[];const i=D.messages.findIndex(x=>x.id===n.id);if(i>=0)D.messages[i]=n;else D.messages.push(n)});
   if(p.dorms)D.dorms=p.dorms;if(p.autoMax!==undefined)D.autoMax=p.autoMax;if(p.shared)D.shared={...D.shared,...p.shared};PIX=null;
  }
- swapGone(D.chars);D.chars.forEach(c=>C[c.id]=c);
+ if(p&&p.group)D.group=p.group;
+ if(!RAWD)fillGroup(D);swapGone(D.chars);D.chars.forEach(c=>C[c.id]=c);
 }
+// 團名代號 {group}：套用劇本時整份換掉，所有畫面都不用另外處理；匯出時要保留代號，所以用 rawD 重新套一次
+let RAWD=false;
+function fillGroup(o){const g=D.group;(function w(x){for(const k in x){const v=x[k];if(typeof v==='string'){if(v.includes('{group}'))x[k]=v.split('{group}').join(g)}else if(v&&typeof v==='object')w(v)}})(o)}
+function rawD(fn){const o=overOf(activeId());RAWD=true;try{applyPack(o);return JSON.parse(JSON.stringify(fn()))}finally{RAWD=false;applyPack(o)}}
 function mergePack(a,b){
  const r=JSON.parse(JSON.stringify(a||{}));
  (b.years||[]).forEach(y=>{r.years=r.years||[];const i=r.years.findIndex(x=>x.year===y.year);if(i<0)r.years.push(y);else r.years[i]={...r.years[i],...y,talks:{...r.years[i].talks,...y.talks}}});
@@ -2388,18 +2394,21 @@ function mergePack(a,b){
  (b.pairs||[]).forEach(n=>{r.pairs=r.pairs||[];const i=r.pairs.findIndex(x=>sp(x.pair)===sp(n.pair));if(i<0)r.pairs.push(n);else r.pairs[i]={...r.pairs[i],...n}});
  (b.pairEvents||[]).forEach(n=>{r.pairEvents=r.pairEvents||[];const i=r.pairEvents.findIndex(x=>x.id===n.id);if(i<0)r.pairEvents.push(n);else r.pairEvents[i]=n});
  (b.messages||[]).forEach(n=>{r.messages=r.messages||[];const i=r.messages.findIndex(x=>x.id===n.id);if(i<0)r.messages.push(n);else r.messages[i]=n});
+ if(b.group)r.group=b.group;
  if(b.dorms)r.dorms=b.dorms;if(b.autoMax!==undefined)r.autoMax=b.autoMax;if(b.shared)r.shared={...r.shared,...b.shared};
  return r;
 }
+const groupOk=v=>typeof v==='string'&&!!v.trim()&&v.trim().length<=14&&!/[{}<>"&]/.test(v);
 function checkPack(p){
  const E=[],isO=x=>x&&typeof x==='object'&&!Array.isArray(x),str=x=>typeof x==='string'&&x.trim();
  if(!isO(p))return['最外層要是 { } 物件'];
- const top=['years','chars',...LISTS,...BYID,'pairEndings','pairs','pairEvents','messages','dorms','shared','autoMax','meta'],ends=new Set([...D.extraEndings,...(Array.isArray(p.extraEndings)?p.extraEndings:[])].map(x=>x&&x.id));
+ const top=['group','years','chars',...LISTS,...BYID,'pairEndings','pairs','pairEvents','messages','dorms','shared','autoMax','meta'],ends=new Set([...D.extraEndings,...(Array.isArray(p.extraEndings)?p.extraEndings:[])].map(x=>x&&x.id));
  const last=D.startYear+D.chapters.length-1;
  Object.keys(p).forEach(k=>{if(!top.includes(k))E.push(`不認識的欄位「${k}」，可用：${top.join('、')}`)});
  if(!top.some(k=>k!=='meta'&&p[k]))E.push('裡面沒有任何可以匯入的內容');
  ['years','chars',...BYID,'pairEndings','pairs','pairEvents','messages','dorms'].forEach(k=>{if(p[k]!==undefined&&!(Array.isArray(p[k])&&p[k].every(isO)))E.push(`${k} 要是陣列，裡面每一項都是物件`)});
  [...LISTS,'shared'].forEach(k=>{if(p[k]!==undefined&&!isO(p[k]))E.push(`${k} 要是物件`)});
+ if(p.group!==undefined&&!groupOk(p.group))E.push('group 團名要是 1～14 個字，不能有 { } < > 這些符號');
  if(E.length)return E;
  // 事件 id：固定事件和雙人事件共用一份，done／pick 只能指向存在的 id
  const evIds=new Set;[...(D.messages||[]),...(p.messages||[]),...(D.pairEvents||[]),...(p.pairEvents||[]),...D.chapters.flatMap(c=>['events','random','after'].flatMap(g=>c[g]||[])),...(p.years||[]).flatMap(c=>['events','random','after'].flatMap(g=>Array.isArray(c[g])?c[g]:[]))].forEach(e=>{if(e&&e.id)evIds.add(e.id)});
@@ -2407,7 +2416,7 @@ function checkPack(p){
  const SV={time:['day','dusk','night','off'],weather:['rain'],mode:['rehearsal','show'],transition:['fade','black','cut']};
  const scene=(o,w)=>{if(o.place!==undefined&&(!PLACE[o.place]||String(o.place).includes('@')))E.push(`${w}：place 只能用 ${PIDS().join('、')}。還沒畫的場景請寫在 placeWant`);for(const k in SV)if(o[k]!==undefined&&!SV[k].includes(o[k]))E.push(`${w}：${k} 只能用 ${SV[k].join('、')}`);if(o.memory!==undefined&&typeof o.memory!=='boolean')E.push(`${w}：memory 要是 true 或 false`);if(o.placeWant!==undefined&&!/^[a-z][\w-]*$/i.test(o.placeWant))E.push(`${w}：placeWant 要是英文 id`);if(o.room!==undefined&&!ALL.includes(o.room))E.push(`${w}：room 要寫角色 id（誰的房間）`)};
  const win=(o,w)=>{['from','to'].forEach(k=>{if(o[k]!==undefined&&!ymOk(o[k]))E.push(`${w}：${k} 要寫成 "2018" 或 "2018-05"，年份在 ${D.startYear}～${last}`)});if(o.from&&o.to&&ymOk(o.from)&&ymOk(o.to)&&ymN(o.from,1)>ymN(o.to,12))E.push(`${w}：from 不能比 to 晚`)};
- const text=(t,w,extra=[])=>{if(!str(t))return E.push(`${w}：缺少文字`);for(const m of t.matchAll(/\{([^{}]*)\}/g))if(!ALL.includes(m[1])&&m[1]!=='me'&&m[1]!=='top'&&!extra.includes(m[1]))E.push(`${w}：不認識的代號 {${m[1]}}`)};
+ const text=(t,w,extra=[])=>{if(!str(t))return E.push(`${w}：缺少文字`);for(const m of t.matchAll(/\{([^{}]*)\}/g))if(!ALL.includes(m[1])&&m[1]!=='me'&&m[1]!=='top'&&m[1]!=='group'&&!extra.includes(m[1]))E.push(`${w}：不認識的代號 {${m[1]}}`)};
  const lines=(L,w,who=ALL)=>{if(!Array.isArray(L)||!L.length)return E.push(`${w}：至少要有一句`);L.forEach((l,i)=>{if(!isO(l))return E.push(`${w} 第 ${i+1} 句：格式要是 {"s":"","t":""}`);if(!['n','me',...who].includes(l.s))E.push(`${w} 第 ${i+1} 句：不認識的說話者「${l.s}」`);text(l.t,`${w} 第 ${i+1} 句`,who);scene(l,`${w} 第 ${i+1} 句`);cond(l.cond,`${w} 第 ${i+1} 句`)});if(L.every(l=>isO(l)&&l.cond))E.push(`${w}：至少要有一句沒有 cond，不然可能整段空白`)};
  const num=k=>{const[a,b]=[k.split('.')[0],k.slice(k.indexOf('.')+1)];if(['skill','stamina','pop','fate','ng'].includes(k))return true;if(a==='aff')return ALL.includes(b);if(a==='bond'){const q=b.split('-');return q.length===2&&q[0]!==q[1]&&q.every(x=>ALL.includes(x))}return a==='flag'&&/^\w+$/.test(b)};
  const effX=k=>k.startsWith('love.')?ALL.includes(k.slice(5)):k.startsWith('ship.')&&pairOk(k.slice(5)),condX=k=>{const i=k.indexOf('.'),a=i<0?k:k.slice(0,i),b=k.slice(i+1);if(i<0)return a==='year'||a==='month';if(a==='done')return evIds.has(b);if(['love','ex','pub'].includes(a))return ALL.includes(b);if(a==='dating')return b==='any'||ALL.includes(b);if(a==='couple')return b==='any'||pairOk(b);if(a==='ship')return pairOk(b);if(a==='room'||a==='floor')return pairOk(b)||(/^(me-\w+|\w+-me)$/.test(b)&&ALL.includes(b.replace(/^me-|-me$/,'')));return false};
@@ -2525,6 +2534,7 @@ function checkFull(p){
  if(!Array.isArray(p.chars)||p.chars.length<3)return E.concat('chars 至少要 3 位（玩家扮演 1 位，自由行動要遇到 2 位）');
  if(!Array.isArray(p.chapters)||!p.chapters.length)return E.concat('chapters 至少要 1 年');
  const ids=p.chars.map(c=>c&&c.id);if(new Set(ids).size!==ids.length)E.push('角色 id 不能重複');
+ if(ids.includes('group')||ids.includes('me')||ids.includes('top'))E.push('角色 id 不能用 group、me、top');if(!groupOk(p.group))E.push('group 團名要是 1～14 個字，不能有 { } < > 這些符號');
  ids.forEach(i=>{if(!/^[a-z][a-z0-9_]{0,19}$/.test(i||''))E.push(`角色 id「${i}」要用小寫英文開頭，只能有英文、數字和 _`)});
  p.chars.forEach(c=>{REQ_CHAR.forEach(k=>{if(c[k]===undefined)E.push(`角色「${c.id}」缺少 ${k}`)});if(c.birthYear!==undefined&&!(Number.isInteger(c.birthYear)&&c.birthYear>1900&&c.birthYear<=p.startYear))E.push(`角色「${c.id}」的 birthYear 要是西元年份`);if(c.displayOrder!==undefined&&!Number.isFinite(c.displayOrder))E.push(`角色「${c.id}」的 displayOrder 要是數字`);if(Array.isArray(c.story)&&c.story.length!==p.chapters.length)E.push(`角色「${c.id}」的 story 要剛好 ${p.chapters.length} 年`)});
  ['split','renew','top'].forEach(k=>{if(!isO((p.groupEndings||{})[k]))E.push(`groupEndings 缺少 ${k}`)});
@@ -2545,7 +2555,7 @@ function checkFull(p){
   locations:p.locations.map(({id,name,intro,scenes,place,who})=>({id,name,intro,scenes,...(place?{place}:{}),...(who?{who}:{})})),
   ...Object.fromEntries(['pairs','pairEvents','messages','dorms','shared','autoMax'].filter(k=>p[k]!==undefined).map(k=>[k,p[k]]))}));
 }
-function exportFull(){const p=JSON.parse(JSON.stringify(D));p.meta={...p.meta,type:'full',schema:SCHEMA,engine:ENGINE,exportedAt:new Date().toISOString()};p.shared=JSON.parse(JSON.stringify({...SHARED,...D.shared}));return p}
+function exportFull(){const p=rawD(()=>D);p.meta={...p.meta,type:'full',schema:SCHEMA,engine:ENGINE,exportedAt:new Date().toISOString()};p.shared=JSON.parse(JSON.stringify({...SHARED,...D.shared}));return p}
 function packOf(id){const b=baseOf(id);return b?{n:b.meta.name,c:b.chars.length,y:b.chapters.length,s:b.startYear}:null}
 function activate(id){LS.set(PK.active,id);setS(null);applyPack(overOf(id))}
 // 下載：在 Claude 裡用 artifact 的下載功能（會跳出確認），單獨開啟 HTML 時用瀏覽器一般的下載
@@ -2569,11 +2579,12 @@ function importText(raw){
  const E=checkPack(p);if(E.length)return tell(E);
  const id=activeId(),m=mergePack(overOf(id),p);setOver(id,m);applyPack(m);
  if(p.years&&p.years.length)toolY=p.years[0].year;else if(p.chars)toolY=0;
- toolShow(`已合併進「${D.meta.name}」`+(p.chars?'：'+p.chars.map(c=>C[c.id].name).join('、')+'的設定':'')+(p.years?'：'+p.years.map(y=>y.year+' 年').join('、'):'')+(p.pairs?'：'+p.pairs.length+' 組雙人關係':'')+(p.pairEvents?'：'+p.pairEvents.length+' 段雙人事件':'')+(p.messages?'：'+p.messages.length+' 則手機訊息':'')+'。'+(overOf(id)?'':'不過這個瀏覽器不能存檔，重新整理後會消失。'),0,'write');
+ toolShow(`已合併進「${D.meta.name}」`+(p.group?'：團名改成 '+p.group:'')+(p.chars?'：'+p.chars.map(c=>C[c.id].name).join('、')+'的設定':'')+(p.years?'：'+p.years.map(y=>y.year+' 年').join('、'):'')+(p.pairs?'：'+p.pairs.length+' 組雙人關係':'')+(p.pairEvents?'：'+p.pairEvents.length+' 段雙人事件':'')+(p.messages?'：'+p.messages.length+' 則手機訊息':'')+'。'+(overOf(id)?'':'不過這個瀏覽器不能存檔，重新整理後會消失。'),0,'write');
 }
 function toolImport(){toolY=toolYear();importText(document.getElementById('tin').value)}
 const toolYear=()=>{const v=(document.getElementById('ty')||{}).value;return v==='chars'?0:+v||toolY};let toolY=0;
-function exportYear(y){const i=y-D.startYear,c=D.chapters[i],o={year:y};CP.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});o.talks={};D.chars.forEach(x=>o.talks[x.id]=x.story[i]);return{years:[o]}}
+function exportYear(y){return rawD(()=>exportYear0(y))}
+function exportYear0(y){const i=y-D.startYear,c=D.chapters[i],o={year:y};CP.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});o.talks={};D.chars.forEach(x=>o.talks[x.id]=x.story[i]);return{years:[o]}}
 const SAMPLE={years:[{year:2018,title:'這一年的主題',stage:'這一年的舞台名稱',events:[{title:'事件標題',month:3,lines:[{s:'n',t:'旁白。描述場景，也可以提到 {rin}。'},{s:'mio',t:'台詞。'},{s:'an',t:'另一個人接話。'}],choices:[{text:'選項一（動作）',say:'玩家說出口的話。',eff:{bonds:3,stamina:-5},reply:[{s:'n',t:'後果。最好有意料之外的轉折。'}]},{text:'選項二',say:'玩家說出口的話。',eff:{'aff.mio':5,'bond.mio-an':4,'flag.noodle':1},reply:[{s:'mio',t:'角色的反應。'},{s:'n',t:'後來發生的事。'}]},{text:'只有離鄉背井的玩家看得到的選項',say:'玩家說出口的話。',cond:{bg:'far'},eff:{'aff.man':6},reply:[{s:'n',t:'後果。'}]}]}],after:[],random:[{title:'隨機小插曲',month:9,lines:[{s:'kai',t:'台詞。'}],choices:[{text:'選項一',say:'玩家說出口的話。',reply:[{s:'n',t:'後果。'}]},{text:'選項二',say:'玩家說出口的話。',eff:{skill:2},reply:[{s:'n',t:'後果。'}]}]}],talks:{rin:[{s:'rin',t:'夜晚的頂樓，她單獨對你說的一兩句話。'}]}}]};
 function specText(){
  const list=a=>a.map(x=>`${x.id}（${x.name}）`).join('、');
@@ -2585,7 +2596,7 @@ ${(D.world||[]).map(x=>'- '+x).join('\n')}
 ## 角色（說話者用 id）
 ${D.chars.map(c=>`- ${c.id}：${c.name}，${c.role}。${c.intro}背景：${c.bio}說話方式：${c.voice}`).join('\n')}
 - n：旁白　me：玩家（盡量少用，讓玩家自己代入）
-- 文字裡寫 {rin} 會自動變成角色名字，{me} 是玩家的名字，{top} 是目前跟玩家最親的成員。經紀人姜姐只出現在旁白裡。
+- 文字裡寫 {rin} 會自動變成角色名字，{me} 是玩家的名字，{group} 是團名（玩家可以改團名，所以不要直接寫 ${D.group}），{top} 是目前跟玩家最親的成員。經紀人姜姐只出現在旁白裡。
 
 ## 每年主題
 ${D.chapters.map((c,i)=>`- ${yr(i)}：${c.title}（年末舞台：${c.stage}）`).join('\n')}
@@ -2641,7 +2652,8 @@ ${D.chapters.map((c,i)=>`- ${yr(i)}：${c.title}（年末舞台：${c.stage}）`
 ## 格式範例
 ${JSON.stringify(SAMPLE,null,1)}`;
 }
-function exportChars(){return{chars:D.chars.map(c=>{const{story,...r}=c;return r})}}
+function exportChars(){return rawD(exportChars0)}
+function exportChars0(){return{chars:D.chars.map(c=>{const{story,...r}=c;return r})}}
 function charPrompt(){
  const{story,...ex}=D.chars[0];
  return `請幫我設計文字養成遊戲《${gameName()}》的角色設定：原創 ${ALL.length} 人團體 ${D.group} 的 ${ALL.length} 位成員。
@@ -2773,7 +2785,7 @@ function drawTool(){
  ${U.msg?`<div class="msgs ${U.bad?'bad':'ok'}" role="status">${esc(U.msg)}</div>`:''}
  ${({pack:tabPack,write:()=>toolHtml(),test:tabTest,end:tabEnd,check:tabCheck,look:tabLook}[U.tab]||tabPack)()}`;
 }
-function ovSummary(o){const a=[];if(o.chars)a.push(o.chars.length+' 位角色');if(o.years)a.push(o.years.map(y=>y.year).sort().join('、')+' 年');['locations','careerEndings','extraEndings','pairEndings','dorms','shared'].forEach(k=>{if(o[k])a.push(k)});if(o.pairs)a.push(o.pairs.length+' 組雙人關係');if(o.pairEvents)a.push(o.pairEvents.length+' 段雙人事件');if(o.messages)a.push(o.messages.length+' 則手機訊息');if(o.groupEndings||o.hiddenEnding)a.push('結局文字');return a.join('、')||'無'}
+function ovSummary(o){const a=[];if(o.group)a.push('團名');if(o.chars)a.push(o.chars.length+' 位角色');if(o.years)a.push(o.years.map(y=>y.year).sort().join('、')+' 年');['locations','careerEndings','extraEndings','pairEndings','dorms','shared'].forEach(k=>{if(o[k])a.push(k)});if(o.pairs)a.push(o.pairs.length+' 組雙人關係');if(o.pairEvents)a.push(o.pairEvents.length+' 段雙人事件');if(o.messages)a.push(o.messages.length+' 則手機訊息');if(o.groupEndings||o.hiddenEnding)a.push('結局文字');return a.join('、')||'無'}
 function tabPack(){
  const L=lib(),cur=activeId(),ov=overOf(cur);
  const card=(id,p)=>{const m=p.meta||{};return `<div class="card pk${id===cur?' on':''}"><div style="flex:1"><b>${esc(m.name||id)}</b> <span class="tag">${esc(m.version||'')}</span>${id===cur?'<span class="tag" style="--c:#ffd34f">使用中</span>':''}<div class="g">${p.chars.length} 位角色・${p.chapters.length} 年（${p.startYear}～${p.startYear+p.chapters.length-1}）・schema ${m.schema||1}${m.author?'・'+esc(m.author):''}</div></div><div class="row" style="flex:none">${id===cur?'':`<button class="btn s" data-a="puse" data-id="${esc(id)}">使用</button>`}${id===DEFAULT.meta.id?'':`<button class="btn s" data-a="pdel" data-id="${esc(id)}">${U.del===id?'再按一次刪除':'刪除'}</button>`}</div></div>`};
@@ -2898,8 +2910,11 @@ const SWATCH=['#a2d7ed','#f08584','#83aadf','#f5aab8','#b4a2cd','#c7dc93','#f5d3
 function stay(d,fn){const q=()=>[...app.querySelectorAll('[data-a]')].find(e=>['a','id','i','c'].every(k=>e.dataset[k]===d[k])),a=q(),y=a?a.getBoundingClientRect().top:0;fn();const b=a&&q();if(b){const m=Math.round(b.getBoundingClientRect().top-y);if(m)setY(getY()+m)}}
 function setLook(id,o){if(!C[id])return;const pid=activeId(),m=mergePack(overOf(pid),{chars:[{id,...o}]});setOver(pid,m);applyPack(m);const y=getY();U=U.m==='setup'?U:{...U,m:'tool',tab:'look',msg:''};draw();setY(y)}
 function resetLook(){const pid=activeId(),o=overOf(pid);if(o&&o.chars){o.chars=o.chars.map(c=>{const{color,icon,name,...r}=c;return r}).filter(c=>Object.keys(c).length>1);if(!o.chars.length)delete o.chars}
- const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原所有成員的名字、代表色和圖案。',0,'look')}
+ if(o)delete o.group;const empty=!o||!Object.keys(o).length;setOver(pid,empty?null:o);applyPack(empty?null:o);toolShow('已還原團名，還有所有成員的名字、代表色和圖案。',0,'look')}
 const iconSvg=(k,c)=>`<svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${EMB[k](c)}</g></g><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${EMB[k](c)}</g></svg>`;
+const baseGroup=()=>baseOf(activeId()).group;
+const groupHtml=()=>`<div class="card" style="display:block"><label class="lkn" style="margin:0"><span>團名</span><input maxlength="14" id="gname" value="${esc(D.group)}" placeholder="${esc(baseGroup())}" autocomplete="off"></label><p class="mute" style="margin:6px 0 0">標題、劇情、結局和專輯名稱會一起換。清空就變回 ${esc(baseGroup())}。</p></div>`;
+function setGroup(t){const b=baseGroup(),v=t.value.replace(/[{}<>"&]/g,'').trim().slice(0,14)||b;if(v===D.group)return;const pid=activeId(),m=mergePack(overOf(pid),{group:v});if(v===b)delete m.group;const o=Object.keys(m).length?m:null;setOver(pid,o);applyPack(o);app.querySelectorAll('.logo').forEach(e=>{if(e.lastChild)e.lastChild.textContent=v})}
 const lookUsed=()=>{const u={};ALL.forEach(i=>(u[C[i].icon]=u[C[i].icon]||[]).push(C[i].name));return u};
 const baseName=id=>(baseOf(activeId()).chars.find(x=>x.id===id)||C[id]).name;
 const lookNm=id=>`<label class="lkn"><span>角色名字</span><input maxlength="10" data-nm="${id}" value="${esc(C[id].name)}" placeholder="${esc(baseName(id))}" autocomplete="off"></label><p class="mute lknw" role="status"></p>`;
@@ -2913,8 +2928,9 @@ function lookSw(id){const c=C[id];return `<div class="sw" role="group" aria-labe
 function lookIc(id,used){const c=C[id],who=k=>(used[k]||[]).filter(n=>n!==c.name),same=who(c.icon);return `<div class="icg">${PICKS.map(k=>`<button class="icb${k===c.icon?' on':''}" data-a="lki" data-id="${id}" data-i="${k}" aria-pressed="${k===c.icon}"${k!==c.icon&&who(k).length?' aria-disabled="true"':''}>${iconSvg(k,c.color)}<span>${ICON_NAME[k]||k}<i>${esc(who(k).join('、'))||'&nbsp;'}</i></span></button>`).join('')}</div><p class="lkd${same.length?' bad':''}" role="status">${same.length?`${esc(same.join('、'))}也在用這個圖案，請幫其中一位換一個。`:'變淡的圖案已經有人用了，不能重複選。'}</p>`}
 function tabLook(){
  const used=lookUsed();const dup=Object.values(used).filter(v=>v.length>1);
- const ov=overOf(activeId()),changed=!!(ov&&ov.chars&&ov.chars.some(c=>c.color||c.icon||c.name));
+ const ov=overOf(activeId()),changed=!!(ov&&(ov.group||ov.chars&&ov.chars.some(c=>c.color||c.icon||c.name)));
  return `<p class="mute" style="margin:0">名字、顏色、圖案都可以換，改了馬上生效。改動會存成「${esc(D.meta.name)}」的修改，隨時可以還原。</p>
+ ${groupHtml()}
  <div class="cards">${ORD().map(id=>{const c=C[id],open=U.lk===id;return `<div class="card lk" style="display:block">
   <div class="row" style="align-items:center;gap:12px"><div class="lkp">${iconSvg(c.icon in EMB?c.icon:'star',c.color)}</div><div style="flex:1"><b data-nmo="${id}">${esc(c.name)}</b><div class="g">${esc(ICON_NAME[c.icon]||c.icon)}・${esc(c.color)}</div></div>
   <button class="btn s" data-a="lkopen" data-id="${id}" aria-expanded="${open}">${open?'收起':'換名字和圖案'}</button></div>
@@ -2922,7 +2938,7 @@ function tabLook(){
   ${open?lookIc(id,used):''}
  </div>`}).join('')}</div>
  ${dup.length?`<div class="msgs bad">${dup.map(v=>v.join('、')).join('；')} 用了同一個圖案，玩的時候會分不出來。</div>`:''}
- ${changed?'<button class="btn w" data-a="lkreset">還原所有成員的名字和外觀</button>':''}`;
+ ${changed?'<button class="btn w" data-a="lkreset">還原團名、所有成員的名字和外觀</button>':''}`;
 }
 const teInit=()=>({me:ALL[0],fate:50,pop:60,skill:60,bond:60,top:ALL[1],topAff:85,route:'friend',focus:0});
 function tabEnd(){
@@ -3058,7 +3074,7 @@ document.addEventListener('change',e=>{
  const y=getY();draw();setY(y);
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});
-document.addEventListener('input',e=>{if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='gname'){setGroup(e.target);return}if(e.target.dataset.nm){setName(e.target);return}if(e.target.id==='pname'&&U.m==='setup')U.cfg.name=e.target.value});
 document.addEventListener('keydown',e=>{if(ov.classList.contains('on')||e.target.tagName==='INPUT')return;if(U.m==='ev'){if(e.key===' '||e.key==='Enter'){e.preventDefault();U.res?fin():adv()}else if(/^[1-9]$/.test(e.key)&&U.e.choices&&U.li>=(U.e.lines||[]).length-1){const c=U.e.choices.filter(shown)[+e.key-1];if(c)choose(U.e.choices.indexOf(c))}}});
 
 applyPack(overOf(activeId()));
