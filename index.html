@@ -2227,7 +2227,7 @@ function galHtml(){
 /* ---------- 劇本包：預設內容、已安裝的完整劇本包、部分修改 ----------
    ENGINE 是遊戲版本；SCHEMA 是劇本格式版本。
    新增「可選」欄位不用升 SCHEMA；改名或刪除欄位才升，並在 MIG 加一個舊格式轉新格式的函式。 */
-const ENGINE='1.27.0',SCHEMA=1;
+const ENGINE='1.27.1',SCHEMA=1;
 const DEFAULT=JSON.parse(JSON.stringify(D)),CP=['title','stage','stageMonth','events','after','random','randomPick'];
 const PK={lib:'ninthstar-packs',active:'ninthstar-active',over:'ninthstar-overlays'};
 (()=>{const old=LS.get(K.pack,null);if(old&&!LS.get(PK.over,null)){LS.set(PK.over,{[DEFAULT.meta.id]:old});LS.set(K.pack,null)}})();
@@ -2567,7 +2567,7 @@ ${[...c.events,...(c.after||[])].map(e=>`- ${e.title}：${(e.lines[0]||{}).t||''
 function toolHtml(msg,bad){
  const p=overOf(activeId()),ys=((p||{}).years||[]).map(x=>x.year).sort();
  return `<h3>1. 選要寫的部分，把指令交給 GPT</h3><select id="ty" aria-label="要寫的部分"><option value="chars"${toolY?'':' selected'}>角色設定（${ALL.length} 個人）${((p||{}).chars||[]).length?'（已匯入）':''}</option>${D.chapters.map((c,i)=>`<option value="${yr(i)}"${yr(i)===toolY?' selected':''}>${yr(i)} ${esc(c.title)}${ys.includes(yr(i))?'（已匯入）':''}</option>`).join('')}</select>
- <div class="row" style="margin-top:8px"><button class="btn p" data-a="tcopy">複製給 GPT 的指令</button><button class="btn" data-a="texp">複製目前內容</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn p" data-a="tcopy" style="white-space:nowrap;padding-inline:8px">複製 GPT 指令</button><button class="btn" data-a="texp" style="white-space:nowrap;padding-inline:8px">複製目前內容</button></div>
  <h3>2. 貼上 GPT 的回覆</h3><textarea id="tin" aria-label="GPT 的回覆" placeholder="整段貼上就好"></textarea>
  <button class="btn p w" data-a="timp" style="margin-top:8px">檢查並匯入</button><p class="mute" style="margin:6px 0 0">貼上完整劇本包也可以，會另外安裝。</p><div id="tmsg" role="status">${msg?`<div class="msgs ${bad?'bad':'ok'}">${esc(msg)}</div>`:''}</div>
  <h3>3. 試玩</h3><select id="tm" aria-label="試玩時成為誰" style="margin-bottom:8px"><option value="">隨機成為一位成員</option>${ORD().map(i=>`<option value="${i}">成為${esc(C[i].name)}</option>`).join('')}</select><div class="row"><button class="btn" data-a="tplay">從選的年份試玩</button>${p?'<button class="btn" data-a="treset">還原原本劇本</button>':''}</div>
