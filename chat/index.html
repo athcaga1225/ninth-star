@@ -5,87 +5,115 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>第九顆星｜沒送出的那句話</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Huninn&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffd0df">
 <style>
-:root{--bg:#ffe9ef;--paper:#fff9fa;--ink:#4b2836;--soft:#94697a;--pink:#e2577f;--deep:#b93560;--line:#f6cad7;--mine:#ffc4d4;--butter:#fff0b8}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 ui-rounded,"PingFang TC","Hiragino Maru Gothic ProN","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+/* 沿用《第九顆星》主遊戲的顏色、字體與元件 */
+:root{color-scheme:light;--bg:#ffe1eb;--cream:#fffaf1;--line:#f7bfd2;--ink:#5c1738;--mute:#96486b;--pink:#d6265f;--candy:#ff7fab;--soft:#ffd0df;--gold:#ffe27a;--sh:0 4px 0 #f5a3c0}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{color:var(--ink);font:500 16px/1.6 "Chiron GoRound TC","Huninn","PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow:hidden;background:linear-gradient(90deg,#ffb9d080 50%,transparent 50%) 0 0/36px 36px,linear-gradient(#ffb9d080 50%,transparent 50%) 0 0/36px 36px,#fff0f5}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
-#app{position:relative;height:100dvh;max-width:460px;margin:auto;background:var(--paper);overflow:hidden}
-.view{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-header{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 14px;border-bottom:2px solid var(--line);background:var(--paper)}
-header h1,header h2{font-size:18px;line-height:1.3;flex:1;min-width:0}
-header small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
-.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ib.glow{background:var(--pink);color:#fff;animation:pulse 1.3s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px #e2577f33}}
-.rooms{flex:1;overflow:auto;padding:8px 0 96px}
-.room{display:flex;gap:12px;align-items:center;width:100%;padding:12px 16px;text-align:left}
-.room:active{background:#ffeff3}
-.room .tx{flex:1;min-width:0}.room b{display:block}
-.room .pv{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.room .pv i{font-style:normal;color:var(--deep);font-weight:700}
-.room .sd{font-size:12px;color:var(--soft);text-align:right}
-.badge{display:block;margin:4px 0 0 auto;min-width:22px;width:max-content;padding:0 6px;border-radius:11px;background:var(--pink);color:#fff;font-weight:700;font-size:13px;line-height:22px;text-align:center}
-.av{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;flex:none;font-weight:700;font-size:15px;color:var(--ink)}
-.room .av{width:52px;height:52px;border-radius:18px;font-size:18px}
-#log{flex:1;overflow:auto;padding:14px 12px 20px;background:var(--bg);overscroll-behavior:contain}
-.m{display:flex;gap:8px;margin-top:12px;align-items:flex-start}
-.m .bd{max-width:74%}.m .nm{font-size:13px;color:var(--soft);margin-bottom:2px}
-.m.cont{margin-top:5px}.m.cont .av{visibility:hidden;height:1px}.m.cont .nm{display:none}
-.bb{display:inline-block;background:#fff;border-radius:6px 18px 18px 18px;padding:8px 13px;overflow-wrap:anywhere}
-.me{flex-direction:row-reverse}.me .bb{background:var(--mine);border-radius:18px 6px 18px 18px}.me .bd{text-align:right}.me .bb{text-align:left}
-.mt{font-size:12px;color:var(--soft);margin:2px 4px 0}
-.bb.todo{background:transparent;border:2px dashed #d98aa3;color:var(--soft)}
-.bb.todo::before{content:"待補";background:var(--butter);color:var(--ink);font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px}
-.bb.gone{background:transparent;border:2px solid var(--line);color:var(--soft)}
-.bb.pic{background:#fff;padding:8px;width:210px}
-.bb.pic svg{display:block;width:100%;border-radius:12px}
-.sys{text-align:center;font-size:13px;color:var(--soft);margin:18px 20px 4px}
-.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--pink);animation:hop 1s infinite}
+.wo *{fill:#fff!important;stroke:#fff!important;stroke-width:16!important}.wo .hl{display:none}.wo .nf{fill:none!important}.wo .w2 *{stroke-width:21!important}.wo .w3{stroke-width:22!important}.wo .nf.w5{stroke-width:28!important}
+.hl{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:.85}
+.em{display:block;width:100%;height:auto;overflow:visible}
+#app{position:relative;height:100dvh;max-width:500px;margin:auto;background:var(--cream);overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--candy)}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cream)}
+header{display:flex;align-items:center;gap:8px;min-height:62px;padding:calc(8px + env(safe-area-inset-top)) 14px 10px;background:var(--soft);border-bottom:3px dashed #fff}
+header h1,header h2{font-size:20px;font-weight:900;line-height:1.25;flex:1;color:var(--pink)}
+header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;border:2.5px solid var(--candy);box-shadow:0 3px 0 #f5a3c0;color:var(--pink)}
+.ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.glow{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink);animation:wig 1.1s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg) scale(1.06)}}
+.rooms{flex:1;overflow:auto;padding:18px 16px 110px;display:flex;flex-direction:column;gap:14px}
+.room{display:flex;gap:12px;align-items:center;width:100%;padding:11px 14px;text-align:left;border-radius:18px;border:2.5px solid var(--line);background:#fff;box-shadow:var(--sh);transition:translate .1s,box-shadow .1s;flex:none}
+.room.new{border-color:var(--pink);background:#ffe6ee;box-shadow:0 4px 0 var(--pink)}
+.room:active,.btn:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0!important}
+.room .tx{flex:1}.room b{display:block;font-size:18px;font-weight:900;line-height:1.35}
+.room .pv{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .pv i{font-style:normal;color:var(--pink);font-weight:900}
+.room .sd{font-size:14px;color:var(--mute);text-align:right;flex:none}
+.badge{display:block;margin:2px 0 0 auto;min-width:24px;width:max-content;padding:0 7px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;font-size:14px;line-height:24px;text-align:center}
+.pf{width:44px;height:44px;border-radius:32%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 38%,#fff);border:2.5px solid color-mix(in srgb,var(--c) 80%,var(--ink) 6%);flex:none}.pf .em{width:88%}
+.room .pf{width:54px;height:54px}
+.pf.nine{grid-template-columns:repeat(3,1fr);padding:4px;gap:1px}.pf.nine .em{width:100%}
+.pf.four{grid-template-columns:repeat(2,1fr);padding:4px}.pf.four .em{width:94%}
+#log{flex:1;overflow:auto;margin:14px 14px 0;padding:16px 12px;background:#fff;border:3px solid var(--line);border-radius:22px;overscroll-behavior:contain}
+.m{display:flex;gap:9px;margin-top:14px;align-items:flex-start}.m:first-child{margin-top:0}
+.m .bd{max-width:80%}.m .nm{font-size:14px;font-weight:900;margin:0 0 3px 6px;line-height:1.2}
+.m.cont{margin-top:8px}.m.cont .pf{visibility:hidden;height:1px}.m.cont .nm{display:none}
+.bb{display:inline-block;background:color-mix(in srgb,var(--c) 24%,#fff);border:2.5px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:6px 20px 20px 20px;padding:8px 14px;font-size:17px;line-height:1.5;overflow-wrap:anywhere;text-align:left}
+.me{flex-direction:row-reverse}.me .bd{text-align:right}.me .bb{border-radius:20px 6px 20px 20px;background:var(--pink);border-color:var(--pink);color:#fff}
+.mt{font-size:13px;color:var(--mute);margin:2px 6px 0}
+.bb.todo{background:#fff6f9;border:2.5px dashed #d59ab3;color:var(--mute)}
+.bb.todo::before{content:"待補";background:var(--gold);color:var(--ink);font-size:13px;font-weight:900;border-radius:999px;padding:1px 9px;margin-right:7px}
+.bb.gone{background:#fff;border-color:var(--line);color:var(--mute)}
+.bb.pic{background:#fff;padding:8px 8px 10px;width:210px;border-radius:14px;rotate:-2deg;box-shadow:var(--sh)}.bb.pic svg{display:block;width:100%;border-radius:9px}
+.sys{text-align:center;font-size:15px;color:#75304f;margin:16px 14px 4px}
+.sys:first-child{margin-top:0}
+.dots{display:inline-flex;gap:6px;padding:14px 17px}.dots span{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.45;animation:dot 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes hop{30%{transform:translateY(-5px)}}
-.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}
-#box{background:var(--paper);border-top:2px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
-#since{font-size:13px;color:var(--deep);font-weight:700;margin:0 4px 6px}
-.field{min-height:46px;border:2px solid var(--line);border-radius:16px;padding:9px 13px;background:#fff}
-.field.on{border-color:var(--pink);background:#fffdf0}
-.field.on::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes dot{40%{transform:translateY(-5px)}}
+.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
+#box{padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+#since{width:max-content;font-size:14px;font-weight:900;background:var(--gold);border-radius:999px;padding:1px 12px;margin:0 0 7px 4px;rotate:-1deg}
+.field{min-height:48px;border:2.5px solid var(--line);border-radius:16px;padding:8px 15px;background:#fff;font-size:17px;line-height:1.55}
+.field.on{border-color:var(--pink);background:#fffdf0;font-weight:700}
+.field.on::after{content:"";display:inline-block;width:2.5px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
-.field em{font-style:normal;color:#b08a98}
-.acts{display:flex;gap:8px;margin-top:9px}
-.acts button{flex:1;min-height:46px;border-radius:16px;background:#ffe3ea;font-weight:700}
-.acts .go{background:var(--deep);color:#fff}
-.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;z-index:5}
-#vRoom .pill{position:static;transform:none;width:100%;margin-top:9px}
-#call{background:#6f2744;color:#fff;z-index:20;padding:calc(34px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
-#call .who{text-align:center;font-size:25px;font-weight:700}#call .st{text-align:center;color:#ffc9d8;font-size:15px}
-#cl{flex:1;overflow:auto;margin:22px 0;display:flex;flex-direction:column;gap:15px}
-#cl p{font-size:19px;line-height:1.65}#cl p b{display:block;font-size:14px;color:#ffc0d1}#cl p.r{color:#ffeeb0;text-align:right}
-#cl p.n{font-size:15px;color:#ffd7e2;text-align:center}
-.cb{display:flex;gap:14px;justify-content:center}
-.cb button{min-height:54px;padding:0 28px;border-radius:27px;font-weight:700;background:#fff;color:#6f2744}
-.cb .ans{background:#ffe48a}
-#bar{background:#6f2744;color:#fff;font-size:14px;font-weight:700;padding:8px 16px;text-align:center}
-#card{z-index:30;background:var(--pink);color:#fff;justify-content:center;padding:34px;text-align:left}
-#card .d{font-size:42px;line-height:1.2;font-weight:800;white-space:pre-line}
-#card p{font-size:18px;margin-top:16px;white-space:pre-line}
-#card .tip{font-size:15px;margin-top:38px;opacity:.95}
-#start,#end{z-index:40;background:var(--bg);overflow:auto;padding:calc(34px + env(safe-area-inset-top)) 24px calc(34px + env(safe-area-inset-bottom))}
-#start{justify-content:center}
-#start h1{font-size:40px;line-height:1.25;margin:22px 0 14px}
-#start .note,#end .note{font-size:13px;color:var(--soft);margin-top:20px}
-.big{min-height:56px;border-radius:20px;background:var(--deep);color:#fff;font-weight:700;font-size:18px;width:100%;margin-top:26px;flex:none}
-.demo{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px}
-#end h1{font-size:32px;line-height:1.3;margin:4px 0 14px}#end h2{font-size:17px;margin:26px 0 8px}
-#end .txt{white-space:pre-line;font-size:17px}
-#end li{list-style:none;background:#fff;border-radius:16px;padding:11px 14px;margin-top:8px}
-#end ul{padding:0}#end li small{display:block;color:var(--soft);font-size:13px}
-.hook{background:var(--butter);border-radius:20px;padding:16px;margin-top:24px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.field em{font-style:normal;color:#a86483}
+.acts{display:flex;gap:9px}.acts:not(:empty){margin-top:11px}
+.btn,.acts button,.pill,.cb button{min-height:48px;padding:8px 16px;border-radius:999px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh);font-weight:700;transition:translate .1s,box-shadow .1s}
+.acts button:active,.pill:active,.cb button:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0}
+.acts button{flex:1;padding:8px 6px}
+.acts .go,.big{background:var(--pink)!important;border-color:var(--pink)!important;color:#fff;box-shadow:0 4px 0 #9c1645!important;font-weight:900!important}
+.pill{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;color:var(--pink);font-weight:900}
+#vRoom .pill{position:static;width:100%;margin-top:12px}
+/* 通話：奶油色手帳頁，不另開深色畫面 */
+#call{z-index:20;padding:calc(26px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));background:var(--soft)}
+#ci{width:84px;height:84px;margin:0 auto 8px}#ci .em{width:86%}#call:has(.ans) #ci{animation:wig .5s ease-in-out infinite}
+#call .who{text-align:center;font-size:27px;font-weight:900;line-height:1.3;color:var(--pink)}#call .st{text-align:center;font-weight:700;font-size:15px}
+#cl{flex:1;overflow:auto;margin:16px 0 20px;padding:20px 16px;display:flex;flex-direction:column;gap:15px;background:var(--cream);border:3px solid var(--candy);border-radius:22px;box-shadow:0 6px 0 #f5a3c0}
+#cl p{font-size:19px;line-height:1.6}#cl p b{display:block;font-size:14px;font-weight:900;color:var(--mute);line-height:1.4}
+#cl p.r{text-align:right;color:var(--pink);font-weight:700}
+#cl:empty{visibility:hidden}
+.cb{display:flex;gap:14px;justify-content:center;min-height:56px}.cb button{min-height:54px;padding:8px 32px;font-size:18px;font-weight:900}
+.cb .ans{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 #9c1645}
+#bar{background:var(--gold);font-weight:900;font-size:15px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center}
+#bar:not([hidden])+header{padding-top:8px}
+/* 時間卡與首頁：放射底＋掛牌 */
+#card,.poster{background:var(--candy);overflow:hidden;display:grid;place-items:center}
+.ray{position:absolute;left:50%;top:50%;width:1700px;height:1700px;margin:-850px;background:repeating-conic-gradient(#ff8fb6 0 10deg,transparent 10deg 20deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#card{z-index:30;padding:24px;cursor:pointer}
+.sleeve{position:relative;width:min(88%,350px);background:var(--cream);border-radius:22px;padding:38px 20px 26px;text-align:center;transform:rotate(-3deg);border:5px solid #fff;box-shadow:0 0 0 3px var(--ink),0 12px 0 #d6265f55}
+.sleeve::before{content:"";position:absolute;top:10px;left:50%;width:56px;height:13px;margin-left:-28px;border-radius:9px;background:var(--candy);border:3px solid var(--ink)}
+.sleeve .d,.sleeve h1{font-size:40px;line-height:1.2;font-weight:900;color:var(--pink);white-space:pre-line}
+.sleeve p{font-weight:700;font-size:16px;margin-top:10px;white-space:pre-line}
+.sleeve .g{font-weight:900;font-size:17px;color:var(--pink);margin:0 0 4px}
+.tip{position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 20px;font-weight:900;color:var(--pink);animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+#start,#end{z-index:40;overflow:auto}
+.poster{position:relative;flex:1 0 auto;min-height:340px;max-height:520px;padding:40px 20px;border-radius:0 0 36px 36px}
+.deco{position:absolute;width:17.5%;max-width:80px}
+.pad{padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.big{min-height:54px;font-size:18px;width:100%;margin-top:18px;border-radius:999px;flex:none}
+#end .pad{padding-top:calc(26px + env(safe-area-inset-top))}
+.paper{position:relative;background:#fff;border:3px solid var(--candy);border-radius:22px;padding:26px 18px 20px;box-shadow:0 6px 0 #f5a3c0}
+.paper::before,.hook::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:22px;margin-left:-48px;transform:rotate(-2deg);background:repeating-linear-gradient(45deg,#ffe27a 0 8px,#fff3b8 8px 16px)}
+.paper h1{font-size:31px;font-weight:900;line-height:1.25;color:var(--pink);margin:2px 0 12px}
+.txt{white-space:pre-line;font-size:17px}
+#end h2{font-size:19px;font-weight:900;margin:26px 0 0}
+#end ul{padding:0}#end li{list-style:none;background:#fff;border:2.5px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px 15px;margin-top:11px;font-weight:700}
+#end li small{display:block;color:var(--mute);font-size:14px;font-weight:500}
+.hook{position:relative;border-radius:20px;padding:24px 18px 16px;margin-top:34px;background:color-mix(in srgb,#f5d3a7 34%,#fff)}
+.hook b{font-size:19px;font-weight:900}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -97,20 +125,25 @@ header small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
     <div id="log" aria-live="polite"></div>
     <div id="box"><div id="since" hidden></div><div class="field" id="field"></div><div class="acts" id="acts"></div><button class="pill" id="pillR" hidden></button></div>
   </section>
-  <section class="view" id="call" hidden><div class="who" id="cw"></div><div class="st" id="cs"></div><div id="cl" aria-live="polite"></div><div class="cb" id="cb"></div></section>
+  <section class="view" id="call" hidden><div id="ci" class="pf"></div><div class="who" id="cw"></div><div class="st" id="cs"></div><div id="cl" aria-live="polite"></div><div class="cb" id="cb"></div></section>
   <section class="view" id="card" hidden></section>
   <section class="view" id="end" hidden></section>
   <section class="view" id="start">
-    <div class="demo"><div class="field on">我會去</div></div>
-    <h1>沒送出的<br>那句話</h1>
-    <p>你拿著子瑜的手機。話都已經打好了，你只決定要送出、刪掉，還是先放著。</p>
-    <button class="big" id="go">打開手機</button>
-    <p class="note">《第九顆星》試玩版，約 5 分鐘。非官方同人創作，對話、通話與情節都是虛構，與真實人物無關。標示「待補」的地方還沒寫對白。</p>
+    <div class="poster"><div class="ray"></div><div class="deco" style="left:5%;top:7%;rotate:-8deg"><svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="w3" fill="none" stroke="#6b1d42" stroke-width="12" stroke-linecap="round" d="M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14"/><path fill="none" stroke="#e0a066" stroke-width="5" stroke-linecap="round" d="M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14"/><path fill="#83aadf" d="M30 40Q8 36 6 48Q18 54 32 50Z"/><path fill="#83aadf" d="M70 40Q92 36 94 48Q82 54 68 50Z"/><path fill="#83aadf" d="M50 26Q76 26 76 54Q76 76 60 88Q50 94 40 88Q24 76 24 54Q24 26 50 26Z"/><circle cx="42" cy="36" r="3" fill="#fff" stroke="none"/><circle cx="56" cy="34" r="2.4" fill="#fff" stroke="none"/><circle cx="50" cy="40" r="2" fill="#fff" stroke="none"/><circle cx="40" cy="56" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="41.4" cy="54.5" r="1.4" fill="#fff" stroke="none"/><circle cx="60" cy="56" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="61.4" cy="54.5" r="1.4" fill="#fff" stroke="none"/><ellipse cx="50" cy="77" rx="13" ry="10" fill="#fff" stroke="none"/><ellipse cx="50" cy="74" rx="5" ry="3.5" fill="#6b1d42" stroke="none"/></g></g><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="w3" fill="none" stroke="#6b1d42" stroke-width="12" stroke-linecap="round" d="M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14"/><path fill="none" stroke="#e0a066" stroke-width="5" stroke-linecap="round" d="M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14"/><path fill="#83aadf" d="M30 40Q8 36 6 48Q18 54 32 50Z"/><path fill="#83aadf" d="M70 40Q92 36 94 48Q82 54 68 50Z"/><path fill="#83aadf" d="M50 26Q76 26 76 54Q76 76 60 88Q50 94 40 88Q24 76 24 54Q24 26 50 26Z"/><circle cx="42" cy="36" r="3" fill="#fff" stroke="none"/><circle cx="56" cy="34" r="2.4" fill="#fff" stroke="none"/><circle cx="50" cy="40" r="2" fill="#fff" stroke="none"/><circle cx="40" cy="56" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="41.4" cy="54.5" r="1.4" fill="#fff" stroke="none"/><circle cx="60" cy="56" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="61.4" cy="54.5" r="1.4" fill="#fff" stroke="none"/><ellipse cx="50" cy="77" rx="13" ry="10" fill="#fff" stroke="none"/><ellipse cx="50" cy="74" rx="5" ry="3.5" fill="#6b1d42" stroke="none"/></g></svg></div><div class="deco" style="right:6%;top:6%;rotate:9deg"><svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="35" cy="28" rx="10" ry="25" fill="#f5aab8" transform="rotate(-10 35 28)"/><ellipse cx="65" cy="28" rx="10" ry="25" fill="#f5aab8" transform="rotate(10 65 28)"/><ellipse cx="35" cy="30" rx="4" ry="15" fill="#ffc2d6" stroke="none" transform="rotate(-10 35 30)"/><ellipse cx="65" cy="30" rx="4" ry="15" fill="#ffc2d6" stroke="none" transform="rotate(10 65 30)"/><ellipse cx="50" cy="66" rx="32" ry="28" fill="#f5aab8"/><circle cx="39" cy="63" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="40.4" cy="61.5" r="1.4" fill="#fff" stroke="none"/><circle cx="61" cy="63" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="62.4" cy="61.5" r="1.4" fill="#fff" stroke="none"/><ellipse cx="30" cy="72" rx="6" ry="3.6" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="70" cy="72" rx="6" ry="3.6" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="50" cy="71" rx="4.8" ry="3.4" fill="#ff5f93" stroke="none"/><path fill="none" stroke-width="3" d="M50 73.5Q46.5 78 42.5 75.5M50 73.5Q53.5 78 57.5 75.5"/></g></g><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="35" cy="28" rx="10" ry="25" fill="#f5aab8" transform="rotate(-10 35 28)"/><ellipse cx="65" cy="28" rx="10" ry="25" fill="#f5aab8" transform="rotate(10 65 28)"/><ellipse cx="35" cy="30" rx="4" ry="15" fill="#ffc2d6" stroke="none" transform="rotate(-10 35 30)"/><ellipse cx="65" cy="30" rx="4" ry="15" fill="#ffc2d6" stroke="none" transform="rotate(10 65 30)"/><ellipse cx="50" cy="66" rx="32" ry="28" fill="#f5aab8"/><circle cx="39" cy="63" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="40.4" cy="61.5" r="1.4" fill="#fff" stroke="none"/><circle cx="61" cy="63" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="62.4" cy="61.5" r="1.4" fill="#fff" stroke="none"/><ellipse cx="30" cy="72" rx="6" ry="3.6" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="70" cy="72" rx="6" ry="3.6" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="50" cy="71" rx="4.8" ry="3.4" fill="#ff5f93" stroke="none"/><path fill="none" stroke-width="3" d="M50 73.5Q46.5 78 42.5 75.5M50 73.5Q53.5 78 57.5 75.5"/></g></svg></div><div class="deco" style="left:3%;bottom:13%;rotate:6deg"><svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#7ed08a" d="M53 24Q57 5 84 9Q81 30 53 24Z"/><path fill="#a2d7ed" d="M50 93Q41 91 32 87Q9 77 9 53Q9 24 34 23Q44 23 50 30Q56 23 66 23Q91 24 91 53Q91 77 68 87Q59 91 50 93Z"/><path fill="#6b1d42" fill-opacity=".13" stroke="none" d="M88.5 48Q91 75 66 84.5Q58 87.5 50 91.5Q46 89.5 41 87.5Q80 83 88.5 48Z"/><path fill="none" stroke="#fff" stroke-opacity=".75" d="M20 47Q21 37 29 34"/><path fill="none" stroke-width="4" d="M50 30Q40 46 47 64"/><path fill="none" d="M50 29Q50 20 45 14"/></g></g><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#7ed08a" d="M53 24Q57 5 84 9Q81 30 53 24Z"/><path fill="#a2d7ed" d="M50 93Q41 91 32 87Q9 77 9 53Q9 24 34 23Q44 23 50 30Q56 23 66 23Q91 24 91 53Q91 77 68 87Q59 91 50 93Z"/><path fill="#6b1d42" fill-opacity=".13" stroke="none" d="M88.5 48Q91 75 66 84.5Q58 87.5 50 91.5Q46 89.5 41 87.5Q80 83 88.5 48Z"/><path fill="none" stroke="#fff" stroke-opacity=".75" d="M20 47Q21 37 29 34"/><path fill="none" stroke-width="4" d="M50 30Q40 46 47 64"/><path fill="none" d="M50 29Q50 20 45 14"/></g></svg></div><div class="deco" style="right:4%;bottom:14%;rotate:-7deg"><svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="56" r="37" fill="#f5d3a7"/><circle cx="50" cy="56" r="27" fill="#fff3d6" stroke="none"/><path fill="#f5d3a7" stroke="none" d="M50 53L41 33Q50 28 59 33ZM53 54L63 35Q73 41 74 51ZM53 59L74 61Q72 72 63 77ZM50 60L59 79Q50 84 41 79ZM47 59L37 77Q28 72 26 61ZM47 54L26 51Q27 41 37 35Z"/><path fill="#7ed08a" d="M50 20Q56 2 78 8Q74 26 50 20Z"/></g></g><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="56" r="37" fill="#f5d3a7"/><circle cx="50" cy="56" r="27" fill="#fff3d6" stroke="none"/><path fill="#f5d3a7" stroke="none" d="M50 53L41 33Q50 28 59 33ZM53 54L63 35Q73 41 74 51ZM53 59L74 61Q72 72 63 77ZM50 60L59 79Q50 84 41 79ZM47 59L37 77Q28 72 26 61ZM47 54L26 51Q27 41 37 35Z"/><path fill="#7ed08a" d="M50 20Q56 2 78 8Q74 26 50 20Z"/></g></svg></div><div class="deco" style="left:41%;bottom:3%;rotate:3deg"><svg class="em" viewBox="-8 -8 116 116" aria-hidden="true"><g class="wo"><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="36" cy="93" rx="12" ry="6" fill="#ffb347"/><ellipse cx="64" cy="93" rx="12" ry="6" fill="#ffb347"/><ellipse cx="50" cy="52" rx="35" ry="37" fill="#b4a2cd"/><path fill="#fff" stroke="none" d="M50 38Q61 27 70 37Q77 48 74 62Q69 83 50 83Q31 83 26 62Q23 48 30 37Q39 27 50 38Z"/><circle cx="39" cy="49" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="40.4" cy="47.5" r="1.4" fill="#fff" stroke="none"/><circle cx="61" cy="49" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="62.4" cy="47.5" r="1.4" fill="#fff" stroke="none"/><path fill="#ffb347" stroke-width="3" d="M42 57Q50 52 58 57Q56 65 50 68Q44 65 42 57Z"/><ellipse cx="33" cy="61" rx="5.5" ry="3.4" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="67" cy="61" rx="5.5" ry="3.4" fill="#ff8fb5" stroke="none" opacity=".75"/></g></g><g stroke="#6b1d42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="36" cy="93" rx="12" ry="6" fill="#ffb347"/><ellipse cx="64" cy="93" rx="12" ry="6" fill="#ffb347"/><ellipse cx="50" cy="52" rx="35" ry="37" fill="#b4a2cd"/><path fill="#fff" stroke="none" d="M50 38Q61 27 70 37Q77 48 74 62Q69 83 50 83Q31 83 26 62Q23 48 30 37Q39 27 50 38Z"/><circle cx="39" cy="49" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="40.4" cy="47.5" r="1.4" fill="#fff" stroke="none"/><circle cx="61" cy="49" r="4.2" fill="#6b1d42" stroke="none"/><circle cx="62.4" cy="47.5" r="1.4" fill="#fff" stroke="none"/><path fill="#ffb347" stroke-width="3" d="M42 57Q50 52 58 57Q56 65 50 68Q44 65 42 57Z"/><ellipse cx="33" cy="61" rx="5.5" ry="3.4" fill="#ff8fb5" stroke="none" opacity=".75"/><ellipse cx="67" cy="61" rx="5.5" ry="3.4" fill="#ff8fb5" stroke="none" opacity=".75"/></g></svg></div><div class="sleeve"><p class="g">第九顆星</p><h1>沒送出的
+那句話</h1><p>2019 – 2026</p></div></div>
+    <div class="pad"><p>你拿著子瑜的手機。話都已經打好了，你只決定要送出、刪掉，還是先放著。</p>
+    <button class="btn big" id="go">打開手機</button>
+    <p class="note">試玩版，約 5 分鐘。非官方同人創作，對話、通話與情節都是虛構，與真實人物無關。標示「待補」的地方還沒寫對白。</p></div>
   </section>
 </div>
 <script>
 const $=i=>document.getElementById(i);
-const P={nayeon:['娜璉','璉','#a9dff0'],sana:['Sana','S','#d9c2f2'],momo:['Momo','M','#ffc6b0'],mina:['Mina','M','#a8e3d4']};
+const EM={"nayeon": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"35\" cy=\"28\" rx=\"10\" ry=\"25\" fill=\"#f5aab8\" transform=\"rotate(-10 35 28)\"/><ellipse cx=\"65\" cy=\"28\" rx=\"10\" ry=\"25\" fill=\"#f5aab8\" transform=\"rotate(10 65 28)\"/><ellipse cx=\"35\" cy=\"30\" rx=\"4\" ry=\"15\" fill=\"#ffc2d6\" stroke=\"none\" transform=\"rotate(-10 35 30)\"/><ellipse cx=\"65\" cy=\"30\" rx=\"4\" ry=\"15\" fill=\"#ffc2d6\" stroke=\"none\" transform=\"rotate(10 65 30)\"/><ellipse cx=\"50\" cy=\"66\" rx=\"32\" ry=\"28\" fill=\"#f5aab8\"/><circle cx=\"39\" cy=\"63\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"40.4\" cy=\"61.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"61\" cy=\"63\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"62.4\" cy=\"61.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"72\" rx=\"6\" ry=\"3.6\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"70\" cy=\"72\" rx=\"6\" ry=\"3.6\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"50\" cy=\"71\" rx=\"4.8\" ry=\"3.4\" fill=\"#ff5f93\" stroke=\"none\"/><path fill=\"none\" stroke-width=\"3\" d=\"M50 73.5Q46.5 78 42.5 75.5M50 73.5Q53.5 78 57.5 75.5\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"35\" cy=\"28\" rx=\"10\" ry=\"25\" fill=\"#f5aab8\" transform=\"rotate(-10 35 28)\"/><ellipse cx=\"65\" cy=\"28\" rx=\"10\" ry=\"25\" fill=\"#f5aab8\" transform=\"rotate(10 65 28)\"/><ellipse cx=\"35\" cy=\"30\" rx=\"4\" ry=\"15\" fill=\"#ffc2d6\" stroke=\"none\" transform=\"rotate(-10 35 30)\"/><ellipse cx=\"65\" cy=\"30\" rx=\"4\" ry=\"15\" fill=\"#ffc2d6\" stroke=\"none\" transform=\"rotate(10 65 30)\"/><ellipse cx=\"50\" cy=\"66\" rx=\"32\" ry=\"28\" fill=\"#f5aab8\"/><circle cx=\"39\" cy=\"63\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"40.4\" cy=\"61.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"61\" cy=\"63\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"62.4\" cy=\"61.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"72\" rx=\"6\" ry=\"3.6\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"70\" cy=\"72\" rx=\"6\" ry=\"3.6\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"50\" cy=\"71\" rx=\"4.8\" ry=\"3.4\" fill=\"#ff5f93\" stroke=\"none\"/><path fill=\"none\" stroke-width=\"3\" d=\"M50 73.5Q46.5 78 42.5 75.5M50 73.5Q53.5 78 57.5 75.5\"/><\/g><\/svg>", "man": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"w3\" fill=\"none\" stroke=\"#6b1d42\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14\"/><path fill=\"none\" stroke=\"#e0a066\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14\"/><path fill=\"#83aadf\" d=\"M30 40Q8 36 6 48Q18 54 32 50Z\"/><path fill=\"#83aadf\" d=\"M70 40Q92 36 94 48Q82 54 68 50Z\"/><path fill=\"#83aadf\" d=\"M50 26Q76 26 76 54Q76 76 60 88Q50 94 40 88Q24 76 24 54Q24 26 50 26Z\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"56\" cy=\"34\" r=\"2.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"50\" cy=\"40\" r=\"2\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"40\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"41.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"61.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"77\" rx=\"13\" ry=\"10\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"74\" rx=\"5\" ry=\"3.5\" fill=\"#6b1d42\" stroke=\"none\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"w3\" fill=\"none\" stroke=\"#6b1d42\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14\"/><path fill=\"none\" stroke=\"#e0a066\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M38 30L28 6M30 18L16 14M62 30L72 6M70 18L84 14\"/><path fill=\"#83aadf\" d=\"M30 40Q8 36 6 48Q18 54 32 50Z\"/><path fill=\"#83aadf\" d=\"M70 40Q92 36 94 48Q82 54 68 50Z\"/><path fill=\"#83aadf\" d=\"M50 26Q76 26 76 54Q76 76 60 88Q50 94 40 88Q24 76 24 54Q24 26 50 26Z\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"56\" cy=\"34\" r=\"2.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"50\" cy=\"40\" r=\"2\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"40\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"41.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"61.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"77\" rx=\"13\" ry=\"10\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"74\" rx=\"5\" ry=\"3.5\" fill=\"#6b1d42\" stroke=\"none\"/><\/g><\/svg>", "mina": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"36\" cy=\"93\" rx=\"12\" ry=\"6\" fill=\"#ffb347\"/><ellipse cx=\"64\" cy=\"93\" rx=\"12\" ry=\"6\" fill=\"#ffb347\"/><ellipse cx=\"50\" cy=\"52\" rx=\"35\" ry=\"37\" fill=\"#b4a2cd\"/><path fill=\"#fff\" stroke=\"none\" d=\"M50 38Q61 27 70 37Q77 48 74 62Q69 83 50 83Q31 83 26 62Q23 48 30 37Q39 27 50 38Z\"/><circle cx=\"39\" cy=\"49\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"40.4\" cy=\"47.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"61\" cy=\"49\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"62.4\" cy=\"47.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><path fill=\"#ffb347\" stroke-width=\"3\" d=\"M42 57Q50 52 58 57Q56 65 50 68Q44 65 42 57Z\"/><ellipse cx=\"33\" cy=\"61\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"67\" cy=\"61\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"36\" cy=\"93\" rx=\"12\" ry=\"6\" fill=\"#ffb347\"/><ellipse cx=\"64\" cy=\"93\" rx=\"12\" ry=\"6\" fill=\"#ffb347\"/><ellipse cx=\"50\" cy=\"52\" rx=\"35\" ry=\"37\" fill=\"#b4a2cd\"/><path fill=\"#fff\" stroke=\"none\" d=\"M50 38Q61 27 70 37Q77 48 74 62Q69 83 50 83Q31 83 26 62Q23 48 30 37Q39 27 50 38Z\"/><circle cx=\"39\" cy=\"49\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"40.4\" cy=\"47.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"61\" cy=\"49\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"62.4\" cy=\"47.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><path fill=\"#ffb347\" stroke-width=\"3\" d=\"M42 57Q50 52 58 57Q56 65 50 68Q44 65 42 57Z\"/><ellipse cx=\"33\" cy=\"61\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"67\" cy=\"61\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><\/g><\/svg>", "sana": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"56\" r=\"37\" fill=\"#f5d3a7\"/><circle cx=\"50\" cy=\"56\" r=\"27\" fill=\"#fff3d6\" stroke=\"none\"/><path fill=\"#f5d3a7\" stroke=\"none\" d=\"M50 53L41 33Q50 28 59 33ZM53 54L63 35Q73 41 74 51ZM53 59L74 61Q72 72 63 77ZM50 60L59 79Q50 84 41 79ZM47 59L37 77Q28 72 26 61ZM47 54L26 51Q27 41 37 35Z\"/><path fill=\"#7ed08a\" d=\"M50 20Q56 2 78 8Q74 26 50 20Z\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"56\" r=\"37\" fill=\"#f5d3a7\"/><circle cx=\"50\" cy=\"56\" r=\"27\" fill=\"#fff3d6\" stroke=\"none\"/><path fill=\"#f5d3a7\" stroke=\"none\" d=\"M50 53L41 33Q50 28 59 33ZM53 54L63 35Q73 41 74 51ZM53 59L74 61Q72 72 63 77ZM50 60L59 79Q50 84 41 79ZM47 59L37 77Q28 72 26 61ZM47 54L26 51Q27 41 37 35Z\"/><path fill=\"#7ed08a\" d=\"M50 20Q56 2 78 8Q74 26 50 20Z\"/><\/g><\/svg>", "momo": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#7ed08a\" d=\"M53 24Q57 5 84 9Q81 30 53 24Z\"/><path fill=\"#a2d7ed\" d=\"M50 93Q41 91 32 87Q9 77 9 53Q9 24 34 23Q44 23 50 30Q56 23 66 23Q91 24 91 53Q91 77 68 87Q59 91 50 93Z\"/><path fill=\"#6b1d42\" fill-opacity=\".13\" stroke=\"none\" d=\"M88.5 48Q91 75 66 84.5Q58 87.5 50 91.5Q46 89.5 41 87.5Q80 83 88.5 48Z\"/><path fill=\"none\" stroke=\"#fff\" stroke-opacity=\".75\" d=\"M20 47Q21 37 29 34\"/><path fill=\"none\" stroke-width=\"4\" d=\"M50 30Q40 46 47 64\"/><path fill=\"none\" d=\"M50 29Q50 20 45 14\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#7ed08a\" d=\"M53 24Q57 5 84 9Q81 30 53 24Z\"/><path fill=\"#a2d7ed\" d=\"M50 93Q41 91 32 87Q9 77 9 53Q9 24 34 23Q44 23 50 30Q56 23 66 23Q91 24 91 53Q91 77 68 87Q59 91 50 93Z\"/><path fill=\"#6b1d42\" fill-opacity=\".13\" stroke=\"none\" d=\"M88.5 48Q91 75 66 84.5Q58 87.5 50 91.5Q46 89.5 41 87.5Q80 83 88.5 48Z\"/><path fill=\"none\" stroke=\"#fff\" stroke-opacity=\".75\" d=\"M20 47Q21 37 29 34\"/><path fill=\"none\" stroke-width=\"4\" d=\"M50 30Q40 46 47 64\"/><path fill=\"none\" d=\"M50 29Q50 20 45 14\"/><\/g><\/svg>", "rin": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#f08584\" d=\"M16 78L10 32L32 50L50 20L68 50L90 32L84 78Z\"/><path fill=\"#fff\" d=\"M16 78H84V88H16Z\"/><circle cx=\"50\" cy=\"20\" r=\"7\" fill=\"#ff5f93\"/><circle cx=\"10\" cy=\"32\" r=\"6\" fill=\"#ffe27a\"/><circle cx=\"90\" cy=\"32\" r=\"6\" fill=\"#ffe27a\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#f08584\" d=\"M16 78L10 32L32 50L50 20L68 50L90 32L84 78Z\"/><path fill=\"#fff\" d=\"M16 78H84V88H16Z\"/><circle cx=\"50\" cy=\"20\" r=\"7\" fill=\"#ff5f93\"/><circle cx=\"10\" cy=\"32\" r=\"6\" fill=\"#ffe27a\"/><circle cx=\"90\" cy=\"32\" r=\"6\" fill=\"#ffe27a\"/><\/g><\/svg>", "kai": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#c7dc93\" d=\"M50 94Q20 78 14 50Q12 30 32 28Q42 26 50 32Q58 26 68 28Q88 30 86 50Q80 78 50 94Z\"/><ellipse cx=\"34\" cy=\"46\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"44\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"66\" cy=\"46\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"28\" cy=\"60\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"42\" cy=\"58\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"58\" cy=\"58\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"72\" cy=\"60\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"38\" cy=\"72\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"52\" cy=\"72\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"64\" cy=\"70\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"84\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><path fill=\"#7ed08a\" d=\"M50 34L36 22L44 22L38 12L50 20L62 12L56 22L64 22Z\"/><path fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M50 20V8\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#c7dc93\" d=\"M50 94Q20 78 14 50Q12 30 32 28Q42 26 50 32Q58 26 68 28Q88 30 86 50Q80 78 50 94Z\"/><ellipse cx=\"34\" cy=\"46\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"44\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"66\" cy=\"46\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"28\" cy=\"60\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"42\" cy=\"58\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"58\" cy=\"58\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"72\" cy=\"60\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"38\" cy=\"72\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"52\" cy=\"72\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"64\" cy=\"70\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"84\" rx=\"2.2\" ry=\"3.4\" fill=\"#fff3b8\" stroke=\"none\"/><path fill=\"#7ed08a\" d=\"M50 34L36 22L44 22L38 12L50 20L62 12L56 22L64 22Z\"/><path fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M50 20V8\"/><\/g><\/svg>", "an": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"55\" r=\"34\" fill=\"#9dd5ca\"/><ellipse cx=\"13\" cy=\"54\" rx=\"10.5\" ry=\"24\" fill=\"#9dd5ca\" transform=\"rotate(12 13 54)\"/><ellipse cx=\"87\" cy=\"54\" rx=\"10.5\" ry=\"24\" fill=\"#9dd5ca\" transform=\"rotate(-12 87 54)\"/><ellipse cx=\"13\" cy=\"58\" rx=\"4.5\" ry=\"14\" fill=\"#000\" stroke=\"none\" opacity=\".12\" transform=\"rotate(12 13 58)\"/><ellipse cx=\"87\" cy=\"58\" rx=\"4.5\" ry=\"14\" fill=\"#000\" stroke=\"none\" opacity=\".12\" transform=\"rotate(-12 87 58)\"/><circle cx=\"40\" cy=\"54\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"41.4\" cy=\"52.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60\" cy=\"54\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"61.4\" cy=\"52.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"32\" cy=\"63\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"68\" cy=\"63\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"50\" cy=\"70\" rx=\"15\" ry=\"12.5\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"63\" rx=\"6\" ry=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><path fill=\"#ff7fab\" stroke-width=\"2.5\" d=\"M43.5 69.5Q50 70.8 56.5 69.5Q56 78.5 50 78.5Q44 78.5 43.5 69.5Z\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"55\" r=\"34\" fill=\"#9dd5ca\"/><ellipse cx=\"13\" cy=\"54\" rx=\"10.5\" ry=\"24\" fill=\"#9dd5ca\" transform=\"rotate(12 13 54)\"/><ellipse cx=\"87\" cy=\"54\" rx=\"10.5\" ry=\"24\" fill=\"#9dd5ca\" transform=\"rotate(-12 87 54)\"/><ellipse cx=\"13\" cy=\"58\" rx=\"4.5\" ry=\"14\" fill=\"#000\" stroke=\"none\" opacity=\".12\" transform=\"rotate(12 13 58)\"/><ellipse cx=\"87\" cy=\"58\" rx=\"4.5\" ry=\"14\" fill=\"#000\" stroke=\"none\" opacity=\".12\" transform=\"rotate(-12 87 58)\"/><circle cx=\"40\" cy=\"54\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"41.4\" cy=\"52.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60\" cy=\"54\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"61.4\" cy=\"52.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"32\" cy=\"63\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"68\" cy=\"63\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"50\" cy=\"70\" rx=\"15\" ry=\"12.5\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"63\" rx=\"6\" ry=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><path fill=\"#ff7fab\" stroke-width=\"2.5\" d=\"M43.5 69.5Q50 70.8 56.5 69.5Q56 78.5 50 78.5Q44 78.5 43.5 69.5Z\"/><\/g><\/svg>", "qiao": "<svg class=\"em\" viewBox=\"-8 -8 116 116\" aria-hidden=\"true\"><g class=\"wo\"><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#f7eef3\" d=\"M22 42Q16 22 29 17Q37 20 40 27Q41 10 52 6Q60 12 61 27Q66 18 75 18Q85 26 78 42Z\"/><circle cx=\"50\" cy=\"57\" r=\"34\" fill=\"#f7eef3\"/><circle cx=\"32\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"33.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"68\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"69.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><path fill=\"none\" stroke-width=\"4.5\" d=\"M23 44L41 48M77 44L59 48\"/><ellipse cx=\"26\" cy=\"68\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"74\" cy=\"68\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><path fill=\"#ffc34d\" stroke-width=\"4\" d=\"M39 63Q50 55 61 63Q62 75 50 84Q38 75 39 63Z\"/><circle cx=\"46\" cy=\"65\" r=\"1.6\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"54\" cy=\"65\" r=\"1.6\" fill=\"#6b1d42\" stroke=\"none\"/><\/g><\/g><g stroke=\"#6b1d42\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path fill=\"#f7eef3\" d=\"M22 42Q16 22 29 17Q37 20 40 27Q41 10 52 6Q60 12 61 27Q66 18 75 18Q85 26 78 42Z\"/><circle cx=\"50\" cy=\"57\" r=\"34\" fill=\"#f7eef3\"/><circle cx=\"32\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"33.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"68\" cy=\"56\" r=\"4.2\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"69.4\" cy=\"54.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><path fill=\"none\" stroke-width=\"4.5\" d=\"M23 44L41 48M77 44L59 48\"/><ellipse cx=\"26\" cy=\"68\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"74\" cy=\"68\" rx=\"5.5\" ry=\"3.4\" fill=\"#ff8fb5\" stroke=\"none\" opacity=\".75\"/><path fill=\"#ffc34d\" stroke-width=\"4\" d=\"M39 63Q50 55 61 63Q62 75 50 84Q38 75 39 63Z\"/><circle cx=\"46\" cy=\"65\" r=\"1.6\" fill=\"#6b1d42\" stroke=\"none\"/><circle cx=\"54\" cy=\"65\" r=\"1.6\" fill=\"#6b1d42\" stroke=\"none\"/><\/g><\/svg>"};
+const P={nayeon:['娜璉','','#f5aab8'],sana:['Sana','','#f5d3a7'],momo:['Momo','','#a2d7ed'],mina:['Mina','','#b4a2cd']};
+const PHONE='<svg class="em" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h2.6l1.8 4.4-2.2 1.4a10 10 0 0 0 5.5 5.5l1.4-2.2L20 14.9v2.6a2.5 2.5 0 0 1-2.5 2.5A13.5 13.5 0 0 1 4 6.5 2.5 2.5 0 0 1 6.5 4z" fill="#ff7fab" stroke="#6b1d42" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const CNAME={'娜璉':'nayeon'};
+const face=k=>`<span class="pf" style="--c:${P[k][2]}">${EM[k]}</span>`;
+const faces={all:()=>`<span class="pf nine" style="--c:#ff7fab">${['rin','momo','nayeon','man','mina','kai','sana','an','qiao'].map(k=>EM[k]).join('')}</span>`,small:()=>`<span class="pf four" style="--c:#ffe27a">${['nayeon','momo','sana','mina'].map(k=>EM[k]).join('')}</span>`,sana:()=>face('sana')};
 let R,F,cur,now,waiting,fast,choice,pillFn,run=0,callOn;
 const DEAD={};
 function fresh(){
@@ -140,7 +173,7 @@ function drawRoom(pop){
     const last=pop&&i===r.m.length-1?' pop':'';
     if(m.w==='me'){h+=`<div class="m me${last}"><div class="bd">${bubble(m)}<div class="mt">${m.rd?'已讀 '+(r.c?m.rd:'')+'・':''}${m.at}</div></div></div>`;return}
     const p=P[m.w],q=r.m[i-1],c=q&&q.w===m.w?' cont':'';
-    h+=`<div class="m${c}${last}"><div class="av" style="background:${p[2]}">${p[1]}</div><div class="bd"><div class="nm">${p[0]}</div>${bubble(m)}${m.k==='type'?'':`<div class="mt">${m.at}</div>`}</div></div>`});
+    h+=`<div class="m${c}${last}">${face(m.w)}<div class="bd" style="--c:${p[2]}"><div class="nm">${p[0]}</div>${bubble(m)}${m.k==='type'?'':`<div class="mt">${m.at}</div>`}</div></div>`});
   L.innerHTML=h;drawBox();L.scrollTop=L.scrollHeight}
 function drawBox(){
   const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=$('log'),low=L.scrollHeight-L.scrollTop-L.clientHeight<60;
@@ -160,8 +193,8 @@ function drawList(){
   Object.entries(R).filter(([,r])=>!r.hide).forEach(([k,r])=>{
     const m=[...r.m].reverse().find(x=>x.k!=='sys');
     const pv=r.d&&!r.d.busy?`<i>草稿${r.d.old?'（2019）':''}</i> ${esc(r.d.t)}`:m?(m.k==='pic'?'傳了一張照片':m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc(m.t)):'';
-    const b=document.createElement('button');b.className='room';
-    b.innerHTML=`<span class="av" style="background:${r.col}">${r.i}</span><span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
+    const b=document.createElement('button');b.className='room'+(r.u?' new':'');
+    b.innerHTML=`${faces[k]()}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
   const p=$('pillL');p.hidden=!pillFn;if(pillFn)p.textContent=pillFn.t}
 function draw(pop){cur?drawRoom(pop):drawList()}
@@ -184,13 +217,13 @@ async function ask(k,leave=true){choice={room:k,leave};draw();let v;do v=await u
 async function pill(t,where='room'){pillFn={t,where};draw();let v;do v=await until();while(v!=='pill');pillFn=null;draw()}
 async function need(k){while(cur!==k)await until()}
 async function card(d,p){
-  const c=$('card');c.innerHTML=`<div class="d">${d}</div><p>${p||''}</p><div class="tip">點一下繼續</div>`;c.hidden=false;
+  const c=$('card');c.innerHTML=`<div class="ray"></div><div class="sleeve"><div class="d">${d}</div><p>${p||''}</p></div><div class="tip">點一下繼續</div>`;c.hidden=false;
   await sleep(500);c.onclick=()=>fire('card');let v;do v=await until();while(v!=='card');c.hidden=true}
 
 /* 通話 */
 function cbtn(t,cls,v){const b=document.createElement('button');b.textContent=t;b.className=cls;b.onclick=()=>fire(v);$('cb').append(b)}
-async function ring(who){$('cw').textContent=who;$('cs').textContent='來電';$('cl').innerHTML='';$('cb').innerHTML='';cbtn('接聽','ans','ans');$('call').hidden=false;let v;do v=await until();while(v!=='ans');$('cs').textContent='通話中';$('cb').innerHTML=''}
-async function dial(who){$('cw').textContent=who;$('cs').textContent='撥號中';$('cl').innerHTML='';$('cb').innerHTML='';$('call').hidden=false;await sleep(1600);$('cs').textContent='通話中'}
+async function ring(who){$('cw').textContent=who;const ck=CNAME[who];$('ci').innerHTML=ck?EM[ck]:PHONE;$('ci').style.setProperty('--c',ck?P[ck][2]:'#ffe27a')$('cs').textContent='來電';$('cl').innerHTML='';$('cb').innerHTML='';cbtn('接聽','ans','ans');$('call').hidden=false;let v;do v=await until();while(v!=='ans');$('cs').textContent='通話中';$('cb').innerHTML=''}
+async function dial(who){$('cw').textContent=who;const ck=CNAME[who];$('ci').innerHTML=ck?EM[ck]:PHONE;$('ci').style.setProperty('--c',ck?P[ck][2]:'#ffe27a')$('cs').textContent='撥號中';$('cl').innerHTML='';$('cb').innerHTML='';$('call').hidden=false;await sleep(1600);$('cs').textContent='通話中'}
 async function line(who,t,cls=''){
   const p=document.createElement('p');p.className=cls;if(who)p.innerHTML=`<b>${who}</b>`;const s=document.createElement('span');p.append(s);$('cl').append(p);
   let skip=false;const id=run;$('cl').onclick=()=>skip=true;
@@ -315,7 +348,7 @@ function finish(){
   (F.deleted||[]).forEach(d=>li.push([d,'刪掉了，沒有人知道']));
   F.left.forEach(d=>{if(!(d==='我會去'&&F.last==='send')&&F.egg!==d&&!(F.last==='del'&&d==='我會去'))li.push([d,'還留在輸入框裡'])});
   if(F.egg)li.push([F.egg,'2026 年才送出']);
-  $('end').innerHTML=`<p>結局</p><h1>${t}</h1><p class="txt">${x}</p>${li.length?`<h2>沒說出口的話</h2><ul>${li.map(l=>`<li>${esc(l[0])}<small>${l[1]}</small></li>`).join('')}</ul>`:''}<div class="hook"><b>那天深夜，Sana 收回了什麼？</b><br>在子瑜的手機裡看不到。要換成 Sana 的手機才知道。（製作中）</div><button class="big" id="again">再玩一次</button><p class="note">共有 4 種結局。非官方同人創作，內容純屬虛構。</p>`;
+  $('end').innerHTML=`<div class="pad"><div class="paper"><b>結局</b><h1>${t}</h1><p class="txt">${x}</p></div>${li.length?`<h2>沒說出口的話</h2><ul>${li.map(l=>`<li>${esc(l[0])}<small>${l[1]}</small></li>`).join('')}</ul>`:''}<div class="hook"><b>那天深夜，Sana 收回了什麼？</b><br>在子瑜的手機裡看不到。要換成 Sana 的手機才知道。（製作中）</div><button class="btn big" id="again">再玩一次</button><p class="note">共有 4 種結局。非官方同人創作，內容純屬虛構。</p></div>`;
   $('end').hidden=false;$('end').scrollTop=0;$('again').onclick=begin}
 function begin(){run++;fresh();['start','end','call','card'].forEach(i=>$(i).hidden=true);$('dial').hidden=true;$('dial').classList.remove('glow');toList();story().catch(e=>{if(e!==DEAD)throw e})}
 $('go').onclick=begin;$('back').onclick=()=>{if(!callOn)toList()};
