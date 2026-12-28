@@ -1,0 +1,190 @@
+# 《第九顆星》劇本 JSON 格式說明
+
+你負責寫劇本，請照這份格式輸出 JSON，匯入後就能直接玩。角色、主角、章節、結局全部由 JSON 決定。
+
+## 交件規則
+
+1. 只輸出一個 JSON，放在程式碼區塊裡。不要加註解，不要用「…」省略內容，不要多逗號。
+2. 第一次交「完整劇本」：要有 title、player、cast、rooms、chapters、endings。
+3. 之後可以一次只交一章：只寫 `{"chapters":[ … ]}`，會自動換掉同一個 id 的章節，其他章不動。如果有改結局，再加上 endings。
+4. 代號（角色、聊天室、紀錄名稱）用英文小寫，顯示給玩家的文字用繁體中文。
+5. 旁白和對話裡要用引號時，請用「」，不要用英文雙引號。
+
+## 整體結構
+
+```
+{
+ "title":"遊戲標題", "subtitle":"標題下的小字", "group":"團名", "heading":"故事名", "intro":"首頁介紹",
+ "player":"a1",
+ "cast":{ "a1":{"name":"角色名","icon":"orange","color":"#f5d3a7"} },
+ "rooms":[
+   {"id":"all","name":"群組名","members":9},
+   {"id":"a2","name":"對方在手機裡的名字","who":"a2","hidden":true}
+ ],
+ "chapters":[ {"id":"2015","title":"2015 年","short":"2015","defaults":{"help":"no"},"steps":[ … ]} ],
+ "endings":[ {"id":"e1","tag":"結局一","title":"結局名","text":"結局文字","hint":"還沒解鎖時的提示"} ],
+ "routes":[ {"label":"2024 年之後走哪條路","options":[{"text":"路線一","set":{"route":"one"}}]} ]
+}
+```
+
+- player：玩家扮演的角色代號。
+- icon：crown 皇冠、rabbit 兔子、ribbon 蝴蝶結、flower 花、raspberry 樹莓、dog 狗、orange 橘子、penguin 企鵝、eagle 老鷹。也可以寫一到兩個字，會變成文字頭像。color 可以不寫。
+- rooms：群組寫 members（人數），私訊寫 who（角色代號）。hidden 代表一開始不出現，有人傳訊息時會自動出現。
+- defaults：直接從這一章開始玩時，用來補上前面章節的選擇。
+- routes：可以不寫。放在首頁，方便直接測試不同路線。
+
+## 紀錄與條件
+
+- 記住玩家的選擇：`"set":{"help":"yes"}`，值一律用文字。
+- 依照紀錄改變內容：`"when":{"help":"yes"}`。任何步驟、選項、通知、台詞都可以加 when。
+- 其中一個就成立：`"when":{"help":["yes","tell"]}`。不是這個才成立：`"when":{"help":{"not":"no"}}`。寫兩個名稱代表兩個都要成立。
+
+## 台詞寫法
+
+`["a2","台詞"]`，要加條件時寫成 `{"who":"a2","text":"台詞","when":{"help":"yes"}}`。
+
+說話的人可以寫：角色代號（寫玩家的代號就是玩家自己說話）、note（旁白）。聊天室裡還可以用 `["typing","a2"]`（正在輸入，又停了）和 `["recall",""]`（收回上一則訊息）。
+
+## 步驟（steps）
+
+手機
+- 時間：`{"type":"time","value":"21:10"}`
+- 手機上方的場景：`{"type":"place","id":"stairs"}`
+- 鎖定畫面：`{"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"…"},{"from":"a2","title":"群組・角色名","text":"…"}]}`
+  玩家會點最後一則通知，打開 room。最後一則如果是角色傳的，會自動變成聊天室的第一則訊息，後面不用再寫一次。一次 2 到 4 則。
+  from 可用角色代號，或 app:cal 行事曆、app:sun 天氣、app:time 時間紀錄、app:pen 提醒、app:mom 家人。
+- 聊天：`{"type":"chat","room":"a2","lines":[["a2","你好"],["note","旁白"]]}`
+- 玩家回訊息：`{"type":"reply","room":"a2","options":[{"text":"好。","set":{"x":"1"},"then":[ 步驟 ]},{"text":"為什麼？","then":[ 步驟 ]}],"hold":{"set":{},"then":[ 步驟 ]},"meet":{"then":[ 步驟 ]}}`
+  1 到 3 句，玩家按「換一句」切換。hold 是「先放著」，meet 是「放下手機」，不需要就不要寫，按鈕不會出現。
+- 按鈕，換場前用：`{"type":"button","text":"去廚房"}`
+- 通話：`{"type":"call","with":"a2","place":"stairs","outgoing":true,"lines":[["a2","喂？"]]}`，outgoing 代表玩家打過去。
+- 改聊天室名稱：`{"type":"rename","room":"a2","name":"新名字"}`
+- 顯示或隱藏聊天室：`{"type":"room","id":"a2","hidden":false}`
+
+主動找人
+- `{"type":"free","title":"休息時間，沒有人找你","limit":2,"people":[{"room":"a2","options":[{"text":"玩家先傳的話","then":[ 步驟 ]}],"set":{"asked":"yes"},"then":[ 步驟 ],"last":true}],"none":{"set":{},"then":[ 步驟 ]}}`
+  options 是玩家可以先傳的話，1 到 3 句。then 是不管傳哪句都會發生的事。last 代表聊完這個人就結束。none 是誰都沒找時發生的事。
+
+見面
+- 開始：`{"type":"meet","place":"kitchen1","title":"廚房","cast":["a1","a2"],"lines":[["note","旁白"],["a2","台詞"]],"button":"最後一顆按鈕的字"}`
+- 選擇：`{"type":"choice","options":[{"text":"「說出來的話」","set":{},"then":[ 步驟 ]},{"text":"做一個動作"}]}`，2 到 4 個。
+- 同一個場景接著演：`{"type":"talk","lines":[ … ]}`
+
+流程
+- 分支：`{"type":"if","test":{"help":"yes"},"then":[ 步驟 ],"else":[ 步驟 ]}`
+- 只記錄：`{"type":"set","values":{"x":"1"}}`
+- 沒有送出的話，放在每章最後：`{"type":"unsent","owner":"2015 年，某某的手機","title":"她沒有送出的話","lines":[{"time":"21:15","text":"…","when":{"help":"yes"}}],"closing":"收尾的一句話"}`
+- 結局：`{"type":"ending","id":"e1"}`
+
+## 寫作提醒
+
+- 一則訊息最好 20 個字以內，超過 45 個字會被提醒。
+- 每個選項後面都要有不同反應，態度也要明顯不同。
+- 前面用 set 記下的事，後面至少用 when 兌現一次。
+
+## 可以用的場景（place）
+
+- `dorm` 宿舍房間、`dorm@day` 宿舍房間（白天）、`dorm@off` 宿舍房間（關燈）
+- `dorm1` 單人房、`dorm1@night` 單人房（晚上）、`dorm1@off` 單人房（關燈）
+- `dorm2` 雙人房、`dorm2@night` 雙人房（晚上）、`dorm2@off` 雙人房（關燈）
+- `dorm3` 三人房、`dorm3@night` 三人房（晚上）、`dorm3@off` 三人房（關燈）
+- `dorm4` 四人房、`dorm4@night` 四人房（晚上）、`dorm4@off` 四人房（關燈）
+- `dorm6` 練習生宿舍、`dorm6@day` 練習生宿舍（白天）、`dorm6@off` 練習生宿舍（關燈）
+- `dorm1b` 另一間單人房、`dorm1b@night` 另一間單人房（晚上）、`dorm1b@off` 另一間單人房（關燈）
+- `dorm2old` 舊宿舍雙人房、`dorm2old@night` 舊宿舍雙人房（晚上）、`dorm2old@off` 舊宿舍雙人房（關燈）
+- `dorm3old` 舊宿舍三人房、`dorm3old@night` 舊宿舍三人房（晚上）、`dorm3old@off` 舊宿舍三人房（關燈）
+- `dormstairs` 房門口
+- `living` 客廳、`living@night` 客廳（晚上）、`living@off` 客廳（關燈）
+- `living1` 小客廳、`living1@night` 小客廳（晚上）、`living1@off` 小客廳（關燈）
+- `living3` 新家客廳、`living3@night` 新家客廳（晚上）、`living3@off` 新家客廳（關燈）
+- `kitchen` 廚房
+- `kitchen1` 舊宿舍廚房
+- `kitchen3` 新家廚房
+- `studio` 練習室、`studio@night` 練習室（晚上）
+- `mystudio` 個人工作室
+- `vocal` 練唱室
+- `recording` 錄音室
+- `office` 公司辦公室
+- `stairs` 公司樓梯間
+- `rooftop` 頂樓、`rooftop@day` 頂樓（白天）、`rooftop@dusk` 頂樓（傍晚）
+- `backstage` 後台
+- `waiting` 待機室
+- `stage` 舞台、`stage@rehearsal` 舞台（彩排）
+- `concert` 演唱會、`concert@rehearsal` 演唱會（彩排）
+- `musicshow` 音樂節目
+- `awards` 頒獎典禮
+- `final` 決賽舞台
+- `judge` 評審席
+- `tvshow` 綜藝節目
+- `talkshow` 談話節目
+- `photo` 攝影棚
+- `fansign` 簽名會
+- `van` 保母車上、`van@day` 保母車上（白天）
+- `airport` 機場
+- `hotel` 飯店
+- `hotel1` 飯店單人房
+- `hotel2` 飯店雙人房
+- `hotel4` 飯店四人房
+- `hotelhall` 飯店走廊
+- `abroad` 國外街頭
+- `street` 街上、`street@day` 街上（白天）、`street@rain` 街上（雨夜）、`street@day-rain` 街上（雨天）
+- `store` 便利商店
+- `restaurant` 餐廳、`restaurant@night` 餐廳（晚上）
+- `bistro` 小酒館
+- `cafe` 咖啡廳
+- `dogcafe` 狗狗咖啡廳
+- `park` 公園
+- `amusement` 遊樂園
+- `cinema` 電影院
+- `karaoke` KTV
+- `beach` 海邊
+- `outdoor` 戶外
+- `birthday` 生日派對
+
+## 完整範例
+
+這份範例可以直接匯入，每種玩法都有用到。
+
+```json
+{
+ "title":"第九顆星","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
+ "player":"hana",
+ "cast":{
+  "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"crown"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"}
+ },
+ "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true}],
+ "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
+ "chapters":[
+  {"id":"2015","title":"第一天","short":"第一天","defaults":{"clue":"no","mood":"calm"},"steps":[
+   {"type":"time","value":"21:10"},
+   {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","title":"LUMI・白露","text":"誰吃了我的布丁"}]},
+   {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},
+   {"type":"reply","room":"all","options":[
+     {"text":"不是我。","set":{"mood":"calm"},"then":[{"type":"chat","room":"all","lines":[["lu","我又沒有說是你"]]}]},
+     {"text":"是什麼口味？","set":{"mood":"curious"},"then":[{"type":"chat","room":"all","lines":[["lu","重點是口味嗎 ㅡㅡ"],["lu","焦糖"]]}]}],
+    "hold":{"set":{"mood":"quiet"},"then":[{"type":"chat","room":"all","lines":[["an","星奈已讀，沒有回。我記下來了"]]}]}},
+   {"type":"free","title":"熄燈前，沒有人找你","limit":2,"people":[
+     {"room":"an","options":[{"text":"第 14 次是誰開的？","then":[{"type":"chat","room":"an","lines":[["an","九點零二分"],["an","腳步聲很慢，像在睡覺"]]}]}],"set":{"clue":"yes"}},
+     {"room":"lu","options":[{"text":"我可以買一個賠你。","then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},
+     {"room":"qiao","options":[{"text":"南喬，你睡了嗎？"}],"then":[{"type":"chat","room":"qiao","lines":[["qiao","( ˘ω˘ ) zzZ"],["qiao","焦糖…"],["recall",""]]}]}],
+    "none":{"set":{"mood":"quiet"}}},
+   {"type":"time","value":"21:40"},
+   {"type":"meet","place":"kitchen1","title":"廚房","cast":["hana","lu"],"lines":[["note","白露蹲在冰箱前面，一層一層地找。"],["lu","說不定是我自己放錯了。"]]},
+   {"type":"choice","options":[
+     {"text":"蹲下來，跟她一起找","set":{"help":"yes"},"then":[{"type":"talk","lines":[["note","你們找到一包過期的起司。沒有布丁。"],["lu","……謝謝。"]]}]},
+     {"text":"「我知道是誰。」","when":{"clue":"yes"},"set":{"help":"tell"},"then":[{"type":"talk","lines":[["lu","誰？"],["hana","她睡著了，不知道自己吃了。"]]}]},
+     {"text":"倒一杯水就走","set":{"help":"no"},"then":[{"type":"talk","lines":[["note","背後的冰箱門，關得很輕。"]]}]}]},
+   {"type":"talk","lines":[["note","口袋裡的手機響了。"]],"button":"接電話"},
+   {"type":"call","with":"rin","place":"stairs","lines":[["rin","便利商店還有十分鐘關門。"],["hana","隊長，你要去買嗎？"],["rin","我只是說，還有十分鐘。"]]},
+   {"type":"button","text":"回房間"},
+   {"type":"unsent","owner":"白露的手機","title":"她沒有送出的話","lines":[{"time":"21:15","text":"其實我只是想有人問我一下"},{"time":"21:50","text":"謝謝你陪我找","when":{"help":"yes"}},{"time":"21:50","text":"原來你知道喔","when":{"help":"tell"}},{"time":"21:50","text":"算了，早點睡","when":{"help":"no"}}],"closing":"這一段會跟著你的選擇改變。"}
+  ]},
+  {"id":"2016","title":"第二天","short":"第二天","defaults":{"help":"no"},"steps":[
+   {"type":"time","value":"08:05"},{"type":"place","id":"kitchen"},
+   {"type":"chat","room":"all","lines":[{"who":"lu","text":"冰箱裡有五個布丁"},{"who":"lu","text":"五個"},{"who":"an","text":"昨晚九點五十五分，有人買的","when":{"help":{"not":"no"}}}]},
+   {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"]]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
+  ]}
+ ],
+ "endings":[{"id":"together","tag":"結局一","title":"寫了名字的布丁","text":"第二天，每個人的布丁上面都有名字。","hint":"陪她一起找，或告訴她你知道的事"},{"id":"alone","tag":"結局二","title":"五個布丁","text":"沒有人說是誰買的。也沒有人問。","hint":"倒一杯水就走"}]
+}
+```
