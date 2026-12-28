@@ -30,6 +30,9 @@
 - player：玩家扮演的角色代號。
 - icon：crown 皇冠、rabbit 兔子、ribbon 蝴蝶結、flower 花、raspberry 樹莓、dog 狗、orange 橘子、penguin 企鵝、eagle 老鷹。也可以寫一到兩個字，會變成文字頭像。color 可以不寫。
 - rooms：群組寫 members（人數），私訊寫 who（角色代號）。hidden 代表一開始不出現，有人傳訊息時會自動出現。
+- 不是成員的人（家人、經紀人）也寫在 cast，加上 `"npc":true`，就不會出現在群組圖示裡，例如 `"mom":{"name":"媽媽","icon":"媽","npc":true}`。
+- history：可以不寫。放在 rooms 裡，代表開場前就有的舊訊息，讓聊天列表像真的手機，例如 `{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]}`。
+- 聊天列表會自動排序，最新的在最上面，沒有訊息的聊天室不會出現，換年後舊的會顯示成上一年。不用自己整理。
 - defaults：直接從這一章開始玩時，用來補上前面章節的選擇。
 - routes：可以不寫。放在首頁，方便直接測試不同路線。
 
@@ -48,13 +51,15 @@
 ## 步驟（steps）
 
 手機
-- 時間：`{"type":"time","value":"21:10"}`
+- 時間：`{"type":"time","value":"21:10"}`，只要寫每一段的開始時間。之後會隨著對話自動往前走，大約四到五則訊息過一分鐘。
 - 手機上方的場景：`{"type":"place","id":"stairs"}`
 - 鎖定畫面：`{"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"…"},{"from":"a2","text":"…"}]}`
   只有最後一則通知可以點，點了會打開 room，所以有寫 room 時，最後一則一定要是角色傳的訊息，行事曆這類放前面。最後一則如果是角色傳的，會自動變成聊天室的第一則訊息，後面不用再寫一次。一次 2 到 4 則。
   角色傳的訊息通知不用寫 title，會自動顯示：群組是「群組名＋角色名：內容」，私訊是對方的名字。前面幾則如果也是訊息，就加上 room，例如 `{"from":"a2","room":"all","text":"…"}`。改狀態、改暱稱這種不是訊息的通知才寫 title。
   from 可用角色代號，或 app:cal 行事曆、app:sun 天氣、app:time 時間紀錄、app:pen 提醒、app:mom 家人。
 - 聊天：`{"type":"chat","room":"a2","lines":[["a2","你好"],["note","旁白"]]}`
+- 插進來的訊息：`{"type":"notice","room":"mom","lines":[["mom","吃飯了嗎"]],"read":{"mom":"read"}}`
+  不打斷劇情，玩家可以看也可以不看，適合家人、經紀人。點開才會記下 read，後面可以用 when 判斷他有沒有看。
 - 玩家回訊息：`{"type":"reply","room":"a2","options":[{"text":"好。","set":{"x":"1"},"then":[ 步驟 ]},{"text":"為什麼？","then":[ 步驟 ]}],"hold":{"set":{},"then":[ 步驟 ]},"meet":{"then":[ 步驟 ]}}`
   1 到 3 句，玩家按「換一句」切換。hold 是「先放著」，meet 是「放下手機」，不需要就不要寫，按鈕不會出現。
 - 按鈕，換場前用：`{"type":"button","text":"去廚房"}`
@@ -151,15 +156,17 @@
  "title":"第九顆星","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
  "player":"hana",
  "cast":{
-  "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"crown"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"}
+  "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"crown"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"},
+  "mom":{"name":"媽媽","icon":"媽","color":"#f5d3a7","npc":true},"mgr":{"name":"經紀人","icon":"經","color":"#c7dc93","npc":true}
  },
- "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true}],
+ "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
  "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
  "chapters":[
   {"id":"2015","title":"第一天","short":"第一天","defaults":{"clue":"no","mood":"calm"},"steps":[
    {"type":"time","value":"21:10"},
    {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","text":"誰吃了我的布丁"}]},
    {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},
+   {"type":"notice","room":"mgr","lines":[["mgr","明天改成六點半"]],"read":{"mgr":"read"}},
    {"type":"reply","room":"all","options":[
      {"text":"不是我。","set":{"mood":"calm"},"then":[{"type":"chat","room":"all","lines":[["lu","我又沒有說是你"]]}]},
      {"text":"是什麼口味？","set":{"mood":"curious"},"then":[{"type":"chat","room":"all","lines":[["lu","重點是口味嗎 ㅡㅡ"],["lu","焦糖"]]}]}],
@@ -180,8 +187,9 @@
    {"type":"button","text":"回房間"},
    {"type":"unsent","owner":"白露的手機","title":"她沒有送出的話","lines":[{"time":"21:15","text":"其實我只是想有人問我一下"},{"time":"21:50","text":"謝謝你陪我找","when":{"help":"yes"}},{"time":"21:50","text":"原來你知道喔","when":{"help":"tell"}},{"time":"21:50","text":"算了，早點睡","when":{"help":"no"}}],"closing":"這一段會跟著你的選擇改變。"}
   ]},
-  {"id":"2016","title":"第二天","short":"第二天","defaults":{"help":"no"},"steps":[
-   {"type":"time","value":"08:05"},{"type":"place","id":"kitchen"},
+  {"id":"2016","title":"第二天","short":"第二天","defaults":{"help":"no","mgr":"no"},"steps":[
+   {"type":"time","value":"06:20"},{"type":"place","id":"kitchen"},
+   {"type":"chat","room":"mgr","lines":[{"who":"mgr","text":"只有你記得改時間","when":{"mgr":"read"}},{"who":"mgr","text":"昨天的訊息你沒看嗎","when":{"mgr":{"not":"read"}}}]},
    {"type":"chat","room":"all","lines":[{"who":"lu","text":"冰箱裡有五個布丁"},{"who":"lu","text":"五個"},{"who":"an","text":"昨晚九點五十五分，有人買的","when":{"help":{"not":"no"}}}]},
    {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"]]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
   ]}
