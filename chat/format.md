@@ -10,6 +10,17 @@
 4. 代號（角色、聊天室、紀錄名稱）用英文小寫，顯示給玩家的文字用繁體中文。
 5. 旁白和對話裡要用引號時，請用「」，不要用英文雙引號。
 
+## 這次更新（舊劇本不用改，都能照常匯入）
+
+| 項目 | 新做法 | 舊寫法 |
+|---|---|---|
+| 行事曆 | 新增 calendar、event、chapter 的 date | 沒寫就是空的行事曆 |
+| place | 只換背景，手機、聊天室、訊息都留在原位 | 不用改 |
+| lock | 隔了兩小時、換日期、或章節第一次才顯示鎖定畫面；其餘時候改成從上方跳通知 | 不用改 |
+| unsent | 改成切到對方的手機，用 phone 指定是誰，放在哪裡都可以 | owner 仍可用，但看不到大頭和聊天內容 |
+| 角色訊息通知 | 不寫 title | 有寫會提醒，並改用自動名稱 |
+| 通知和第一句重複 | 自動略過，只顯示一次 | 建議刪掉重複那句 |
+
 ## 整體結構
 
 ```
@@ -21,7 +32,8 @@
    {"id":"all","name":"群組名","members":9},
    {"id":"a2","name":"對方在手機裡的名字","who":"a2","hidden":true}
  ],
- "chapters":[ {"id":"2015","title":"2015 年","short":"2015","defaults":{"help":"no"},"steps":[ … ]} ],
+ "chapters":[ {"id":"2015","title":"2015 年","short":"2015","date":"2015-04","defaults":{"help":"no"},"steps":[ … ]} ],
+ "calendar":{ "events":[ … ] },
  "endings":[ {"id":"e1","tag":"結局一","title":"結局名","text":"結局文字","hint":"還沒解鎖時的提示"} ],
  "routes":[ {"label":"2024 年之後走哪條路","options":[{"text":"路線一","set":{"route":"one"}}]} ]
 }
@@ -52,8 +64,10 @@
 
 手機
 - 時間：`{"type":"time","value":"21:10"}`，只要寫每一段的開始時間。之後會隨著對話自動往前走，大約四到五則訊息過一分鐘。
-- 手機上方的場景：`{"type":"place","id":"stairs"}`
+  換日期時寫 `{"type":"time","date":"2015-07-19","value":"08:00"}`。date 不確定就只寫 `2015-07` 或 `2015`。
+- 換背景：`{"type":"place","id":"stairs"}`，手機不會收起來，聊天可以直接接著寫。
 - 鎖定畫面：`{"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"…"},{"from":"a2","text":"…"}]}`
+  不用擔心手機一直收起來：離上一段不到兩小時、又是同一天，就不會出現鎖定畫面，通知會從上方跳出來。一定要顯示時加 `"show":"always"`，一定不要時加 `"show":"never"`。date 寫完整年月日時，行事曆會自動跟著換日。
   只有最後一則通知可以點，點了會打開 room，所以有寫 room 時，最後一則一定要是角色傳的訊息，行事曆這類放前面。最後一則如果是角色傳的，會自動變成聊天室的第一則訊息，後面不用再寫一次。一次 2 到 4 則。
   角色傳的訊息通知不用寫 title，會自動顯示：群組是「群組名＋角色名：內容」，私訊是對方的名字。前面幾則如果也是訊息，就加上 room，例如 `{"from":"a2","room":"all","text":"…"}`。改狀態、改暱稱這種不是訊息的通知才寫 title。
   from 可用角色代號，或 app:cal 行事曆、app:sun 天氣、app:time 時間紀錄、app:pen 提醒、app:mom 家人。
@@ -79,12 +93,58 @@
 流程
 - 分支：`{"type":"if","test":{"help":"yes"},"then":[ 步驟 ],"else":[ 步驟 ]}`
 - 只記錄：`{"type":"set","values":{"x":"1"}}`
-- 沒有送出的話，放在每章最後：`{"type":"unsent","owner":"2015 年，某某的手機","title":"她沒有送出的話","lines":[{"time":"21:15","text":"…","when":{"help":"yes"}}],"closing":"收尾的一句話"}`
+- 沒有送出的話：`{"type":"unsent","phone":"a2","room":"a2","hint":true,"title":"她打了，又刪掉","lines":[{"time":"21:15","text":"…","when":{"help":"yes"}},{"text":"真的有送出的話","sent":true}],"closing":"收尾的一句話"}`
+  畫面會淡出，標示「某某的手機」，切到對方手機打字又刪掉，再回到原本的劇情。玩家看得到，主角不知道，所以後面的台詞不能讓主角提到這些內容。
+  phone 是誰的手機（必填）。room 是哪個聊天室，寫了會顯示最近三則訊息。hint 會先在聊天室出現一次「正在輸入」又消失，要停在同一個聊天室才看得到。hint、title、time、closing、when_text（預設「同一時間」）都可以不寫。
+  放在任何一段劇情自然結束的地方，需要時才用。**不用每年都有，也不用放在年底**。想更早埋伏筆，就在前面的聊天用 `["typing","a2"]`。
 - 結局：`{"type":"ending","id":"e1"}`
 
 ## 哪些要點，哪些會自動往下
 
 見面的台詞、button、掛斷都會自動往下，不用為了讓玩家點而加 button。玩家只會在這幾種時候點：打開訊息、接電話、回訊息、做選擇、決定找誰。連續超過 15 句沒有任何一個，玩家會覺得只是在看，請安排一個選擇。
+
+## 行事曆
+
+玩家在聊天列表下方可以隨時打開。看行事曆時劇情會暫停，不會消耗自由時間。
+
+行程寫在最外層的 calendar：
+
+```
+"calendar":{
+ "ahead":1,
+ "events":[
+  {"id":"show1","date":"2015-07-19","time":"08:00","kind":"official","title":"行程名稱","text":"補充說明","place":"studio"},
+  {"id":"fan1","date":"2015-08","kind":"official","title":"只知道月份的行程"},
+  {"id":"bday1","date":"07-25","yearly":true,"kind":"birthday","title":"某某生日"},
+  {"id":"debut","date":"07-18","yearly":true,"since":2016,"kind":"anniversary","title":"出道週年"},
+  {"id":"date1","date":"2015-07-19","time":"21:00","kind":"private","title":"私人約定"}
+ ]
+}
+```
+
+- kind：official 官方活動、personal 個人活動、birthday 生日、anniversary 出道週年、private 私人約定、free 自由時間。要改名稱、顏色或增加種類，寫 `"kinds":{"trip":{"name":"旅行","color":"#3fae8c"}}`。
+- **日期或時間不確定就不要編**：date 可以只寫 `2015-08`（顯示「日期未定」）或 `2015`（顯示「月份未定」），time 直接不寫（顯示「時間未定」）。
+- private 一開始看不到，要用下面的 event 解鎖。其他種類直接顯示。
+- from：到了這個日期才看得到，例如 `"from":"2015-07-10"`，適合還沒公布的活動。
+- when：符合條件才顯示，寫法和其他地方一樣。
+- ahead：最多能往後看幾個月，預設 1。過去的月份都能看。
+- 每一章請寫 date，直接從那一章開始玩時，行事曆才知道是哪一天。
+
+劇情中新增或更動行程，用步驟：
+
+- 解鎖寫好的約定：`{"type":"event","do":"unlock","id":"date1"}`
+- 新增：`{"type":"event","do":"add","id":"date2","date":"2015-08-01","time":"19:00","kind":"private","title":"看電影"}`
+- 改時間或內容：`{"type":"event","do":"change","id":"date1","time":"22:00"}`
+- 取消（留在行事曆上，畫線標示）：`{"type":"event","do":"cancel","id":"date1"}`
+- 移除（完全看不到）：`{"type":"event","do":"remove","id":"date1"}`
+
+手機在畫面上時會跳通知，不要通知就加 `"quiet":true`。要依玩家選擇執行，就加 when。
+
+後面的劇情可以判斷行程狀態：`"when":{"event:date1":"on"}`。on 是有這個約定，cancel 是取消了，none 是看不到。
+
+章節測試：直接從某一章開始、又沒有玩過前面時，用 `"startEvents":[{"do":"unlock","id":"date1"}]` 寫在那一章，補上前面該有的約定。
+
+**所有路線共用的行程**：另外做一份只有 calendar 的 JSON，`{"calendar":{"events":[ … ]}}`，在匯入頁單獨匯入一次。之後換其他劇本會保留，同一個 id 再匯入就會更新。劇本自己的 calendar 只放這條路線的約定；id 相同時以劇本的為準。要整份換掉就加 `"replace":true`。
 
 ## 寫作提醒
 
@@ -165,8 +225,18 @@
  },
  "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
  "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
+ "calendar":{"ahead":1,"events":[
+  {"id":"eval1","date":"2015-07-10","time":"14:00","kind":"official","title":"月底評價","place":"studio"},
+  {"id":"show1","date":"2015-07-19","time":"08:00","kind":"official","title":"團體練習","text":"遲到的人請大家喝飲料"},
+  {"id":"solo1","date":"2015-07-22","kind":"personal","title":"安芮的錄音"},
+  {"id":"fan1","date":"2015-08","kind":"official","title":"第一次見面會"},
+  {"id":"bday_lu","date":"07-25","yearly":true,"kind":"birthday","title":"白露生日"},
+  {"id":"debut","date":"07-18","yearly":true,"since":2016,"kind":"anniversary","title":"出道週年"},
+  {"id":"pudding","date":"2015-07-19","time":"21:00","kind":"private","title":"和白露去買布丁"},
+  {"id":"show2","date":"2016-07-18","time":"19:00","kind":"official","title":"一週年見面會","place":"stage"}
+ ]},
  "chapters":[
-  {"id":"2015","title":"第一天","short":"第一天","defaults":{"clue":"no","mood":"calm"},"steps":[
+  {"id":"2015","title":"第一天","short":"第一天","date":"2015-07-18","defaults":{"clue":"no","mood":"calm"},"steps":[
    {"type":"time","value":"21:10"},
    {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","text":"誰吃了我的布丁"}]},
    {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},
@@ -188,13 +258,18 @@
      {"text":"倒一杯水就走","set":{"help":"no"},"then":[{"type":"talk","lines":[["note","背後的冰箱門，關得很輕。"]]}]}]},
    {"type":"talk","lines":[["note","口袋裡的手機響了。"]],"button":"接電話"},
    {"type":"call","with":"rin","place":"stairs","lines":[["rin","便利商店還有十分鐘關門。"],["hana","隊長，你要去買嗎？"],["rin","我只是說，還有十分鐘。"]]},
-   {"type":"button","text":"回房間"},
-   {"type":"unsent","owner":"白露的手機","title":"她沒有送出的話","lines":[{"time":"21:15","text":"其實我只是想有人問我一下"},{"time":"21:50","text":"謝謝你陪我找","when":{"help":"yes"}},{"time":"21:50","text":"原來你知道喔","when":{"help":"tell"}},{"time":"21:50","text":"算了，早點睡","when":{"help":"no"}}],"closing":"這一段會跟著你的選擇改變。"}
+   {"type":"event","do":"unlock","id":"pudding","when":{"help":["yes","tell"]}},
+   {"type":"place","id":"dorm6"},
+   {"type":"chat","room":"lu","lines":[{"who":"lu","text":"明天九點，去買布丁","when":{"event:pudding":"on"}},{"who":"lu","text":"晚安","when":{"event:pudding":"none"}}]},
+   {"type":"unsent","phone":"lu","room":"lu","hint":true,"title":"她打了，又刪掉","lines":[{"time":"21:15","text":"其實我只是想有人問我一下"},{"time":"21:50","text":"謝謝你陪我找","when":{"help":"yes"}},{"time":"21:50","text":"原來你知道喔","when":{"help":"tell"}},{"time":"21:50","text":"算了，早點睡","when":{"help":"no"}}],"closing":"這一段會跟著你的選擇改變。"}
   ]},
-  {"id":"2016","title":"第二天","short":"第二天","defaults":{"help":"no","mgr":"no"},"steps":[
+  {"id":"2016","title":"第二天","short":"第二天","date":"2015-07-19","defaults":{"help":"no","mgr":"no"},"steps":[
    {"type":"time","value":"06:20"},{"type":"place","id":"kitchen"},
    {"type":"chat","room":"mgr","lines":[{"who":"mgr","text":"只有你記得改時間","when":{"mgr":"read"}},{"who":"mgr","text":"昨天的訊息你沒看嗎","when":{"mgr":{"not":"read"}}}]},
    {"type":"chat","room":"all","lines":[{"who":"lu","text":"冰箱裡有五個布丁"},{"who":"lu","text":"五個"},{"who":"an","text":"昨晚九點五十五分，有人買的","when":{"help":{"not":"no"}}}]},
+   {"type":"lock","date":"2015 年 7 月 19 日 星期日","time":"20:40","place":"living@night","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"晚上九點，和白露去買布丁","when":{"event:pudding":"on"}},{"from":"an","text":"誰要一起去便利商店"}]},
+   {"type":"place","id":"store"},
+   {"type":"chat","room":"all","lines":[["an","誰要一起去便利商店"],["rin","早點回來。"]]},
    {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"]]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
   ]}
  ],
