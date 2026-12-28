@@ -136,6 +136,15 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .next.buzz{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:wig .45s ease-in-out infinite}
 .acts.three{flex-wrap:wrap}.acts .down{flex:1 0 100%;background:var(--gold);border-color:var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:900}
 .acts .down:active{box-shadow:0 0 0 var(--ink)}
+/* 時間卡：場景滿版＋鎖定畫面式的大時間 */
+#card{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--cream)}
+#card .sc{flex:1 1 0;min-height:0;height:auto}
+.tm{flex:none;padding:26px 24px calc(30px + env(safe-area-inset-bottom));background:var(--cream);text-align:center}
+.tm b{font-size:17px;font-weight:900;color:var(--mute)}
+.big-t{font-size:clamp(76px,24vw,104px);font-weight:900;line-height:1.05;color:var(--pink);font-variant-numeric:tabular-nums}
+.tm p{font-size:18px;font-weight:700;line-height:1.7;white-space:pre-line;margin:10px 0 24px;min-height:3.4em}
+.tm .next{display:inline-block}
+.paper::before,.hook::before{display:none}.paper{padding-top:20px}.hook{padding-top:16px;margin-top:26px}
 #end li{display:flex;gap:11px;align-items:center}#end li .pf{width:42px;height:42px}#end li>div{flex:1}
 </style></head><body><div id="app">
 <section class="view" id="vList"><header><h1>聊天<small id="clock"></small></h1></header><div class="strip"></div><div class="rooms" id="rooms"></div><button class="pill" id="pillL" hidden></button></section>
@@ -209,7 +218,7 @@ async function act(v){const k=cur,r=R[k];if(!choice||!r.d||r.d.busy)return;
 async function ask(k,alts,down){await need(k);await draft(k,alts[0]);choice={room:k,alts,i:0,down};draw();return on('c0','c1','leave','down')}
 async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;draw()}
 async function need(k){while(cur!==k)await until()}
-async function card(d,p,at){loc=at;strips();const c=$('card');c.innerHTML=`<div class="ray"></div><div class="sleeve big-sc">${pic(at)}<div class="d">${d}</div><p>${p}</p></div><div class="tip">點一下繼續</div>`;c.hidden=false;await sleep(450);c.onclick=()=>fire('card');await on('card');c.hidden=true}
+async function card(d,p,at){loc=at;strips();const c=$('card');c.innerHTML=`${pic(at)}<div class="tm"><b>${d}</b><div class="big-t">${now}</div><p>${p}</p><span class="next">繼續</span></div>`;c.hidden=false;await sleep(450);c.onclick=()=>fire('card');await on('card');c.hidden=true}
 
 /* 見面：點一下看下一句 */
 function face2(at,title,cast,keep){loc=at;strips();$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';$('meet').hidden=false}
@@ -233,7 +242,7 @@ async function call(w,at,lines){
 
 async function story(){
   now='22:40';
-  await card('晚上\n10 點 40 分','美澪的節目正在播。\n九個人擠在客廳，每個人都在看手機。','living@night');
+  await card('晚上，客廳','美澪的節目正在播。\n九個人擠在一起，全都在看手機。','living@night');
   open('all');
   await talk('all','mio','全部的人放下手機看我！！！','kai','……你也在滑','mio','我在看觀眾反應！！','an','目前為止你講了 40 句，主持人 12 句','rin','水果在桌上。先吃。');
   await pill('抬頭看電視');
@@ -266,7 +275,7 @@ async function story(){
   await pill('回房間');
 
   now='23:38';toList();
-  await card('晚上\n11 點 38 分','大家都睡了。\n你的門縫下面，沒有人經過的影子。','dormstairs');
+  await card('深夜，房門口','大家都睡了。\n只有你的手機還亮著。','dormstairs');
   R.lu.hide=0;push('lu',{w:'lu',t:'喂'});await need('lu');await sleep(700);
   await talk('lu','lu','有人在頂樓吹風','lu','沒帶外套，笨死了','lu','我沒有在跟你說是誰喔');
   await sleep(900);await say('lu','lu','是美澪');
@@ -311,7 +320,7 @@ async function story(){
   }
 
   phone();now='08:12';toList();
-  await card('隔天早上',c==='leave'?'冰箱上貼了一張便條：「湯是我喝的！！美澪」\n你三天後才發現，背面還有一行。':'冰箱上貼了一張便條：「湯是我喝的！！美澪」\n旁邊多畫了一朵歪歪的小花。','kitchen');
+  await card('隔天早上，廚房',c==='leave'?'冰箱上有一張字條：\n「湯是我喝的！！美澪」\n你三天後才發現，背面還有一行。':'冰箱上有一張字條：\n「湯是我喝的！！美澪」\n旁邊多畫了一朵歪歪的小花。','kitchen');
   open('all');
   if(c==='leave')await talk('all','an','昨晚頂樓使用時間，14 分鐘','lu','才 14 分鐘？笨死了','lu','我是說天氣','qiao','我的直覺說還沒結束喔');
   else await talk('all','an','昨晚頂樓使用時間，52 分鐘','kai','……水果好吃嗎','mio','很好吃！！！！','yuna','你承認了～～～','hana','所以還有蘋果嗎');
@@ -320,7 +329,7 @@ async function story(){
 function finish(){
   const E={down:['第四十二句','電視上的四十一句，全國都聽過了。\n第四十二句很小聲，只有你聽到。\n\n（還有一個找了十分鐘鑰匙的人。）'],
     c0:['一公尺，已讀','你們站得那麼近，還是用打的。\n\n釘選的那則訊息後來一直都在。每次有人借她的手機，她都會先尖叫。'],
-    leave:['節目效果','「我當真了。」還在輸入框裡。\n\n便條背面寫的是：「那句是真的。你慢慢來，我可以安靜地等。大概三分鐘。」']}[F.end];
+    leave:['節目效果','「我當真了。」還在輸入框裡。\n\n字條背面寫的是：「那句是真的。你慢慢來，我可以安靜地等。大概三分鐘。」']}[F.end];
   const help=[['lu','白露','外套是她放的。她說她沒有在幫忙。'],['rin','夏凜','鑰匙一直掛在脖子上。'],['qiao','南喬',F.a==='c0'?'傳錯群，還偷咬一口蘋果。':'傳錯群。她說是手滑。'],['an','安芮','提供了關鍵數據：40 句。']];
   $('end').innerHTML=`<div class="pad"><div class="paper"><b>結局</b><h1>${E[0]}</h1><p class="txt">${E[1]}</p></div><h2>今晚的助攻</h2><ul>${help.map(h=>`<li>${face(h[0])}<div>${h[1]}<small>${h[2]}</small></div></li>`).join('')}</ul><div class="hook"><b>她在沙發上打了又刪的，是什麼？</b><br>小滿的手機看不到。要換成美澪的手機才知道。（製作中）</div><button class="btn big" id="again">再玩一次</button><p class="note">共有 3 種結局，中間的對話也會跟著變。原創虛構故事，與任何真實人物或團體無關。</p></div>`;
   $('end').hidden=false;$('end').scrollTop=0;$('again').onclick=begin}
