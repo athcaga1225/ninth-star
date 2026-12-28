@@ -136,14 +136,16 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .next.buzz{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:wig .45s ease-in-out infinite}
 .acts.three{flex-wrap:wrap}.acts .down{flex:1 0 100%;background:var(--gold);border-color:var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:900}
 .acts .down:active{box-shadow:0 0 0 var(--ink)}
-/* 時間卡：場景滿版＋鎖定畫面式的大時間 */
-#card{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--cream)}
-#card .sc{flex:1 1 0;min-height:0;height:auto}
-.tm{flex:none;padding:26px 24px calc(30px + env(safe-area-inset-bottom));background:var(--cream);text-align:center}
-.tm b{font-size:17px;font-weight:900;color:var(--mute)}
-.big-t{font-size:clamp(76px,24vw,104px);font-weight:900;line-height:1.05;color:var(--pink);font-variant-numeric:tabular-nums}
-.tm p{font-size:18px;font-weight:700;line-height:1.7;white-space:pre-line;margin:10px 0 24px;min-height:3.4em}
-.tm .next{display:inline-block}
+/* 鎖定畫面 */
+#card{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--soft)}
+#card .sc{flex:none;height:34%}
+.lk{flex:1;min-height:0;overflow:auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));border-top:3px dashed #fff}
+.lt{font-size:16px;font-weight:700;padding:0 6px 14px}.lt b{font-size:26px;font-weight:900;color:var(--pink);margin-right:10px;line-height:1}
+#nts{display:grid;gap:12px}
+.nt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:var(--sh);line-height:1.45;font-size:16px;animation:ntin .35s cubic-bezier(.3,1.6,.5,1)}
+.nt span:last-child{flex:1}.nt b{display:block;font-size:14px;font-weight:900;color:var(--mute)}.nt .pf>svg:not(.em){width:62%}
+.nt.hot{border-color:var(--pink);background:#ffe6ee;box-shadow:0 4px 0 var(--pink);font-weight:700;animation:ntin .35s cubic-bezier(.3,1.6,.5,1),bob 1.3s .9s infinite}
+@keyframes ntin{from{opacity:0;transform:translateY(26px)}}
 .paper::before,.hook::before{display:none}.paper{padding-top:20px}.hook{padding-top:16px;margin-top:26px}
 #end li{display:flex;gap:11px;align-items:center}#end li .pf{width:42px;height:42px}#end li>div{flex:1}
 </style></head><body><div id="app">
@@ -218,7 +220,14 @@ async function act(v){const k=cur,r=R[k];if(!choice||!r.d||r.d.busy)return;
 async function ask(k,alts,down){await need(k);await draft(k,alts[0]);choice={room:k,alts,i:0,down};draw();return on('c0','c1','leave','down')}
 async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;draw()}
 async function need(k){while(cur!==k)await until()}
-async function card(d,p,at){loc=at;strips();const c=$('card');c.innerHTML=`${pic(at)}<div class="tm"><b>${d}</b><div class="big-t">${now}</div><p>${p}</p><span class="next">繼續</span></div>`;c.hidden=false;await sleep(450);c.onclick=()=>fire('card');await on('card');c.hidden=true}
+/* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */
+const APP={cal:['#ffe27a','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],sun:['#a2d7ed','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7'],time:['#c7dc93','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],pen:['#ffb9d0','M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'],mom:['#f5d3a7','M4 11h16a8 8 0 0 1-16 0zM8 7V4M12 7V3M16 7V4']};
+const ico=k=>EM[k]?face(k):`<span class="pf" style="--c:${APP[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${APP[k][1]}"/></svg></span>`;
+async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=null;
+  c.innerHTML=`${pic(at)}<div class="lk"><p class="lt"><b>${now}</b>${where}</p><div id="nts"></div></div>`;c.hidden=false;
+  for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${n[1]}</b>${n[2]}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
+    c.onclick=()=>{if(fast)fast()};if(last)c.onclick=()=>fire('card');else await sleep(750)}
+  await on('card');c.hidden=true}
 
 /* 見面：點一下看下一句 */
 function face2(at,title,cast,keep){loc=at;strips();$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';$('meet').hidden=false}
@@ -242,13 +251,13 @@ async function call(w,at,lines){
 
 async function story(){
   now='22:40';
-  await card('晚上，客廳','美澪的節目正在播。\n九個人擠在一起，全都在看手機。','living@night');
+  await lock('living@night','客廳',[['cal','行事曆','安芮新增了「看美澪的節目」，標示為：不准缺席'],['time','螢幕使用時間','今天你打開和美澪的聊天室 23 次'],['mio','LUMI・美澪','全部的人放下手機看我！！！']]);
   open('all');
   await talk('all','mio','全部的人放下手機看我！！！','kai','……你也在滑','mio','我在看觀眾反應！！','an','目前為止你講了 40 句，主持人 12 句','rin','水果在桌上。先吃。');
   await pill('抬頭看電視');
 
   face2('living@night','客廳',ALL);
-  await scene('n','電視裡，主持人問：「團員裡面，你最喜歡誰？」','n','電視裡的美澪想都沒想。','mio','小滿！她最好騙了！！','n','攝影棚大笑。客廳也大笑。白露笑到踢翻了抱枕。','n','你沒有笑。你看向沙發另一頭，美澪正低著頭滑手機。','n','她的耳朵很紅。');
+  await scene('n','電視裡，主持人問她最喜歡哪個團員。','mio','小滿！她最好騙了！！','n','全場大笑。白露笑到踢翻了抱枕。你沒有笑。','n','沙發另一頭，美澪低著頭滑手機。她的耳朵很紅。');
   await beat('n','你的手機震了一下。','看手機',1);
 
   phone();now='22:47';toList();push('mio',{w:'mio',t:'剛剛那個是節目效果喔'});await need('mio');await sleep(700);
@@ -269,13 +278,13 @@ async function story(){
   R.all.m.filter(m=>m.w==='qiao')[0].k='gone';draw();await sleep(1100);
   await talk('all','qiao','傳錯群了','kai','……來不及了','yuna','我什麼都沒看到～','yuna','我截圖了～','mio','我們在聊水果！！！','an','聊了 18 分鐘的水果');
   c=await ask('all',['是蘋果。','姐姐們晚安。']);F.b=c;await sleep(1500);
-  if(c==='c0')await talk('all','lu','所以是真的在聊？？','mio','你是在幫我還是在害我！！！','hana','我也想吃蘋果');
+  if(c==='c0')await talk('all','lu','所以是真的在聊水果？？','mio','你是在幫我還是在害我！！！','hana','我也想吃蘋果');
   else if(c==='c1')await talk('all','rin','晚安。','kai','……跑了','mio','等一下 你把我一個人留在這裡？？？');
   else{R.all.d=null;await talk('all','hana','小滿正在輸入，已經很久了','an','56 秒','mio','不要計時！！！！')}
   await pill('回房間');
 
   now='23:38';toList();
-  await card('深夜，房門口','大家都睡了。\n只有你的手機還亮著。','dormstairs');
+  await lock('dormstairs','房門口',[['time','螢幕使用時間','和美澪的聊天室：31 次。比今天早上多 8 次'],['sun','天氣','頂樓 9 度，風很大。不建議發呆'],['lu','白露','喂']]);
   R.lu.hide=0;push('lu',{w:'lu',t:'喂'});await need('lu');await sleep(700);
   await talk('lu','lu','有人在頂樓吹風','lu','沒帶外套，笨死了','lu','我沒有在跟你說是誰喔');
   await sleep(900);await say('lu','lu','是美澪');
@@ -294,14 +303,18 @@ async function story(){
   else if(c==='c1'){await sleep(900);await say('mio','mio','晚安！！');await sleep(900);await dots('mio','mio',2000);push('mio',{w:'mio',t:'其實我'});await sleep(1300);R.mio.m[R.mio.m.length-1].k='gone';draw();await sleep(1200);
     face2('rooftop','頂樓',['mio','man']);await scene('n','她把臉埋進手臂裡，發出一聲很長的「啊——」。','man','其實你怎麼了？','n','她整個人跳起來。','mio','你不是要睡了嗎！！','man','你不是躺平了嗎。')}
   else{R.mio.d=null;await sleep(500);face2('rooftop','頂樓',['mio','man']);await scene('n','你沒有送出，也沒有出聲。','mio','小滿，我跟你說喔。……不行，太正經了。','n','她清了清喉嚨，換了一個聲音。','mio','小滿！哈哈！那個！……更不行。','n','她轉過身，看見你。','mio','……你聽到多少？','man','從「太正經」開始。')}
-  await scene('n','你把外套披到她肩上。她沒有說話。','n','她一安靜，你反而不知道該看哪裡。','mio','安芮說，我今天講了四十句。','man','嗯。','mio','後來我又講了一句。所以是四十一句。','mio','……四十句是假的。');
-  await beat('n','風很大。你以為自己聽錯了。這時候手機響了。','接電話',1);
-  await call('rin','stairs',['rin','小滿。你在頂樓？','man','……嗯。','rin','門十二點要鎖。現在五十五分。','man','我們馬上下去。','rin','不用。','rin','……鑰匙，我好像忘記放哪了。大概要找十分鐘。']);
-  await scene('mio','誰？','man','夏凜姐姐。她說鑰匙不見了。','mio','她的鑰匙掛在脖子上耶。','n','你們兩個都沒有再說話。','n','美澪轉過去，背對著你，開始打字。');
-  await beat('n','你的手機震了一下。她就站在你旁邊，一公尺。','看手機',1);
+  await beat('n','你把外套披到她肩上。兩個人都不說話，並排站著，低頭滑手機。','看手機',1);
 
-  phone();now='23:58';open('mio');
-  await say('mio','mio','如果我說');await dots('mio','mio',1700);await say('mio','mio','剩下那一句不是效果呢');
+  phone();now='23:52';open('mio');
+  await say('mio','mio','你為什麼不說話');mine('mio','你也沒有說。');await sleep(1200);
+  await talk('mio','mio','安芮說我今天講了四十句','mio','後來我又講了一句','mio','所以是四十一句');
+  await dots('mio','mio',1500);await say('mio','mio','四十句是假的');await sleep(900);
+  now='23:55';
+  await call('rin','stairs',['rin','小滿。你在頂樓？','man','……嗯。','rin','門十二點要鎖。現在五十五分。','man','我們馬上下去。','rin','不用。','rin','……鑰匙，我好像忘記放哪了。大概要找十分鐘。']);
+  await say('mio','mio','誰');mine('mio','夏凜姐姐。她說鑰匙不見了。');await sleep(1300);
+  await say('mio','mio','她的鑰匙掛在脖子上耶');
+  R.mio.m.push({k:'sys',t:'你們兩個都沒有抬頭。'});draw(true);await sleep(1600);
+  now='23:58';await say('mio','mio','如果我說');await dots('mio','mio',1700);await say('mio','mio','剩下那一句不是效果呢');
   c=await ask('mio',['我當真了。','哪一句？'],true);
   if(c==='c1'){F.tease=1;await sleep(900);await talk('mio','mio','你故意的！！！！！','mio','你最會這樣了！！！！');R.mio.m.push({k:'sys',t:'她在你旁邊用力跺了一下腳。'});draw(true);await sleep(1100);c=await ask('mio',['我當真了。'],true)}
   F.end=c;
@@ -320,7 +333,8 @@ async function story(){
   }
 
   phone();now='08:12';toList();
-  await card('隔天早上，廚房',c==='leave'?'冰箱上有一張字條：\n「湯是我喝的！！美澪」\n你三天後才發現，背面還有一行。':'冰箱上有一張字條：\n「湯是我喝的！！美澪」\n旁邊多畫了一朵歪歪的小花。','kitchen');
+  if(c==='leave')await lock('kitchen','隔天早上，廚房',[['mom','媽媽','湯有喝嗎？'],['pen','提醒','你有 1 則訊息還沒送出'],['an','LUMI・安芮','昨晚頂樓使用時間，14 分鐘']]);
+  else await lock('kitchen','隔天早上，廚房',[['mom','媽媽','湯有喝嗎？'],['mio','美澪','把你的暱稱改成「最好騙」'],['an','LUMI・安芮','昨晚頂樓使用時間，52 分鐘']]);
   open('all');
   if(c==='leave')await talk('all','an','昨晚頂樓使用時間，14 分鐘','lu','才 14 分鐘？笨死了','lu','我是說天氣','qiao','我的直覺說還沒結束喔');
   else await talk('all','an','昨晚頂樓使用時間，52 分鐘','kai','……水果好吃嗎','mio','很好吃！！！！','yuna','你承認了～～～','hana','所以還有蘋果嗎');
@@ -329,7 +343,7 @@ async function story(){
 function finish(){
   const E={down:['第四十二句','電視上的四十一句，全國都聽過了。\n第四十二句很小聲，只有你聽到。\n\n（還有一個找了十分鐘鑰匙的人。）'],
     c0:['一公尺，已讀','你們站得那麼近，還是用打的。\n\n釘選的那則訊息後來一直都在。每次有人借她的手機，她都會先尖叫。'],
-    leave:['節目效果','「我當真了。」還在輸入框裡。\n\n字條背面寫的是：「那句是真的。你慢慢來，我可以安靜地等。大概三分鐘。」']}[F.end];
+    leave:['節目效果','「我當真了。」還在輸入框裡。\n\n冰箱上多了一張字條：「湯是我喝的！！美澪」\n三天後你才發現，背面還有一行：「那句是真的。你慢慢來，我可以安靜地等。大概三分鐘。」']}[F.end];
   const help=[['lu','白露','外套是她放的。她說她沒有在幫忙。'],['rin','夏凜','鑰匙一直掛在脖子上。'],['qiao','南喬',F.a==='c0'?'傳錯群，還偷咬一口蘋果。':'傳錯群。她說是手滑。'],['an','安芮','提供了關鍵數據：40 句。']];
   $('end').innerHTML=`<div class="pad"><div class="paper"><b>結局</b><h1>${E[0]}</h1><p class="txt">${E[1]}</p></div><h2>今晚的助攻</h2><ul>${help.map(h=>`<li>${face(h[0])}<div>${h[1]}<small>${h[2]}</small></div></li>`).join('')}</ul><div class="hook"><b>她在沙發上打了又刪的，是什麼？</b><br>小滿的手機看不到。要換成美澪的手機才知道。（製作中）</div><button class="btn big" id="again">再玩一次</button><p class="note">共有 3 種結局，中間的對話也會跟著變。原創虛構故事，與任何真實人物或團體無關。</p></div>`;
   $('end').hidden=false;$('end').scrollTop=0;$('again').onclick=begin}
