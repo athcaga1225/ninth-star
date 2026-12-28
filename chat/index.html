@@ -153,7 +153,8 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #stage .cast{bottom:78px;left:14px;right:14px;justify-content:center}
 .ph{top:var(--top);left:9px;right:9px;bottom:0;border:7px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
 #card.ph,#call.ph,.rise .ph{animation:rise .42s cubic-bezier(.2,1.2,.4,1)}
-.kk{white-space:nowrap}
+.kk{white-space:nowrap}.cl{display:inline-block}
+body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 @media(max-height:700px){#cp{display:none}}
 @keyframes rise{from{transform:translateY(70%)}}
 .sb{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:38px;padding:3px 24px 0;font-size:15px;color:var(--ink);background:var(--soft)}
@@ -205,13 +206,15 @@ const until=()=>{const r=run;return new Promise((ok,no)=>{waiting=v=>{waiting=nu
 const fire=v=>{const w=waiting;if(w)w(v)};
 async function on(...vs){let v;do v=await until();while(!vs.includes(v));return v}
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* 以標點為單位換行，不把詞切開 */
+const ln=t=>(String(t).match(/[^，。？！：；]+[，。？！：；]*[」』）〉]*|[，。？！：；」』）〉]+/g)||[]).map(x=>`<span class="cl">${esc(x).replace(/[ㅋㅎㅠㅡ]{2,}/g,k=>`<span class="kk">${k}</span>`)}</span>`).join('');
 
 /* 手機 */
-const bubble=m=>m.k==='gone'?'<div class="bb gone">訊息已收回</div>':m.k==='type'?'<div class="bb dots" aria-label="正在輸入"><span></span><span></span><span></span></div>':`<div class="bb">${esc(m.t).replace(/[ㅋㅎㅠㅡ]{2,}/g,x=>`<span class="kk">${x}</span>`)}</div>`;
+const bubble=m=>m.k==='gone'?'<div class="bb gone">訊息已收回</div>':m.k==='type'?'<div class="bb dots" aria-label="正在輸入"><span></span><span></span><span></span></div>':`<div class="bb">${ln(m.t)}</div>`;
 function drawRoom(pop){const r=R[cur],L=$('log');
   $('rn').innerHTML=esc(r.n)+(r.c?`<small>${r.c} 個人</small>`:'');
   L.innerHTML=r.m.map((m,i)=>{
-    if(m.k==='sys')return`<div class="sys">${esc(m.t)}</div>`;
+    if(m.k==='sys')return`<div class="sys">${ln(m.t)}</div>`;
     const last=pop&&i===r.m.length-1?' pop':'',q=r.m[i-1],c=q&&q.w===m.w?' cont':'';
     if(m.w==='me')return`<div class="m me${last}"><div class="bd">${bubble(m)}<div class="mt">${m.rd?'已讀'+(r.c?' '+m.rd:'')+'・':''}${m.at}</div></div></div>`;
     return`<div class="m${c}${last}">${face(m.w)}<div class="bd" style="--c:${P[m.w][1]}"><div class="nm">${P[m.w][0]}</div>${bubble(m)}${m.k==='type'?'':`<div class="mt">${m.at}</div>`}</div></div>`}).join('');
@@ -256,7 +259,7 @@ const SB=()=>`<div class="sb"><b>${now}</b><i></i><span><svg viewBox="0 0 46 14"
 const sbs=()=>document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());
 async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=null;
   c.innerHTML=`${SB()}<div class="wp"></div><div class="lk"><div class="lt">${where}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
-  for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${n[1]}</b>${n[2]}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
+  for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${n[1]}</b>${ln(n[2])}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
     c.onclick=()=>{if(fast)fast()};if(last)c.onclick=()=>fire('card');else await sleep(750)}
   await on('card');c.hidden=true}
 
@@ -264,12 +267,12 @@ async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=
 function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};strips();$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';$('meet').hidden=false}
 async function beat(w,t,label='繼續',buzz){
   const L=$('ml'),e=document.createElement('div');
-  if(w==='n'){e.className='nar pop';e.textContent=t}else{const me=w==='man';e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${esc(t)}</div></div>`}
+  if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w==='man';e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${ln(t)}</div></div>`}
   L.append(e);L.scrollTop=1e6;const b=document.createElement('button');b.className='next'+(buzz?' buzz':'');b.textContent=label;$('mf').innerHTML='';$('mf').append(b);
   b.onclick=ev=>{ev.stopPropagation();fire('next')};L.onclick=()=>fire('next');await on('next')}
 async function scene(...a){for(let i=0;i<a.length;i+=2)await beat(a[i],a[i+1])}
 async function pick(o){const L=$('ml'),w=document.createElement('div');w.className='ch pop';L.onclick=null;$('mf').innerHTML='';
-  o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${esc(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
+  o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${ln(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
   L.append(w);$('meet').classList.add('picking');L.scrollTop=1e6;const v=await on('c0','c1','c2');w.remove();$('meet').classList.remove('picking');return v}
 const phone=()=>{$('meet').hidden=true;const a=$('app');a.classList.remove('rise');void a.offsetWidth;a.classList.add('rise')};
 
