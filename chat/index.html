@@ -146,12 +146,12 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .yl{text-align:center;font-size:14px;color:var(--mute);margin:16px 0 8px}.yrs{display:flex;gap:9px}.yr{flex:1;padding:6px}
 .poster{min-height:350px!important}.poster .deco{width:16%;max-width:74px}.poster .sleeve{width:min(66%,300px);padding:36px 12px 22px;margin-top:-34px}.poster .sleeve h1{font-size:clamp(34px,10.5vw,46px);white-space:nowrap}.poster .sleeve p{font-size:15px}.poster .sleeve .g{font-size:19px;letter-spacing:.2em;padding-left:.2em}.poster .sleeve h1 span{display:inline-block}.poster .sleeve h1 span:nth-child(odd){transform:rotate(-5deg)}.poster .sleeve h1 span:nth-child(even){transform:rotate(4deg) translateY(3px)}.ep{font-size:19px;font-weight:900;color:var(--pink);margin-bottom:4px}
 /* 手機外殼：看手機時才有框 */
-#app{--top:clamp(128px,25dvh,215px)}
+#app{overflow:clip!important;--top:clamp(128px,25dvh,215px)}
 #stage{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 60px);overflow:hidden}
 #stage .sc{height:calc(var(--top) + 6px)}#stage::after{content:'';position:absolute;inset:calc(var(--top) + 5px) 0 0;background:var(--cream)}
 #stage>b{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:0 13px;font-size:15px;font-weight:900;line-height:1.75}
 #stage .cast{bottom:78px;left:14px;right:14px;justify-content:center}
-.ph{top:var(--top);left:9px;right:9px;bottom:-14px;padding-bottom:14px;border:7px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
+.ph{top:var(--top);left:9px;right:9px;bottom:0;border:7px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
 #card.ph,#call.ph,.rise .ph{animation:rise .42s cubic-bezier(.2,1.2,.4,1)}
 .kk{white-space:nowrap}
 @media(max-height:700px){#cp{display:none}}
@@ -163,13 +163,10 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #call{padding:0 14px calc(32px + env(safe-area-inset-bottom))!important}#call .sbw{margin:0 -14px 12px}
 /* 鎖定畫面 */
 #card{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--soft)}
-#card .sb{background:none;color:#fff}#card .sb i{background:var(--ink)}
-.wp{position:absolute;inset:0;overflow:hidden}
-.wp{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;padding:128px 14px 0;align-content:start;background:#ffb98a}.wp.both{background:#ff9fbd}.wp.sea{background:#7cc4e6}.wp.stage{background:#a995e8}
-.wp span:nth-child(8n+5),.wp span:nth-child(8n+6),.wp span:nth-child(8n+7),.wp span:nth-child(8n){translate:14px 0}
-#card::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#5c173888,#5c17381c 40%,#5c173840)}
+#card .sb{background:none;color:var(--ink)}#card .sb i{background:var(--ink)}
+.wp{position:absolute;inset:0}.wp.sea{background:#a9d8ee}.wp.stage{background:#cbbff3}.wp.orange{background:#ffc99f}.wp.both{background:#ffbdd1}
 .lk{position:relative;z-index:2;flex:1;min-height:0;overflow:auto;padding:14px 12px 8px}
-.lt{text-align:center;color:#fff;font-size:16px;font-weight:700;padding-bottom:20px}.lt b{display:block;font-size:46px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.lt{text-align:center;color:var(--ink);font-size:16px;font-weight:700;padding-bottom:20px}.lt b{display:block;font-size:46px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
 
 #nts{display:grid;gap:12px}
 .nt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:var(--sh);line-height:1.45;font-size:16px;animation:ntin .35s cubic-bezier(.3,1.6,.5,1)}
@@ -196,10 +193,10 @@ const P={rin:['夏凜','#f08584'],lu:['白露','#a2d7ed'],yuna:['宥娜','#f5aab
 const ALL=Object.keys(P);
 const LN={'dorm6':'練習生宿舍','stairs':'公司樓梯間','studio':'練習室','final':'決賽舞台','dorm3old@night':'宿舍房間','dorm3old@off':'宿舍房間','kitchen1':'廚房','dorm2@night':'房間','living@night':'客廳','rooftop':'頂樓','kitchen':'廚房','dormstairs':'房門口'};
 const face=k=>`<span class="pf" style="--c:${P[k][1]}">${EM[k]}</span>`;
-const faces=k=>k==='all'?`<span class="pf nine" style="--c:#ff7fab">${ALL.map(x=>EM[x]).join('')}</span>`:face(k);
+const faces=k=>k==='all'||k==='tr'?`<span class="pf nine" style="--c:#ff7fab">${ALL.map(x=>EM[x]).join('')}</span>`:face(k);
 const pic=k=>`<svg class="sc" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k]}</svg>`;
 let R,F,cur,now,waiting,fast,choice,pillFn,loc,run=0;const DEAD={};
-function fresh(){R={all:{n:'LUMI',c:9,m:[],u:0,d:null},mio:{n:'美澪姐姐',m:[],u:0,d:null},lu:{n:'白露',m:[],u:0,d:null,hide:1}};F={};cur=null;now='';choice=pillFn=waiting=fast=null;loc='living@night'}
+function fresh(){R={all:{n:'LUMI',c:9,m:[],u:0,d:null},tr:{n:'練習生公告',c:16,m:[],u:0,d:null,hide:1},mio:{n:'美澪姐姐',m:[],u:0,d:null},lu:{n:'白露',m:[],u:0,d:null,hide:1}};F={};cur=null;now='';choice=pillFn=waiting=fast=null;loc='living@night'}
 /* 上半是現場，手機從下面滑上來露出一半 */
 let crowd=null;
 const strips=()=>{const w=crowd&&crowd.at===loc?crowd.who:[];$('stage').innerHTML=pic(loc)+`<b>${LN[loc]}</b>`+(w.length>1?`<div class="cast ${w.length>4?'many':'two'}">${w.map(k=>EM[k]).join('')}</div>`:'')};
@@ -258,11 +255,9 @@ const ico=k=>EM[k]?face(k):`<span class="pf" style="--c:${APP[k][0]}"><svg viewB
 const SB=()=>`<div class="sb"><b>${now}</b><i></i><span><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M1 10h3v3H1zM6 7h3v6H6zM11 4h3v9h-3zM16 1h3v12h-3z"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="27.5" y="4" width="9" height="6" rx="1"/><path d="M43.5 5v4h1.5V5z"/></svg></span></div>`;
 /* 桌布是小滿自己選的，每年不同 */
 let wall='sea';
-const tile=ks=>Array.from({length:28},(_,i)=>`<span style="rotate:${[-12,9,-5,14][i%4]}deg">${EM[ks[i%ks.length]]}</span>`).join('');
-const WALL={sea:()=>{const sh='<svg class="em" viewBox="0 0 100 100"><path d="M50 84C24 84 10 62 12 44 15 24 32 14 50 14s35 10 38 30c2 18-12 40-38 40z" fill="#ffc9d8" stroke="#fff" stroke-width="7"/><path d="M50 80V24M48 80 30 28M52 80 70 28M46 80 17 42M54 80 83 42" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',wv='<svg class="em" viewBox="0 0 100 100"><path d="M4 42q15-20 30 0t30 0 30 0M4 66q15-20 30 0t30 0 30 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></svg>';return Array.from({length:28},(_,i)=>`<span style="rotate:${i%3?0:-14}deg">${i%3?wv:sh}</span>`).join('')},stage:()=>tile(ALL),orange:()=>tile(['mio']),both:()=>tile(['mio','mio','man'])};
 const sbs=()=>document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());
 async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=null;
-  c.innerHTML=`${SB()}<div class="wp ${wall}">${WALL[wall]()}</div><div class="lk"><div class="lt">${where}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
+  c.innerHTML=`${SB()}<div class="wp ${wall}"></div><div class="lk"><div class="lt">${where}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
   for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${n[1]}</b>${n[2]}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
     c.onclick=()=>{if(fast)fast()};if(last)c.onclick=()=>fire('card');else await sleep(750)}
   await on('card');c.hidden=true}
@@ -293,45 +288,48 @@ async function call(w,at,lines){sbs();
 const nod=k=>{R[k].d=null};
 const sys=(k,t)=>{R[k].m.push({k:'sys',t});draw(cur===k)};
 async function e15(){
-  wall='sea';R.all.hide=1;R.mio.n='美澪前輩';now='21:10';sys('mio','2015 年 4 月');
-  await lock('dorm6','2015 年 4 月，練習生宿舍',[['mom','媽媽','箱子寄出去了。湯要放冰箱第二層'],['pen','月評結果','小滿：太安靜，存在感不足'],['mio','美澪前輩','小滿你好！！']]);
-  R.mio.m.push({w:'mio',t:'小滿你好！！',at:now});open('mio');await sleep(1100);
-  await say('mio','mio','我是美澪 (ง •ᴗ•)ง');await sleep(700);
-  await say('mio','mio','我們明天同一組 ㅋㅋㅋ');await sleep(900);
-  sys('mio','你還在想第一句要怎麼回。');await sleep(1200);
-  await say('mio','mio','你吃飯了嗎');await sleep(400);
-  await talk('mio','mio','啊 我不是在催你 ㅠㅠ','mio','你慢慢回');
-  let c=await ask('mio',['前輩好。','有吃。']);F.k15=c;nod('mio');
-  if(c==='leave'){sys('mio','你打了兩個小時，打出「前輩好。」，最後沒有送出。');now='23:14';await sleep(1500);await talk('mio','mio','沒關係 ㅎㅎ','mio','明天見面再聊！！')}
-  else{R.mio.m[R.mio.m.length-1].at='23:14';now='23:14';R.mio.m.splice(-1,0,{k:'sys',t:'兩小時後'});draw(true);await sleep(1100);
-    if(c==='c0')await talk('mio','mio','前輩？？ㅋㅋㅋㅋ','mio','我才大你一歲！！','mio','叫姐姐 ( ˶ˆᗜˆ˵ )');else await talk('mio','mio','你回我了 ㅠㅠㅠㅠ','mio','那明天一起吃！！ ㅎㅎ')}
+  wall='sea';R.all.hide=1;R.mio.hide=1;R.tr.hide=0;R.mio.n='美澪前輩';now='21:10';sys('tr','2015 年 4 月');
+  await lock('dorm6','2015 年 4 月，練習生宿舍',[['mom','媽媽','箱子寄出去了。湯要放冰箱第二層'],['cal','行事曆','《最後九席》第一次評價，剩 6 天'],['an','練習生公告・安芮','練習室借用表更新了']]);
+  R.tr.m.push({w:'an',t:'練習室借用表更新了。一組 40 分鐘，不能延長',at:now});open('tr');await sleep(700);
+  await talk('tr','lu','誰把音響轉小的','rin','鑰匙在我這裡。最後走的人跟我說','mio','有人想換時段嗎！！我都可以！！！','kai','……不換');
+  sys('tr','十六個人，九個位子。沒有人真的在聊天。');await sleep(1500);
+  await say('tr','an','第一次評價分組。第三組：美澪、小滿');await sleep(900);
+  R.mio.hide=0;await pill('看看還有誰傳訊息');
+  now='21:24';toList();sys('mio','你們進公司兩年，這是第一則私訊。');push('mio',{w:'mio',t:'你好，我是美澪'});await need('mio');await sleep(900);
+  await talk('mio','mio','我們同一組','mio','明天早上八點，練習室可以嗎');await sleep(1200);
+  sys('mio','你在想，要回「好」還是「好的」。');await sleep(1500);
+  await say('mio','mio','啊，你慢慢回');
+  let c=await ask('mio',['前輩好。可以。','可以。']);F.k15=c;nod('mio');
+  if(c==='leave'){sys('mio','你打了兩個小時，打出「前輩好。」，最後沒有送出。');now='23:24';await sleep(1500);await say('mio','mio','沒關係，明天見面再說')}
+  else{R.mio.m[R.mio.m.length-1].at='23:24';now='23:24';R.mio.m.splice(-1,0,{k:'sys',t:'兩小時後'});draw(true);await sleep(1100);
+    if(c==='c0')await talk('mio','mio','不用叫前輩啦','mio','明天見');else await talk('mio','mio','太好了','mio','那明天見！')}
   sys('mio','她等了兩個小時，還是秒回。');await sleep(900);
   await pill('去睡覺');
 
   now='14:00';face2('studio','隔天，練習室',['mio','man']);
-  await scene('n','評價表貼在牆上。她的名字旁邊寫著「太吵」，你的旁邊寫著「太安靜」。','mio','老師！我們兩個可以加起來除以二嗎！','n','沒有人笑。她自己笑得很大聲，然後停住了。','n','那天下午，她一句話都沒有說。');
+  await scene('n','第一次小組練習。你們隔著兩公尺，各自對著鏡子跳。','n','老師把評語貼在牆上。她的名字旁邊寫著「太吵」，你的旁邊寫著「太安靜」。','mio','老師！我們兩個可以加起來除以二嗎！','n','沒有人笑。每個人都在看自己的名次。','n','她也不笑了。那天下午，她一句話都沒有說。');
   await beat('n','晚上，練習室臨時換了地方。你找了三層樓。平常不用找，跟著她的聲音走就會到。','拿出手機',1);
 
   phone();now='19:40';loc='stairs';strips();open('mio');
-  c=await ask('mio',['姐姐，你在哪一間？','姐姐今天好安靜。']);nod('mio');
+  c=await ask('mio',['前輩，你在哪一間？','前輩今天很安靜。']);nod('mio');
   if(c==='leave'){sys('mio','你站在樓梯間，看著「正在輸入」跳了又停。');await dots('mio','mio',1800)}else await sleep(900);
   await talk('mio','mio','地下二樓最裡面','mio','我在練習不吵');
-  sys('mio','沒有驚嘆號，也沒有 ㅋㅋㅋ。');await sleep(1200);
-  c=await ask('mio',['你不講話，我找不到路。','我以為沒有人在。']);nod('mio');
+  sys('mio','她在群組裡，一句話至少三個驚嘆號。這裡一個都沒有。');await sleep(1200);
+  c=await ask('mio',['前輩不講話，我找不到路。','我以為沒有人在。']);nod('mio');
   if(c==='leave')await sleep(700);else await dots('mio','mio',2200);
   await call('mio','studio',['mio',c==='leave'?'你已讀我十分鐘了！！你是不是迷路了！！':'喂！！聽得到嗎！！你現在在哪！！','man','……一樓。','mio','好，你不要動！我開始唱歌，你跟著聲音走！','mio','啦～～～啦啦～～～～','man','聽到了。','mio','真的嗎！！','man','整棟樓都聽到了。']);
   face2('studio','地下二樓',['mio','man']);
-  await scene('n','她站在走廊正中間，手上拿著兩個便當。','mio','你走了七分鐘！！','man','你唱錯兩句。','n','她愣了一下，然後笑到蹲在地上。','mio','小滿！！原來你會講話！！！');
-  await beat('n','從那天起，沒有人再叫她小聲一點。至少你沒有。','七月，決賽');
+  await scene('n','她站在走廊正中間，手上拿著兩個便當。','mio','你走了七分鐘！！','man','你唱錯兩句。','n','她愣了一下，然後笑到蹲在地上。','mio','原來你會講話！！！','mio','還有，不要叫前輩了。','man','……美澪姐姐。','n','她又蹲下去了。這次是摀著臉。');
+  await beat('n','接下來三個月，十六個人越來越少。你們兩個每天都留到最後。','七月，決賽');
 
   now='20:55';face2('final','2015 年 7 月，決賽',['mio','man']);
   await scene('n','剩下兩個位子。第八個念到的名字，是美澪。','n','她沒有尖叫。她站在台上，一直看著你。','n','第九個。主持人念了你的名字。');
   await beat('n','全場都聽到一聲尖叫。不是你叫的。','看手機',1);
-  phone();now='23:50';R.mio.n='美澪姐姐';loc='dorm6';strips();toList();R.all.hide=0;sys('all','夏凜建立了群組「LUMI」');push('all',{w:'rin',t:'先吃飯。'});await need('all');await sleep(600);
+  phone();now='23:50';R.mio.n='美澪姐姐';loc='dorm6';strips();toList();R.all.hide=0;R.tr.hide=1;sys('all','夏凜建立了群組「LUMI」');push('all',{w:'rin',t:'先吃飯。'});await need('all');await sleep(600);
   await talk('all','qiao','( ˘ω˘ ) zzZ','lu','我沒哭，是舞台的灰塵 ㅡㅡ','an','我算過，機率是百分之三','mio','我們是九個人！！！ ㅠㅠㅠㅠ');
   mine('all','嗯。');await sleep(1500);await say('all','mio','小滿說嗯！！ ㅋㅋㅋㅋㅋ');
   await pill('這一年過完了');
-  await recap('2015 年',[['你的回覆速度','兩小時','四分鐘'],['聯絡人名稱','美澪前輩','美澪姐姐'],['每天打開聊天室','0 次','2 次'],['你打過的 ㅋ','0 個','還是 0 個']],'你還不太會說話。可是有人願意等你慢慢回。','2016 年')}
+  await recap('2015 年',[['你的回覆速度','兩小時','四分鐘'],['聯絡人名稱','美澪前輩','美澪姐姐'],['每天打開聊天室','0 次','2 次'],['你打過的 ㅋ','0 個','還是 0 個']],'兩年沒說過話的人，用三個月，變成你會去找的那個聲音。','2016 年')}
 
 async function e16(){
   wall='stage';R.mio.n='美澪姐姐';now='23:20';sys('mio','2016 年 8 月');sys('all','2016 年 8 月');
@@ -372,7 +370,7 @@ async function e16(){
   await sleep(500);await draft('mio','ㅋ');await sleep(700);nod('mio');mine('mio','ㅋ');await sleep(1500);
   await talk('mio','mio','！！！！！','mio','你剛剛打了 ㅋ','mio','我要截圖 ㅠㅠㅠㅠ');
   await pill('晚安');
-  await recap('2016 年',[['你的回覆速度','四分鐘','十一秒'],['她手機裡的你','小滿','小滿（有湯）'],['你的桌布','九個人的貼紙','橘子（你說只是好看）'],['每天打開聊天室','2 次','9 次'],['你打過的 ㅋ','0 個','1 個（她截圖了）']],'全世界都覺得她很吵。只有你聽得出來，她什麼時候是安靜的。','2019 年')}
+  await recap('2016 年',[['你的回覆速度','四分鐘','十一秒'],['她手機裡的你','小滿','小滿（有湯）'],['你的桌布','紫色','橘色（你說只是好看）'],['每天打開聊天室','2 次','9 次'],['你打過的 ㅋ','0 個','1 個（她截圖了）']],'全世界都覺得她很吵。只有你聽得出來，她什麼時候是安靜的。','2019 年')}
 
 async function story(ep){
   if(ep<=0){await e15()}else{R.all.m=[{k:'sys',t:'2015 年，夏凜建立了群組「LUMI」'}]}
