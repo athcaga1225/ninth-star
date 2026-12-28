@@ -134,7 +134,11 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #mf{flex:none;min-height:54px;display:grid;gap:10px;align-items:center}
 .next{justify-self:center;background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:8px 26px;font-weight:900;color:var(--pink);box-shadow:var(--sh)}
 .next.buzz{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:wig .45s ease-in-out infinite}
-.opt{min-height:50px;padding:9px 18px;text-align:left;font-weight:700;font-size:17px;border-radius:18px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh)}.opt:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0}
+.ch{display:grid;gap:11px;margin-top:18px}.opt{display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 15px 8px 10px;text-align:left;font-weight:700;font-size:17px;line-height:1.4;border-radius:18px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh)}.opt i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px;font-weight:900;color:var(--pink)}.opt:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0}
+.picking #mf{display:none}
+/* 輸入框和按鈕收在同一個框 */
+#box{margin:12px 14px calc(14px + env(safe-area-inset-bottom));padding:12px 12px 16px;background:#fff;border:3px solid var(--line);border-radius:22px}
+#box .acts button{font-size:16px}
 .acts.three{flex-wrap:wrap}.acts .down{flex:1 0 100%;background:var(--gold);border-color:var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:900}
 .acts .down:active{box-shadow:0 0 0 var(--ink)}
 /* 每年回顧與選年份 */
@@ -241,7 +245,9 @@ async function beat(w,t,label='繼續',buzz){
   L.append(e);L.scrollTop=1e6;const b=document.createElement('button');b.className='next'+(buzz?' buzz':'');b.textContent=label;$('mf').innerHTML='';$('mf').append(b);
   b.onclick=ev=>{ev.stopPropagation();fire('next')};L.onclick=()=>fire('next');await on('next')}
 async function scene(...a){for(let i=0;i<a.length;i+=2)await beat(a[i],a[i+1])}
-async function pick(o){$('ml').onclick=null;$('mf').innerHTML='';o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>fire('c'+i);$('mf').append(b)});$('ml').scrollTop=1e6;return on('c0','c1','c2')}
+async function pick(o){const L=$('ml'),w=document.createElement('div');w.className='ch pop';L.onclick=null;$('mf').innerHTML='';
+  o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${esc(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
+  L.append(w);$('meet').classList.add('picking');L.scrollTop=1e6;const v=await on('c0','c1','c2');w.remove();$('meet').classList.remove('picking');return v}
 const phone=()=>{$('meet').hidden=true};
 
 /* 通話：逐字打出 */
