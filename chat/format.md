@@ -50,8 +50,9 @@
 手機
 - 時間：`{"type":"time","value":"21:10"}`
 - 手機上方的場景：`{"type":"place","id":"stairs"}`
-- 鎖定畫面：`{"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"…"},{"from":"a2","title":"群組・角色名","text":"…"}]}`
+- 鎖定畫面：`{"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"…"},{"from":"a2","text":"…"}]}`
   只有最後一則通知可以點，點了會打開 room，所以有寫 room 時，最後一則一定要是角色傳的訊息，行事曆這類放前面。最後一則如果是角色傳的，會自動變成聊天室的第一則訊息，後面不用再寫一次。一次 2 到 4 則。
+  角色傳的訊息通知不用寫 title，會自動顯示：群組是「群組名＋角色名：內容」，私訊是對方的名字。前面幾則如果也是訊息，就加上 room，例如 `{"from":"a2","room":"all","text":"…"}`。改狀態、改暱稱這種不是訊息的通知才寫 title。
   from 可用角色代號，或 app:cal 行事曆、app:sun 天氣、app:time 時間紀錄、app:pen 提醒、app:mom 家人。
 - 聊天：`{"type":"chat","room":"a2","lines":[["a2","你好"],["note","旁白"]]}`
 - 玩家回訊息：`{"type":"reply","room":"a2","options":[{"text":"好。","set":{"x":"1"},"then":[ 步驟 ]},{"text":"為什麼？","then":[ 步驟 ]}],"hold":{"set":{},"then":[ 步驟 ]},"meet":{"then":[ 步驟 ]}}`
@@ -157,7 +158,7 @@
  "chapters":[
   {"id":"2015","title":"第一天","short":"第一天","defaults":{"clue":"no","mood":"calm"},"steps":[
    {"type":"time","value":"21:10"},
-   {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","title":"LUMI・白露","text":"誰吃了我的布丁"}]},
+   {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","text":"誰吃了我的布丁"}]},
    {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},
    {"type":"reply","room":"all","options":[
      {"text":"不是我。","set":{"mood":"calm"},"then":[{"type":"chat","room":"all","lines":[["lu","我又沒有說是你"]]}]},
