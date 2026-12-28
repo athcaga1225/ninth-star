@@ -165,9 +165,10 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 鎖定畫面 */
 #card{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--soft)}
 #card .sb{background:none;color:var(--ink)}#card .sb i{background:var(--ink)}
-.wp{position:absolute;inset:0;background:#ffe8ef}
+.wp{position:absolute;inset:0;background:#fff7fa}
 .lk{position:relative;z-index:2;flex:1;min-height:0;overflow:auto;padding:14px 12px 8px}
-.lt{text-align:center;color:var(--ink);font-size:16px;font-weight:700;padding-bottom:20px}.lt b{display:block;font-size:46px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.lt{text-align:center;color:var(--ink);font-size:18px;font-weight:700;line-height:1.3;padding:6px 0 18px}.lt b{display:block;font-size:clamp(70px,22.5vw,94px);font-weight:700;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media(max-height:640px){.lt b{font-size:64px}.lt{padding:0 0 12px}}
 
 #nts{display:grid;gap:12px}
 .nt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:var(--sh);line-height:1.45;font-size:16px;animation:ntin .35s cubic-bezier(.3,1.6,.5,1)}
@@ -258,7 +259,7 @@ const ico=k=>EM[k]?face(k):`<span class="pf" style="--c:${APP[k][0]}"><svg viewB
 const SB=()=>`<div class="sb"><b>${now}</b><i></i><span><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M1 10h3v3H1zM6 7h3v6H6zM11 4h3v9h-3zM16 1h3v12h-3z"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="27.5" y="4" width="9" height="6" rx="1"/><path d="M43.5 5v4h1.5V5z"/></svg></span></div>`;
 const sbs=()=>document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());
 async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=null;
-  c.innerHTML=`${SB()}<div class="wp"></div><div class="lk"><div class="lt">${where}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
+  c.innerHTML=`${SB().replace(`<b>${now}</b>`,'<b>LTE</b>')}<div class="wp"></div><div class="lk"><div class="lt">${where}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
   for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${n[1]}</b>${ln(n[2])}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
     c.onclick=()=>{if(fast)fast()};if(last)c.onclick=()=>fire('card');else await sleep(750)}
   await on('card');c.hidden=true}
@@ -290,7 +291,7 @@ const nod=k=>{R[k].d=null};
 const sys=(k,t)=>{R[k].m.push({k:'sys',t});draw(cur===k)};
 async function e15(){
   R.all.hide=1;R.mio.hide=1;R.tr.hide=0;R.mio.n='美澪前輩';now='21:10';sys('tr','2015 年 4 月');
-  await lock('dorm6','2015 年 4 月，練習生宿舍',[['mom','媽媽','箱子寄出去了。湯要放冰箱第二層'],['cal','行事曆','《最後九席》第一次評價，剩 6 天'],['an','練習生公告・安芮','練習室借用表更新了']]);
+  await lock('dorm6','2015 年 4 月 12 日 星期日',[['mom','媽媽','箱子寄出去了。湯要放冰箱第二層'],['cal','行事曆','《最後九席》第一次評價，剩 6 天'],['an','練習生公告・安芮','練習室借用表更新了']]);
   R.tr.m.push({w:'an',t:'練習室借用表更新了。一組 40 分鐘，不能延長',at:now});open('tr');await sleep(700);
   await talk('tr','lu','誰把音響轉小的','rin','鑰匙在我這裡。最後走的人跟我說','mio','有人想換時段嗎！！我都可以！！！','kai','……不換');
   sys('tr','十六個人，九個位子。沒有人真的在聊天。');await sleep(1500);
@@ -334,7 +335,7 @@ async function e15(){
 
 async function e16(){
   R.mio.n='美澪姐姐';now='23:20';sys('mio','2016 年 8 月');sys('all','2016 年 8 月');
-  await lock('dorm3old@night','2016 年 8 月，宿舍',[['time','音樂榜','LUMI 新歌：第 87 名'],['cal','行事曆','明天的行程：無。後天的行程：無'],['mio','LUMI・美澪','我們是第 87 名裡面最可愛的 ㅋㅋㅋ']]);
+  await lock('dorm3old@night','2016 年 8 月 22 日 星期一',[['time','音樂榜','LUMI 新歌：第 87 名'],['cal','行事曆','明天的行程：無。後天的行程：無'],['mio','LUMI・美澪','我們是第 87 名裡面最可愛的 ㅋㅋㅋ']]);
   R.all.m.push({w:'mio',t:'我們是第 87 名裡面最可愛的 ㅋㅋㅋ',at:now});open('all');await sleep(500);
   await talk('all','lu','87？認真的？ ㅡㅡ','an','比上次進步 3 名','mio','87 很難考耶 ㅋㅋㅋㅋㅋ','kai','……跟我的零錢一樣多','mio','那你請客 ㅋㅋㅋㅋ','qiao','87 是我昨天夢到的公車');
   sys('all','她連續講了十二個笑話，每一句都有 ㅋㅋㅋ。每個房間都在笑。');await sleep(1500);
@@ -377,7 +378,7 @@ async function story(ep){
   if(ep<=0){await e15()}else{R.all.m=[{k:'sys',t:'2015 年，夏凜建立了群組「LUMI」'}]}
   if(ep<=1){await e16()}
   now='22:35';sys('mio','2016 到 2019，中間有 1,095 天的晚安');sys('mio','2019 年 11 月');sys('all','2019 年 11 月');
-  await lock('dorm2@night','房間',[['cal','行事曆','安芮新增了「看美澪的節目」，標示為：不准缺席'],['time','螢幕使用時間','今天你打開和美澪的聊天室 23 次'],['mio','LUMI・美澪','還有五分鐘！！全部的人到客廳集合！！！']]);
+  await lock('dorm2@night','2019 年 11 月 15 日 星期五',[['cal','行事曆','安芮新增了「看美澪的節目」，標示為：不准缺席'],['time','螢幕使用時間','今天你打開和美澪的聊天室 23 次'],['mio','LUMI・美澪','還有五分鐘！！全部的人到客廳集合！！！']]);
   R.all.m.push({w:'mio',t:'還有五分鐘！！全部的人到客廳集合！！！',at:now});open('all');await sleep(700);
   await talk('all','rin','水果切好了。手機收起來。','mio','隊長萬歲！！！');
   await pill('手機放口袋，去客廳');
@@ -415,7 +416,7 @@ async function story(ep){
   phone();
 
   now='23:38';toList();
-  await lock('dormstairs','房門口',[['time','螢幕使用時間','和美澪的聊天室：31 次。比今天早上多 8 次'],['sun','天氣','頂樓 9 度，風很大。不建議發呆'],['lu','白露','喂']]);
+  await lock('dormstairs','2019 年 11 月 15 日 星期五',[['time','螢幕使用時間','和美澪的聊天室：31 次。比今天早上多 8 次'],['mio','美澪姐姐','把狀態改成「已經睡了 ㅎㅎ」'],['lu','白露','喂']]);
   R.lu.hide=0;push('lu',{w:'lu',t:'喂'});await need('lu');await sleep(700);
   await talk('lu','lu','有人在頂樓吹風','lu','沒帶外套，笨死了','lu','我沒有在跟你說是誰喔 ㅡㅡ');
   await sleep(900);await say('lu','lu','是美澪');
@@ -464,8 +465,8 @@ async function story(ep){
   }
 
   phone();now='08:12';toList();
-  if(c==='leave')await lock('kitchen','隔天早上，廚房',[['mom','媽媽','湯有喝嗎？'],['pen','提醒','你有 1 則訊息還沒送出'],['an','LUMI・安芮','昨晚頂樓使用時間，14 分鐘']]);
-  else await lock('kitchen','隔天早上，廚房',[['mom','媽媽','湯有喝嗎？'],['mio','美澪','把你的暱稱改成「最好騙」'],['an','LUMI・安芮','昨晚頂樓使用時間，52 分鐘']]);
+  if(c==='leave')await lock('kitchen','2019 年 11 月 16 日 星期六',[['mom','媽媽','湯有喝嗎？'],['pen','提醒','你有 1 則訊息還沒送出'],['an','LUMI・安芮','昨晚頂樓使用時間，14 分鐘']]);
+  else await lock('kitchen','2019 年 11 月 16 日 星期六',[['mom','媽媽','湯有喝嗎？'],['mio','美澪','把你的暱稱改成「最好騙」'],['an','LUMI・安芮','昨晚頂樓使用時間，52 分鐘']]);
   open('all');
   if(c==='leave')await talk('all','an','昨晚頂樓使用時間，14 分鐘','lu','才 14 分鐘？笨死了','lu','我是說天氣','qiao','我的直覺說還沒結束喔');
   else await talk('all','an','昨晚頂樓使用時間，52 分鐘','kai','……水果好吃嗎 ㅋ','mio','很好吃 ㅋㅋㅋㅋㅋㅋ','yuna','你承認了～ ㅎㅎㅎ','hana','所以還有蘋果嗎 ^^');
