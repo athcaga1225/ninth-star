@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>第九顆星｜沒送出的那句話</title>
+<style>
+:root{--bg:#ffe9ef;--paper:#fff9fa;--ink:#4b2836;--soft:#94697a;--pink:#e2577f;--deep:#b93560;--line:#f6cad7;--mine:#ffc4d4;--butter:#fff0b8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 ui-rounded,"PingFang TC","Hiragino Maru Gothic ProN","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;height:100dvh;max-width:460px;margin:auto;background:var(--paper);overflow:hidden}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 14px;border-bottom:2px solid var(--line);background:var(--paper)}
+header h1,header h2{font-size:18px;line-height:1.3;flex:1;min-width:0}
+header small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib.glow{background:var(--pink);color:#fff;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #e2577f33}}
+.rooms{flex:1;overflow:auto;padding:8px 0 96px}
+.room{display:flex;gap:12px;align-items:center;width:100%;padding:12px 16px;text-align:left}
+.room:active{background:#ffeff3}
+.room .tx{flex:1;min-width:0}.room b{display:block}
+.room .pv{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .pv i{font-style:normal;color:var(--deep);font-weight:700}
+.room .sd{font-size:12px;color:var(--soft);text-align:right}
+.badge{display:block;margin:4px 0 0 auto;min-width:22px;width:max-content;padding:0 6px;border-radius:11px;background:var(--pink);color:#fff;font-weight:700;font-size:13px;line-height:22px;text-align:center}
+.av{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;flex:none;font-weight:700;font-size:15px;color:var(--ink)}
+.room .av{width:52px;height:52px;border-radius:18px;font-size:18px}
+#log{flex:1;overflow:auto;padding:14px 12px 20px;background:var(--bg);overscroll-behavior:contain}
+.m{display:flex;gap:8px;margin-top:12px;align-items:flex-start}
+.m .bd{max-width:74%}.m .nm{font-size:13px;color:var(--soft);margin-bottom:2px}
+.m.cont{margin-top:5px}.m.cont .av{visibility:hidden;height:1px}.m.cont .nm{display:none}
+.bb{display:inline-block;background:#fff;border-radius:6px 18px 18px 18px;padding:8px 13px;overflow-wrap:anywhere}
+.me{flex-direction:row-reverse}.me .bb{background:var(--mine);border-radius:18px 6px 18px 18px}.me .bd{text-align:right}.me .bb{text-align:left}
+.mt{font-size:12px;color:var(--soft);margin:2px 4px 0}
+.bb.todo{background:transparent;border:2px dashed #d98aa3;color:var(--soft)}
+.bb.todo::before{content:"待補";background:var(--butter);color:var(--ink);font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px}
+.bb.gone{background:transparent;border:2px solid var(--line);color:var(--soft)}
+.bb.pic{background:#fff;padding:8px;width:210px}
+.bb.pic svg{display:block;width:100%;border-radius:12px}
+.sys{text-align:center;font-size:13px;color:var(--soft);margin:18px 20px 4px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--pink);animation:hop 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes hop{30%{transform:translateY(-5px)}}
+.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}
+#box{background:var(--paper);border-top:2px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+#since{font-size:13px;color:var(--deep);font-weight:700;margin:0 4px 6px}
+.field{min-height:46px;border:2px solid var(--line);border-radius:16px;padding:9px 13px;background:#fff}
+.field.on{border-color:var(--pink);background:#fffdf0}
+.field.on::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.field em{font-style:normal;color:#b08a98}
+.acts{display:flex;gap:8px;margin-top:9px}
+.acts button{flex:1;min-height:46px;border-radius:16px;background:#ffe3ea;font-weight:700}
+.acts .go{background:var(--deep);color:#fff}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;z-index:5}
+#vRoom .pill{position:static;transform:none;width:100%;margin-top:9px}
+#call{background:#6f2744;color:#fff;z-index:20;padding:calc(34px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+#call .who{text-align:center;font-size:25px;font-weight:700}#call .st{text-align:center;color:#ffc9d8;font-size:15px}
+#cl{flex:1;overflow:auto;margin:22px 0;display:flex;flex-direction:column;gap:15px}
+#cl p{font-size:19px;line-height:1.65}#cl p b{display:block;font-size:14px;color:#ffc0d1}#cl p.r{color:#ffeeb0;text-align:right}
+#cl p.n{font-size:15px;color:#ffd7e2;text-align:center}
+.cb{display:flex;gap:14px;justify-content:center}
+.cb button{min-height:54px;padding:0 28px;border-radius:27px;font-weight:700;background:#fff;color:#6f2744}
+.cb .ans{background:#ffe48a}
+#bar{background:#6f2744;color:#fff;font-size:14px;font-weight:700;padding:8px 16px;text-align:center}
+#card{z-index:30;background:var(--pink);color:#fff;justify-content:center;padding:34px;text-align:left}
+#card .d{font-size:42px;line-height:1.2;font-weight:800;white-space:pre-line}
+#card p{font-size:18px;margin-top:16px;white-space:pre-line}
+#card .tip{font-size:15px;margin-top:38px;opacity:.95}
+#start,#end{z-index:40;background:var(--bg);overflow:auto;padding:calc(34px + env(safe-area-inset-top)) 24px calc(34px + env(safe-area-inset-bottom))}
+#start{justify-content:center}
+#start h1{font-size:40px;line-height:1.25;margin:22px 0 14px}
+#start .note,#end .note{font-size:13px;color:var(--soft);margin-top:20px}
+.big{min-height:56px;border-radius:20px;background:var(--deep);color:#fff;font-weight:700;font-size:18px;width:100%;margin-top:26px;flex:none}
+.demo{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px}
+#end h1{font-size:32px;line-height:1.3;margin:4px 0 14px}#end h2{font-size:17px;margin:26px 0 8px}
+#end .txt{white-space:pre-line;font-size:17px}
+#end li{list-style:none;background:#fff;border-radius:16px;padding:11px 14px;margin-top:8px}
+#end ul{padding:0}#end li small{display:block;color:var(--soft);font-size:13px}
+.hook{background:var(--butter);border-radius:20px;padding:16px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="view" id="vList"><header><h1>聊天<small id="clock"></small></h1></header><div class="rooms" id="rooms"></div><button class="pill" id="pillL" hidden></button></section>
+  <section class="view" id="vRoom" hidden>
+    <button id="bar" hidden>通話中・點這裡回到通話</button>
+    <header><button class="ib" id="back" aria-label="回聊天列表"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rn"></h2><button class="ib" id="dial" aria-label="打給娜璉"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></button></header>
+    <div id="log" aria-live="polite"></div>
+    <div id="box"><div id="since" hidden></div><div class="field" id="field"></div><div class="acts" id="acts"></div><button class="pill" id="pillR" hidden></button></div>
+  </section>
+  <section class="view" id="call" hidden><div class="who" id="cw"></div><div class="st" id="cs"></div><div id="cl" aria-live="polite"></div><div class="cb" id="cb"></div></section>
+  <section class="view" id="card" hidden></section>
+  <section class="view" id="end" hidden></section>
+  <section class="view" id="start">
+    <div class="demo"><div class="field on">我會去</div></div>
+    <h1>沒送出的<br>那句話</h1>
+    <p>你拿著子瑜的手機。話都已經打好了，你只決定要送出、刪掉，還是先放著。</p>
+    <button class="big" id="go">打開手機</button>
+    <p class="note">《第九顆星》試玩版，約 5 分鐘。非官方同人創作，對話、通話與情節都是虛構，與真實人物無關。標示「待補」的地方還沒寫對白。</p>
+  </section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const P={nayeon:['娜璉','璉','#a9dff0'],sana:['Sana','S','#d9c2f2'],momo:['Momo','M','#ffc6b0'],mina:['Mina','M','#a8e3d4']};
+let R,F,cur,now,waiting,fast,choice,pillFn,run=0,callOn;
+const DEAD={};
+function fresh(){
+  R={all:{n:'九個人',c:9,i:'九',col:'#ffb3c7',m:[],u:0,d:null},small:{n:'吃飯',c:5,i:'飯',col:'#ffe08a',m:[],u:0,d:null,hide:1},sana:{n:'Sana',c:0,i:'S',col:P.sana[2],m:[],u:0,d:null,hide:1}};
+  F={};cur=null;now='';choice=null;pillFn=null;waiting=null;callOn=false;
+}
+const guard=r=>{if(r!==run)throw DEAD};
+/* 點聊天區可以快轉等待 */
+function sleep(ms){const r=run;return new Promise((ok,no)=>{let t;const f=()=>{clearTimeout(t);fast=null;r===run?ok():no(DEAD)};t=setTimeout(f,ms);fast=f})}
+const until=()=>{const r=run;return new Promise((ok,no)=>{waiting=v=>{waiting=null;r===run?ok(v):no(DEAD)}})};
+const fire=v=>{const w=waiting;if(w)w(v)};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function bowls(n){let s='';for(let i=0;i<n;i++){const x=n===4?[52,148,52,148][i]:[45,100,155,68,132][i],y=n===4?[42,42,98,98][i]:[42,38,42,100,100][i];s+=`<circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="#c98a6c" stroke-width="3"/><path d="M${x+25} ${y-15}v30M${x+30} ${y-15}v30" stroke="#8b5742" stroke-width="2.5" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 200 140" role="img" aria-label="桌上擺著${n}副碗筷"><rect width="200" height="140" fill="#f0bd98"/>${s}</svg>`}
+function bubble(m){
+  if(m.k==='todo')return`<div class="bb todo">${esc(m.t)}</div>`;
+  if(m.k==='gone')return`<div class="bb gone">訊息已收回</div>`;
+  if(m.k==='pic')return`<div class="bb pic">${bowls(m.t)}</div>`;
+  if(m.k==='type')return`<div class="bb dots" aria-label="正在輸入"><span></span><span></span><span></span></div>`;
+  return`<div class="bb">${esc(m.t)}</div>`}
+function drawRoom(pop){
+  if(!cur)return;const r=R[cur],L=$('log');
+  $('rn').innerHTML=esc(r.n)+(r.c?`<small>${r.c} 個人</small>`:'');
+  let h='';r.m.forEach((m,i)=>{
+    if(m.k==='sys'){h+=`<div class="sys">${esc(m.t)}</div>`;return}
+    const last=pop&&i===r.m.length-1?' pop':'';
+    if(m.w==='me'){h+=`<div class="m me${last}"><div class="bd">${bubble(m)}<div class="mt">${m.rd?'已讀 '+(r.c?m.rd:'')+'・':''}${m.at}</div></div></div>`;return}
+    const p=P[m.w],q=r.m[i-1],c=q&&q.w===m.w?' cont':'';
+    h+=`<div class="m${c}${last}"><div class="av" style="background:${p[2]}">${p[1]}</div><div class="bd"><div class="nm">${p[0]}</div>${bubble(m)}${m.k==='type'?'':`<div class="mt">${m.at}</div>`}</div></div>`});
+  L.innerHTML=h;drawBox();L.scrollTop=L.scrollHeight}
+function drawBox(){
+  const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=$('log'),low=L.scrollHeight-L.scrollTop-L.clientHeight<60;
+  f.className='field'+(d?' on':'');f.innerHTML=d?esc(d.t):'<em>沒有要說的話</em>';
+  $('since').hidden=!(d&&d.old);if(d&&d.old)$('since').textContent='草稿，2019 年 3 月留到現在';
+  const a=$('acts');a.innerHTML='';
+  if(d&&!d.busy){
+    const b=(t,v,c)=>{const e=document.createElement('button');e.textContent=t;if(c)e.className=c;e.onclick=()=>act(v);a.append(e)};
+    const mine=choice&&choice.room===cur;
+    if(mine){b('刪掉','del');if(choice.leave)b('先放著','leave')}
+    b('送出','send','go')}
+  const p=$('pillR');p.hidden=!(pillFn&&pillFn.where==='room'&&!(choice&&choice.room===cur));if(pillFn)p.textContent=pillFn.t;
+  $('bar').hidden=!callOn;if(low)L.scrollTop=L.scrollHeight}
+function drawList(){
+  $('clock').textContent=now;
+  $('rooms').innerHTML='';
+  Object.entries(R).filter(([,r])=>!r.hide).forEach(([k,r])=>{
+    const m=[...r.m].reverse().find(x=>x.k!=='sys');
+    const pv=r.d&&!r.d.busy?`<i>草稿${r.d.old?'（2019）':''}</i> ${esc(r.d.t)}`:m?(m.k==='pic'?'傳了一張照片':m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc(m.t)):'';
+    const b=document.createElement('button');b.className='room';
+    b.innerHTML=`<span class="av" style="background:${r.col}">${r.i}</span><span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
+    b.onclick=()=>open(k);$('rooms').append(b)});
+  const p=$('pillL');p.hidden=!pillFn;if(pillFn)p.textContent=pillFn.t}
+function draw(pop){cur?drawRoom(pop):drawList()}
+function open(k){cur=k;R[k].u=0;$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();fire('open:'+k)}
+function toList(){cur=null;$('vRoom').hidden=true;$('vList').hidden=false;drawList()}
+function push(k,m){const r=R[k];r.m.push({at:now,...m});if(cur!==k&&m.k!=='type'&&m.k!=='sys'&&m.w!=='me')r.u++;draw(cur===k)}
+async function say(k,w,t,kind){
+  push(k,{w,k:'type'});await sleep(Math.min(2100,650+String(t).length*38));
+  R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,k:kind});await sleep(560)}
+async function draft(k,t){R[k].d={t:'',busy:1};for(const c of t){R[k].d.t+=c;if(cur===k)drawBox();await sleep(85)}R[k].d.busy=0;draw()}
+function act(v){
+  const k=cur,r=R[k],d=r.d;if(!d||d.busy)return;
+  const mine=choice&&choice.room===k;
+  if(v==='send'){const m={w:'me',t:d.t,at:now,rd:0};r.m.push(m);r.d=null;reads(m,r);if(k==='all'){if(!F.sent){F.sent=F.stage;F.at=now}}else if(!mine&&d.old)F.egg=d.t}
+  if(v==='del'){(F.deleted=F.deleted||[]).push(d.t);r.d=null}
+  if(mine){choice=null;drawRoom(v==='send');fire(v)}else drawRoom(true)}
+async function reads(m,r){const id=run,max=r.c?r.c-1:1;for(let i=1;i<=max;i++){await new Promise(o=>setTimeout(o,260));if(id!==run)return;m.rd=i;const l=$('log');if(cur&&R[cur]===r){const s=l.scrollTop;drawRoom();if(l.scrollHeight-s-l.clientHeight>160)l.scrollTop=s}}}
+/* 沒在看那個聊天室時，選擇會等玩家回來 */
+async function ask(k,leave=true){choice={room:k,leave};draw();let v;do v=await until();while(!['send','del','leave'].includes(v));return v}
+async function pill(t,where='room'){pillFn={t,where};draw();let v;do v=await until();while(v!=='pill');pillFn=null;draw()}
+async function need(k){while(cur!==k)await until()}
+async function card(d,p){
+  const c=$('card');c.innerHTML=`<div class="d">${d}</div><p>${p||''}</p><div class="tip">點一下繼續</div>`;c.hidden=false;
+  await sleep(500);c.onclick=()=>fire('card');let v;do v=await until();while(v!=='card');c.hidden=true}
+
+/* 通話 */
+function cbtn(t,cls,v){const b=document.createElement('button');b.textContent=t;b.className=cls;b.onclick=()=>fire(v);$('cb').append(b)}
+async function ring(who){$('cw').textContent=who;$('cs').textContent='來電';$('cl').innerHTML='';$('cb').innerHTML='';cbtn('接聽','ans','ans');$('call').hidden=false;let v;do v=await until();while(v!=='ans');$('cs').textContent='通話中';$('cb').innerHTML=''}
+async function dial(who){$('cw').textContent=who;$('cs').textContent='撥號中';$('cl').innerHTML='';$('cb').innerHTML='';$('call').hidden=false;await sleep(1600);$('cs').textContent='通話中'}
+async function line(who,t,cls=''){
+  const p=document.createElement('p');p.className=cls;if(who)p.innerHTML=`<b>${who}</b>`;const s=document.createElement('span');p.append(s);$('cl').append(p);
+  let skip=false;const id=run;$('cl').onclick=()=>skip=true;
+  for(const c of t){s.textContent+=c;$('cl').scrollTop=1e6;if(!skip){await new Promise(o=>setTimeout(o,/[，。？！…]/.test(c)?190:62));guard(id)}}
+  await sleep(650)}
+async function hang(){$('cb').innerHTML='';cbtn('掛斷','','hang');let v;do v=await until();while(v!=='hang');$('call').hidden=true}
+
+async function story(){
+  /* 早上 */
+  F.stage='am';now='10:12';
+  await card('2019 年\n3 月','早上，拍攝前的休息室。');
+  R.all.m.push({k:'sys',t:'2019 年 3 月'});
+  push('all',{w:'nayeon',k:'todo',t:'問大家晚上六點半要不要一起吃飯，附上餐廳地址'});
+  await need('all');await sleep(1300);
+  await draft('all','我會去');R.all.d.busy=1;drawBox();await sleep(500);R.all.d.busy=0;
+  await ring('經紀人');
+  await line('經紀人','你在哪？攝影師說現在光線剛好，先來換衣服。');
+  await line('經紀人','三分鐘。');
+  await line('經紀人','不對，兩分鐘。');
+  await hang();
+  await pill('去換衣服');
+  if(F.sent==='am'){await need('all');await say('all','nayeon','知道了，訂五個位子','todo');await pill('去換衣服')}
+
+  /* 傍晚 */
+  F.stage='pm';now='18:12';toList();
+  await card('傍晚\n6 點 12 分','你在計程車上，離餐廳還有十五分鐘。');
+  R.small.hide=0;R.small.m.push({k:'sys',t:'娜璉、Momo、Sana、Mina 和你'});
+  if(F.sent==='am'){
+    push('small',{w:'momo',k:'pic',t:5});await need('small');await sleep(1700);
+  }else{
+    push('small',{w:'momo',k:'pic',t:4});await need('small');await sleep(1700);
+    R.small.m.push({k:'sys',t:'照片裡只有四副碗筷。'});drawRoom(true);
+    $('dial').hidden=false;$('dial').classList.add('glow');await pill('打給娜璉');
+    $('dial').hidden=true;
+    await dial('娜璉');
+    await line('子瑜','姐姐，不是說六點半嗎？','r');
+    await line('娜璉','我有在群組問你啊，我看你都沒回，我就訂四個人了。');
+    await line('子瑜','我有回覆，我還打了「我會去」耶。','r');
+    $('cb').innerHTML='';cbtn('打開群組看看','ans','look');let v;do v=await until();while(v!=='look');
+    now='18:14';callOn=true;$('call').hidden=true;$('cb').innerHTML='';open('all');
+    await pill('回到通話');
+    callOn=false;$('call').hidden=false;
+    await line('子瑜','啊……我沒送出。','r');
+    await line('Sana','啊，我早上還跟娜璉姐姐說等你自己回就好。想說不要又幫你決定嘛，早知道我就再問你一下......');
+    await hang();
+    now='18:19';open('small');await sleep(700);
+    await say('small','nayeon','五個人的桌子要等四十分鐘，我們得先把這張桌讓給其他人。');
+    await say('small','momo','四十分鐘？可是豬腳只剩兩份耶！');
+    await say('small','mina','要等的話，我們就一起出去等吧，不能讓子瑜一直站著。');
+    await say('small','sana','樓下還有一家烤肉店，只是剛才經過的時候也有人在排隊。');
+    R.small.m.push({w:'me',t:'姐姐們已經點好餐了嗎？',at:now,rd:4});drawRoom(true);await sleep(1100);
+    await say('small','nayeon','還沒啊，都進來了，不然就在這裡等吧？');
+    await say('small','momo','那先點豬腳嘛！等四十分鐘搞不好就賣完了，我想吃豬腳。');
+    await say('small','sana','可是樓下那家也有五花肉耶，我們去看看有沒有位子嘛，說不定不用等四十分鐘。');
+    await say('small','sana','子瑜，你想吃哪一家？');
+    await need('small');await draft('small','我今天比較想吃烤肉，我們去樓下看看好不好？');
+    const a=await ask('small');F.place=a;await sleep(900);
+    if(a==='send'){
+      await say('small','nayeon','呀，那你怎麼不早點跟我說？');
+      R.small.m.push({w:'me',t:'剛才姐姐們一直在講，我不知道什麼時候可以說。',at:now,rd:4});draw(true);await sleep(1300);
+      await say('small','momo','那我的豬腳⋯⋯');
+      await say('small','sana','我們先問樓下有沒有位子，沒有的話再想辦法。');
+      await say('small','mina','我跟 Sana 下去看看，娜璉姐姐，你們先在門口等我們。');
+      now='18:26';await say('small','momo','那我要吃五花肉，多一點！');
+      await say('small','nayeon','下次你想吃什麼先跟我講啦，我又不是不讓你去。');
+      await need('small');await pill('到了，下車');
+    }else if(a==='del'){
+      await draft('small','我都可以，姐姐們決定就好。');let b=await ask('small',false);
+      F.fine=b;await sleep(700);
+    }else{R.small.m.push({k:'sys',t:'你沒有回。大家等了一下。'});draw(true);await sleep(1500)}
+    if(a!=='send'){
+      await say('small','nayeon','好，那就在這等五人桌吧。豬腳快賣完了，我們先跟店員點。');
+      await say('small','momo','好！還要冷麵！')}
+  }
+  if(F.place!=='send'){
+    await say('small','nayeon','豬腳要大份的，冷麵兩份吧，大家分著吃。啊，子瑜上次吃的那個拌飯，也來一份。');
+    await say('small','sana','子瑜，你還有想吃的嗎？');
+    await need('small');
+    if(!R.small.d){
+      await draft('small','飯糰');const c=await ask('small');F.rice=c;await sleep(700);
+      if(c==='send')await say('small','sana','馬上替她加點','todo');
+      else{
+        if(c==='del'){R.small.m.push({w:'me',t:'沒有，這樣就好。',at:now,rd:4});draw(true);await sleep(900)}
+        push('small',{w:'sana',k:'type'});await sleep(2300);R.small.m=R.small.m.filter(x=>x.k!=='type');draw();await sleep(700)}
+    }else{F.rice='full';R.small.m.push({k:'sys',t:'你想打「飯糰」，但上一句還卡在輸入框裡。'});draw(true);await sleep(1500)}
+    await pill('到了，下車');
+  }
+
+  /* 深夜 */
+  F.stage='night';now='23:41';toList();
+  await card('深夜\n11 點 41 分',F.place==='send'?'五個人圍著同一個烤盤，娜璉一直低頭翻肉。\n現在宿舍的燈都關了。':F.rice==='send'?'拌飯旁邊多了一顆飯糰，沒有人問是誰點的。\n現在宿舍的燈都關了。':'Momo 夾了一塊豬腳到你碗裡，你低頭拌飯。\n現在宿舍的燈都關了。');
+  R.sana.hide=0;R.sana.m.push({w:'sana',k:'type'});drawList();await sleep(2600);
+  R.sana.m=[{k:'sys',t:'2019 年 3 月'}];push('sana',{w:'sana',t:'……'});await sleep(1500);
+  Object.assign(R.sana.m[1],{k:'gone'});draw();
+  await need('sana');await sleep(1200);
+  push('sana',{w:'sana',k:'type'});await sleep(3200);R.sana.m=R.sana.m.filter(x=>x.k!=='type');drawRoom();await sleep(1400);
+  push('sana',{w:'sana',k:'type'});await sleep(1800);R.sana.m=R.sana.m.filter(x=>x.k!=='type');drawRoom();await sleep(1200);
+  await pill('放下手機');
+
+  /* 2026 */
+  F.stage='late';now='19:05';toList();
+  for(const k of['all','small'])if(R[k].d)R[k].d.old=1;
+  F.left=Object.values(R).filter(r=>r.d).map(r=>r.d.t);
+  R.all.u=0;
+  await card('七年後','2026 年 10 月 20 日。\n換過三支手機，聊天紀錄都還在。');
+  R.all.m.push({k:'sys',t:'中間還有 48,213 則訊息'},{k:'sys',t:'群組名稱改成「還是九個人」'},{k:'sys',t:'2026 年 10 月 20 日'});R.all.n='還是九個人';
+  push('all',{w:'nayeon',k:'todo',t:'又問大家晚上要不要一起吃飯'});
+  await need('all');await sleep(1500);
+  if(!R.all.d)await draft('all','我會去');
+  F.last=await ask('all');
+  if(F.last==='send'){F.sent26=1;await sleep(2700);await say('all','sana',F.left.includes('我會去')?'認出這句話，往上滑，截了 2019 年的圖貼回來':'第一個回覆','todo')}
+  else await sleep(1000);
+  await pill('看結局');finish()}
+
+function finish(){
+  let t,x;const old=F.left.includes('我會去');
+  if(F.last==='send'&&old){t='遲到七年的回覆';x='送出時間，2026 年 10 月 20 日 19:05。\n已讀 8。\n\n那天晚上訂了九個位子。沒有人多搬一張椅子，也沒有人站在走道上。'}
+  else if(F.last!=='send'){t='還在輸入框裡';x=F.last==='del'?'你把那句話刪掉了。輸入框空了，看起來像從來沒有人想說什麼。\n\n十分鐘後，娜璉直接打了過來。她這次沒有等你回。':'你又把它放著了。\n\n十分鐘後，娜璉直接打了過來。她這次沒有等你回。'}
+  else if(F.sent==='am'){t='第五副碗筷';x='你在上工前的兩分鐘裡，把那句話送出去了。\n\n所以沒有人搬椅子，沒有人等四十分鐘，娜璉也不知道自己差一點只訂了四個位子。\n什麼事都沒有發生。這是最難拿到的結局。'}
+  else{t=F.sent==='pm'?'晚了八小時':'快半夜才送出';x='「我會去」，'+F.at+' 送出。早上十點打的字，晚上才抵達。\n\n七年後，你又打了同一句話。這次只花了三秒。'}
+  const li=[];
+  (F.deleted||[]).forEach(d=>li.push([d,'刪掉了，沒有人知道']));
+  F.left.forEach(d=>{if(!(d==='我會去'&&F.last==='send')&&F.egg!==d&&!(F.last==='del'&&d==='我會去'))li.push([d,'還留在輸入框裡'])});
+  if(F.egg)li.push([F.egg,'2026 年才送出']);
+  $('end').innerHTML=`<p>結局</p><h1>${t}</h1><p class="txt">${x}</p>${li.length?`<h2>沒說出口的話</h2><ul>${li.map(l=>`<li>${esc(l[0])}<small>${l[1]}</small></li>`).join('')}</ul>`:''}<div class="hook"><b>那天深夜，Sana 收回了什麼？</b><br>在子瑜的手機裡看不到。要換成 Sana 的手機才知道。（製作中）</div><button class="big" id="again">再玩一次</button><p class="note">共有 4 種結局。非官方同人創作，內容純屬虛構。</p>`;
+  $('end').hidden=false;$('end').scrollTop=0;$('again').onclick=begin}
+function begin(){run++;fresh();['start','end','call','card'].forEach(i=>$(i).hidden=true);$('dial').hidden=true;$('dial').classList.remove('glow');toList();story().catch(e=>{if(e!==DEAD)throw e})}
+$('go').onclick=begin;$('back').onclick=()=>{if(!callOn)toList()};
+$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('dial').onclick=()=>fire('pill');$('bar').onclick=()=>fire('pill');
+$('log').onclick=()=>{if(fast)fast()};
+fresh();$('dial').hidden=true;
+</script>
+</body>
+</html>
