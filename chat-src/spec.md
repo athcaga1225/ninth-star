@@ -212,7 +212,7 @@
 - `dorm4` 四人房、`dorm4@night` 四人房（晚上）、`dorm4@off` 四人房（關燈）
 - `dorm6` 練習生宿舍、`dorm6@day` 練習生宿舍（白天）、`dorm6@off` 練習生宿舍（關燈）
 - `dorm1b` 隔間單人房（從客廳隔出來的小空間）、`dorm1b@night` 隔間單人房（晚上）、`dorm1b@off` 隔間單人房（關燈）
-- `dorm1c` 單人房（薄荷綠）、`dorm1c@night` 單人房（薄荷綠，晚上）、`dorm1c@off` 單人房（薄荷綠，關燈）
+- `dorm1c` 單人房（亮色：奶白配薄荷綠）、`dorm1c@night` 單人房（亮色，晚上）、`dorm1c@off` 單人房（亮色，關燈）
 - `dorm2old` 舊宿舍雙人房、`dorm2old@night` 舊宿舍雙人房（晚上）、`dorm2old@off` 舊宿舍雙人房（關燈）
 - `dorm3old` 舊宿舍三人房、`dorm3old@night` 舊宿舍三人房（晚上）、`dorm3old@off` 舊宿舍三人房（關燈）
 - `dormstairs` 房門口

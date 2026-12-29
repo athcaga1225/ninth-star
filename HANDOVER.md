@@ -16,7 +16,7 @@
 | Repo／公開狀態 | athcaga1225/ninth-star，公開 |
 | 正式網址 | https://athcaga1225.github.io/ninth-star/chat/ |
 | 正式版版本 | 看 `chat/version.txt` |
-| 上一個穩定版 SHA（回滾點） | `9d3b759` |
+| 上一個穩定版 SHA（回滾點） | `de25b9d` |
 | 部署平台 | GitHub Pages |
 
 ## 3. 進行中
