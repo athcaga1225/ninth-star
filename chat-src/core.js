@@ -49,18 +49,20 @@ function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=
     if(choice.down)b('放下手機','down','down')}
   b('送出','send','go');
   const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn}if(low)L.scrollTop=L.scrollHeight}
+let topRoom='';
 function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${freeOn.left} 個人`:'';$('rooms').innerHTML='';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
     const m=[...r.m].reverse().find(x=>x.k!=='sys');
     const pv=needK===k&&!r.u?'<i>等你回覆</i>':r.d&&!r.d.busy?`<i>草稿</i> ${esc(r.d.t)}`:freeOn&&freeOn.used.includes(k)?'剛剛聊過了':!m?(freeOn?'還沒傳過訊息':'每天都見面，沒什麼好傳的'):m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc((r.c&&m.w!=='me'?P[m.w][0]+'：':'')+m.t);
     const b=document.createElement('button');b.className='room'+(r.u?' new':'')+(needK===k?' want':'')+(freeOn&&freeOn.who.includes(k)&&!freeOn.used.includes(k)?' can':'');
-    b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${r.old&&m?esc(r.old[0]):m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
+    b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${m?esc(whenOf(r,m)):''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
+  const top=($('rooms').firstElementChild||{}).textContent;if(top!==topRoom){topRoom=top;$('rooms').scrollTop=0}
   if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
   const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
 const draw=pop=>cur?drawRoom(pop):drawList();
 function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(needK&&needK!==k);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
-function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;hint(false);$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
+function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;hint(false);$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();$('rooms').scrollTop=0;if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
 const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
 let seq=0,drift=0,acc=0,clockNew=true;
@@ -68,7 +70,13 @@ const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
 function setNow(v){const d=now?(mins(now)-mins(v)+1440)%1440:0;if(clockNew||!(d>0&&d<=8))now=v;clockNew=false;drift=acc=0}
 function tick(ms){acc+=ms;if(acc<8000||!now||drift>=8)return;acc-=8000;drift++;const t=(mins(now)+1)%1440;if(!t)nextDay();now=String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 /* 有新訊息的聊天室排到最上面；跨年後的第一則前面加上年份 */
-function touch(k){const r=R[k];r.t=++seq;if(r.old){r.m.push({k:'sys',t:r.old[1]});r.old=null}}
+/* 列表右邊的時間：今天看幾點、昨天寫昨天、更早寫日期 */
+const dayN=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5;
+function whenOf(r,m){const d=r.day,g=gdate;if(!d||!g)return r.old?r.old[0]:m.at||'';if(d===g)return m.at||'';const y=d.slice(0,4)===g.slice(0,4)?'':d.slice(0,4)+'/';
+  if(d.length===10)return g.length===10&&dayN(g)-dayN(d)===1?'昨天':y+ +d.slice(5,7)+'/'+ +d.slice(8);if(d.length===7)return y+ +d.slice(5,7)+(y?'':' 月');return y?d+' 年':m.at||''}
+/* 劇本裡的舊訊息只寫「昨天」「週四」，換章後要換算成日期 */
+function dayOf(at,base){if(!base||base.length!==10)return base;const w='日一二三四五六'.indexOf((/^(?:週|星期)(.)$/.exec(at||'')||[])[1]),n=at==='昨天'?1:at==='前天'?2:w>=0?((new Date(dayN(base)*864e5).getUTCDay()-w+6)%7)+1:0;return new Date((dayN(base)-n)*864e5).toISOString().slice(0,10)}
+function touch(k){const r=R[k];r.day=gdate;r.t=++seq;if(r.old){r.m.push({k:'sys',t:r.old[1]});r.old=null}}
 function push(k,m){yes=false;const r=R[k];touch(k);r.m.push({at:now,...m});if(cur!==k&&!m.k&&m.w!=='me')r.u++;draw(cur===k)}
 const untype=k=>{R[k].m=R[k].m.filter(x=>x.k!=='type');draw()};
 async function say(k,w,t){tick(1000+t.length*60);push(k,{w,k:'type'});await sleep(Math.min(1700,520+t.length*42));R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,sw:1});await sleep(480)}
@@ -106,19 +114,19 @@ async function lock(at,where,notes){loc=at;sbs();if(mode!=='meet')strips();const
 function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};{const id=run;turbo?strips():setTimeout(()=>{if(id===run)strips()},620)}$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';if($('meet').fadeEnd)$('meet').fadeEnd();$('meet').hidden=false}
 /* 新的一句往上推時平順捲動，不要瞬間跳 */
 const down=()=>{const L=$('ml');L.scrollTo({top:L.scrollHeight,behavior:calm()?'auto':'smooth'})};
-async function beat(w,t,label){yes=false;
+async function beat(w,t,label,ring){yes=false;
   const L=$('ml'),e=document.createElement('div');
   if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w===ME;e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${ln(t)}</div></div>`}
-  L.append(e);down();$('mf').innerHTML='';const ms=1100+t.length*130;
+  L.append(e);down();$('mf').innerHTML='';const ms=ring?3000/SP:900+t.length*95;
   if(label){await sleep(500);await nextBtn(label);return}
-  $('meet').onclick=()=>fire('next');await onAuto('next',ms);$('meet').onclick=null}
+  $('meet').onclick=()=>fire('next');await onAuto('next',ms);$('meet').onclick=null;if(ring)yes=true}
 async function nextBtn(t){const b=document.createElement('button');b.className='next';b.textContent=t;b.onclick=()=>fire('next');$('mf').replaceChildren(b);down();await on('next');b.remove();yes=true}
 /* 換場的關口：在見面場景按下面的按鈕，在手機裡按膠囊按鈕 */
 async function gate(t){if(turbo||$('app').classList.contains('down'))return;if(!yes){if(mode==='meet')await nextBtn(t);else await pill(t)}yes=false}
 async function scene(...a){for(let i=0;i<a.length;i+=2)await beat(a[i],a[i+1])}
 async function pick(o){{const a=again();if(a)return a}const L=$('ml'),w=document.createElement('div');w.className='ch pop';L.onclick=null;$('mf').innerHTML='';
   o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${ln(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
-  L.append(w);$('meet').classList.add('picking');down();const v=noted(await on('c0','c1','c2','c3'));[...w.children].forEach((b,i)=>b.classList.add('c'+i===v?'sel':'dim'));await sleep(480);w.remove();$('meet').classList.remove('picking');return v}
+  L.append(w);$('meet').classList.add('picking');down();const v=noted(await on('c0','c1','c2','c3'));[...w.children].forEach((b,i)=>b.classList.add('c'+i===v?'sel':'dim'));await sleep(380);if(!calm()){const h=w.offsetHeight;w.style.overflow='hidden';w.animate([{opacity:1,height:h+'px',marginTop:'18px'},{opacity:0,height:h+'px',marginTop:'18px',offset:.45},{opacity:0,height:0,marginTop:0}],{duration:420,easing:'ease-out',fill:'forwards'});await sleep(430,1)}w.remove();$('meet').classList.remove('picking');return v}
 
 /* 通話：來電滑動接聽，接通後逐字打出，講完由玩家掛斷 */
 const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.200-2.200c.3-.3.7-.4 1-.2 1.1.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg>';

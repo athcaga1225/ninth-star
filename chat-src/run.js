@@ -25,7 +25,7 @@ async function goRoom(k){R[k].hide=0;await need(k);yes=false}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
 let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},stay?6000:3800)}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
-async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],z=i===l.length-1&&label;await beat(w,l[i][1],z||'')}}
+async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],end=i===l.length-1,ring=end&&after==='call';await beat(w,l[i][1],end&&!ring&&label||'',ring)}}
 async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
   const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':false);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
@@ -62,8 +62,9 @@ const DO={
   unsent:s=>unsent(s),
   ending:async s=>{here=false;land();tools();await leave();fin(s.id);throw END}
 };
+/* after：這一步演完接著是什麼，選項裡的步驟演完就看外面那層 */
 let after='';
-async function play(a){for(const[i,s]of(a||[]).entries())if(!ok(s.when))missed(s,NM[s.type]||s.type);else{const id=SID.get(s);if(turbo===1&&s.type!=='if'&&!seen.has(id))land();here=seen.has(id);tools();mark();if(s.type==='free')after=(a.slice(i+1).find(x=>/^(chat|notice|lock|reply|button|call|free|meet|talk|choice|ending|unsent)$/.test(x.type)&&ok(x.when))||{}).type||'';await DO[s.type](s);if(!seen.has(id)){seen.add(id);keep()}}}
+async function play(a){const up=after;for(const[i,s]of(a||[]).entries())if(!ok(s.when))missed(s,NM[s.type]||s.type);else{const id=SID.get(s);if(turbo===1&&s.type!=='if'&&!seen.has(id))land();here=seen.has(id);tools();mark();{const n=a.slice(i+1).find(x=>/^(chat|notice|lock|reply|button|call|free|meet|talk|choice|ending|unsent)$/.test(x.type)&&ok(x.when));after=n?n.type==='call'&&n.outgoing?'dial':n.type:up}await DO[s.type](s);if(!seen.has(id)){seen.add(id);keep()}}}
 /* 進度：記住這一章做過的決定和走到第幾句，回來時照著重走一次 */
 let SID=new Map(),seen=new Set(),here=false,beats=0,target=0,chap='',reads=[],back=null;
 function number(){SID=new Map();ST.chapters.forEach(c=>{let n=0;const w=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o)&&FIELDS[o.type])SID.set(o,c.id+':'+n++);Object.values(o).forEach(w)};w(c.steps)})}
@@ -140,10 +141,10 @@ const step=n=>{const t=CY*12+CM-1+n;CY=t/12|0;CM=t%12+1;CD=0;drawCal()};
 let shown=false,used=false;
 const cp=o=>JSON.parse(JSON.stringify(o)),strs=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,String(v)]));
 async function story(i){try{for(;i<ST.chapters.length;i++){const c=ST.chapters[i];nextTitle=(ST.chapters[i+1]||{}).title||'';
-    const v=load(),at=v.at||{};F={...strs(c.defaults),...F};at[c.id]={...F};const rz=back;back=null;if(c.date)setDate(c.date);const evs=v.evs||{},gd=v.gd||{};evs[c.id]=cp(EV);gd[c.id]=gdate;save({now:c.id,at,evs,gd});if(!rz)save({dl:DL.slice(0,120)});lastDate='';lastStep=c.steps[c.steps.length-1];chap=c.id;beats=0;log=[];li=0;reads=[];target=0;
-    clockNew=true;const pv=ST.chapters[i-1];if(pv)Object.values(R).forEach(r=>{if(r.m.length)r.old=[pv.short||pv.title,c.title],r.u=0});
+    const v=load(),at=v.at||{};F={...strs(c.defaults),...F};at[c.id]={...F};const rz=back,prevDay=gdate;back=null;if(c.date)setDate(c.date);const evs=v.evs||{},gd=v.gd||{};evs[c.id]=cp(EV);gd[c.id]=gdate;save({now:c.id,at,evs,gd});if(!rz)save({dl:DL.slice(0,120)});lastDate='';lastStep=c.steps[c.steps.length-1];chap=c.id;beats=0;log=[];li=0;reads=[];target=0;
+    clockNew=true;const pv=ST.chapters[i-1];if(pv)Object.values(R).forEach(r=>{if(r.m.length){if(!r.day){const m=[...r.m].reverse().find(x=>x.at);r.day=dayOf(m&&m.at,prevDay||pv.date||'')}r.old=[pv.short||pv.title,dateText(c.date).replace(/^\d+ 年 /,'')||c.title];r.u=0}});
     if(rz){if(rz.rooms)for(const k in rz.rooms)if(R[k])Object.assign(R[k],rz.rooms[k]);seq=1e4;log=rz.log;target=rz.pos;reads=rz.reads||[];turbo=2}else save({rooms:JSON.parse(JSON.stringify(R)),res:null});tools();
-    shown=false;used=false;mode='phone';$('app').classList.add('down');if(rz)$('open').hidden=true;else await cover(c,i);await play(c.steps);
+    shown=false;used=false;mode='phone';$('app').classList.add('down');if(rz)$('open').hidden=true;else await cover(c,i);after='';await play(c.steps);
     land();if(!shown&&nextTitle){await leave();fadeOut($('meet'),500);toList();navEnd()}else if(!shown){await leave();$('meet').hidden=true;mode='phone';const e=$('end');e.innerHTML=`<div class="pad"><div class="paper"><b>${esc(c.title)}</b><h1>這一章結束了</h1></div><button class="btn big" id="nx">${esc(nextTitle||'回首頁')}</button></div>`;e.hidden=false;$('nx').onclick=()=>fire('nx');await on('nx');fadeOut(e,360);toList();navEnd()}}
     home()}catch(e){if(e!==END)throw e}}
 
