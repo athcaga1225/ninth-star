@@ -8,7 +8,7 @@ async def start(pg):
 async def play(pg,pl,tag=None,limit=3000):
     o=pl['o'];n=0;last=''
     for step in range(limit):
-        st=await pg.evaluate("""()=>{const v=i=>!document.getElementById(i).hidden;return{start:v('start'),end:v('end'),nx:!!document.querySelector('#nx')&&(v('end')||v('peek')),peek:v('peek'),ag:!!document.querySelector('#again')&&v('end'),card:v('card'),call:v('call'),cb:document.querySelectorAll('#cb button:enabled').length,op1:v('open'),nb:!!document.querySelector('#mf .next'),meet:v('meet'),op:document.querySelectorAll('#ml .opt').length,room:cur,ch:choice&&choice.room,busy:cur&&R[cur].d&&R[cur].d.busy,i:choice&&choice.i,n:choice&&choice.alts.length,pill:pillFn,fr:!!freeOn&&!choice&&pillFn==='不找了，放下手機',who:freeOn?freeOn.who:[],used:freeOn?freeOn.used:[],un:Object.entries(R).filter(([k,r])=>r.u&&!r.hide).map(x=>x[0]),ov:document.documentElement.scrollWidth>innerWidth}}""")
+        st=await pg.evaluate("""()=>{const v=i=>!document.getElementById(i).hidden;return{start:v('start'),end:v('end'),nx:!!document.querySelector('#nx')&&(v('end')||v('peek')),peek:v('peek'),ag:!!document.querySelector('#again')&&v('end'),card:v('card'),call:v('call'),cb:document.querySelectorAll('#cb button:enabled').length,op1:v('open'),nb:!!document.querySelector('#mf .next'),meet:v('meet'),op:document.querySelectorAll('#ml .opt').length,room:cur,ch:choice&&choice.room,busy:cur&&R[cur].d&&R[cur].d.busy,i:choice&&choice.i,n:choice&&choice.alts.length,pill:pillFn||(backHint&&'返回')||null,fr:!!freeOn&&!choice&&pillFn==='不找了，放下手機',who:freeOn?freeOn.who:[],used:freeOn?freeOn.used:[],un:Object.entries(R).filter(([k,r])=>r.u&&!r.hide).map(x=>x[0]),ov:document.documentElement.scrollWidth>innerWidth}}""")
         assert not st['ov']
         n1=await pg.evaluate("[...document.querySelectorAll('.ph:not(.out .ph):not(.leave)')].filter(e=>e.offsetWidth>0&&getComputedStyle(e).visibility!=='hidden').map(e=>e.id||'peek')");assert len(n1)<=1,('兩支手機',n1,st)
         if tag:
@@ -30,7 +30,7 @@ async def play(pg,pl,tag=None,limit=3000):
         elif st['meet']: await pg.evaluate("i=>{const o=document.querySelectorAll('#ml .opt');o.length?o[Math.min(i,o.length-1)].click():fire('next')}",o)
         elif st['ch'] and st['room']==st['ch'] and not st['busy']:
             t='送出'
-            if pl['r']=='hold' and not st['who'] and await pg.query_selector("#acts button:has-text('先放著')"): t='先放著'
+            if pl['r']=='hold' and not st['who'] and await pg.query_selector("#acts button:has-text('先不回')"): t='先不回'
             if pl['r']=='down' and await pg.query_selector("#acts .down"): t='放下手機'
             if pl['r']=='swap' and st['i']<st['n']-1: t='換一句'
             await pg.click(f"#acts button:has-text('{t}')")

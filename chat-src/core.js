@@ -42,10 +42,10 @@ function drawRoom(pop){$('log').classList.toggle('dm',!R[cur].c);dot();const r=R
   drawBox();L.scrollTop=L.scrollHeight}
 function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=$('log'),low=L.scrollHeight-L.scrollTop-L.clientHeight<60;
   f.className='field'+(d?' on':'');f.innerHTML=d?esc(d.t):'<em>還沒想好要說什麼</em>';
-  const a=$('acts');a.innerHTML='';a.className='acts';
+  const a=$('acts');a.innerHTML='';a.className='acts';$('box').classList.toggle('alt',!!(d&&!d.busy&&choice&&choice.room===cur&&choice.alts.length>1));
   const can=!!(d&&!d.busy&&choice&&choice.room===cur),b=(t,v,c)=>{const e=document.createElement('button');if(v==='send'){e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span>送出</span>';e.disabled=!can}else e.textContent=t;if(c)e.className=c;e.onclick=()=>act(v);a.append(e)};
   if(can){
-    if(choice.alts.length>1)b('換一句','swap');if(choice.hold)b('先放著','leave');
+    if(choice.alts.length>1)b('換一句','swap','chg');if(choice.hold===true)b('先不回','leave');
     if(choice.down)b('放下手機','down','down')}
   b('送出','send','go');
   const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn}if(low)L.scrollTop=L.scrollHeight}
@@ -56,7 +56,7 @@ function drawList(){sbs();$('clock').textContent=now;$('rooms').innerHTML=freeOn
     const b=document.createElement('button');b.className='room'+(r.u?' new':'')+(freeOn&&freeOn.who.includes(k)&&!freeOn.used.includes(k)?' can':'');
     b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${r.old&&m?esc(r.old[0]):m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
-  if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('rooms').append(e)}
+  if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
   const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
 const draw=pop=>cur?drawRoom(pop):drawList();
 function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
@@ -74,22 +74,28 @@ const untype=k=>{R[k].m=R[k].m.filter(x=>x.k!=='type');draw()};
 async function say(k,w,t){tick(1000+t.length*60);push(k,{w,k:'type'});await sleep(Math.min(1700,520+t.length*42));R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,sw:1});await sleep(480)}
 async function talk(k,...a){for(let i=0;i<a.length;i+=2)await say(k,a[i],a[i+1])}
 async function dots(k,w,ms){tick(ms+2500);push(k,{w,k:'type'});await sleep(ms);untype(k);await sleep(700)}
-async function draft(k,t){const d=R[k].d={t:'',busy:1};for(const c of t){d.t+=c;if(cur===k)drawBox();await sleep(80)}d.busy=0;draw()}
+async function draft(k,t){const d=R[k].d={t:'',busy:1};for(const c of t){if(wantOut)break;d.t+=c;if(cur===k)drawBox();await sleep(80)}d.busy=0;draw()}
 function mine(k,t){yes=false;tick(1500+t.length*110);touch(k);const m={w:'me',t,at:now,rd:turbo?(R[k].c?Math.max(1,R[k].c-1):1):0};R[k].m.push(m);draw(true);const r=R[k],id=run,max=r.c?Math.max(1,r.c-1):1;
   if(!turbo)(async()=>{for(let i=1;i<=max;i++){await new Promise(o=>setTimeout(o,220));if(id!==run)return;m.rd=i;if(cur===k){const l=$('log'),s=l.scrollTop,far=l.scrollHeight-s-l.clientHeight>160;drawRoom();if(far)l.scrollTop=s}}})()}
 async function act(v){const k=cur,r=R[k];if(!choice||!r.d||r.d.busy)return;
   if(v==='swap'){choice.i=(choice.i+1)%choice.alts.length;draft(k,choice.alts[choice.i]).catch(()=>{});return}
   const i=choice.i;choice=null;if(v==='send'){const t=r.d.t;r.d=null;mine(k,t);fire('c'+i)}else{if(v==='down')r.d=null;drawRoom();fire(v)}}
+/* 自由時間裡想先不聊，按返回就好 */
+let asking=null,wantOut=false;
 async function ask(k,alts,down,hold){await need(k);const a=again();if(a){if(a[0]==='c')mine(k,alts[+a[1]]);return a}
-  await draft(k,alts[0]);choice={room:k,alts,i:0,down,hold};draw();return noted(await on('c0','c1','c2','leave','down'))}
+  wantOut=false;asking=hold==='free'?k:null;await draft(k,alts[0]);if(wantOut){wantOut=false;asking=null;return noted('leave')}choice={room:k,alts,i:0,down,hold};draw();const v=noted(await on('c0','c1','c2','leave','down'));asking=null;return v}
+/* 看完了等玩家自己按左上角返回（或往右滑），返回鍵會輕輕提示 */
+let backHint=false;
+async function goBack(){if(turbo)return;backHint=true;$('back').classList.add('hint');try{await on('pill')}finally{backHint=false;$('back').classList.remove('hint')}yes=true}
 async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
 async function need(k){if(turbo&&cur!==k)open(k);needK=k;while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */
 const APP={cal:['#ffe27a','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],sun:['#a2d7ed','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7'],time:['#c7dc93','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],pen:['#ffb9d0','M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'],mom:['#f5d3a7','M4 11h16a8 8 0 0 1-16 0zM8 7V4M12 7V3M16 7V4']};
 const ico=k=>k.startsWith('room:')?faces(k.slice(5)):EM[k]?face(k):`<span class="pf" style="--c:${APP[k.slice(4)][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${APP[k.slice(4)][1]}"/></svg></span>`;
 const SB=()=>`<div class="sb"><b>${now}</b><i></i><span><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M1 10h3v3H1zM6 7h3v6H6zM11 4h3v9h-3zM16 1h3v12h-3z"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="27.5" y="4" width="9" height="6" rx="1"/><path d="M43.5 5v4h1.5V5z"/></svg></span></div>`;
-const sbs=()=>document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());
-async function lock(at,where,notes){loc=at;if(mode!=='meet')strips();const c=$('card');c.onclick=null;$('nts')&&$('nts').remove();
+/* 時間、動態島、訊號、電量只有一份，永遠在手機最上層；各頁自己的那條只留底色和高度 */
+const sbs=()=>{document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());$('sbar').innerHTML=SB().replace('</b>','</b><b class="lte">LTE</b>')};
+async function lock(at,where,notes){loc=at;sbs();if(mode!=='meet')strips();const c=$('card');c.onclick=null;$('nts')&&$('nts').remove();
   c.innerHTML=`${SB().replace(`<b>${now}</b>`,'<b>LTE</b>')}<div class="wp"></div><div class="lk"><div class="lt">${esc(where)}<b>${now}</b></div><div id="nts"></div></div>`;const mt=mode==='meet';await toPhone(()=>{if(mt)strips();c.hidden=false});c.hidden=false;
   for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${esc(n[1])}</b>${ln(n[2])}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
     c.onclick=()=>{if(fast)fast()};if(last)c.onclick=ev=>{if(e.contains(ev.target))return fire('card');e.classList.remove('nudge');void e.offsetWidth;e.classList.add('nudge')};else await sleep(750)}

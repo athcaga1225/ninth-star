@@ -53,7 +53,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #since{width:max-content;font-size:14px;font-weight:900;background:var(--gold);border-radius:999px;padding:1px 12px;margin:0 0 7px 4px;rotate:-1deg}
 .field{min-height:48px;border:2.5px solid var(--line);border-radius:16px;padding:8px 15px;background:#fff;font-size:17px;line-height:1.55}
 .field.on{border-color:var(--pink);background:#fffdf0;font-weight:700}
-.field.on::after{content:"";display:inline-block;width:2.5px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
+.field.on::after{content:"";display:inline-block;width:2.5px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:bl 1.06s step-end infinite}
 @keyframes bl{50%{opacity:0}}
 .field em{font-style:normal;color:#a86483}
 .acts{display:flex;gap:9px}.acts:not(:empty){margin-top:11px}
@@ -316,3 +316,11 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #cb .hang{display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff}#cb .hang i{width:70px;height:70px;background:#ff3b30}#cb .hang svg{rotate:135deg}#cb .hang:disabled{opacity:.4;cursor:default}#cb .hang:not(:disabled) i{transition:scale .15s}#cb .hang:active:not(:disabled) i{scale:.92}
 .kb #cb button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #cb{grid-template-columns:100%}#cb .ans i{z-index:1}
+/* 換一句放在輸入框裡的右邊 */
+#box{position:relative}#box.alt #field{padding-right:74px}#box .acts .chg{position:absolute;z-index:1;right:72px;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 8px;font-size:14px;font-weight:900}
+/* 狀態列固定在最上層 */
+#sbar{position:absolute;z-index:35;pointer-events:none;left:16px;right:16px;top:calc(var(--top) + var(--hh) + 7px)}#sbar .sb{background:none}#app>.ph .sb>*{visibility:hidden}#sbar .lte,#app:has(#card:not([hidden])) #sbar b:not(.lte){display:none}#app:has(#card:not([hidden])) #sbar .lte{display:block}
+#app.down #sbar,#app:has(:is(#start,#who,#imp,#end,#meet,#peek,#open):not([hidden])) #sbar{visibility:hidden}#app:has(#call:not([hidden])) #sbar .sb{color:#fff}#app:has(#call:not([hidden])) #sbar .sb i{background:#170512}
+#back.hint{animation:hint 1.5s ease-in-out infinite}@keyframes hint{0%,100%{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}60%{box-shadow:0 3px 0 #f5a3c0,0 0 0 11px #ff7fab00}}
+/* 不找了：固定在下方選單上面，不跟著列表跑 */
+#fs:empty{display:none}#fs{flex:none;padding:10px 16px 12px;background:var(--cream);border-top:2px solid var(--line)}#fs .stop{width:100%;margin:0;display:block}

@@ -27,7 +27,7 @@ let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.l
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);if(!stay)bt=setTimeout(()=>b.hidden=true,3800)}
 async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],z=i===l.length-1&&label;await beat(w,l[i][1],z||'')}}
 async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
-  const v=await ask(k,o.map(x=>x.text),!!s.meet,!!s.hold);R[k].d=null;if(v!=='down'){draw();await sleep(700)}
+  const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':!!s.hold);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
 const DO={
   time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);draw()},
@@ -56,7 +56,7 @@ const DO={
   talk:async s=>{await toMeet();return lines(s.lines,s.button)},
   choice:async s=>{await toMeet();const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false)),v=await pick(o.map(x=>x.text)),r=o[+v[1]];gain(r);await play(r.then)},
   call:async s=>{await call(s.with,s.place||loc,L(s.lines).flat(),s.outgoing)},
-  free:async s=>{await toPhone();const who={};let last=null;s.people.filter(p=>ok(p.when)).forEach(p=>who[p.room]=async()=>{const v=await answer(p.room,{hold:{},...p});if(v==='leave')return false;gain(p);await play(p.then);if(p.last)last=p.room});
+  free:async s=>{await toPhone();const who={};let last=null;s.people.filter(p=>ok(p.when)).forEach(p=>who[p.room]=async()=>{const v=await answer(p.room,{...p,hold:p.hold||{},free:!p.hold});if(v==='leave')return false;gain(p);await play(p.then);if(p.last)last=p.room});
     const used=await free(s.title,s.limit||2,who,s.people.filter(p=>p.last).map(p=>p.room));if(!used.length&&s.none){gain(s.none);await play(s.none.then)}},
   if:s=>play(ok(s.test)?s.then:s.else),
   unsent:s=>unsent(s),
@@ -79,12 +79,11 @@ function tools(){const on=i=>!$(i).hidden,play=!on('start')&&!on('imp')&&!on('wh
   $('st').hidden=on('imp')||on('end');$('dc').hidden=!on('who')||WL.length<2;$('tk').hidden=!play||!here||!!turbo||deciding;$('dg').hidden=!play||!dbgOn()}
 
 /* 自己的時間 */
-const BACK='回聊天列表';
-async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.test(after);const used=[],keys=Object.keys(who);if(cur&&!turbo&&!yes)await pill(BACK);n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
+async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.test(after);const used=[],keys=Object.keys(who);if(cur&&!yes)await goBack();n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
   const id=run;freeOn={t,left:n,who:keys,used};toList();
   while(used.length<n){let v=again();if(v){if(v!=='pill')open(v.slice(5))}else{pillFn=putDown?'不找了，放下手機':'不找了';draw();tools();freeOn_wait=true;try{v=noted(await on('pill',...keys.filter(k=>!used.includes(k)).map(k=>'open:'+k)))}finally{if(id===run)freeOn_wait=false}}pillFn=null;yes=true;
     if(v==='pill')break;const k=v.slice(5);draw();if(await who[k]()===false){toList();continue}
-    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;await pill(end&&putDown?'放下手機':BACK);if(!(end&&putDown))toList()}
+    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;if(end&&putDown)await pill('放下手機');else{await goBack();toList()}}
   freeOn=null;pillFn=null;keys.forEach(k=>{if(!R[k].m.length)R[k].hide=1});draw();return used}
 /* 沒有送出的話：淡出，切到對方的手機，看完再回來。主角不知道這一段 */
 async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tools();
@@ -213,7 +212,7 @@ function menu(){const v=load(),n=Math.max(0,ST.chapters.findIndex(c=>c.id===v.no
   const r=resume();$('go').textContent=r?'接著玩 '+ST.chapters[r.i].title:'開始遊戲';$('go').onclick=()=>r?begin(r.i,false,r.rz):openWho();$('fresh').hidden=!r;speed(getSp());
   $('src').textContent=mineScript()?'現在是你匯入的劇本':'現在是示範劇本'}
 /* 從某一年開始：用上次走到那裡的紀錄，沒有就用劇本的預設值 */
-function begin(i,jump,rz){run++;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
+function begin(i,jump,rz){run++;asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
   F={...F,...(i?(v.at||{})[ST.chapters[i].id]:{})};if(jump&&i)(ST.routes||[]).forEach((r,ri)=>{const o=r.options[(v.way||{})[ri]];if(o){quiet=true;gain(o);quiet=false}});
   {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
   strips();['start','end','call','card','meet','imp','peek','cal','who','rel','dbg','open'].forEach(x=>$(x).hidden=true);toList();navEnd();story(i).catch(e=>{if(e!==DEAD)throw e})}
@@ -337,7 +336,7 @@ $('im').onclick=()=>{closeSet();home();openTools()};$('ih').onclick=home;addEven
 $('if').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){imp(await f.text());if($('ir').classList.contains('no'))break}};$('ic').onclick=()=>$('if').click();
 $('cf').onclick=()=>copy(SPEC,$('cf'));
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download=ST.title.replace(/[^\p{L}\p{N}]/gu,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('back').onclick=()=>pillFn===BACK?fire('pill'):toList();$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
+$('back').onclick=()=>{if(backHint)return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
 {const b=$('bn');let y0=null,dy=0;b.onpointerdown=e=>{y0=e.clientY;dy=0;b.moved=false;try{b.setPointerCapture(e.pointerId)}catch(x){}};
 b.onpointermove=e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>6)b.moved=true;if(b.moved)b.style.cssText=`animation:none;transform:translateY(${dy<0?dy:dy*.2}px)`};
 b.onpointerup=b.onpointercancel=()=>{if(y0==null)return;y0=null;if(!b.moved)return;const m=b.innerHTML;if(dy<-22){b.style.cssText='animation:none;transition:transform .2s,opacity .2s;transform:translateY(-130px);opacity:0';setTimeout(()=>{if(b.innerHTML===m)b.hidden=true;b.style.cssText=''},200)}else b.style.cssText='animation:none;transition:transform .2s;transform:none'}}
