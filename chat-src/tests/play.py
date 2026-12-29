@@ -29,10 +29,10 @@ async def play(pg,pl,tag=None,limit=3000):
         elif st['meet']: await pg.evaluate("i=>{const o=document.querySelectorAll('#ml .opt');o.length?o[Math.min(i,o.length-1)].click():fire('next')}",o)
         elif st['ch'] and st['room']==st['ch'] and not st['busy']:
             t='送出'
-            if pl['r']=='hold' and not st['who'] and await pg.query_selector("#acts button:text-is('先放著')"): t='先放著'
+            if pl['r']=='hold' and not st['who'] and await pg.query_selector("#acts button:has-text('先放著')"): t='先放著'
             if pl['r']=='down' and await pg.query_selector("#acts .down"): t='放下手機'
             if pl['r']=='swap' and st['i']<st['n']-1: t='換一句'
-            await pg.click(f"#acts button:text-is('{t}')")
+            await pg.click(f"#acts button:has-text('{t}')")
         elif st['fr'] and not st['room']:
             k=[x for x in pl['f'] if x in st['who'] and x not in st['used']]
             await (pg.evaluate("k=>open(k)",k[0]) if k else pg.click('.stop'))
@@ -65,7 +65,7 @@ async def main():
         for _ in range(400):
             if await pg.is_visible('#tk'): await pg.click('#tk');tk+=1;await pg.wait_for_timeout(40);print('快轉停在',await pg.evaluate("[choice&&choice.alts[0],document.querySelectorAll('#ml .opt').length,!!freeOn,!document.getElementById('end').hidden,turbo,beats]"))
             if tk>=6 or await pg.is_visible('#end'): break
-            if await pg.evaluate("!!choice&&!R[cur].d.busy"): await pg.click("#acts button:text-is('送出')")
+            if await pg.evaluate("!!choice&&!R[cur].d.busy"): await pg.click("#acts button:has-text('送出')")
             elif await pg.query_selector('#ml .opt'): await pg.click('#ml .opt')
             elif await pg.is_visible('.stop'): await pg.click('.stop')
             await pg.wait_for_timeout(60)

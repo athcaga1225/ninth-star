@@ -277,3 +277,12 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #cal header{position:relative}#cal h2{position:absolute;left:0;right:0;text-align:center;pointer-events:none}#cp2{margin-left:auto}
 #vRoom header,#rel header{gap:14px}#rn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gn{font-weight:700;font-size:.86em}
 #cal .mo+.mo{margin-left:-8px}#cn{margin-right:-8px}
+/* 輸入列：小按鈕在上，輸入框右邊是圓形送出 */
+#box{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 8px}#acts{display:contents}#field{order:2;flex:1 1 calc(100% - 56px);min-width:0}#box .pill{order:4;flex:1 0 100%;margin-top:10px}
+#box .acts button{flex:none;order:0;min-height:var(--tap);padding:0 12px;border:0;background:none;font-size:15px;color:var(--pink)}#box .acts .down{order:1;margin-left:auto;background:none;color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:4px;text-underline-offset:4px}
+#box .acts .go{order:3;width:48px;height:48px;padding:0;display:grid;place-items:center;transition:scale .15s,opacity .2s}#box .go svg{width:25px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#box .go span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#box .go:disabled{opacity:.3}
+/* 返回鍵上的未讀數 */
+#back.new::after{content:attr(data-n);width:auto;min-width:22px;height:22px;top:-6px;right:-8px;padding:0 5px;border-radius:11px;color:#fff;font-size:13px;font-weight:900;line-height:18px;text-align:center}
+/* 行事曆下方文字對齊卡片內容 */
+#cb2 h3,#cb2 .ce{padding-left:16px}.dl #ct{margin-right:8px}
+#back.new::after{box-sizing:border-box;min-width:21px;height:21px;top:-7px;right:-9px;padding:0 4px;line-height:17px;font-size:12.5px}#box{padding-top:4px}#box #field{margin-top:4px}#box .acts .go{margin-top:4px}

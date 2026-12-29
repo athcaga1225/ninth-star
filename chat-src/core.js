@@ -34,17 +34,18 @@ function drawRoom(pop){$('log').classList.toggle('dm',!R[cur].c);dot();const r=R
   $('rn').innerHTML=esc(r.n)+(r.c?` <span class="gn" aria-label="${r.c} 個人">(${r.c})</span>`:'');
   L.innerHTML=r.m.map((m,i)=>{
     if(m.k==='sys')return`<div class="sys">${ln(m.t)}</div>`;
-    const last=pop&&i===r.m.length-1?(m.sw?' swp':' pop'):'',q=r.m[i-1],c=q&&q.w===m.w?' cont':'';
-    if(m.w==='me')return`<div class="m me${last}"><div class="bd">${bubble(m)}<div class="mt">${m.rd?'已讀'+(r.c?' '+m.rd:'')+'・':''}${m.at}</div></div></div>`;
-    return`<div class="m${c}${last}">${face(m.w)}<div class="bd" style="--c:${P[m.w][1]}"><div class="nm">${P[m.w][0]}</div>${bubble(m)}${m.k==='type'||(r.m[i+1]&&r.m[i+1].w===m.w&&r.m[i+1].at===m.at&&!r.m[i+1].k)?'':`<div class="mt">${m.at}</div>`}</div></div>`}).join('');
+    const last=pop&&i===r.m.length-1?(m.sw?' swp':' pop'):'',q=r.m[i-1],c=q&&q.w===m.w?' cont':'',nx=r.m.slice(i+1).find(x=>x.k!=='sys'),at=nx&&nx.at===m.at?'':m.at;/* 同一分鐘只在最後一句顯示時間 */
+    if(m.w==='me')return`<div class="m me${last}"><div class="bd">${bubble(m)}${(s=>s?`<div class="mt">${s}</div>`:'')([m.rd&&!(nx&&nx.w==='me'&&nx.rd===m.rd&&!at)?'已讀'+(r.c?' '+m.rd:''):'',at].filter(Boolean).join('・'))}</div></div>`;
+    return`<div class="m${c}${last}">${face(m.w)}<div class="bd" style="--c:${P[m.w][1]}"><div class="nm">${P[m.w][0]}</div>${bubble(m)}${m.k==='type'||!at?'':`<div class="mt">${at}</div>`}</div></div>`}).join('');
   drawBox();L.scrollTop=L.scrollHeight}
 function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=$('log'),low=L.scrollHeight-L.scrollTop-L.clientHeight<60;
   f.className='field'+(d?' on':'');f.innerHTML=d?esc(d.t):'<em>還沒想好要說什麼</em>';
   const a=$('acts');a.innerHTML='';a.className='acts';
-  if(d&&!d.busy&&choice&&choice.room===cur){
-    const b=(t,v,c)=>{const e=document.createElement('button');e.textContent=t;if(c)e.className=c;e.onclick=()=>act(v);a.append(e)};
-    if(choice.alts.length>1)b('換一句','swap');if(choice.hold)b('先放著','leave');b('送出','send','go');
-    if(choice.down){a.className='acts three';b('放下手機','down','down')}}
+  const can=!!(d&&!d.busy&&choice&&choice.room===cur),b=(t,v,c)=>{const e=document.createElement('button');if(v==='send'){e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span>送出</span>';e.disabled=!can}else e.textContent=t;if(c)e.className=c;e.onclick=()=>act(v);a.append(e)};
+  if(can){
+    if(choice.alts.length>1)b('換一句','swap');if(choice.hold)b('先放著','leave');
+    if(choice.down)b('放下手機','down','down')}
+  b('送出','send','go');
   const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn;p.classList.add('auto');p.style.setProperty('--d',pillMs+'ms')}if(low)L.scrollTop=L.scrollHeight}
 function drawList(){sbs();$('clock').textContent=now;$('rooms').innerHTML=freeOn?`<div class="fr"><b>${freeOn.t}</b>你想傳訊息給誰？還可以找 ${freeOn.left} 個人</div>`:'';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
@@ -59,7 +60,7 @@ const draw=pop=>cur?drawRoom(pop):drawList();
 function open(k){const mv=!turbo&&seenNow($('vList'));cur=k;R[k].u=0;$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));fire('open:'+k)}
 function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
-const dot=()=>$('back').classList.toggle('new',Object.entries(R).some(([k,r])=>k!==cur&&r.u&&!r.hide));
+const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
 let seq=0,drift=0,acc=0,clockNew=true;
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
 function setNow(v){const d=now?(mins(now)-mins(v)+1440)%1440:0;if(clockNew||!(d>0&&d<=8))now=v;clockNew=false;drift=acc=0}
