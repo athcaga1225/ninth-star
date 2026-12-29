@@ -30,7 +30,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .badge{display:block;margin:2px 0 0 auto;min-width:24px;width:max-content;padding:0 7px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;font-size:14px;line-height:24px;text-align:center}
 .pf{width:44px;height:44px;border-radius:32%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 38%,#fff);border:2.5px solid color-mix(in srgb,var(--c) 80%,var(--ink) 6%);flex:none}.pf .em{width:88%}
 .room .pf{width:54px;height:54px}
-.pf.nine{grid-template-columns:repeat(3,1fr);padding:4px;gap:1px}.pf.nine .em{width:100%}
+
 .pf.four{grid-template-columns:repeat(2,1fr);padding:4px}.pf.four .em{width:94%}
 #log{flex:1;overflow:auto;margin:14px 14px 0;padding:16px 12px;background:#fff;border:3px solid var(--line);border-radius:22px;overscroll-behavior:contain}
 .m{display:flex;gap:9px;margin-top:14px;align-items:flex-start}.m:first-child{margin-top:0}
@@ -205,7 +205,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #hd{position:absolute;z-index:18;left:0;right:0;top:0;height:var(--hh);padding:env(safe-area-inset-top) 12px 0 14px;display:flex;align-items:center;gap:7px;background:var(--soft);border-bottom:3px dashed #fff}
 #hm{flex:none;max-width:40%;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 2px 0 0;font-weight:900;font-size:20px;color:var(--pink);background:none;border:0}#hm svg{flex:none;width:20px;height:20px;fill:var(--pink)}#hl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #hc{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb{flex:none;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:3px 12px;min-height:38px;line-height:1;box-shadow:0 3px 0 #f5a3c0}.hb:active{translate:0 4px}#tk{background:var(--gold);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.hb{flex:none;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:3px 12px;min-height:38px;line-height:1;box-shadow:0 3px 0 #f5a3c0}.hb:active{translate:0 4px}
 #app.hh .view:not(.ph):not(#peek):not(#start){top:var(--hh)}#app.hh #stage{top:var(--hh)}#app.hh .ph{top:calc(var(--top) + var(--hh))}#app.hh #peek .ph{top:calc(var(--top) + 40px)}
 #app.hh .iv,#app.hh #meet{padding-top:14px}#app.hh #end .pad{padding-top:20px}#app.hh #stage>b{top:10px}#meet>button{display:none}
 /* 檢查結局 */
@@ -351,3 +351,5 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 選項：按下只下移，不變色不縮放；其他選項淡掉，再一起收起來 */
 #ml .opt{transition:translate .1s,opacity .22s}#ml .opt.dim{opacity:0}#ml .opt.sel{background:#fff;animation:none}
 #ml .ch{margin-top:12px;gap:9px}
+/* 結局頁：這一輪最後的關係 */
+.er ul{margin-top:4px}#end .er li{display:flex;gap:12px;align-items:center;margin-top:10px}#end .er li .pf{width:44px;height:44px;flex:none}.er b,.er em,.er li>div>span{display:block}.er em{font-style:normal;font-size:15px;color:var(--pink)}.er li>div>span{font-size:14px;font-weight:500;line-height:1.5}.er h3{font-size:16px;font-weight:900;margin:18px 0 0}

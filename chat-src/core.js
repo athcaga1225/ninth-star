@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i);
 let P={},GRP=[],ALL=[],EM={},ME='',GROUP='';
 const face=k=>`<span class="pf" style="--c:${P[k][1]}">${EM[k]}</span>`;
-const faces=k=>R[k].c||!R[k].w?`<span class="pf nine" style="--c:#ff7fab">${GRP.slice(0,9).map(x=>EM[x]).join('')}</span>`:face(R[k].w);
+const faces=k=>R[k].c||!R[k].w?`<span class="pf" style="--c:#ff7fab">${icSvg([...R[k].n][0],'#ff7fab')}</span>`:face(R[k].w);
 const pic=k=>`<svg class="sc" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k].split('{group}').join(esc(GROUP))}</svg>`;
 let ST=null,firstPlace='living',mode='phone',freeOn=null,R,F,cur,now,waiting,fast,choice,pillFn,loc,run=0;const DEAD={};
 function fresh(){R={};for(const r of ST.rooms)R[r.id]={n:r.name,c:r.members||0,w:r.who,m:(r.history||[]).map(h=>({w:h[0],t:h[1],at:h[2],rd:1})),t:0,u:0,d:null,hide:!!r.hidden};seq=drift=acc=0;clockNew=true;F={};freeOn=null;cur=null;now='';choice=pillFn=waiting=fast=null;loc=firstPlace;crowd=null;mode='phone'}
@@ -41,7 +41,7 @@ function drawRoom(pop){$('log').classList.toggle('dm',!R[cur].c);dot();const r=R
     return`<div class="m${c}${last}">${face(m.w)}<div class="bd" style="--c:${P[m.w][1]}"><div class="nm">${P[m.w][0]}</div>${bubble(m)}${m.k==='type'||!at?'':`<div class="mt">${at}</div>`}</div></div>`}).join('');
   drawBox();L.scrollTop=L.scrollHeight}
 function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=$('log'),low=L.scrollHeight-L.scrollTop-L.clientHeight<60;
-  f.className='field'+(d?' on':'');f.innerHTML=d?esc(d.t):'<em>還沒想好要說什麼</em>';
+  f.className='field'+(d?' on':'');f.innerHTML=d?esc(d.t):'<em>輸入訊息</em>';
   const a=$('acts');a.innerHTML='';a.className='acts';$('box').classList.toggle('alt',!!(d&&!d.busy&&choice&&choice.room===cur&&choice.alts.length>1));
   const can=!!(d&&!d.busy&&choice&&choice.room===cur),b=(t,v,c)=>{const e=document.createElement('button');if(v==='send'){e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span>送出</span>';e.disabled=!can}else e.textContent=t;if(c)e.className=c;e.onclick=()=>act(v);a.append(e)};
   if(can){

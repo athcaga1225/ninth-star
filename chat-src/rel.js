@@ -17,9 +17,10 @@ function relate(s){const id=s.pair||s.who,old=F['seen:'+id]+'|'+F['note:'+id]+'|
   if(s.note!=null)F['note:'+id]=s.note;if(s.known!=null)F['known:'+id]=s.known?'1':'0';if(old!==F['seen:'+id]+'|'+F['note:'+id]+'|'+F['known:'+id]&&(!s.pair||F['known:'+id]==='1'))relNew=true}
 /* 同一個人同時在兩段正式關係裡 */
 function twoLove(){const on=id=>{const s=(RL().states||{})[F['state:'+id]];return s&&s.exclusive},n={},a=k=>n[k]=(n[k]||0)+1;Object.keys(RL().people||{}).forEach(k=>{if(on(k)){a(k);a(ME)}});(RL().pairs||[]).forEach(p=>on(p.id)&&p.who.forEach(a));return Object.keys(n).filter(k=>n[k]>1)}
-/* 人際關係頁：只放玩家已經知道的事 */
-function openRel(){calOpen=true;relNew=false;$('rsb').innerHTML=SB();const r=RL(),row=(f,n,s,t)=>`<li>${f}<div><b>${esc(n)}</b>${s?`<em>${esc(s)}</em>`:''}${t?`<span>${esc(t)}</span>`:''}</div></li>`,pp=Object.keys(r.people||{}).filter(k=>k!==ME&&r.people[k].known!==false||F['known:'+k]==='1'),pr=(r.pairs||[]).filter(p=>F['known:'+p.id]==='1');
-  $('rb').innerHTML=`<ul>${pp.map(k=>row(face(k),P[k][0],stName(F['seen:'+k]),F['note:'+k])).join('')}</ul>${pr.length?`<h3>你知道的事</h3><ul>${pr.map(p=>row(`<span class="tw">${p.who.map(face).join('')}</span>`,p.who.map(w=>P[w][0]).join(' × '),stName(F['seen:'+p.id]),F['note:'+p.id])).join('')}</ul>`:''}`;$('rel').hidden=false;$('rb').scrollTop=0;drawList();navApp($('rel'),$('dr'))}
+/* 人際關係：只放玩家已經知道的事，關係頁和結局頁共用 */
+function relHtml(h){const r=RL(),row=(f,n,s,t)=>`<li>${f}<div><b>${esc(n)}</b>${s?`<em>${esc(s)}</em>`:''}${t?`<span>${esc(t)}</span>`:''}</div></li>`,pp=Object.keys(r.people||{}).filter(k=>k!==ME&&r.people[k].known!==false||F['known:'+k]==='1'),pr=(r.pairs||[]).filter(p=>F['known:'+p.id]==='1');
+  return pp.length?`${h||''}<ul>${pp.map(k=>row(face(k),P[k][0],stName(F['seen:'+k]),F['note:'+k])).join('')}</ul>${pr.length?`<h3>你知道的事</h3><ul>${pr.map(p=>row(`<span class="tw">${p.who.map(face).join('')}</span>`,p.who.map(w=>P[w][0]).join(' × '),stName(F['seen:'+p.id]),F['note:'+p.id])).join('')}</ul>`:''}`:''}
+function openRel(){calOpen=true;relNew=false;$('rsb').innerHTML=SB();$('rb').innerHTML=relHtml();$('rel').hidden=false;$('rb').scrollTop=0;drawList();navApp($('rel'),$('dr'))}
 function closeRel(){if($('rel').hidden)return;navApp($('rel'),$('dr'),true);$('rel').hidden=true;calOpen=false;const h=held;held=[];h.forEach(f=>f())}
 /* 除錯：只在劇本工具打開後才看得到 */
 const dbgOn=()=>{try{return localStorage.getItem('ninth-star-debug')==='1'}catch(e){return false}};
