@@ -8,7 +8,7 @@ function fresh(){R={};for(const r of ST.rooms)R[r.id]={n:r.name,c:r.members||0,w
 /* 上半是現場，手機從下面滑上來露出一半 */
 let crowd=null;
 let shownLoc='';
-const strips=()=>{const sw=shownLoc&&shownLoc!==loc;shownLoc=loc;const w=crowd&&crowd.at===loc?crowd.who:[];$('stage').innerHTML=pic(loc)+`<b>${LN[loc]}</b>`+(w.length>1?`<div class="cast ${w.length>4?'many':'two'}">${w.map(k=>EM[k]).join('')}</div>`:'');if(sw){const e=$('stage').querySelector('.sc');if(e)e.classList.add('swap')}};
+const strips=()=>{const sw=shownLoc&&shownLoc!==loc;shownLoc=loc;$('stage').innerHTML=pic(loc)+`<b>${LN[loc]}</b>`;if(sw){const e=$('stage').querySelector('.sc');if(e)e.classList.add('swap')}};
 /* 速度與快轉：turbo 1 = 快轉看過的，2 = 接回上次離開的地方 */
 let deciding=false,SP=1,turbo=0,wants=[],needK=null,log=[],li=0;
 /* 換場前要玩家自己按：剛按過按鈕就不再問一次 */
