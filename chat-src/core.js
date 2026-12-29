@@ -31,7 +31,7 @@ const ln=t=>(String(t).match(/[^，。？！：；]+[，。？！：；]*[」』
 /* 手機 */
 const bubble=m=>m.k==='gone'?'<div class="bb gone">訊息已收回</div>':m.k==='type'?'<div class="bb dots" aria-label="正在輸入"><span></span><span></span><span></span></div>':`<div class="bb">${ln(m.t)}</div>`;
 function drawRoom(pop){$('log').classList.toggle('dm',!R[cur].c);dot();const r=R[cur],L=$('log');
-  $('rn').innerHTML=esc(r.n)+(r.c?`<small>${r.c} 個人</small>`:'');
+  $('rn').innerHTML=esc(r.n)+(r.c?` <span class="gn" aria-label="${r.c} 個人">(${r.c})</span>`:'');
   L.innerHTML=r.m.map((m,i)=>{
     if(m.k==='sys')return`<div class="sys">${ln(m.t)}</div>`;
     const last=pop&&i===r.m.length-1?(m.sw?' swp':' pop'):'',q=r.m[i-1],c=q&&q.w===m.w?' cont':'';
