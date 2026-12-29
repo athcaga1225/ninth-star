@@ -38,8 +38,10 @@
 }
 ```
 
-- player：玩家扮演的角色代號。
-- icon：crown 皇冠、ribbon 蝴蝶結、flower 花、orange 橘子、cherry 櫻桃、rabbit 兔子、chocolate 巧克力、eagle 老鷹、dog 小狗、bear 小熊、unicorn 獨角獸、mic 麥克風、penguin 企鵝、deer 鹿、strawberry 草莓、tiger 老虎、blueberry 藍莓、raspberry 覆盆莓、peach 桃子、hamster 倉鼠。寫英文或中文都可以，每個人用不同的。寫其他一到兩個字會變成文字頭像，適合家人、經紀人。
+- player：玩家扮演的角色代號。遊戲開始前會先選角色，**一份 JSON 只寫一個主角**。要讓另一位也能選，就另外做一份，player 換成她。所有劇本的角色代號要一致。
+- with：可以不寫。這條路線的對象，寫角色代號。同一個主角有好幾位對象時一定要寫，每位對象一份 JSON，玩家選完主角會再選故事，按鈕上的字是 heading。
+- cast 裡每位成員可以加 `"role":"隊長"`、`"intro":"一句介紹"`，會顯示在選角色的畫面。
+- icon：crown 皇冠、ribbon 蝴蝶結、flower 花、orange 橘子、cherry 櫻桃、rabbit 兔子、chocolate 巧克力、eagle 老鷹、dog 小狗、bear 小熊、unicorn 獨角獸、mic 麥克風、penguin 企鵝、deer 鹿、strawberry 草莓、tiger 老虎、blueberry 藍莓、raspberry 覆盆莓、peach 桃子、hamster 倉鼠。寫英文或中文都可以，每個人用不同的。成員一定要從這 20 個裡面選，寫別的會自動配一個。只有標了 npc 的家人、經紀人，寫其他一到兩個字會變成文字頭像。
 - color：代表色，圖案和對話框會跟著變。icon 和 color 可以不寫，之後也能在劇本工具裡改。
 - rooms：群組寫 members（人數），私訊寫 who（角色代號）。hidden 代表一開始不出現，有人傳訊息時會自動出現。
 - 不是成員的人（家人、經紀人）也寫在 cast，加上 `"npc":true`，就不會出現在群組圖示裡，例如 `"mom":{"name":"媽媽","icon":"媽","npc":true}`。
