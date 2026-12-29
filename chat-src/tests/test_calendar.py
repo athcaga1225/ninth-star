@@ -19,7 +19,7 @@ async def main():
         a=await ev(q);await pg.click('#dv');await snap('cal');print('月份',await pg.inner_text('#cy'),'色點日期',await ev("[...document.querySelectorAll('.cg button')].filter(x=>x.querySelector('i')).map(x=>x.dataset.d)"))
         await pg.click('[data-d="19"]');print('19 日',(await pg.inner_text('#cb2 ul')).replace('\n','｜'));assert '布丁' not in await pg.inner_text('#cb2')
         await pg.click('[data-d="22"]');print('22 日',(await pg.inner_text('#cb2 ul')).replace('\n','｜'));await pg.click('#cn');print('下個月',await pg.inner_text('#cy'),'再往後可按',not await pg.is_disabled('#cn'),(await pg.inner_text('#cb2 ul')).replace('\n','｜'));await snap('next')
-        await pg.click('#ct');print('回今天',await pg.inner_text('#cy'),await pg.inner_text('#cb2 h3'));await pg.wait_for_timeout(3000);await pg.click('#cx');assert a==await ev(q),'看行事曆推進了劇情';print('看行事曆後狀態不變')
+        await pg.click('#cy');print('回今天',await pg.inner_text('#cy'),await pg.inner_text('.cg .sel'));await pg.wait_for_timeout(3000);await pg.click('#cx');assert a==await ev(q),'看行事曆推進了劇情';print('看行事曆後狀態不變')
         # 對話進行中打開，劇情要停住
         await ev("open('an')");await until("!!choice&&!R[cur].d.busy");await pg.click('#acts .go');await pg.wait_for_timeout(700);await ev("toList();openCal()");n1=await ev(q);await pg.wait_for_timeout(5000);assert n1==await ev(q),'沒有暫停';await pg.click('#cx');await ev("open('an')");await pg.wait_for_timeout(2500);assert n1!=await ev(q);print('對話中打開會暫停，關掉後繼續')
         # 換場景時手機不動
