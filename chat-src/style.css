@@ -347,5 +347,5 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .cr{flex:1;min-height:0;overflow-y:auto;margin:0 -10px;padding:0 10px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain}.cr>h3:first-child{margin:12px 0 7px}.dl{margin:0}#cb2 .ce{margin-top:6px}
 .cr{position:relative;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.dl.f{position:absolute;z-index:1;right:10px;top:0}#cb2 .dl.f+h3{margin:0;line-height:var(--tap)}
 #cb2 .cr{padding-top:9px}.cr>h3:first-child{margin-top:0!important}#cal h2#cy{left:50%;right:auto;translate:-50% 0;pointer-events:auto;min-height:var(--tap);display:grid;place-items:center;cursor:pointer}
-/* 返回提示：一圈往外放大淡出，不縮回來，按鈕本身不動 */
-#back.hint{animation:none}#back.hint::after{content:'';position:absolute;inset:-2.5px;border:2.5px solid var(--candy);border-radius:50%;pointer-events:none;animation:ripple 1.7s ease-out infinite}@keyframes ripple{from{transform:scale(1);opacity:.9}75%,to{transform:scale(1.42);opacity:0}}
+/* 返回提示：柔和光暈往外放大淡出，不縮回來 */
+#back.hint{animation:glow 1.7s ease-out infinite}@keyframes glow{from{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}75%,to{box-shadow:0 3px 0 #f5a3c0,0 0 0 11px #ff7fab00}}
