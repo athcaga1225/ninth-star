@@ -14,6 +14,8 @@ async def main():
         await pg.goto(URL);await pg.wait_for_timeout(500);await test.start(pg)
         # 開頭要等玩家按
         await pg.wait_for_timeout(2500);assert await pg.is_visible('#ob') and not await ev('beats'),'開頭自己往下了'
+        # 回完訊息要留在原本的聊天室，等玩家按才回列表
+        await until("choice&&choice.room==='all'&&!R.all.d.busy");await pg.click('#acts .go');await pg.wait_for_function("pillFn==='回聊天列表'",timeout=20000);await pg.wait_for_timeout(2500);assert await ev("cur==='all'&&!freeOn"),'自己離開群組了';await pg.click('#back');await pg.wait_for_function("!cur&&!!freeOn")
         # 放下手機要等玩家按
         await until("pillFn==='放下手機'");n=await ev('beats');await pg.wait_for_timeout(4000);assert n==await ev('beats') and await ev("mode")=='phone','沒有按就放下手機'
         # 掛斷要等玩家按

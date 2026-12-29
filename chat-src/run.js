@@ -16,15 +16,17 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
   const got=R[k].m.filter(m=>m.nt);
   for(const[w,t]of lines){mark();
     if(got.length&&got[0].w===w&&got[0].t===t){got.shift();first=false;if(cur!==k){if(cur)banner(k,t,true);await need(k)}continue}got.length=0;
-    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await sleep(500);continue}open(k)}await sleep(350)}
+    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await sleep(500);continue}await goRoom(k)}await sleep(350)}
     if(w==='note'){sys(k,t);await sleep(1300)}else if(w==='typing')await dots(k,t,1700);
     else if(w==='recall'){const m=[...R[k].m].reverse().find(x=>x.w);if(m)m.k='gone';draw();await sleep(1000)}
     else if(w===ME){await need(k);mine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
+/* 換到別的聊天室一定由玩家按，遊戲不自己跳走 */
+async function goRoom(k){if(!turbo)await pill(`打開「${R[k].n}」`);yes=false;open(k)}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
 let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);if(!stay)bt=setTimeout(()=>b.hidden=true,3800)}
 async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],z=i===l.length-1&&label;await beat(w,l[i][1],z||'')}}
-async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;open(k)}
+async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
   const v=await ask(k,o.map(x=>x.text),!!s.meet,!!s.hold);R[k].d=null;if(v!=='down'){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
 const DO={
@@ -41,7 +43,7 @@ const DO={
     const add=x=>{const k=kOf(x);if(!k)return;R[k].hide=0;touch(k);R[k].m.push({w:x.from,t:x.text,at:now,nt:1});if(cur!==k)R[k].u++};
     if(s.place){loc=s.place;crowd=null}
     if(!full){await toPhone();used=true;strips();draw();for(const x of n){const k=kOf(x);add(x);draw(cur===k);if(x===z&&k&&s.room){if(cur!==k){if(cur)banner(k,x.text,true);await need(k)}await sleep(500)}else{if(k)banner(k,x.text);else pop(ico(x.from),x.title,x.text);await sleep(1900)}}return}
-    const still=mode==='phone'&&!$('app').classList.contains('down');used=true;$('card').classList.toggle('still',still);if(cur)toList();navEnd();
+    const still=mode==='phone'&&!$('app').classList.contains('down');used=true;if(still&&!turbo&&!yes)await pill('鎖上螢幕');$('card').classList.toggle('still',still);if(cur)toList();navEnd();
     const from=await lock(loc,s.date,n.map(x=>{const k=kOf(x);return k?['room:'+k,R[k].n,(R[k].c?P[x.from][0]+'：':'')+x.text]:[x.from,x.title,x.text]}));
     n.forEach(add);if(s.room&&kOf(z)){open(s.room,from);await sleep(500)}else{fadeOut($('card'),320);draw()}},
   event:s=>{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='change')o.p={...(o.p||{}),...pickEv(s)};if(s.do==='add')o.s='on';else if(s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';
@@ -78,7 +80,7 @@ function tools(){const on=i=>!$(i).hidden,play=!on('start')&&!on('imp')&&!on('wh
 
 /* 自己的時間 */
 const BACK='回聊天列表';
-async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.test(after);const used=[],keys=Object.keys(who);n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
+async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.test(after);const used=[],keys=Object.keys(who);if(cur&&!turbo&&!yes)await pill(BACK);n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
   const id=run;freeOn={t,left:n,who:keys,used};toList();
   while(used.length<n){let v=again();if(v){if(v!=='pill')open(v.slice(5))}else{pillFn=putDown?'不找了，放下手機':'不找了';draw();tools();freeOn_wait=true;try{v=noted(await on('pill',...keys.filter(k=>!used.includes(k)).map(k=>'open:'+k)))}finally{if(id===run)freeOn_wait=false}}pillFn=null;yes=true;
     if(v==='pill')break;const k=v.slice(5);draw();if(await who[k]()===false){toList();continue}
