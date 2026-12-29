@@ -39,7 +39,8 @@
 ```
 
 - player：玩家扮演的角色代號。
-- icon：crown 皇冠、rabbit 兔子、ribbon 蝴蝶結、flower 花、raspberry 樹莓、dog 狗、orange 橘子、penguin 企鵝、eagle 老鷹。也可以寫一到兩個字，會變成文字頭像。color 可以不寫。
+- icon：crown 皇冠、ribbon 蝴蝶結、flower 花、orange 橘子、cherry 櫻桃、rabbit 兔子、chocolate 巧克力、eagle 老鷹、dog 小狗、bear 小熊、unicorn 獨角獸、mic 麥克風、penguin 企鵝、deer 鹿、strawberry 草莓、tiger 老虎、blueberry 藍莓、raspberry 覆盆莓、peach 桃子、hamster 倉鼠。寫英文或中文都可以，每個人用不同的。寫其他一到兩個字會變成文字頭像，適合家人、經紀人。
+- color：代表色，圖案和對話框會跟著變。icon 和 color 可以不寫，之後也能在劇本工具裡改。
 - rooms：群組寫 members（人數），私訊寫 who（角色代號）。hidden 代表一開始不出現，有人傳訊息時會自動出現。
 - 不是成員的人（家人、經紀人）也寫在 cast，加上 `"npc":true`，就不會出現在群組圖示裡，例如 `"mom":{"name":"媽媽","icon":"媽","npc":true}`。
 - history：可以不寫。放在 rooms 裡，代表開場前就有的舊訊息，讓聊天列表像真的手機，例如 `{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]}`。
