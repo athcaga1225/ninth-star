@@ -39,6 +39,7 @@ async def play(pg,pl,tag=None,limit=3000):
             await (pg.evaluate("k=>open(k)",k[0]) if k else pg.click('.stop'))
         elif st['pill']: await pg.evaluate("fire('pill')")
         elif st['un'] and st['room'] and await pg.is_visible('#bn.stay'): await pg.click('#bn',force=True)
+        elif await pg.evaluate("!!needK&&cur!==needK&&!R[needK].u"): await pg.evaluate("cur?$('back').click():[...document.querySelectorAll('#rooms .room')].find(e=>e.classList.contains('want')).click()")
         elif st['un'] and st['room'] and await pg.evaluate("!backHint&&!fast&&$('back').classList.contains('hint')"): await pg.evaluate("$('back').click()")
         elif st['un'] and not st['room']: await pg.evaluate("k=>open(k)",st['un'][0])
         else: await pg.evaluate("fast&&fast()")

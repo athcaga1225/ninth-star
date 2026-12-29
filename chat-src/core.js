@@ -52,14 +52,14 @@ function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=
 function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${freeOn.left} 個人`:'';$('rooms').innerHTML='';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
     const m=[...r.m].reverse().find(x=>x.k!=='sys');
-    const pv=r.d&&!r.d.busy?`<i>草稿</i> ${esc(r.d.t)}`:freeOn&&freeOn.used.includes(k)?'剛剛聊過了':!m?(freeOn?'還沒傳過訊息':'每天都見面，沒什麼好傳的'):m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc((r.c&&m.w!=='me'?P[m.w][0]+'：':'')+m.t);
-    const b=document.createElement('button');b.className='room'+(r.u?' new':'')+(freeOn&&freeOn.who.includes(k)&&!freeOn.used.includes(k)?' can':'');
+    const pv=needK===k&&!r.u?'<i>等你回覆</i>':r.d&&!r.d.busy?`<i>草稿</i> ${esc(r.d.t)}`:freeOn&&freeOn.used.includes(k)?'剛剛聊過了':!m?(freeOn?'還沒傳過訊息':'每天都見面，沒什麼好傳的'):m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc((r.c&&m.w!=='me'?P[m.w][0]+'：':'')+m.t);
+    const b=document.createElement('button');b.className='room'+(r.u?' new':'')+(needK===k?' want':'')+(freeOn&&freeOn.who.includes(k)&&!freeOn.used.includes(k)?' can':'');
     b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${r.old&&m?esc(r.old[0]):m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
   if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
   const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
 const draw=pop=>cur?drawRoom(pop):drawList();
-function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(false);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
+function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(needK&&needK!==k);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
 function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;hint(false);$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
 const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
@@ -89,7 +89,7 @@ let backHint=false;
 const hint=(on,wait)=>{backHint=!!(on&&wait);$('back').classList.toggle('hint',!!on)};
 async function goBack(){if(turbo)return;hint(true,true);if(!$('bn').hidden&&!$('bn').classList.contains('stay')){const id=run;setTimeout(()=>{if(id===run&&backHint)$('bn').hidden=true},900)}/* 通知不要一直蓋著返回鍵 */await on('pill');hint(false);yes=true}
 async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
-async function need(k){if(turbo&&cur!==k)open(k);needK=k;while(cur!==k)await until();needK=null}
+async function need(k){if(turbo&&cur!==k)open(k);needK=k;if(cur!==k){draw();if(cur&&$('bn').hidden)hint(true)}while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */
 const APP={cal:['#ffe27a','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],sun:['#a2d7ed','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7'],time:['#c7dc93','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],pen:['#ffb9d0','M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'],mom:['#f5d3a7','M4 11h16a8 8 0 0 1-16 0zM8 7V4M12 7V3M16 7V4']};
 const ico=k=>k.startsWith('room:')?faces(k.slice(5)):EM[k]?face(k):`<span class="pf" style="--c:${APP[k.slice(4)][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${APP[k.slice(4)][1]}"/></svg></span>`;

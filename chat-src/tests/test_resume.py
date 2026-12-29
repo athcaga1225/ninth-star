@@ -34,5 +34,13 @@ async def main():
         await ev("home();localStorage.removeItem(PKEY());menu()");await test.start(pg);await until("backHint");await ev("home();localStorage.removeItem(PKEY());menu()");await test.start(pg)
         await until("cur==='all'&&R.all.m.length>2");await pg.click('#back',timeout=5000);await pg.wait_for_function("!cur",timeout=3000)
         await ev("open('all')");await until("backHint");await pg.wait_for_timeout(1300);await pg.click('#back',timeout=1500);await pg.wait_for_function("!cur",timeout=3000)
+        # 中途跑去看別的聊天室，再從列表點回來，劇情要能繼續，不能要求按特定按鈕
+        await ev("home();localStorage.removeItem(PKEY());menu()");await test.start(pg);await until("cur==='all'&&R.all.m.length>2");await ev("toList();open('mgr')")
+        for _ in range(400):
+            if await ev("needK==='all'"): break
+            await ev("fast&&fast()");await pg.wait_for_timeout(20)
+        assert await ev("!pillFn&&$('back').classList.contains('hint')"),'應該只提示返回'
+        await ev("toList();open('mom')");await pg.wait_for_timeout(500);await pg.click('#back');await pg.wait_for_timeout(600);assert await pg.is_visible('.room.want')
+        await pg.click('.room.want');await pg.wait_for_function("!!choice&&choice.room==='all'&&!needK",timeout=15000)
         assert not er,er;print('通過')
 if __name__=='__main__': asyncio.run(main())

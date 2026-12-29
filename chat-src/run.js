@@ -21,7 +21,7 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
     else if(w==='recall'){const m=[...R[k].m].reverse().find(x=>x.w);if(m)m.k='gone';draw();await sleep(1000)}
     else if(w===ME){await need(k);mine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
 /* 換到別的聊天室一定由玩家按，遊戲不自己跳走 */
-async function goRoom(k){if(!turbo)await pill(`打開「${R[k].n}」`);yes=false;open(k)}
+async function goRoom(k){R[k].hide=0;await need(k);yes=false}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
 let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},stay?6000:3800)}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
@@ -171,7 +171,7 @@ function migrate(){try{const t=localStorage.getItem(SKEY);if(t){const s=JSON.par
 const resume=()=>{const v=load(),i=ST.chapters.findIndex(c=>c.id===v.now),rz=v.res&&v.res.c===v.now&&v.res.sig===sig()&&v.res.pos>1?v.res:null;return i>0||i===0&&rz?{i,rz}:null};
 /* ===== 選擇角色 ===== */
 let wk='',WL=[];
-function openWho(){fadeOut($('start'));const l=lib().list,src=mineScript()?[[cid,RAW],...Object.entries(l).filter(([i])=>i!==cid)]:[['demo',DEMO]];WL=src.map(([id,s])=>({id,d:dress(s)}));wk=ST.player;lk='';$('we').innerHTML='';$('wg').hidden=true;$('ws').replaceChildren();$('who').hidden=false;$('who').scrollTop=0;$('wl').dataset.k='';drawWho(true);tools()}
+function openWho(){fadeOut($('start'),180);const l=lib().list,src=mineScript()?[[cid,RAW],...Object.entries(l).filter(([i])=>i!==cid)]:[['demo',DEMO]];WL=src.map(([id,s])=>({id,d:dress(s)}));wk=ST.player;lk='';$('we').innerHTML='';$('wg').hidden=true;$('ws').replaceChildren();$('who').hidden=false;$('who').scrollTop=0;$('wl').dataset.k='';drawWho(true);tools()}
 function drawWho(first){if(first)WL=WL.map(x=>({id:x.id,d:dress(x.id==='demo'?DEMO:lib().list[x.id])}));const M=new Map();WL.forEach(({d})=>Object.entries(d.cast).forEach(([k,c])=>{if(!c.npc&&!M.has(k))M.set(k,c)}));const of=k=>WL.filter(x=>x.d.player===k);
   /* 換顏色、圖案、名字時只更新內容，卡片不重畫，才不會重播進場動畫 */
   const ks=[...M.keys()].join(),same=first&&$('wl').dataset.k===ks;if(first)$('wl').dataset.k=ks;
@@ -216,7 +216,7 @@ function menu(){const v=load(),n=Math.max(0,ST.chapters.findIndex(c=>c.id===v.no
   const r=resume();$('go').textContent=r?'接著玩 '+ST.chapters[r.i].title:'開始遊戲';$('go').onclick=()=>r?begin(r.i,false,r.rz):openWho();$('fresh').hidden=!r;speed(getSp());
   $('src').textContent=mineScript()?'現在是你匯入的劇本':'現在是示範劇本'}
 /* 從某一年開始：用上次走到那裡的紀錄，沒有就用劇本的預設值 */
-function begin(i,jump,rz){run++;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
+function begin(i,jump,rz){run++;needK=null;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
   F={...F,...(i?(v.at||{})[ST.chapters[i].id]:{})};if(jump&&i)(ST.routes||[]).forEach((r,ri)=>{const o=r.options[(v.way||{})[ri]];if(o){quiet=true;gain(o);quiet=false}});
   {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
   strips();['start','end','call','card','meet','imp','peek','cal','who','rel','dbg','open'].forEach(x=>$(x).hidden=true);toList();navEnd();story(i).catch(e=>{if(e!==DEAD)throw e})}
