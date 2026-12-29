@@ -99,7 +99,9 @@ async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tool
     if(l.sent){f.className='field';f.innerHTML='<em>輸入訊息</em>';e.querySelector('.pg').insertAdjacentHTML('beforeend',`<div class="m me pop"><div class="bd"><div class="bb">${ln(l.text)}</div></div></div>`)}
     else{const g=[...l.text];while(g.length){g.pop();f.textContent=g.join('');await sleep(38)}f.className='field';f.innerHTML='<em>輸入訊息</em>'}await sleep(700)}
   if(s.closing)$('pn').textContent=s.closing;if(s.closing)await sleep(1200+s.closing.length*110);e.onclick=null;
-  if(last){$('pn').insertAdjacentHTML('afterend',`<button class="btn big" id="nx">${esc(nextTitle||'繼續')}</button>`);$('nx').onclick=()=>fire('nx');await on('nx');shown=true}
+  /* 對方把手機收起來 */
+  {const h=e.querySelector('.pk'),o={duration:dur('--t-down'),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'};if(!calm()){h.animate([{transform:'none'},{transform:`translateY(${h.offsetHeight+30}px)`}],o);e.querySelector('.pl').animate([{opacity:1},{opacity:0}],o)}await sleep(calm()?0:620,1)}
+  if(last){e.innerHTML=`<div class="pe"><button class="btn big" id="nx">${esc(nextTitle||'繼續')}</button></div>`;$('nx').onclick=()=>fire('nx');await on('nx');shown=true}
   e.className='view out';try{await sleep(450,1)}finally{if(id===run){e.hidden=true;e.innerHTML='';tools()}}}/* 只收自己這一輪的畫面：離開再接回時，上一輪會晚一步才結束 */
 
 /* ===== 日期與行事曆 ===== */

@@ -324,3 +324,6 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #back.hint{animation:hint 1.5s ease-in-out infinite}@keyframes hint{0%,100%{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}60%{box-shadow:0 3px 0 #f5a3c0,0 0 0 11px #ff7fab00}}
 /* 不找了：固定在下方選單上面，不跟著列表跑 */
 #fs:empty{display:none}#fs{flex:none;padding:10px 16px 12px;background:var(--cream);border-top:2px solid var(--line)}#fs .stop{width:100%;margin:0;display:block}
+/* 接通後只留名字和時間；講完才出現掛斷 */
+#call.on #ci{display:none}#cb .hang:disabled{visibility:hidden}#call.on #cl{margin-top:26px}
+.pe{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}.pe .btn{width:min(100%,280px);animation:fadein .6s .15s backwards}
