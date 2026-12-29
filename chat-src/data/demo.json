@@ -36,8 +36,7 @@
    {"type":"notice","room":"mgr","lines":[["mgr","明天改成六點半"]],"read":{"mgr":"read"}},
    {"type":"reply","room":"all","options":[
      {"text":"不是我。","set":{"mood":"calm"},"then":[{"type":"chat","room":"all","lines":[["lu","我又沒有說是你"]]}]},
-     {"text":"是什麼口味？","set":{"mood":"curious"},"then":[{"type":"chat","room":"all","lines":[["lu","重點是口味嗎 ㅡㅡ"],["lu","焦糖"]]}]}],
-    "hold":{"set":{"mood":"quiet"},"then":[{"type":"chat","room":"all","lines":[["an","星奈已讀，沒有回。我記下來了"]]}]}},
+     {"text":"是什麼口味？","set":{"mood":"curious"},"then":[{"type":"chat","room":"all","lines":[["lu","重點是口味嗎 ㅡㅡ"],["lu","焦糖"]]}]}]},
    {"type":"free","title":"熄燈前，沒有人找你","limit":2,"people":[
      {"room":"an","options":[{"text":"第 14 次是誰開的？","then":[{"type":"chat","room":"an","lines":[["an","九點零二分"],["an","腳步聲很慢，像在睡覺"]]}]}],"set":{"clue":"yes"}},
      {"room":"lu","options":[{"text":"我可以買一個賠你。","add":{"trust.lu":5},"then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","add":{"trust.lu":10},"then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},

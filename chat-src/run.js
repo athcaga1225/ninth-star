@@ -27,7 +27,7 @@ let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.l
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);if(!stay)bt=setTimeout(()=>b.hidden=true,3800)}
 async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],z=i===l.length-1&&label;await beat(w,l[i][1],z||'')}}
 async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
-  const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':!!s.hold);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
+  const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':false);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
 const DO={
   time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);draw()},
@@ -101,7 +101,9 @@ async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tool
   if(s.closing)$('pn').textContent=s.closing;if(s.closing)await sleep(1200+s.closing.length*110);e.onclick=null;
   /* 對方把手機收起來 */
   {const h=e.querySelector('.pk'),o={duration:dur('--t-down'),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'};if(!calm()){h.animate([{transform:'none'},{transform:`translateY(${h.offsetHeight+30}px)`}],o);e.querySelector('.pl').animate([{opacity:1},{opacity:0}],o)}await sleep(calm()?0:620,1)}
-  if(last){e.innerHTML=`<div class="pe"><button class="btn big" id="nx">${esc(nextTitle||'繼續')}</button></div>`;$('nx').onclick=()=>fire('nx');await on('nx');shown=true}
+  /* 後面還有章節就直接接到下一章的開頭，不多放一頁空畫面 */
+  if(last&&nextTitle){e.innerHTML='';shown=true;return}
+  if(last){e.innerHTML='<div class="pe"><button class="btn big" id="nx">回首頁</button></div>';$('nx').onclick=()=>fire('nx');await on('nx');shown=true}
   e.className='view out';try{await sleep(450,1)}finally{if(id===run){e.hidden=true;e.innerHTML='';tools()}}}/* 只收自己這一輪的畫面：離開再接回時，上一輪會晚一步才結束 */
 
 /* ===== 日期與行事曆 ===== */
@@ -142,14 +144,14 @@ async function story(i){try{for(;i<ST.chapters.length;i++){const c=ST.chapters[i
     clockNew=true;const pv=ST.chapters[i-1];if(pv)Object.values(R).forEach(r=>{if(r.m.length)r.old=[pv.short||pv.title,c.title],r.u=0});
     if(rz){if(rz.rooms)for(const k in rz.rooms)if(R[k])Object.assign(R[k],rz.rooms[k]);seq=1e4;log=rz.log;target=rz.pos;reads=rz.reads||[];turbo=2}else save({rooms:JSON.parse(JSON.stringify(R)),res:null});tools();
     shown=false;used=false;mode='phone';$('app').classList.add('down');if(rz)$('open').hidden=true;else await cover(c,i);await play(c.steps);
-    land();if(!shown){await leave();$('meet').hidden=true;mode='phone';const e=$('end');e.innerHTML=`<div class="pad"><div class="paper"><b>${esc(c.title)}</b><h1>這一章結束了</h1></div><button class="btn big" id="nx">${esc(nextTitle||'回首頁')}</button></div>`;e.hidden=false;$('nx').onclick=()=>fire('nx');await on('nx');fadeOut(e,360);toList();navEnd()}}
+    land();if(!shown&&nextTitle){await leave();fadeOut($('meet'),500);toList();navEnd()}else if(!shown){await leave();$('meet').hidden=true;mode='phone';const e=$('end');e.innerHTML=`<div class="pad"><div class="paper"><b>${esc(c.title)}</b><h1>這一章結束了</h1></div><button class="btn big" id="nx">${esc(nextTitle||'回首頁')}</button></div>`;e.hidden=false;$('nx').onclick=()=>fire('nx');await on('nx');fadeOut(e,360);toList();navEnd()}}
     home()}catch(e){if(e!==END)throw e}}
 
 /* 開頭：先看到地點、日期和這一章的名字，按了才開始 */
 const dateText=d=>{const m=/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?$/.exec(d||'');return m?`${m[1]} 年`+(m[2]?` ${+m[2]} 月`:'')+(m[3]?` ${+m[3]} 日`:''):''};
 const placeOf=a=>{for(const s of a||[]){if(s.type==='place')return s.id;if(s.place&&/^(lock|meet)$/.test(s.type))return s.place;if(s.type==='talk'||s.type==='choice')break}return null};
 async function cover(c,i){const p=placeOf(c.steps);if(p){loc=p;crowd=null;strips()}const d=dateText(c.date),o=[].concat(c.opening||[]),e=$('open');if(e.fadeEnd)e.fadeEnd();
-  e.innerHTML=`${d&&d!==c.title?`<small>${d}</small>`:''}<h1>${esc(c.title)}</h1>${o.map(x=>`<p>${ln(x)}</p>`).join('')}<button class="btn big" id="ob">開始</button>`;e.hidden=false;tools();$('ob').onclick=()=>fire('ob');await on('ob');yes=true;$('ob').disabled=true;await sleep(250)}
+  e.innerHTML=`${d&&d!==c.title?`<small>${d}</small>`:''}<h1>${esc(c.title)}</h1>${o.map(x=>`<p>${ln(x)}</p>`).join('')}<button class="btn big" id="ob">開始</button>`;e.hidden=false;tools();if(!$('peek').hidden){$('peek').innerHTML='';fadeOut($('peek'),700)}$('ob').onclick=()=>fire('ob');await on('ob');yes=true;$('ob').disabled=true;await sleep(250)}
 
 /* 進度 */
 /* ===== 劇本庫：每個主角一份，同一個主角重新匯入就換掉；有寫 with 的話，同主角不同對象可以並存 ===== */

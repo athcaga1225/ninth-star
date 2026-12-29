@@ -23,11 +23,12 @@ async def main():
         await until("pillFn==='放下手機'");n=await ev('beats');await pg.wait_for_timeout(4000);assert n==await ev('beats') and await ev("mode")=='phone','沒有按就放下手機'
         # 掛斷要等玩家按
         await until("!$('call').hidden");await pg.click('#cb .ans') if await pg.query_selector('#cb .ans') else None;await pg.wait_for_selector('.hang:enabled');await pg.wait_for_timeout(2500);assert await pg.is_visible('.hang'),'自己掛斷了';await pg.click('.hang')
-        for ms in (20,80,160):
-            await until("document.querySelector('#peek #nx')");d=await ev("localStorage.getItem(PKEY())")
-            # 上一輪還在等的動作，會在接回之後才結束
-            await ev("()=>{$('nx').click();return new Promise(r=>setTimeout(()=>{home();$('go').click();r()},%d))}"%ms)
-            await ev("()=>new Promise((ok,no)=>{const t0=Date.now(),h=setInterval(()=>{if(document.querySelector('#peek #nx')){clearInterval(h);ok()}else if(Date.now()-t0>20000){clearInterval(h);no(Error('走不到'))}else if(fast)fast()},1)})");await pg.wait_for_timeout(900);assert await ev("!!document.querySelector('#peek #nx')&&!$('peek').hidden"),('按鈕被清掉，卡住了',ms)
+        # 看完對方的手機，直接接到下一章的開頭；在收起來的途中離開再接回，也要走得到
+        for ms in (0,150,400):
+            await until("document.querySelector('#peek .pk')");d=await ev("localStorage.getItem(PKEY())")
+            await ev("""ms=>new Promise(r=>{const h=setInterval(()=>{if($('pn')&&$('pn').textContent.includes('這一段會')){clearInterval(h);if(fast)fast();setTimeout(()=>{home();$('go').click();r()},ms)}else if(fast)fast()},2)})""",ms)
+            await ev("()=>new Promise((ok,no)=>{const t0=Date.now(),h=setInterval(()=>{if(chap==='2016'&&!$('open').hidden){clearInterval(h);ok()}else if(Date.now()-t0>25000){clearInterval(h);no(Error('走不到下一章'))}else if(fast)fast()},1)})")
+            await pg.wait_for_timeout(1200);assert await pg.is_visible('#ob') and await ev("$('peek').hidden"),('下一章開頭沒出現',ms)
             await ev("d=>{home();localStorage.setItem(PKEY(),d);menu()}",d);await test.start(pg)
         assert not er,er;print('通過')
 if __name__=='__main__': asyncio.run(main())

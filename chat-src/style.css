@@ -144,7 +144,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #stage .sc{height:calc(var(--top) + 6px)}#stage::after{content:'';position:absolute;inset:calc(var(--top) + 5px) 0 0;background:var(--cream)}
 #stage>b{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:0 13px;font-size:15px;font-weight:900;line-height:1.75}
 #stage .cast{bottom:78px;left:14px;right:14px;justify-content:center}
-.ph{top:var(--top);left:9px;right:9px;bottom:0;border:7px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
+.ph{top:var(--top);left:9px;right:9px;bottom:-7px;border:7px solid var(--ink);border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
 
 .kk{white-space:nowrap}.cl{display:inline-block}
 body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -188,7 +188,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .ph.pk{position:absolute;display:flex;flex-direction:column;background:#fffdf9;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--c);animation:rise .42s cubic-bezier(.2,1.2,.4,1)}.pk .sb,.pk header{background:color-mix(in srgb,var(--c) 45%,#fff)}.pk header{padding:4px 20px 10px}.pg{flex:1;min-height:0;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}.pg>.m{opacity:.75}.pg>.m.pop{opacity:1}
 .pi{flex:none;padding:10px 16px calc(26px + env(safe-area-inset-bottom));border-top:2.5px solid var(--line);background:#fff}.pi small{display:block;min-height:22px;font-size:14px;color:var(--mute);font-weight:700}.pi p{min-height:28px;margin-top:9px;text-align:center;font-size:15px;color:#75304f}.pi .field{min-height:48px;height:auto}.pi .btn{margin-top:8px}
 #log.dm .m>.pf,#log.dm .m .nm,.pg.dm .m>.pf{display:none}#log.dm .m,.pg.dm .m{padding-left:0;margin-left:0}#log.dm .m .bd,.pg.dm .m .bd{margin-left:0;max-width:84%}#log.dm .m.me .bd,.pg.dm .m.me .bd{margin-left:auto}
-#bn{touch-action:none;cursor:grab}#back{position:relative}#back.new::after{content:'';position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+#bn{touch-action:none;cursor:grab}#back{position:relative}
 .lkn{display:grid;gap:4px;font-weight:700;font-size:15px}.lkn input{width:100%;min-height:46px;padding:8px 14px;border:2.5px solid var(--candy);border-radius:16px;background:#fff;font-family:inherit;font-weight:700;font-size:var(--fs-body);line-height:1.4;color:var(--ink);-webkit-user-select:text;user-select:text}
 #lf{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px;margin-top:14px}#lf button{display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:16px;border:2.5px solid transparent;background:none;font-size:13px;font-weight:700;color:var(--ink);min-width:0}#lf button[aria-pressed=true]{border-color:var(--pink);background:#fff}#lf b{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#lf .pf{width:48px;height:48px}
 #lp:not(:empty){margin-top:10px;padding:14px;border:2.5px solid var(--candy);border-radius:20px;background:#fff}#lp p{font-size:14px;color:var(--mute);margin-top:8px}#lp p:empty{display:none}
@@ -282,10 +282,10 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #box .acts button{flex:none;order:0;min-height:var(--tap);padding:0 12px;border:0;background:none;font-size:15px;color:var(--pink)}#box .acts .down{order:1;margin-left:auto;background:none;color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:4px;text-underline-offset:4px}
 #box .acts .go{order:3;width:48px;height:48px;padding:0;display:grid;place-items:center;transition:scale .15s,opacity .2s}#box .go svg{width:25px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#box .go span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#box .go:disabled{opacity:.3}
 /* 返回鍵上的未讀數 */
-#back.new::after{content:attr(data-n);width:auto;min-width:22px;height:22px;top:-6px;right:-8px;padding:0 5px;border-radius:11px;color:#fff;font-size:13px;font-weight:900;line-height:18px;text-align:center}
+
 /* 行事曆下方文字對齊卡片內容 */
 #cb2 h3,#cb2 .ce{padding-left:16px}.dl #ct{margin-right:8px}
-#back.new::after{box-sizing:border-box;min-width:21px;height:21px;top:-7px;right:-9px;padding:0 4px;line-height:17px;font-size:12.5px}#box{padding-top:4px}#box #field{margin-top:4px}#box .acts .go{margin-top:4px}
+#box{padding-top:4px}#box #field{margin-top:4px}#box .acts .go{margin-top:4px}
 /* 見面場景：對話不加外框，和聊天室一致 */
 #ml{border:0;border-radius:0;background:none;padding:4px 2px}
 /* 行事曆：下方行程和月曆分開，日期標題不和上面的數字同色 */
@@ -327,3 +327,13 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 接通後只留名字和時間；講完才出現掛斷 */
 #call.on #ci{display:none}#cb .hang:disabled{visibility:hidden}#call.on #cl{margin-top:26px}
 .pe{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}.pe .btn{width:min(100%,280px);animation:fadein .6s .15s backwards}
+/* 不讓瀏覽器把點兩下當成放大 */
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* 返回提示的光圈不被狀態列切到 */
+#vRoom header{position:relative;z-index:4}@keyframes hint{0%,100%{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}60%{box-shadow:0 3px 0 #f5a3c0,0 0 0 8px #ff7fab00}}
+/* 自由時間的說明放在「聊天」標題裡 */
+#clock:not(:empty){display:block;margin-top:2px;font-size:14px;line-height:1.45;font-weight:700;color:var(--ink)}
+/* 見面對話與「某某的手機」只淡入，不位移、不回彈 */
+#ml .m.pop,#ml .nar.pop{animation:mlin .4s ease-out backwards}@keyframes mlin{from{opacity:0}}
+#peek.in .pt{animation:none;position:absolute;left:0;right:0;top:36%}.pt .pf .em{width:62px;height:62px}#peek.leave[hidden]{display:block!important}
+#vList header h1{flex:1;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap}#clock:not(:empty){margin:0;text-align:right;white-space:normal;font-size:13.5px}

@@ -6,7 +6,7 @@ function simOnce(pol,seq){/* pol：每個決定固定一個 0~1 的數字；seq�
   const ask1=(k,opts,label)=>{let i;if(seq){const v=seq[qi++];i=opts.findIndex(o=>o.v===v);if(i<0)i=0}else i=Math.min(opts.length-1,num(k)*opts.length|0);if(opts.length>1)dec.push({k,ch,label,i,n:opts.length,t:opts[i].t,all:opts.map(o=>o.t)});return opts[i]};
   const seen1=(id,o)=>{if(!o||!o.when)return true;const r=ok(o.when);tr.push(id+(r?'+':'-'));return r};
   const lines1=(id,a)=>(a||[]).forEach((l,i)=>{if(!Array.isArray(l))seen1(id+'.'+i,l)});
-  const reply=(id,s,extra)=>{const o=s.options.filter((x,i)=>seen1(id+'o'+i,x)),op=o.map((x,i)=>({v:'c'+i,t:x.text,x}));if(s.hold)op.push({v:'leave',t:'先放著',x:s.hold,h:1});if(s.meet)op.push({v:'down',t:'放下手機',x:s.meet});return ask1(id,op,extra||'')};
+  const reply=(id,s,extra)=>{const o=s.options.filter((x,i)=>seen1(id+'o'+i,x)),op=o.map((x,i)=>({v:'c'+i,t:x.text,x}));if(s.hold&&s.free)op.push({v:'leave',t:'返回',x:s.hold,h:1});if(s.meet)op.push({v:'down',t:'放下手機',x:s.meet});return ask1(id,op,extra||'')};
   const run1=a=>{for(const s of a||[]){const id=SID.get(s);if(!seen1(id,s))continue;
     switch(s.type){case'set':put(s.values);bump(s.add);break;case'relation':{relate(s);const t=twoLove();if(t.length&&!two)two=t[0]+'|'+ch;break}case'time':if(s.date)gdate=s.date;break;case'lock':{const d=s.day||toDate(s.date);if(d)gdate=d;lines1(id,s.notes);break}
       case'chat':case'meet':case'talk':case'call':case'unsent':lines1(id,s.lines);break;
@@ -17,7 +17,7 @@ function simOnce(pol,seq){/* pol：每個決定固定一個 0~1 的數字；seq�
       case'if':{const r=ok(s.test);tr.push(id+(r?'T':'F'));if(run1(r?s.then:s.else))return true;break}
       case'free':{const P1=s.people.filter((p,i)=>seen1(id+'p'+i,p)),used=[],lim=Math.min(s.limit||2,P1.length);let guard=0;
         while(used.length<lim&&guard++<40){const left=P1.filter(p=>!used.includes(p)),r=ask1(id+'f'+used.length+(guard>9?'g'+guard:''),[...left.map(p=>({v:'open:'+p.room,t:'找'+R0(p.room),p})),{v:'pill',t:'不找了'}],s.title);if(!r.p)break;
-          const a=reply(id+p1(r.p),{...r.p,hold:seq?{}:null},'找'+R0(r.p.room));if(a.h)continue;gain(a.x);if(run1(a.x.then))return true;gain(r.p);if(run1(r.p.then))return true;used.push(r.p);if(r.p.last)break}
+          const a=reply(id+p1(r.p),{...r.p,free:1,hold:seq?{}:null},'找'+R0(r.p.room));if(a.h)continue;gain(a.x);if(run1(a.x.then))return true;gain(r.p);if(run1(r.p.then))return true;used.push(r.p);if(r.p.last)break}
         if(!used.length&&s.none){gain(s.none);if(run1(s.none.then))return true}break}
       case'ending':end=s.id;return true}}return false};
   const p1=p=>'r'+p.room,R0=k=>(ST.rooms.find(r=>r.id===k)||{}).name||k;
