@@ -42,6 +42,8 @@ async def run(p, mode):
         await ev("open('an')");assert await pg.is_visible('#vRoom') and not await ev('!!navTL');await ev('toList()');assert await pg.is_visible('#vList')
     if mode=='正常':
         await pg.wait_for_timeout(500);await pg.screenshot(path=f'{SHOT}/list.png');await ev("open('an')");await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{SHOT}/room.png');await ev('toList()')
+    # 放得下就要在同一行；放不下只在標點後換行
+    ls=await ev("""()=>{const d=document.createElement('div');d.className='nar';d.style.width='340px';$('app').append(d);const n=t=>{d.innerHTML=ln(t);return new Set([...d.children].map(e=>Math.round(e.getBoundingClientRect().top))).size};const r=[n('她蹲著，一層一層地找。'),n('你們找到一包過期的起司。沒有布丁。然後大家都安靜了下來。')];d.remove();return r}""");assert ls==[1,2],('換行不對',ls)
     # 手勢：右滑返回；直向捲動不能誤觸
     S="(id,x0,y0,x1,y1)=>{const v=document.getElementById(id),T=(x,y)=>new Touch({identifier:1,target:v,clientX:x,clientY:y});v.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[T(x0,y0)],changedTouches:[T(x0,y0)]}));v.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[T(x1,y1)]}))}"
     await ev("open('an')");await pg.wait_for_timeout(500);await ev(f"({S})('vRoom',60,300,150,600)");assert await ev('cur')=='an';await ev(f"({S})('vRoom',60,400,220,410)");assert await ev('cur') is None,'右滑沒有返回'
