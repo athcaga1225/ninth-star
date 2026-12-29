@@ -263,19 +263,19 @@
 - `outdoor` 戶外
 - `birthday` 生日派對
 
-## 完整範例
+## 格式範例
 
-這份範例可以直接匯入，每種玩法都有用到。
+**只用來看格式。角色、團名、台詞、行程和劇情都不可以沿用**，要全部換成自己的內容；輸出前請確認沒有留下範例的任何一句話。
 
 ```json
 {
- "title":"第九封訊息","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
+ "title":"（劇本名稱）","subtitle":"（副標題）","group":"（團名）","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
  "player":"hana",
  "cast":{
-  "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"tiger","color":"#f08584"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"},
+  "hana":{"name":"角色甲","icon":"raspberry"},"rin":{"name":"角色丁","icon":"tiger","color":"#f08584"},"lu":{"name":"角色乙","icon":"rabbit"},"an":{"name":"角色丙","icon":"penguin"},"qiao":{"name":"角色戊","icon":"eagle"},
   "mom":{"name":"媽媽","icon":"媽","color":"#f5d3a7","npc":true},"mgr":{"name":"經紀人","icon":"經","color":"#c7dc93","npc":true}
  },
- "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
+ "rooms":[{"id":"all","name":"（團名）","members":5},{"id":"lu","name":"角色乙","who":"lu","hidden":true},{"id":"an","name":"角色丙","who":"an","hidden":true},{"id":"qiao","name":"角色戊","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
  "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
  "relations":{
   "values":{"trust":{"name":"信任","start":20}},
@@ -291,11 +291,11 @@
  "calendar":{"ahead":1,"events":[
   {"id":"eval1","date":"2015-07-10","time":"14:00","kind":"official","title":"月底評價","place":"studio"},
   {"id":"show1","date":"2015-07-19","time":"08:00","kind":"official","title":"團體練習","text":"遲到的人請大家喝飲料"},
-  {"id":"solo1","date":"2015-07-22","kind":"personal","title":"安芮的錄音"},
+  {"id":"solo1","date":"2015-07-22","kind":"personal","title":"角色丙的錄音"},
   {"id":"fan1","date":"2015-08","kind":"official","title":"第一次見面會"},
-  {"id":"bday_lu","date":"07-25","yearly":true,"kind":"birthday","title":"白露生日"},
+  {"id":"bday_lu","date":"07-25","yearly":true,"kind":"birthday","title":"角色乙生日"},
   {"id":"debut","date":"07-18","yearly":true,"since":2016,"kind":"anniversary","title":"出道週年"},
-  {"id":"pudding","date":"2015-07-19","time":"21:00","kind":"private","title":"和白露去買布丁"},
+  {"id":"pudding","date":"2015-07-19","time":"21:00","kind":"private","title":"和角色乙去買布丁"},
   {"id":"show2","date":"2016-07-18","time":"19:00","kind":"official","title":"一週年見面會","place":"stage"}
  ]},
  "chapters":[
@@ -310,10 +310,10 @@
    {"type":"free","title":"熄燈前，沒有人找你","limit":2,"people":[
      {"room":"an","options":[{"text":"第 14 次是誰開的？","then":[{"type":"chat","room":"an","lines":[["an","九點零二分"],["an","腳步聲很慢，像在睡覺"]]}]}],"set":{"clue":"yes"}},
      {"room":"lu","options":[{"text":"我可以買一個賠你。","add":{"trust.lu":5},"then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","add":{"trust.lu":10},"then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},
-     {"room":"qiao","options":[{"text":"南喬，你睡了嗎？"}],"then":[{"type":"chat","room":"qiao","lines":[["qiao","( ˘ω˘ ) zzZ"],["qiao","焦糖…"],["recall",""]]}]}],
+     {"room":"qiao","options":[{"text":"角色戊，你睡了嗎？"}],"then":[{"type":"chat","room":"qiao","lines":[["qiao","( ˘ω˘ ) zzZ"],["qiao","焦糖…"],["recall",""]]}]}],
     "none":{"set":{"mood":"quiet"}}},
    {"type":"time","value":"21:40"},
-   {"type":"meet","place":"kitchen1","title":"廚房","cast":["hana","lu"],"lines":[["note","白露蹲在冰箱前面，一層一層地找。"],["lu","說不定是我自己放錯了。"]]},
+   {"type":"meet","place":"kitchen1","title":"廚房","cast":["hana","lu"],"lines":[["note","角色乙蹲在冰箱前面，一層一層地找。"],["lu","說不定是我自己放錯了。"]]},
    {"type":"choice","options":[
      {"text":"蹲下來，跟她一起找","set":{"help":"yes"},"add":{"trust.lu":15},"then":[{"type":"talk","lines":[["note","你們找到一包過期的起司。沒有布丁。"],["lu","……謝謝。"]]}]},
      {"text":"「我知道是誰。」","when":{"clue":"yes"},"set":{"help":"tell"},"then":[{"type":"talk","lines":[["lu","誰？"],["hana","她睡著了，不知道自己吃了。"]]}]},
@@ -330,7 +330,7 @@
    {"type":"time","value":"06:20"},{"type":"place","id":"kitchen"},
    {"type":"chat","room":"mgr","lines":[{"who":"mgr","text":"只有你記得改時間","when":{"mgr":"read"}},{"who":"mgr","text":"昨天的訊息你沒看嗎","when":{"mgr":{"not":"read"}}}]},
    {"type":"chat","room":"all","lines":[{"who":"lu","text":"冰箱裡有五個布丁"},{"who":"lu","text":"五個"},{"who":"an","text":"昨晚九點五十五分，有人買的","when":{"help":{"not":"no"}}}]},
-   {"type":"lock","date":"2015 年 7 月 19 日 星期日","time":"20:40","place":"living@night","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"晚上九點，和白露去買布丁","when":{"event:pudding":"on"}},{"from":"an","text":"誰要一起去便利商店"}]},
+   {"type":"lock","date":"2015 年 7 月 19 日 星期日","time":"20:40","place":"living@night","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"晚上九點，和角色乙去買布丁","when":{"event:pudding":"on"}},{"from":"an","text":"誰要一起去便利商店"}]},
    {"type":"place","id":"store"},
    {"type":"chat","room":"all","lines":[["an","誰要一起去便利商店"],["rin","早點回來。"]]},
    {"type":"relation","pair":"rin_an","state":"close","known":true,"note":"每次都是兩個人一起去便利商店。"},

@@ -322,6 +322,9 @@ function drawLook(){if(!lkBox)return;$('lg').value=GROUP;$('lg').placeholder=RAW
 function parse(t){t=t.replace(/^\ufeff/,'').trim();const m=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)t=m[1];const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0)throw Error('找不到 { }，這看起來不是 JSON');return JSON.parse(t.slice(a,b+1))}
 function where(t,e){const m=/position (\d+)/.exec(e.message);if(!m)return'可能是少了逗號、括號，或是內容沒有貼完整';const k=t.indexOf('{')+ +m[1];return'可能少了逗號或括號，或內容沒有貼完整。大概在這附近：'+t.slice(Math.max(0,k-30),k+20).replace(/\s+/g,' ')}
 function report(cls,head,list){$('ir').className='ir '+cls;$('ir').innerHTML=`<b>${esc(head)}</b>${list.length?`<ul>${list.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${list.length>30?`<p>還有 ${list.length-30} 個</p>`:''}`:''}`;$('ce').hidden=!list.length;$('ce').onclick=()=>copy('匯入《第九封訊息》劇本時，檢查出下面的問題，請修正後重新給我 JSON：\n'+list.map(x=>'・'+x).join('\n'),$('ce'));$('ir').scrollIntoView({block:'nearest'})}
+/* 匯入的劇本裡有沒有混進示範劇本的角色或句子 */
+function leftover(s){const words=o=>{const w=new Set(),f=x=>{if(typeof x==='string')w.add(x);else if(x&&typeof x==='object')Object.values(x).forEach(f)};f([o.cast,o.chapters,o.endings,o.calendar]);return w},a=words(s),npc=new Set(['媽媽','經紀人','媽','經']),names=Object.values(DEMO.cast).map(c=>c.name).filter(n=>!npc.has(n)),out=new Set();
+  names.forEach(n=>{if([...a].some(x=>x.includes(n)))out.add(n)});words(DEMO).forEach(x=>{if(x.length>=5&&/[\u4e00-\u9fff]/.test(x)&&!/^\d{4} 年/.test(x)&&a.has(x))out.add(x)});return[...out]}
 function imp(t){let s;try{s=parse(t)}catch(e){return report('no','讀不懂這份 JSON',[/JSON|position|token|Unexpected|Expected/i.test(e.message)&&!/找不到/.test(e.message)?where(t,e):e.message])}
   if(s&&!s.cast&&!s.chapters&&s.calendar){const o=CALS,m=new Map((CALS.events||[]).map(e=>[e.id,e]));if(s.replace!==true)(s.calendar.events||[]).forEach(e=>m.set(e&&e.id,e));else m.clear(),(s.calendar.events||[]).forEach(e=>m.set(e&&e.id,e));
     CALS={};let r;try{r=check({...RAW,calendar:s.calendar})}catch(e){r={er:['行事曆格式看不懂：'+e.message],wa:[]}}CALS=o;const er=r.er.filter(x=>/^(行事曆|calendar)/.test(x));if(er.length)return report('no',`有 ${er.length} 個問題，還沒有匯入`,er);
@@ -331,7 +334,7 @@ function imp(t){let s;try{s=parse(t)}catch(e){return report('no','讀不懂這�
   if(r.er.length)return report('no',`有 ${r.er.length} 個問題，還沒有匯入`,r.er);
   const id=sidOf(s);lib().list[id]=s;LB.cur=id;const kept=setLib();
   try{localStorage.removeItem('ninth-star-run:'+id)}catch(e){}
-  useStory(id);drawLib();$('ao').hidden=$('ac').hidden=true;$('au').textContent='開始檢查';report('yes','匯入成功：'+P[ME][0]+'，共 '+s.chapters.length+' 章'+(kept?'':'（這個瀏覽器不能存檔，關掉就要重新匯入）'),r.wa);$('it').value='';$('ih').hidden=false}
+  {const l=leftover(s);if(l.length)r.wa.unshift(`還留著 ${l.length} 處示範劇本的內容，可能是照抄範例，請 GPT 換掉：${l.slice(0,6).map(x=>'「'+x+'」').join('、')}${l.length>6?'…':''}`)}useStory(id);drawLib();$('ao').hidden=$('ac').hidden=true;$('ao').innerHTML='';$('au').textContent='開始檢查';report('yes','匯入成功：'+P[ME][0]+'，共 '+s.chapters.length+' 章'+(kept?'':'（這個瀏覽器不能存檔，關掉就要重新匯入）'),r.wa);$('it').value='';$('ih').hidden=false}
 async function copy(t,b){const o=b.textContent;let y=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();y=document.execCommand('copy');a.remove()}b.textContent=y?'已複製':'複製失敗';setTimeout(()=>b.textContent=o,1600)}
 /* 設定：打開時劇情停住 */
 let setHeld=false;
