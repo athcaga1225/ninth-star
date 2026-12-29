@@ -1,0 +1,72 @@
+{
+ "title":"第九封訊息","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
+ "player":"hana",
+ "cast":{
+  "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"tiger","color":"#f08584"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"},
+  "mom":{"name":"媽媽","icon":"媽","color":"#f5d3a7","npc":true},"mgr":{"name":"經紀人","icon":"經","color":"#c7dc93","npc":true}
+ },
+ "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
+ "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
+ "relations":{
+  "values":{"trust":{"name":"信任","start":20}},
+  "states":{"new":"剛認識","friend":"普通朋友","close":"親近朋友"},
+  "people":{
+   "rin":{"state":"friend","note":"話不多，但會幫大家留門。"},
+   "lu":{"state":"friend","note":"常常在找東西。","start":{"trust":25}},
+   "an":{"state":"friend","note":"什麼都會記下來。"},
+   "qiao":{"state":"new","note":"大部分時間在睡覺。"}
+  },
+  "pairs":[{"id":"rin_an","who":["rin","an"],"state":"friend"}]
+ },
+ "calendar":{"ahead":1,"events":[
+  {"id":"eval1","date":"2015-07-10","time":"14:00","kind":"official","title":"月底評價","place":"studio"},
+  {"id":"show1","date":"2015-07-19","time":"08:00","kind":"official","title":"團體練習","text":"遲到的人請大家喝飲料"},
+  {"id":"solo1","date":"2015-07-22","kind":"personal","title":"安芮的錄音"},
+  {"id":"fan1","date":"2015-08","kind":"official","title":"第一次見面會"},
+  {"id":"bday_lu","date":"07-25","yearly":true,"kind":"birthday","title":"白露生日"},
+  {"id":"debut","date":"07-18","yearly":true,"since":2016,"kind":"anniversary","title":"出道週年"},
+  {"id":"pudding","date":"2015-07-19","time":"21:00","kind":"private","title":"和白露去買布丁"},
+  {"id":"show2","date":"2016-07-18","time":"19:00","kind":"official","title":"一週年見面會","place":"stage"}
+ ]},
+ "chapters":[
+  {"id":"2015","title":"第一天","short":"第一天","date":"2015-07-18","defaults":{"clue":"no","mood":"calm"},"steps":[
+   {"type":"time","value":"21:10"},
+   {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","text":"誰吃了我的布丁"}]},
+   {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},
+   {"type":"notice","room":"mgr","lines":[["mgr","明天改成六點半"]],"read":{"mgr":"read"}},
+   {"type":"reply","room":"all","options":[
+     {"text":"不是我。","set":{"mood":"calm"},"then":[{"type":"chat","room":"all","lines":[["lu","我又沒有說是你"]]}]},
+     {"text":"是什麼口味？","set":{"mood":"curious"},"then":[{"type":"chat","room":"all","lines":[["lu","重點是口味嗎 ㅡㅡ"],["lu","焦糖"]]}]}],
+    "hold":{"set":{"mood":"quiet"},"then":[{"type":"chat","room":"all","lines":[["an","星奈已讀，沒有回。我記下來了"]]}]}},
+   {"type":"free","title":"熄燈前，沒有人找你","limit":2,"people":[
+     {"room":"an","options":[{"text":"第 14 次是誰開的？","then":[{"type":"chat","room":"an","lines":[["an","九點零二分"],["an","腳步聲很慢，像在睡覺"]]}]}],"set":{"clue":"yes"}},
+     {"room":"lu","options":[{"text":"我可以買一個賠你。","add":{"trust.lu":5},"then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","add":{"trust.lu":10},"then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},
+     {"room":"qiao","options":[{"text":"南喬，你睡了嗎？"}],"then":[{"type":"chat","room":"qiao","lines":[["qiao","( ˘ω˘ ) zzZ"],["qiao","焦糖…"],["recall",""]]}]}],
+    "none":{"set":{"mood":"quiet"}}},
+   {"type":"time","value":"21:40"},
+   {"type":"meet","place":"kitchen1","title":"廚房","cast":["hana","lu"],"lines":[["note","白露蹲在冰箱前面，一層一層地找。"],["lu","說不定是我自己放錯了。"]]},
+   {"type":"choice","options":[
+     {"text":"蹲下來，跟她一起找","set":{"help":"yes"},"add":{"trust.lu":15},"then":[{"type":"talk","lines":[["note","你們找到一包過期的起司。沒有布丁。"],["lu","……謝謝。"]]}]},
+     {"text":"「我知道是誰。」","when":{"clue":"yes"},"set":{"help":"tell"},"then":[{"type":"talk","lines":[["lu","誰？"],["hana","她睡著了，不知道自己吃了。"]]}]},
+     {"text":"倒一杯水就走","set":{"help":"no"},"add":{"trust.lu":-5},"then":[{"type":"talk","lines":[["note","背後的冰箱門，關得很輕。"]]}]}]},
+   {"type":"talk","lines":[["note","口袋裡的手機響了。"]],"button":"接電話"},
+   {"type":"call","with":"rin","place":"stairs","lines":[["rin","便利商店還有十分鐘關門。"],["hana","隊長，你要去買嗎？"],["rin","我只是說，還有十分鐘。"]]},
+   {"type":"relation","who":"lu","state":"close","note":"找東西的時候，會先問你。","when":{"help":["yes","tell"],"trust.lu":{"min":25}}},
+   {"type":"event","do":"unlock","id":"pudding","when":{"help":["yes","tell"]}},
+   {"type":"place","id":"dorm6"},
+   {"type":"chat","room":"lu","lines":[{"who":"lu","text":"明天九點，去買布丁","when":{"event:pudding":"on"}},{"who":"lu","text":"晚安","when":{"event:pudding":"none"}}]},
+   {"type":"unsent","phone":"lu","room":"lu","hint":true,"title":"她打了，又刪掉","lines":[{"time":"21:15","text":"其實我只是想有人問我一下"},{"time":"21:50","text":"謝謝你陪我找","when":{"help":"yes"}},{"time":"21:50","text":"原來你知道喔","when":{"help":"tell"}},{"time":"21:50","text":"算了，早點睡","when":{"help":"no"}}],"closing":"這一段會跟著你的選擇改變。"}
+  ]},
+  {"id":"2016","title":"第二天","short":"第二天","date":"2015-07-19","defaults":{"help":"no","mgr":"no"},"steps":[
+   {"type":"time","value":"06:20"},{"type":"place","id":"kitchen"},
+   {"type":"chat","room":"mgr","lines":[{"who":"mgr","text":"只有你記得改時間","when":{"mgr":"read"}},{"who":"mgr","text":"昨天的訊息你沒看嗎","when":{"mgr":{"not":"read"}}}]},
+   {"type":"chat","room":"all","lines":[{"who":"lu","text":"冰箱裡有五個布丁"},{"who":"lu","text":"五個"},{"who":"an","text":"昨晚九點五十五分，有人買的","when":{"help":{"not":"no"}}}]},
+   {"type":"lock","date":"2015 年 7 月 19 日 星期日","time":"20:40","place":"living@night","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"晚上九點，和白露去買布丁","when":{"event:pudding":"on"}},{"from":"an","text":"誰要一起去便利商店"}]},
+   {"type":"place","id":"store"},
+   {"type":"chat","room":"all","lines":[["an","誰要一起去便利商店"],["rin","早點回來。"]]},
+   {"type":"relation","pair":"rin_an","state":"close","known":true,"note":"每次都是兩個人一起去便利商店。"},
+   {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"],{"who":"lu","text":"還有畫兔子","when":{"state:lu":"close"}}]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
+  ]}
+ ],
+ "endings":[{"id":"together","tag":"結局一","title":"寫了名字的布丁","text":"第二天，每個人的布丁上面都有名字。","hint":"陪她一起找，或告訴她你知道的事"},{"id":"alone","tag":"結局二","title":"五個布丁","text":"沒有人說是誰買的。也沒有人問。","hint":"倒一杯水就走"}]
+}

@@ -1,0 +1,32 @@
+# 聊天版原始檔
+
+`chat/` 裡的 `index.html`、`format.md`、`version.txt` 由這裡產生，不要直接改。
+
+```bash
+python3 chat-src/build.py                # 建置
+pip install playwright pillow && playwright install chromium   # 只有測試需要
+cd chat-src/tests
+python3 play.py              # 整套流程、匯入、存讀檔
+python3 test_nav.py          # 頁面切換動畫、手勢、GSAP 被擋掉、減少動態
+python3 test_calendar.py     # 行事曆與暫停
+python3 test_choose.py       # 選角色、多份劇本、外觀
+python3 test_endings.py      # 檢查結局
+python3 test_relations.py    # 關係與數值
+python3 check_ui.py          # 四種尺寸的版面檢查
+```
+
+測試時不要同時重新建置。連不到 cdnjs 的環境，用 `GSAP_FILE=<gsap.min.js 路徑>` 執行 `test_nav.py`。
+
+| 檔案 | 內容 |
+|---|---|
+| `template.html` | 頁面骨架 |
+| `style.css` | 樣式與 token（檔案後段的規則會覆蓋前段） |
+| `core.js` | 狀態、聊天列表、聊天室 |
+| `nav.js` | 手機內頁面切換動畫與滑動手勢 |
+| `rel.js` | 關係頁、除錯 |
+| `audit.js` | 結局檢查 |
+| `run.js` | 劇本執行、匯入檢查、首頁與設定 |
+| `spec.md` | 給劇本作者的 JSON 格式說明 |
+| `data/` | 大頭圖案、場景插圖、示範劇本（虛構測試角色） |
+
+劇本格式有改動時，同時改 `spec.md`、`data/demo.json` 與 `run.js` 的檢查。
