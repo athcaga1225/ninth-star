@@ -26,7 +26,7 @@ async def play(pg,pl,tag=None,limit=3000):
                 assert await pg.is_visible('#card'),'calendar opened chat'
                 await pg.evaluate("document.querySelector('.nt.hot').click()")
             else: await pg.evaluate("fast&&fast()")
-        elif st['call']: await (pg.click('#cb button:enabled') if st['cb'] else pg.evaluate("document.getElementById('cl').click();fast&&fast()"))
+        elif st['call']: await (pg.evaluate("document.querySelector('#cb button:enabled')?.click()") if st['cb'] else pg.evaluate("document.getElementById('cl').click();fast&&fast()"))
         elif st['meet']: await pg.evaluate("i=>{const o=document.querySelectorAll('#ml .opt');o.length?o[Math.min(i,o.length-1)].click():fire('next')}",o)
         elif st['ch'] and st['room']==st['ch'] and not st['busy']:
             t='送出'

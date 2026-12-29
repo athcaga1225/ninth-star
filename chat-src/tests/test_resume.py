@@ -21,8 +21,8 @@ async def main():
             await ev("open('an')");await pg.wait_for_timeout(w);assert not await pg.query_selector("#acts button:has-text('先不回')");await pg.click('#back');await pg.wait_for_timeout(700);assert await ev("!cur&&!!freeOn&&freeOn_wait&&freeOn.left===2"),('返回後不對',w)
         # 放下手機要等玩家按
         await until("pillFn==='放下手機'");assert await ev('!cur') and await pg.is_visible('#fs .stop'),'放下手機要在聊天列表';n=await ev('beats');await pg.wait_for_timeout(4000);assert n==await ev('beats') and await ev("mode")=='phone','沒有按就放下手機'
-        # 掛斷要等玩家按
-        await until("!$('call').hidden");await pg.click('#cb .ans') if await pg.query_selector('#cb .ans') else None;await pg.wait_for_selector('.hang:enabled');await pg.wait_for_timeout(2500);assert await pg.is_visible('.hang'),'自己掛斷了';await pg.click('.hang')
+        # 講完由對方掛斷，畫面上沒有掛斷鍵
+        await until("!$('call').hidden");await ev("document.querySelector('#cb .ans')?.click()");await pg.wait_for_function("$('call').hidden",timeout=40000);assert not await pg.query_selector('.hang')
         # 看完對方的手機，直接接到下一章的開頭；在收起來的途中離開再接回，也要走得到
         for ms in (0,150,400):
             await until("document.querySelector('#peek .pk')");d=await ev("localStorage.getItem(PKEY())")

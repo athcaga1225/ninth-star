@@ -133,18 +133,18 @@ async function pick(o){{const a=again();if(a)return a}const L=$('ml'),w=document
 /* 通話：來電滑動接聽，接通後逐字打出，講完由玩家掛斷 */
 const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.200-2.200c.3-.3.7-.4 1-.2 1.1.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg>';
 function answerBar(){const b=document.createElement('button');b.className='ans';b.setAttribute('aria-label','接聽');b.innerHTML=`<i>${TEL}</i><span>滑動來接聽</span>`;const k=b.firstChild;let x0=null,d=0,done=false;
-  const max=()=>b.clientWidth-k.offsetWidth-10,go=()=>{if(done)return;done=true;k.style.transition='transform .22s ease-out';k.style.transform=`translateX(${max()}px)`;b.classList.add('ok');setTimeout(()=>fire('ans'),calm()?0:240)};
+  const max=()=>b.clientWidth-k.offsetWidth-10,go=()=>{if(done)return;done=true;k.style.transition='transform .22s ease-out';k.style.transform=`translateX(${max()}px)`;b.classList.add('ok');const id=run,f=()=>{if(id===run)wants.includes('ans')?fire('ans'):setTimeout(f,50)};setTimeout(f,calm()?0:240)};/* 手機還沒滑好就接聽，也要等到能接再接 */
   b.onpointerdown=e=>{x0=e.clientX;d=0;k.style.transition='none';try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointermove=e=>{if(x0==null||done)return;d=Math.max(0,Math.min(max(),e.clientX-x0));k.style.transform=`translateX(${d}px)`;b.lastChild.style.opacity=1-d/max()*1.6};
   b.onpointerup=b.onpointercancel=()=>{if(x0==null||done)return;x0=null;if(d>max()*.55)go();else if(d>6){k.style.transition='transform .3s '+IOS;k.style.transform='';b.lastChild.style.opacity=''}};
   b.onclick=()=>{if(d<=6)go()};$('cb').replaceChildren(b)}
 async function call(w,at,lines,out){const c=$('call'),id=run;c.classList.remove('on');navEnd();sbs();
   $('cw').textContent=P[w][0];$('cs').textContent=out?'撥號中…':'來電';$('ci').innerHTML=EM[w];c.style.setProperty('--c',P[w][1]);$('cp').innerHTML=pic(at);$('cl').innerHTML='';$('cb').innerHTML='';if(!out)answerBar();
   await toPhone(()=>{c.hidden=false});c.hidden=false;await(out?onAuto('ans',2200):on('ans'));
-  c.classList.add('on');const h=document.createElement('button');h.className='hang';h.disabled=true;h.innerHTML=`<i>${TEL}</i><span>掛斷</span>`;h.onclick=()=>fire('hang');$('cb').replaceChildren(h);
+  c.classList.add('on');$('cb').replaceChildren();
   let sec=0;const clk=()=>$('cs').textContent=pad(sec/60|0)+':'+pad(sec%60);clk();const iv=setInterval(()=>{if(id!==run||c.hidden)return clearInterval(iv);if(!calOpen){sec++;clk()}},1000);
   try{await sleep(500);for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');p.className=lines[i]===ME?'r':'';p.innerHTML=`<b>${P[lines[i]][0]}</b><span></span>`;$('cl').append(p);const s=p.lastChild;let skip=!!turbo;$('cl').onclick=()=>skip=true;
     for(const x of lines[i+1]){s.textContent+=x;$('cl').scrollTop=1e6;if(!skip&&!turbo){await new Promise(o=>setTimeout(()=>hold(o),(/[，。？！…]/.test(x)?200:65)*SP));if(id!==run)throw DEAD}}
     await sleep(700)}
-  h.disabled=false;await on('hang');h.disabled=true}finally{clearInterval(iv)}
-  $('cs').textContent='通話結束';await sleep(650);fadeOut(c,380);yes=true}
+  await onAuto('hang',1500)/* 講完由對方掛斷 */}finally{clearInterval(iv)}
+  $('cs').textContent='通話結束';await sleep(1000);fadeOut(c,380);yes=true}
 

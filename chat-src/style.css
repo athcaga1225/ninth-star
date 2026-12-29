@@ -313,7 +313,6 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #cb{order:5;display:grid;justify-items:center;padding:0 26px}#cb button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #cb .ans{position:relative;width:100%;max-width:310px;height:74px;border-radius:37px;background:#ffffff33;display:grid;place-items:center;font-size:18px;font-weight:700;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}#cb .ans span{padding-left:52px}#cb .ans.ok span{opacity:0!important}
 #cb i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#34c759}#cb .ans i{position:absolute;left:5px;top:5px;background:#fff;color:#23a047}#cb svg{width:32px;fill:currentColor}
-#cb .hang{display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff}#cb .hang i{width:70px;height:70px;background:#ff3b30}#cb .hang svg{rotate:135deg}#cb .hang:disabled{opacity:.4;cursor:default}#cb .hang:not(:disabled) i{transition:scale .15s}#cb .hang:active:not(:disabled) i{scale:.92}
 .kb #cb button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #cb{grid-template-columns:100%}#cb .ans i{z-index:1}
 /* 換一句放在輸入框裡的右邊 */
@@ -325,7 +324,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 不找了：固定在下方選單上面，不跟著列表跑 */
 #fs:empty{display:none}#fs{flex:none;padding:8px 16px 14px;background:var(--cream)}#fs .stop{width:100%;margin:0;display:block}
 /* 接通後只留名字和時間；講完才出現掛斷 */
-#call.on #ci{display:none}#cb .hang:disabled{visibility:hidden}#call.on #cl{margin-top:26px}
+#call.on #ci{display:none}#call.on #cl{margin-top:26px}
 .pe{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}.pe .btn{width:min(100%,280px);animation:fadein .6s .15s backwards}
 /* 不讓瀏覽器把點兩下當成放大 */
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
