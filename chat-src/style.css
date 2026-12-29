@@ -145,7 +145,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #stage>b{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:0 13px;font-size:15px;font-weight:900;line-height:1.75}
 #stage .cast{bottom:78px;left:14px;right:14px;justify-content:center}
 .ph{top:var(--top);left:9px;right:9px;bottom:0;border:7px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--candy)}
-#card.ph,#call.ph,.rise .ph{animation:rise .42s cubic-bezier(.2,1.2,.4,1)}
+
 .kk{white-space:nowrap}.cl{display:inline-block}
 body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 @media(max-height:700px){#cp{display:none}}
@@ -172,7 +172,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #end li{display:flex;gap:11px;align-items:center}#end li .pf{width:42px;height:42px}#end li>div{flex:1}
 
 .m.pop,.m.swp{animation:none}.m.pop>.pf,.m.pop .nm{animation:fadein .25s}.m.pop .bb,.m.swp .bb{animation:pop .2s ease-out;transform-origin:0 50%}.m.me.pop .bb{transform-origin:100% 50%}
-.fall .ph{animation:fall .38s cubic-bezier(.5,0,.9,.5) forwards}#meet{animation:fadein .28s}#end{animation:fadein .3s}
+#meet{animation:fadein .55s}#end{animation:fadein .3s}
 @keyframes fall{to{transform:translateY(105%)}}@keyframes fadein{from{opacity:0}}
 #bn{position:absolute;z-index:6;left:10px;right:10px;top:44px;display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--pink);border-radius:18px;padding:8px 12px;box-shadow:0 6px 18px rgba(107,29,66,.22);animation:bnin .35s cubic-bezier(.3,1.4,.5,1)}#bn .pf{width:38px;height:38px}#bn>span:last-child{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bn b{display:block;font-size:13px;color:var(--mute)}@keyframes bnin{from{transform:translateY(-90px)}}
 .sc.swap{animation:fadein .7s}#card.ph.still{animation:none}#card.still>*{animation:fadein .35s}
@@ -233,7 +233,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 /* 動態：曲線與時間照第一版 */
 :root{--p2:cubic-bezier(.215,.61,.355,1);--b16:cubic-bezier(.3,1.5,.6,1);--b22:cubic-bezier(.3,1.7,.6,1);--b25:cubic-bezier(.3,1.8,.6,1);--si:cubic-bezier(.37,0,.63,1)}
 @supports(animation-timing-function:linear(0,1)){:root{--p2:linear(0,0.1199,0.2297,0.3301,0.4213,0.5038,0.5781,0.6446,0.7037,0.7559,0.8015,0.8411,0.875,0.9037,0.9277,0.9473,0.963,0.9752,0.9844,0.991,0.9954,0.998,0.9994,0.9999,1);--b16:linear(0,0.1811,0.3418,0.4832,0.6065,0.7127,0.8031,0.8787,0.9407,0.9902,1.028,1.056,1.075,1.086,1.09,1.088,1.081,1.072,1.059,1.046,1.032,1.02,1.01,1.003,1);--b22:linear(0,0.2041,0.3838,0.5406,0.6759,0.7911,0.8875,0.9666,1.03,1.078,1.113,1.137,1.15,1.154,1.15,1.141,1.126,1.108,1.087,1.067,1.046,1.028,1.013,1.004,1);--b25:linear(0,0.2155,0.4048,0.5693,0.7106,0.8303,0.9297,1.01,1.074,1.122,1.156,1.177,1.188,1.188,1.181,1.167,1.148,1.126,1.102,1.077,1.053,1.032,1.015,1.004,1)}}
-.poster,#start .pad>*{animation:hup .5s var(--p2) both}.poster .sleeve h1 span{animation:hpop .5s var(--b25) both}.poster .deco{z-index:1;animation:hdot .5s var(--b22) both,hfloat 1.3s var(--si) infinite alternate}
+.poster,#start .pad>*{animation:hup .5s var(--p2) backwards}.poster .sleeve h1 span{animation:hpop .5s var(--b25) both}.poster .deco{z-index:1;animation:hdot .5s var(--b22) both,hfloat 1.3s var(--si) infinite alternate}
 @keyframes hup{from{translate:0 20px;opacity:0}}@keyframes hpop{from{scale:0}}@keyframes hdot{from{scale:0;opacity:0}}@keyframes hfloat{to{translate:0 -7px}}
 .shead .cap,.shead .sc{animation:sup .35s var(--p2) both}.shead .cap{animation-delay:.05s}.shead .cast .em{animation:cup .45s var(--p2) both}@keyframes sup{from{translate:0 10px;opacity:0}}@keyframes cup{from{translate:0 8px;opacity:0}}
 #ml .m.pop,#ml .nar.pop,#log .m.pop .bd{--x:-16px;animation:line .35s var(--b16) both}#ml .m.me.pop,#log .m.me.pop .bd{--x:16px}#ml .nar.pop{--x:0px}#ml .m.pop .bb,#log .m.pop .bb,#log .m.swp .bb{animation:none}#ml .m.pop>.pf{animation:none}@keyframes line{from{translate:var(--x) 14px;opacity:0}}
@@ -256,23 +256,23 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .auto{position:relative;overflow:hidden;isolation:isolate}.auto::after{content:'';position:absolute;z-index:-1;inset:0;background:var(--soft);transform-origin:0 50%;animation:fill var(--d) linear both}@keyframes fill{from{transform:scaleX(0)}}.next.auto,.pill.auto{background:#fff;color:var(--pink)}.pill.auto{position:absolute}#box .pill.auto{position:relative;inset:auto}
 #bn.stay{background:#ffe6ee;animation:bnin .35s cubic-bezier(.3,1.4,.5,1),bob 1.3s .8s infinite}
 .poster .sleeve{width:min(76%,310px)}.poster .sleeve h1{font-size:clamp(44px,13vw,60px);line-height:1.12;white-space:nowrap}[hidden]{display:none!important}
-/* 手機內切換頁面（nav.js 用 GSAP 播放；沒有載到 GSAP 時直接切換） */
-:root{--t-app:.4s;--t-push:.35s;--t-back:.3s}#vRoom,#cal,#rel{touch-action:pan-y}
+/* 手機內切換頁面（nav.js 播放） */
+:root{--t-app:.52s;--t-close:.42s;--t-push:.46s;--t-back:.42s;--t-up:.62s;--t-down:.5s}#vRoom,#cal,#rel{touch-action:pan-y}
 .view.leave[hidden]{display:flex!important;pointer-events:none}#vRoom.leave{z-index:3}
-#app.mv :is(#vList,#vRoom){visibility:visible!important}#app.gs :is(#cal,#rel)>*{animation:none}
+#app.mv :is(#vList,#vRoom){visibility:visible!important}#cal>*,#rel>*{animation:none!important}
 /* 手機版面照真手機：對話滿版、輸入列貼底、聊天列表是連續的列 */
 #clock{display:none}
 .ph #log{margin:0;padding:16px 14px;border:0;border-radius:0;background:var(--cream)}
 #box{margin:0!important;padding:10px 12px calc(14px + env(safe-area-inset-bottom));border:0;border-top:2.5px solid var(--line);border-radius:0}
 #box .field{border-radius:24px}#box .acts button{box-shadow:none;border-width:2px;min-height:46px}#box .acts button:active{translate:none;scale:.97}#box .acts .go,#box .acts .down{box-shadow:none!important}
 #rooms{padding:0 0 24px;gap:0}#rooms .fr{padding:16px 14px 14px;border-bottom:2px solid var(--line)}#rooms .stop{width:auto;margin:16px 16px 4px}
-#rooms .room{flex:none;border:0;border-radius:0;box-shadow:none;background:none;padding:12px 16px;position:relative}#rooms .room::after{content:'';position:absolute;left:84px;right:0;bottom:0;height:2px;background:var(--line)}#rooms .room:active{translate:none;background:var(--soft)}
+#rooms .room{flex:none;border:0;border-radius:0;box-shadow:none;background:none;padding:12px 16px;position:relative}#rooms .room::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}#rooms .room:active{translate:none;background:var(--soft)}
 /* 換月是單純的箭頭，和圓框的返回鍵區分 */
 .mo{flex:none;width:var(--tap);height:var(--tap);display:grid;place-items:center;background:none;border:0;color:var(--pink)}.mo+.mo{margin-left:-4px}.mo svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.mo:active{scale:.88}
 .dl{display:flex;align-items:center;justify-content:space-between;min-height:var(--tap);margin:6px 0 0}#cb2 .dl h3{margin:0}#ct{min-height:var(--tap);padding:0 6px;border:0;background:none;font-size:15px}
 /* 關係頁和聊天列表一樣是連續的列 */
 #rb{padding:0 0 calc(24px + env(safe-area-inset-bottom))}#rb ul{gap:0}#rb h3{margin:22px 16px 6px}
-#rb li{position:relative;border:0;border-radius:0;background:none;padding:12px 16px}#rb li::after{content:'';position:absolute;left:74px;right:0;bottom:0;height:2px;background:var(--line)}
+#rb li{position:relative;border:0;border-radius:0;background:none;padding:12px 16px}#rb li::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
 /* 標題列：行事曆日期置中；聊天室、關係的標題和返回鍵留出距離 */
 #cal header{position:relative}#cal h2{position:absolute;left:0;right:0;text-align:center;pointer-events:none}#cp2{margin-left:auto}
 #vRoom header,#rel header{gap:14px}#rn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gn{font-weight:700;font-size:.86em}
@@ -290,3 +290,28 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #ml{border:0;border-radius:0;background:none;padding:4px 2px}
 /* 行事曆：下方行程和月曆分開，日期標題不和上面的數字同色 */
 .cg{margin:0 -10px 14px;padding:0 10px 18px;border-bottom:2.5px solid var(--line)}#cb2 h3{color:var(--mute);font-size:15px}
+/* 場景說明：比對話淡，和對話拉開距離 */
+:root{--note:#a5587c}.nar,.sys{color:var(--note)}#ml .nar{margin:24px 0}#ml .nar:first-child{margin-top:8px}#ml .nar+.nar{margin-top:-14px}#ml .nar+.m{margin-top:0}#log .sys{margin:22px 14px}#log .sys:first-child{margin-top:4px}#log .sys+.m{margin-top:0}
+
+/* 換頁時的狀態 */
+#card.leave[hidden]{display:flex!important;z-index:8}:is(#start,#who,#end,#open,#meet,#call).leave[hidden]{pointer-events:none}#start.leave,#end.leave,#who.leave{z-index:45}#end.leave[hidden],#start.leave[hidden]{display:flex!important}
+.fade,.fade *{animation-play-state:paused}
+.slide{background:none!important;z-index:3}.zoom{z-index:9;border-color:transparent!important;background-clip:padding-box!important;box-shadow:none!important;border-radius:44px!important}
+#app.down .ph{visibility:hidden}
+.btn,.pill,.next,.room{transition:translate .16s cubic-bezier(.3,1.4,.5,1),box-shadow .16s,scale .16s}.btn.pr,.pill.pr,.next.pr{translate:0 4px;box-shadow:0 0 0 #f5a3c0!important}#rooms .room.pr{background:var(--soft)}
+/* 開頭 */
+#open{top:calc(var(--top) + var(--hh))!important;z-index:7;align-items:center;justify-content:center;gap:10px;padding:0 24px calc(40px + env(safe-area-inset-bottom));text-align:center;background:var(--cream)}#open small{font-size:15px;font-weight:700;color:var(--mute)}#open h1{font-size:34px;font-weight:900;line-height:1.3;color:var(--pink)}#open p{font-size:17px;line-height:1.7;color:var(--note)}#open .btn{width:min(100%,280px);margin-top:26px}#open>*{animation:hup .6s var(--p2) backwards}#open h1{animation-delay:.12s}#open p{animation-delay:.24s}#open .btn{animation-delay:.36s}
+/* 來電：比照手機的通話畫面 */
+#call{padding:0 0 calc(28px + env(safe-area-inset-bottom))!important;gap:0;background:color-mix(in srgb,var(--c) 30%,#2c0f26);color:#fff;isolation:isolate}#call>*{animation:none}
+#cp,#cp:not(#x){display:block;position:absolute;z-index:-2;inset:-20px;height:auto!important;margin:0;border:0;border-radius:0;box-shadow:none;filter:blur(16px)}#cp .sc{width:100%;height:100%}#call::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(color-mix(in srgb,var(--c) 34%,#2c0f26e0),#2c0f26ee)}
+#call .sbw{margin:0;width:100%}#call .sb{background:none;color:#fff}#call .sb i{background:#170512}
+#call .st{order:1;margin-top:26px;font-size:16px;font-weight:700;color:#ffffffd9;font-variant-numeric:tabular-nums}#call .who{order:2;font-size:34px!important;color:#fff;margin-top:2px}
+#ci{order:3;flex:none;width:148px!important;height:148px!important;margin:30px auto 0;border:0;border-radius:50%;background:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 0 0 8px #ffffff24;transition:width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1),margin .5s cubic-bezier(.32,.72,0,1);animation:none!important}#ci .em{width:74%}#call.on #ci{width:76px!important;height:76px!important;margin-top:14px}
+#call:not(.on) #ci{animation:ring 1.8s ease-out infinite!important}@keyframes ring{from{box-shadow:0 0 0 0 #ffffff59}70%,to{box-shadow:0 0 0 34px #ffffff00}}
+#cl{order:4;margin:18px 0 12px;padding:0 26px;background:none;border:0;border-radius:0;box-shadow:none;gap:14px}#cl p{font-size:19px;color:#fff;animation:fadein .3s}#cl p b{color:#ffffffbf}#cl p.r{color:#fff}
+#cb{order:5;display:grid;justify-items:center;padding:0 26px}#cb button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cb .ans{position:relative;width:100%;max-width:310px;height:74px;border-radius:37px;background:#ffffff33;display:grid;place-items:center;font-size:18px;font-weight:700;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}#cb .ans span{padding-left:52px}#cb .ans.ok span{opacity:0!important}
+#cb i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#34c759}#cb .ans i{position:absolute;left:5px;top:5px;background:#fff;color:#23a047}#cb svg{width:32px;fill:currentColor}
+#cb .hang{display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff}#cb .hang i{width:70px;height:70px;background:#ff3b30}#cb .hang svg{rotate:135deg}#cb .hang:disabled{opacity:.4;cursor:default}#cb .hang:not(:disabled) i{transition:scale .15s}#cb .hang:active:not(:disabled) i{scale:.92}
+.kb #cb button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#cb{grid-template-columns:100%}#cb .ans i{z-index:1}

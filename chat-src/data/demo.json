@@ -29,7 +29,7 @@
   {"id":"show2","date":"2016-07-18","time":"19:00","kind":"official","title":"一週年見面會","place":"stage"}
  ]},
  "chapters":[
-  {"id":"2015","title":"第一天","short":"第一天","date":"2015-07-18","defaults":{"clue":"no","mood":"calm"},"steps":[
+  {"id":"2015","title":"第一天","short":"第一天","date":"2015-07-18","opening":["冰箱裡少了一個布丁。"],"defaults":{"clue":"no","mood":"calm"},"steps":[
    {"type":"time","value":"21:10"},
    {"type":"lock","place":"dorm6","date":"2015 年 7 月 18 日 星期六","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"明天早上八點練習"},{"from":"lu","text":"誰吃了我的布丁"}]},
    {"type":"chat","room":"all","lines":[["rin","先不要吵。"],["an","冰箱今天被打開 14 次"],["note","你剛好知道其中一次是誰。"]]},

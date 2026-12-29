@@ -30,7 +30,7 @@ async def main():
             for _ in range(2500):
                 r=await test.play(pg,f,limit=1);v=await ev("F['trust.lu']+'/'+F['state:lu']")
                 if not t or t[-1]!=v: t.append(v)
-                if w=='有陪' and n==0 and await ev("chap==='2016'&&!!cur&&mode==='phone'"):
+                if w=='有陪' and n==0 and await ev("chap==='2016'&&!!cur&&mode==='phone'&&!$('app').classList.contains('down')"):
                     await ev("toList()");await snap();q="JSON.stringify([beats,now,F])";a=await ev(q);await pg.click('#dr');await snap();x=await pg.inner_text('#rb');print('關係頁',x.replace('\n','｜'));assert '×' not in x and not re.search(r'\d',x);await pg.wait_for_timeout(2500);assert a==await ev(q);await pg.click('#rx');await pg.click('#dg');await ev("document.querySelectorAll('#dbb details').forEach(d=>d.open=true)");await snap();print('除錯',(await pg.inner_text('#dbb')).replace('\n','｜')[:900]);assert a==await ev(q);await pg.click('#dx')
                 if r!='LIMIT': break
             print(w,r,t,'副線已知',await ev("F['known:rin_an']"))

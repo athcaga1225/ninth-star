@@ -11,6 +11,8 @@ let shownLoc='';
 const strips=()=>{const sw=shownLoc&&shownLoc!==loc;shownLoc=loc;const w=crowd&&crowd.at===loc?crowd.who:[];$('stage').innerHTML=pic(loc)+`<b>${LN[loc]}</b>`+(w.length>1?`<div class="cast ${w.length>4?'many':'two'}">${w.map(k=>EM[k]).join('')}</div>`:'');if(sw){const e=$('stage').querySelector('.sc');if(e)e.classList.add('swap')}};
 /* 速度與快轉：turbo 1 = 快轉看過的，2 = 接回上次離開的地方 */
 let deciding=false,SP=1,turbo=0,wants=[],needK=null,log=[],li=0;
+/* 換場前要玩家自己按：剛按過按鈕就不再問一次 */
+let yes=false;
 const AUTO=['card','next','pill','ans','hang'];
 function sleep(ms,raw){const r=run;if(turbo)return r===run?Promise.resolve():Promise.reject(DEAD);return new Promise((ok,no)=>{let t;const f=()=>{clearTimeout(t);fast=null;r===run?ok():no(DEAD)};t=setTimeout(()=>hold(f),raw?ms:ms*SP);fast=()=>hold(f)})}
 /* 看行事曆時，劇情停住 */
@@ -46,7 +48,7 @@ function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=
     if(choice.alts.length>1)b('換一句','swap');if(choice.hold)b('先放著','leave');
     if(choice.down)b('放下手機','down','down')}
   b('送出','send','go');
-  const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn;p.classList.add('auto');p.style.setProperty('--d',pillMs+'ms')}if(low)L.scrollTop=L.scrollHeight}
+  const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn}if(low)L.scrollTop=L.scrollHeight}
 function drawList(){sbs();$('clock').textContent=now;$('rooms').innerHTML=freeOn?`<div class="fr"><b>${freeOn.t}</b>你想傳訊息給誰？還可以找 ${freeOn.left} 個人</div>`:'';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
     const m=[...r.m].reverse().find(x=>x.k!=='sys');
@@ -55,9 +57,9 @@ function drawList(){sbs();$('clock').textContent=now;$('rooms').innerHTML=freeOn
     b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${r.old&&m?esc(r.old[0]):m&&m.at||''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
   if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('rooms').append(e)}
-  const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn;p.classList.add('auto');p.style.setProperty('--d',pillMs+'ms')}}
+  const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
 const draw=pop=>cur?drawRoom(pop):drawList();
-function open(k){const mv=!turbo&&seenNow($('vList'));cur=k;R[k].u=0;$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));fire('open:'+k)}
+function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
 function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
 const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
@@ -67,54 +69,63 @@ function setNow(v){const d=now?(mins(now)-mins(v)+1440)%1440:0;if(clockNew||!(d>
 function tick(ms){acc+=ms;if(acc<8000||!now||drift>=8)return;acc-=8000;drift++;const t=(mins(now)+1)%1440;if(!t)nextDay();now=String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 /* 有新訊息的聊天室排到最上面；跨年後的第一則前面加上年份 */
 function touch(k){const r=R[k];r.t=++seq;if(r.old){r.m.push({k:'sys',t:r.old[1]});r.old=null}}
-function push(k,m){const r=R[k];touch(k);r.m.push({at:now,...m});if(cur!==k&&!m.k&&m.w!=='me')r.u++;draw(cur===k)}
+function push(k,m){yes=false;const r=R[k];touch(k);r.m.push({at:now,...m});if(cur!==k&&!m.k&&m.w!=='me')r.u++;draw(cur===k)}
 const untype=k=>{R[k].m=R[k].m.filter(x=>x.k!=='type');draw()};
 async function say(k,w,t){tick(1000+t.length*60);push(k,{w,k:'type'});await sleep(Math.min(1700,520+t.length*42));R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,sw:1});await sleep(480)}
 async function talk(k,...a){for(let i=0;i<a.length;i+=2)await say(k,a[i],a[i+1])}
 async function dots(k,w,ms){tick(ms+2500);push(k,{w,k:'type'});await sleep(ms);untype(k);await sleep(700)}
 async function draft(k,t){const d=R[k].d={t:'',busy:1};for(const c of t){d.t+=c;if(cur===k)drawBox();await sleep(80)}d.busy=0;draw()}
-function mine(k,t){tick(1500+t.length*110);touch(k);const m={w:'me',t,at:now,rd:turbo?(R[k].c?Math.max(1,R[k].c-1):1):0};R[k].m.push(m);draw(true);const r=R[k],id=run,max=r.c?Math.max(1,r.c-1):1;
+function mine(k,t){yes=false;tick(1500+t.length*110);touch(k);const m={w:'me',t,at:now,rd:turbo?(R[k].c?Math.max(1,R[k].c-1):1):0};R[k].m.push(m);draw(true);const r=R[k],id=run,max=r.c?Math.max(1,r.c-1):1;
   if(!turbo)(async()=>{for(let i=1;i<=max;i++){await new Promise(o=>setTimeout(o,220));if(id!==run)return;m.rd=i;if(cur===k){const l=$('log'),s=l.scrollTop,far=l.scrollHeight-s-l.clientHeight>160;drawRoom();if(far)l.scrollTop=s}}})()}
 async function act(v){const k=cur,r=R[k];if(!choice||!r.d||r.d.busy)return;
   if(v==='swap'){choice.i=(choice.i+1)%choice.alts.length;draft(k,choice.alts[choice.i]).catch(()=>{});return}
   const i=choice.i;choice=null;if(v==='send'){const t=r.d.t;r.d=null;mine(k,t);fire('c'+i)}else{if(v==='down')r.d=null;drawRoom();fire(v)}}
 async function ask(k,alts,down,hold){await need(k);const a=again();if(a){if(a[0]==='c')mine(k,alts[+a[1]]);return a}
   await draft(k,alts[0]);choice={room:k,alts,i:0,down,hold};draw();return noted(await on('c0','c1','c2','leave','down'))}
-async function pill(t,ms=2400){pillFn=t;pillMs=ms*SP;draw();await onAuto('pill',ms);pillFn=null;draw()}
-let pillMs=0;
+async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
 async function need(k){if(turbo&&cur!==k)open(k);needK=k;while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */
 const APP={cal:['#ffe27a','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],sun:['#a2d7ed','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7'],time:['#c7dc93','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],pen:['#ffb9d0','M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'],mom:['#f5d3a7','M4 11h16a8 8 0 0 1-16 0zM8 7V4M12 7V3M16 7V4']};
 const ico=k=>k.startsWith('room:')?faces(k.slice(5)):EM[k]?face(k):`<span class="pf" style="--c:${APP[k.slice(4)][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${APP[k.slice(4)][1]}"/></svg></span>`;
 const SB=()=>`<div class="sb"><b>${now}</b><i></i><span><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M1 10h3v3H1zM6 7h3v6H6zM11 4h3v9h-3zM16 1h3v12h-3z"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="27.5" y="4" width="9" height="6" rx="1"/><path d="M43.5 5v4h1.5V5z"/></svg></span></div>`;
 const sbs=()=>document.querySelectorAll('.sbw').forEach(e=>e.innerHTML=SB());
-async function lock(at,where,notes){loc=at;strips();const c=$('card');c.onclick=null;
-  c.innerHTML=`${SB().replace(`<b>${now}</b>`,'<b>LTE</b>')}<div class="wp"></div><div class="lk"><div class="lt">${esc(where)}<b>${now}</b></div><div id="nts"></div></div>`;c.hidden=false;
+async function lock(at,where,notes){loc=at;if(mode!=='meet')strips();const c=$('card');c.onclick=null;$('nts')&&$('nts').remove();
+  c.innerHTML=`${SB().replace(`<b>${now}</b>`,'<b>LTE</b>')}<div class="wp"></div><div class="lk"><div class="lt">${esc(where)}<b>${now}</b></div><div id="nts"></div></div>`;const mt=mode==='meet';await toPhone(()=>{if(mt)strips();c.hidden=false});c.hidden=false;
   for(let i=0;i<notes.length;i++){const n=notes[i],e=document.createElement('button'),last=i===notes.length-1;e.className='nt'+(last?' hot':'');e.innerHTML=`${ico(n[0])}<span><b>${esc(n[1])}</b>${ln(n[2])}</span>`;if(!last)e.tabIndex=-1;$('nts').append(e);
     c.onclick=()=>{if(fast)fast()};if(last)c.onclick=ev=>{if(e.contains(ev.target))return fire('card');e.classList.remove('nudge');void e.offsetWidth;e.classList.add('nudge')};else await sleep(750)}
-  await on('card');c.hidden=true}
+  await on('card');const h=$('nts').lastChild.getBoundingClientRect();c.hidden=true;yes=false;return h}
 
 /* 見面：點一下看下一句 */
-function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};strips();$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';$('meet').hidden=false}
-async function beat(w,t,label){
+function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};{const id=run;turbo?strips():setTimeout(()=>{if(id===run)strips()},620)}$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';if($('meet').fadeEnd)$('meet').fadeEnd();$('meet').hidden=false}
+async function beat(w,t,label){yes=false;
   const L=$('ml'),e=document.createElement('div');
   if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w===ME;e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${ln(t)}</div></div>`}
-  L.append(e);L.scrollTop=1e6;$('mf').innerHTML='';const ms=1000+t.length*125+(label?900:0);
-  if(label){const b=document.createElement('button');b.className='next auto';b.style.setProperty('--d',ms*SP+'ms');b.textContent=label;$('mf').append(b)}
+  L.append(e);L.scrollTop=1e6;$('mf').innerHTML='';const ms=1100+t.length*130;
+  if(label){await sleep(500);await nextBtn(label);return}
   $('meet').onclick=()=>fire('next');await onAuto('next',ms);$('meet').onclick=null}
+async function nextBtn(t){const b=document.createElement('button');b.className='next';b.textContent=t;b.onclick=()=>fire('next');$('mf').replaceChildren(b);$('ml').scrollTop=1e6;await on('next');b.remove();yes=true}
+/* 換場的關口：在見面場景按下面的按鈕，在手機裡按膠囊按鈕 */
+async function gate(t){if(turbo||$('app').classList.contains('down'))return;if(!yes){if(mode==='meet')await nextBtn(t);else await pill(t)}yes=false}
 async function scene(...a){for(let i=0;i<a.length;i+=2)await beat(a[i],a[i+1])}
 async function pick(o){{const a=again();if(a)return a}const L=$('ml'),w=document.createElement('div');w.className='ch pop';L.onclick=null;$('mf').innerHTML='';
   o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${ln(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
   L.append(w);$('meet').classList.add('picking');L.scrollTop=1e6;const v=noted(await on('c0','c1','c2','c3'));[...w.children].forEach((b,i)=>b.classList.add('c'+i===v?'sel':'dim'));await sleep(480);w.remove();$('meet').classList.remove('picking');return v}
-const phone=()=>{$('meet').hidden=true;const a=$('app');a.classList.remove('rise');void a.offsetWidth;a.classList.add('rise')};
 
-/* 通話：逐字打出 */
-function cb(t,c,v){const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>fire(v);$('cb').append(b)}
-async function call(w,at,lines,out){sbs();
-  $('cw').textContent=P[w][0];$('cs').textContent=out?'撥號中…':'來電';$('ci').innerHTML=EM[w];$('ci').style.setProperty('--c',P[w][1]);$('cp').innerHTML=pic(at);$('cl').innerHTML='';$('cb').innerHTML='';if(!out)cb('接聽','ans','ans');$('call').hidden=false;await(out?onAuto('ans',1700):on('ans'));
-  $('cs').textContent='通話中';$('cb').innerHTML='';
-  for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');p.className=lines[i]===ME?'r':'';p.innerHTML=`<b>${P[lines[i]][0]}</b><span></span>`;$('cl').append(p);const s=p.lastChild,id=run;let skip=!!turbo;$('cl').onclick=()=>skip=true;
-    for(const c of lines[i+1]){s.textContent+=c;$('cl').scrollTop=1e6;if(!skip&&!turbo){await new Promise(o=>setTimeout(()=>hold(o),(/[，。？！…]/.test(c)?200:65)*SP));if(id!==run)throw DEAD}}
-    await sleep(600)}
-  cb('掛斷','','hang');await onAuto('hang',1500);$('call').hidden=true}
+/* 通話：來電滑動接聽，接通後逐字打出，講完由玩家掛斷 */
+const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.200-2.200c.3-.3.7-.4 1-.2 1.1.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg>';
+function answerBar(){const b=document.createElement('button');b.className='ans';b.setAttribute('aria-label','接聽');b.innerHTML=`<i>${TEL}</i><span>滑動來接聽</span>`;const k=b.firstChild;let x0=null,d=0,done=false;
+  const max=()=>b.clientWidth-k.offsetWidth-10,go=()=>{if(done)return;done=true;k.style.transition='transform .22s ease-out';k.style.transform=`translateX(${max()}px)`;b.classList.add('ok');setTimeout(()=>fire('ans'),calm()?0:240)};
+  b.onpointerdown=e=>{x0=e.clientX;d=0;k.style.transition='none';try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointermove=e=>{if(x0==null||done)return;d=Math.max(0,Math.min(max(),e.clientX-x0));k.style.transform=`translateX(${d}px)`;b.lastChild.style.opacity=1-d/max()*1.6};
+  b.onpointerup=b.onpointercancel=()=>{if(x0==null||done)return;x0=null;if(d>max()*.55)go();else if(d>6){k.style.transition='transform .3s '+IOS;k.style.transform='';b.lastChild.style.opacity=''}};
+  b.onclick=()=>{if(d<=6)go()};$('cb').replaceChildren(b)}
+async function call(w,at,lines,out){const c=$('call'),id=run;c.classList.remove('on');sbs();
+  $('cw').textContent=P[w][0];$('cs').textContent=out?'撥號中…':'來電';$('ci').innerHTML=EM[w];c.style.setProperty('--c',P[w][1]);$('cp').innerHTML=pic(at);$('cl').innerHTML='';$('cb').innerHTML='';if(!out)answerBar();
+  await toPhone(()=>{c.hidden=false});c.hidden=false;await(out?onAuto('ans',2200):on('ans'));
+  c.classList.add('on');const h=document.createElement('button');h.className='hang';h.disabled=true;h.innerHTML=`<i>${TEL}</i><span>掛斷</span>`;h.onclick=()=>fire('hang');$('cb').replaceChildren(h);
+  let sec=0;const clk=()=>$('cs').textContent=pad(sec/60|0)+':'+pad(sec%60);clk();const iv=setInterval(()=>{if(id!==run||c.hidden)return clearInterval(iv);if(!calOpen){sec++;clk()}},1000);
+  try{await sleep(500);for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');p.className=lines[i]===ME?'r':'';p.innerHTML=`<b>${P[lines[i]][0]}</b><span></span>`;$('cl').append(p);const s=p.lastChild;let skip=!!turbo;$('cl').onclick=()=>skip=true;
+    for(const x of lines[i+1]){s.textContent+=x;$('cl').scrollTop=1e6;if(!skip&&!turbo){await new Promise(o=>setTimeout(()=>hold(o),(/[，。？！…]/.test(x)?200:65)*SP));if(id!==run)throw DEAD}}
+    await sleep(700)}
+  h.disabled=false;await on('hang');h.disabled=true}finally{clearInterval(iv)}
+  $('cs').textContent='通話結束';await sleep(650);fadeOut(c,380);yes=true}
 

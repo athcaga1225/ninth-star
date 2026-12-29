@@ -42,7 +42,7 @@
 | 品牌色 | `--pink #d6265f`、`--candy #ff7fab`、`--soft #ffd0df`、`--bg #ffe1eb`、`--cream #fffaf1`、`--ink #5c1738`、`--gold #ffe27a` |
 | 字體 | Chiron GoRound TC、Huninn（Google Fonts），備援 PingFang TC、Noto Sans TC |
 | 深色模式（UI-P3） | 目前只有淺色；是否要做：待補 |
-| 動畫與進階視覺工具（UI-P2） | CSS 動畫；GSAP 3.12.5 用於 v1 與聊天版的手機頁面切換 |
+| 動畫與進階視覺工具（UI-P2） | 聊天版用瀏覽器內建動畫（只動 transform、opacity，iPhone 上較順）；v1 用 GSAP 3.12.5 |
 | Token 位置（TK-P1） | 聊天版 `chat-src/style.css` 的 `:root`；v1 `index.html` 的 `:root` |
 | 額外禁止的 CSS 寫法（TK-P2） | 無 |
 | 主要裝置（RWD-P1）／iPhone Safari、橫放（RWD-P2） | iPhone 為主要裝置；橫放待補 |
@@ -68,7 +68,7 @@
 |---|---|---|---|---|
 | GitHub Pages | 網站託管 | 一般連線資訊 | 免費 | 既有 |
 | Google Fonts | 字體 | 一般連線資訊 | 免費 | 既有 |
-| cdnjs（GSAP 3.12.5） | 動畫；聊天版有 integrity 核對 | 一般連線資訊 | 免費 | v1 既有；聊天版 2026-12-29 使用者要求 |
+| cdnjs（GSAP 3.12.5） | 只有 v1 使用 | 一般連線資訊 | 免費 | v1 既有 |
 
 ## 8. 例外
 

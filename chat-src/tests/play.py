@@ -8,7 +8,7 @@ async def start(pg):
 async def play(pg,pl,tag=None,limit=3000):
     o=pl['o'];n=0;last=''
     for step in range(limit):
-        st=await pg.evaluate("""()=>{const v=i=>!document.getElementById(i).hidden;return{start:v('start'),end:v('end'),nx:!!document.querySelector('#nx')&&(v('end')||v('peek')),peek:v('peek'),ag:!!document.querySelector('#again')&&v('end'),card:v('card'),call:v('call'),cb:document.querySelectorAll('#cb button').length,meet:v('meet'),op:document.querySelectorAll('#ml .opt').length,room:cur,ch:choice&&choice.room,busy:cur&&R[cur].d&&R[cur].d.busy,i:choice&&choice.i,n:choice&&choice.alts.length,pill:pillFn,fr:!!freeOn&&!choice&&pillFn==='不找了，放下手機',who:freeOn?freeOn.who:[],used:freeOn?freeOn.used:[],un:Object.entries(R).filter(([k,r])=>r.u&&!r.hide).map(x=>x[0]),ov:document.documentElement.scrollWidth>innerWidth}}""")
+        st=await pg.evaluate("""()=>{const v=i=>!document.getElementById(i).hidden;return{start:v('start'),end:v('end'),nx:!!document.querySelector('#nx')&&(v('end')||v('peek')),peek:v('peek'),ag:!!document.querySelector('#again')&&v('end'),card:v('card'),call:v('call'),cb:document.querySelectorAll('#cb button:enabled').length,op1:v('open'),nb:!!document.querySelector('#mf .next'),meet:v('meet'),op:document.querySelectorAll('#ml .opt').length,room:cur,ch:choice&&choice.room,busy:cur&&R[cur].d&&R[cur].d.busy,i:choice&&choice.i,n:choice&&choice.alts.length,pill:pillFn,fr:!!freeOn&&!choice&&pillFn==='不找了，放下手機',who:freeOn?freeOn.who:[],used:freeOn?freeOn.used:[],un:Object.entries(R).filter(([k,r])=>r.u&&!r.hide).map(x=>x[0]),ov:document.documentElement.scrollWidth>innerWidth}}""")
         assert not st['ov']
         n1=await pg.evaluate("[...document.querySelectorAll('.ph:not(.out .ph):not(.leave)')].filter(e=>e.offsetWidth>0&&getComputedStyle(e).visibility!=='hidden').map(e=>e.id||'peek')");assert len(n1)<=1,('兩支手機',n1,st)
         if tag:
@@ -16,6 +16,7 @@ async def play(pg,pl,tag=None,limit=3000):
             if k!=last and (st['end'] or st['peek'] or st['card'] or st['op'] or st['fr'] or st['call'] or (st['ch'] and not st['busy'])): last=k;n+=1;await pg.wait_for_timeout(350);await pg.screenshot(path=TMP+f'/{tag}{n:02d}.png')
         if st['start']: return '首頁'
         if st['ag']: return await pg.inner_text('#end h1')
+        if st['op1']: await pg.evaluate("document.querySelector('#ob:enabled')?.click()");await pg.wait_for_timeout(15);continue
         if st['peek']:
             await pg.evaluate("document.querySelector('#peek #nx')?document.querySelector('#peek #nx').click():fast&&fast()");await pg.wait_for_timeout(15);continue
         if st['end']: await (pg.click('#nx') if st['nx'] else pg.evaluate("document.getElementById('end').click()"))
@@ -25,7 +26,7 @@ async def play(pg,pl,tag=None,limit=3000):
                 assert await pg.is_visible('#card'),'calendar opened chat'
                 await pg.evaluate("document.querySelector('.nt.hot').click()")
             else: await pg.evaluate("fast&&fast()")
-        elif st['call']: await (pg.click('#cb button') if st['cb'] else pg.evaluate("document.getElementById('cl').click();fast&&fast()"))
+        elif st['call']: await (pg.click('#cb button:enabled') if st['cb'] else pg.evaluate("document.getElementById('cl').click();fast&&fast()"))
         elif st['meet']: await pg.evaluate("i=>{const o=document.querySelectorAll('#ml .opt');o.length?o[Math.min(i,o.length-1)].click():fire('next')}",o)
         elif st['ch'] and st['room']==st['ch'] and not st['busy']:
             t='送出'
