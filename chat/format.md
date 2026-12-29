@@ -1,4 +1,4 @@
-# 《第九顆星》劇本 JSON 格式說明
+# 《第九封訊息》劇本 JSON 格式說明
 
 你負責寫劇本，請照這份格式輸出 JSON，匯入後就能直接玩。角色、主角、章節、結局全部由 JSON 決定。
 
@@ -13,6 +13,7 @@
 
 | 項目 | 新做法 | 舊寫法 |
 |---|---|---|
+| 關係 | 新增 relations、add、relation，數值可以比大小（選用） | 沒寫就完全沒有，也不會出現關係頁 |
 | 行事曆 | 新增 calendar、event、chapter 的 date | 沒寫就是空的行事曆 |
 | place | 只換背景，手機、聊天室、訊息都留在原位 | 不用改 |
 | lock | 隔了兩小時、換日期、或章節第一次才顯示鎖定畫面；其餘時候改成從上方跳通知 | 不用改 |
@@ -94,7 +95,7 @@
 
 流程
 - 分支：`{"type":"if","test":{"help":"yes"},"then":[ 步驟 ],"else":[ 步驟 ]}`
-- 只記錄：`{"type":"set","values":{"x":"1"}}`
+- 只記錄：`{"type":"set","values":{"x":"1"}}`，加減數值用 add
 - 沒有送出的話：`{"type":"unsent","phone":"a2","room":"a2","hint":true,"title":"她打了，又刪掉","lines":[{"time":"21:15","text":"…","when":{"help":"yes"}},{"text":"真的有送出的話","sent":true}],"closing":"收尾的一句話"}`
   畫面會淡出，標示「某某的手機」，切到對方手機打字又刪掉，再回到原本的劇情。玩家看得到，主角不知道，所以後面的台詞不能讓主角提到這些內容。
   phone 是誰的手機（必填）。room 是哪個聊天室，寫了會顯示最近三則訊息。hint 會先在聊天室出現一次「正在輸入」又消失，要停在同一個聊天室才看得到。hint、title、time、closing、when_text（預設「同一時間」）都可以不寫。
@@ -104,6 +105,51 @@
 ## 哪些要點，哪些會自動往下
 
 見面的台詞、button、掛斷都會自動往下，不用為了讓玩家點而加 button。玩家只會在這幾種時候點：打開訊息、接電話、回訊息、做選擇、決定找誰。連續超過 15 句沒有任何一個，玩家會覺得只是在看，請安排一個選擇。
+
+## 關係（選用）
+
+不寫 relations 的劇本照常能玩，也不會出現「關係」頁。原則：**數值在背後運作，感情透過劇情呈現**。
+
+寫在最外層：
+
+```
+"relations":{
+ "values":{
+  "trust":{"name":"信任","start":20,"min":0,"max":100},
+  "heart":{"name":"心動","start":0,"only":["a2"]}
+ },
+ "states":{"friend":"普通朋友","close":"親近朋友","unsure":"曖昧","dating":{"name":"正式交往","exclusive":true},"cool":"關係冷卻","ex":"分手"},
+ "people":{
+  "a2":{"state":"friend","note":"還不太熟。","start":{"trust":10}},
+  "a3":{"state":"friend"}
+ },
+ "pairs":[{"id":"p1","who":["a3","a4"],"state":"friend"}]
+}
+```
+
+- values：數值是「這位角色對主角」的程度。只寫 name 也可以，預設從 0 開始，範圍 0 到 100。only 是只有哪些角色有這個數值，心動請只寫戀愛對象。數值之間不會互相影響。
+- states：關係狀態的代號和顯示文字，可以自己取。exclusive 代表正式關係，同一個人同時有兩段時，「檢查結局」會提醒。
+- people：會出現在關係頁的角色。start 可以設定她自己的初始數值。`"known":false` 代表先不要出現在關係頁，等之後的 relation 步驟寫 `"known":true` 才出現。
+- pairs：副線配對，只有狀態，沒有數值。預設玩家不知道，不會出現在關係頁。
+
+**加減數值**：在選項、hold、meet、people、none 加上 `"add":{"trust.a2":5}`，可以是負數，可以一次寫好幾個。也能單獨成一步：`{"type":"set","add":{"trust.a2":5}}`。直接指定：`"set":{"trust.a2":"50"}`。
+不用每個選項都加減，只改變對話或事件的選項一樣有意義。
+
+**比大小**：`"when":{"trust.a2":{"min":40}}`、`{"max":60}`、`{"min":40,"max":60}`。可以和其他紀錄寫在一起，全部成立才算：`"when":{"trust.a2":{"min":40},"told_secret":"yes","state:a2":"close"}`。
+
+**改變關係**：`{"type":"relation","who":"a2","state":"close","note":"最近開始主動找你聊天。"}`
+- 只會在劇情走到這一步時改變，**不會因為數值夠了就自動交往或分手**。
+- note 是關係頁上的一句近況，可以只改 note 不改 state。
+- `"secret":true`：真正的關係變了，但關係頁先不顯示，避免提前爆雷。之後再寫一次同樣的 state、不加 secret，頁面才會更新。
+- 副線：`{"type":"relation","pair":"p1","state":"unsure"}`。玩家在劇情裡得知之後，加上 `"known":true`，才會出現在關係頁的「你知道的事」。
+- 判斷狀態：`"when":{"state:a2":"dating"}`、`"when":{"state:p1":["unsure","dating"]}`。
+
+**角色知不知道某件事**：用一般紀錄寫，建議取名 `know.角色.事情`，例如 `"set":{"know.a3.secret":"yes"}`，之後 `"when":{"know.a3.secret":"yes"}`。角色沒看到、沒聽到、沒被告知的事，不能靠信任夠高就知道。
+**接受或拒絕過邀約**：也用紀錄寫，例如 `"set":{"invite_movie":"refused"}`。
+
+從某一章開始測試時，數值和狀態可以寫在那一章的 defaults：`"defaults":{"trust.a2":"45","state:a2":"close","seen:a2":"close"}`。seen 是玩家在關係頁看到的狀態。
+
+**結局規則**：每個結局至少由三個不同年份的選擇一起決定，不能只靠最後一章，也不能只靠一個數值。劇本工具的「檢查結局」會自動檢查這兩點。
 
 ## 行事曆
 
@@ -219,7 +265,7 @@
 
 ```json
 {
- "title":"第九顆星","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
+ "title":"第九封訊息","subtitle":"示範劇本","group":"LUMI","heading":"示範：誰吃了布丁","intro":"大約三分鐘。這份只是用來看有哪些玩法，角色和劇情都可以全部換掉。",
  "player":"hana",
  "cast":{
   "hana":{"name":"星奈","icon":"raspberry"},"rin":{"name":"夏凜","icon":"tiger","color":"#f08584"},"lu":{"name":"白露","icon":"rabbit"},"an":{"name":"安芮","icon":"penguin"},"qiao":{"name":"南喬","icon":"eagle"},
@@ -227,6 +273,17 @@
  },
  "rooms":[{"id":"all","name":"LUMI","members":5},{"id":"lu","name":"白露","who":"lu","hidden":true},{"id":"an","name":"安芮","who":"an","hidden":true},{"id":"qiao","name":"南喬","who":"qiao","hidden":true},{"id":"mom","name":"媽媽","who":"mom","history":[["mom","湯要放冰箱第二層","昨天"]]},{"id":"mgr","name":"經紀人","who":"mgr","history":[["mgr","明天的車七點到","週四"]]}],
  "routes":[{"label":"測試：假設已經問到線索","options":[{"text":"有","set":{"clue":"yes"}},{"text":"沒有","set":{"clue":"no"}}]}],
+ "relations":{
+  "values":{"trust":{"name":"信任","start":20}},
+  "states":{"new":"剛認識","friend":"普通朋友","close":"親近朋友"},
+  "people":{
+   "rin":{"state":"friend","note":"話不多，但會幫大家留門。"},
+   "lu":{"state":"friend","note":"常常在找東西。","start":{"trust":25}},
+   "an":{"state":"friend","note":"什麼都會記下來。"},
+   "qiao":{"state":"new","note":"大部分時間在睡覺。"}
+  },
+  "pairs":[{"id":"rin_an","who":["rin","an"],"state":"friend"}]
+ },
  "calendar":{"ahead":1,"events":[
   {"id":"eval1","date":"2015-07-10","time":"14:00","kind":"official","title":"月底評價","place":"studio"},
   {"id":"show1","date":"2015-07-19","time":"08:00","kind":"official","title":"團體練習","text":"遲到的人請大家喝飲料"},
@@ -249,17 +306,18 @@
     "hold":{"set":{"mood":"quiet"},"then":[{"type":"chat","room":"all","lines":[["an","星奈已讀，沒有回。我記下來了"]]}]}},
    {"type":"free","title":"熄燈前，沒有人找你","limit":2,"people":[
      {"room":"an","options":[{"text":"第 14 次是誰開的？","then":[{"type":"chat","room":"an","lines":[["an","九點零二分"],["an","腳步聲很慢，像在睡覺"]]}]}],"set":{"clue":"yes"}},
-     {"room":"lu","options":[{"text":"我可以買一個賠你。","then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},
+     {"room":"lu","options":[{"text":"我可以買一個賠你。","add":{"trust.lu":5},"then":[{"type":"chat","room":"lu","lines":[["lu","不是你吃的，你賠什麼"]]}]},{"text":"你還好嗎？","add":{"trust.lu":10},"then":[{"type":"chat","room":"lu","lines":[["typing","lu"],["lu","我沒有在難過喔"]]}]}],"then":[{"type":"chat","room":"lu","lines":[["lu","早點睡"]]}]},
      {"room":"qiao","options":[{"text":"南喬，你睡了嗎？"}],"then":[{"type":"chat","room":"qiao","lines":[["qiao","( ˘ω˘ ) zzZ"],["qiao","焦糖…"],["recall",""]]}]}],
     "none":{"set":{"mood":"quiet"}}},
    {"type":"time","value":"21:40"},
    {"type":"meet","place":"kitchen1","title":"廚房","cast":["hana","lu"],"lines":[["note","白露蹲在冰箱前面，一層一層地找。"],["lu","說不定是我自己放錯了。"]]},
    {"type":"choice","options":[
-     {"text":"蹲下來，跟她一起找","set":{"help":"yes"},"then":[{"type":"talk","lines":[["note","你們找到一包過期的起司。沒有布丁。"],["lu","……謝謝。"]]}]},
+     {"text":"蹲下來，跟她一起找","set":{"help":"yes"},"add":{"trust.lu":15},"then":[{"type":"talk","lines":[["note","你們找到一包過期的起司。沒有布丁。"],["lu","……謝謝。"]]}]},
      {"text":"「我知道是誰。」","when":{"clue":"yes"},"set":{"help":"tell"},"then":[{"type":"talk","lines":[["lu","誰？"],["hana","她睡著了，不知道自己吃了。"]]}]},
-     {"text":"倒一杯水就走","set":{"help":"no"},"then":[{"type":"talk","lines":[["note","背後的冰箱門，關得很輕。"]]}]}]},
+     {"text":"倒一杯水就走","set":{"help":"no"},"add":{"trust.lu":-5},"then":[{"type":"talk","lines":[["note","背後的冰箱門，關得很輕。"]]}]}]},
    {"type":"talk","lines":[["note","口袋裡的手機響了。"]],"button":"接電話"},
    {"type":"call","with":"rin","place":"stairs","lines":[["rin","便利商店還有十分鐘關門。"],["hana","隊長，你要去買嗎？"],["rin","我只是說，還有十分鐘。"]]},
+   {"type":"relation","who":"lu","state":"close","note":"找東西的時候，會先問你。","when":{"help":["yes","tell"],"trust.lu":{"min":25}}},
    {"type":"event","do":"unlock","id":"pudding","when":{"help":["yes","tell"]}},
    {"type":"place","id":"dorm6"},
    {"type":"chat","room":"lu","lines":[{"who":"lu","text":"明天九點，去買布丁","when":{"event:pudding":"on"}},{"who":"lu","text":"晚安","when":{"event:pudding":"none"}}]},
@@ -272,7 +330,8 @@
    {"type":"lock","date":"2015 年 7 月 19 日 星期日","time":"20:40","place":"living@night","room":"all","notes":[{"from":"app:cal","title":"行事曆","text":"晚上九點，和白露去買布丁","when":{"event:pudding":"on"}},{"from":"an","text":"誰要一起去便利商店"}]},
    {"type":"place","id":"store"},
    {"type":"chat","room":"all","lines":[["an","誰要一起去便利商店"],["rin","早點回來。"]]},
-   {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"]]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
+   {"type":"relation","pair":"rin_an","state":"close","known":true,"note":"每次都是兩個人一起去便利商店。"},
+   {"type":"if","test":{"help":["yes","tell"]},"then":[{"type":"chat","room":"lu","lines":[["lu","你的那個我寫了名字"],{"who":"lu","text":"還有畫兔子","when":{"state:lu":"close"}}]},{"type":"ending","id":"together"}],"else":[{"type":"chat","room":"all","lines":[["lu","我先吃了"]]},{"type":"ending","id":"alone"}]}
   ]}
  ],
  "endings":[{"id":"together","tag":"結局一","title":"寫了名字的布丁","text":"第二天，每個人的布丁上面都有名字。","hint":"陪她一起找，或告訴她你知道的事"},{"id":"alone","tag":"結局二","title":"五個布丁","text":"沒有人說是誰買的。也沒有人問。","hint":"倒一杯水就走"}]
