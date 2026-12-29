@@ -25,7 +25,7 @@ html,body{overscroll-behavior-y:none}
 html::after{content:'';position:fixed;top:-50vh;bottom:-50vh;left:50%;width:min(500px,100%);transform:translateX(-50%);z-index:-1;pointer-events:none;background:var(--cream);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--candy)}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#ffb9d080 50%,transparent 50%) 0 0/36px 36px,linear-gradient(#ffb9d080 50%,transparent 50%) 0 0/36px 36px,#fff0f5}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+:focus{outline:none}.kb :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 h1,h2,h3{font-weight:900;margin:0}h2{font-size:27px;line-height:1.2}h3{font-size:19px;margin:18px 0 6px}
 .mute{color:var(--mute);font-size:14px}
 .wo *{fill:#fff!important;stroke:#fff!important;stroke-width:16!important}.wo .hl{display:none}.wo .nf{fill:none!important}.wo .w2 *{stroke-width:21!important}.wo .w3{stroke-width:22!important}.wo .nf.w5{stroke-width:28!important}
@@ -258,7 +258,7 @@ body.talk .shead .cap>.mute{order:2;font-size:13.5px}
 .gal div.off small{display:block;font-size:13px;margin-top:2px;opacity:.85}
 .galbar{height:10px;border-radius:6px;background:var(--soft,#ffe3ee);overflow:hidden;margin:-4px 0 12px}.galbar i{display:block;height:100%;background:var(--pink);border-radius:6px}
 </style>
-</head>
+<script>/* 只有按 Tab 移動時才顯示焦點框 */addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true)</script></head>
 <body>
 <div id="app"></div>
 <div id="ov" class="ov" role="dialog" aria-modal="true"></div>

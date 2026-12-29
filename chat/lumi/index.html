@@ -12,7 +12,7 @@
 html,body{height:100%;overscroll-behavior:none}
 body{color:var(--ink);font:500 16px/1.6 "Chiron GoRound TC","Huninn","PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow:hidden;background:linear-gradient(90deg,#ffb9d080 50%,transparent 50%) 0 0/36px 36px,linear-gradient(#ffb9d080 50%,transparent 50%) 0 0/36px 36px,#fff0f5}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+:focus{outline:none}.kb :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 [hidden]{display:none!important}
 .wo *{fill:#fff!important;stroke:#fff!important;stroke-width:16!important}.wo .hl{display:none}.wo .nf{fill:none!important}.wo .w2 *{stroke-width:21!important}.wo .w3{stroke-width:22!important}.wo .nf.w5{stroke-width:28!important}
 .hl{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:.85}
@@ -177,7 +177,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 @keyframes ntin{from{opacity:0;transform:translateY(26px)}}
 .paper::before,.hook::before{display:none}.paper{padding-top:20px}.hook{padding-top:16px;margin-top:26px}
 #end li{display:flex;gap:11px;align-items:center}#end li .pf{width:42px;height:42px}#end li>div{flex:1}
-</style></head><body><div id="app">
+</style><script>/* 只有按 Tab 移動時才顯示焦點框 */addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true)</script></head><body><div id="app">
 <div id="stage" aria-hidden="true"></div>
 <section class="view ph" id="vList"><div class="sbw"></div><header><h1>聊天<small id="clock"></small></h1></header><div class="rooms" id="rooms"></div><button class="pill" id="pillL" hidden></button></section>
 <section class="view ph" id="vRoom" hidden><div class="sbw"></div><header><button class="ib" id="back" aria-label="回聊天列表"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rn"></h2></header><div id="log" aria-live="polite"></div><div id="box"><div class="field" id="field"></div><div class="acts" id="acts"></div><button class="pill" id="pillR" hidden></button></div></section>
