@@ -49,7 +49,7 @@ function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=
     if(choice.down)b('放下手機','down','down')}
   b('送出','send','go');
   const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn}if(low)L.scrollTop=L.scrollHeight}
-function drawList(){sbs();$('clock').innerHTML=freeOn?`${esc(freeOn.t)}<br>還可以傳訊息給 ${freeOn.left} 個人`:'';$('rooms').innerHTML='';
+function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${freeOn.left} 個人`:'';$('rooms').innerHTML='';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
     const m=[...r.m].reverse().find(x=>x.k!=='sys');
     const pv=r.d&&!r.d.busy?`<i>草稿</i> ${esc(r.d.t)}`:freeOn&&freeOn.used.includes(k)?'剛剛聊過了':!m?(freeOn?'還沒傳過訊息':'每天都見面，沒什麼好傳的'):m.k==='gone'?'訊息已收回':m.k==='type'?'正在輸入…':esc((r.c&&m.w!=='me'?P[m.w][0]+'：':'')+m.t);

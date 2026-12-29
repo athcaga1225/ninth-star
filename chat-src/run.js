@@ -261,7 +261,7 @@ function check(s){const er=[],wa=[],E=(w,t)=>er.push(w+'：'+t),W=(w,t)=>wa.push
       case'reply':room(n,t.room);opt(n,t.options,1,3);side(n+' hold',t.hold);side(n+' meet',t.meet);break;
       case'meet':plc(n,t.place);if(!str(t.title))E(n,'要有 title');if(!arr(t.cast)||t.cast.some(c=>!cast[c]))E(n,'cast 要是角色代號清單');lin(n,t.lines);break;case'talk':lin(n,t.lines);break;
       case'choice':opt(n,t.options,2,4);break;case'call':if(!cast[t.with])E(n,`with「${t.with}」不存在`);if(t.place)plc(n,t.place);lin(n,t.lines);break;
-      case'free':if(!str(t.title))E(n,'要有 title');if(!arr(t.people)||!t.people.length)E(n,'要有 people');else t.people.forEach((p,j)=>{const q=n+' 第 '+(j+1)+' 個人';if(!obj(p))return E(q,'格式不對');room(q,p.room);when(q,p.when);opt(q,p.options,1,3);side(q,p)});side(n+' none',t.none);break;
+      case'free':if(t.title!=null&&!str(t.title))E(n,'title 要是文字');if(!arr(t.people)||!t.people.length)E(n,'要有 people');else t.people.forEach((p,j)=>{const q=n+' 第 '+(j+1)+' 個人';if(!obj(p))return E(q,'格式不對');room(q,p.room);when(q,p.when);opt(q,p.options,1,3);side(q,p)});side(n+' none',t.none);break;
       case'if':if(!obj(t.test))E(n,'要有 test');when(n,t.test);steps(n+' then',t.then);steps(n+' else',t.else);break;
       case'unsent':if(t.phone?!cast[t.phone]:!str(t.owner))E(n,'要有 phone（誰的手機，寫角色代號）');if(t.room)room(n,t.room);if(!arr(t.lines)||!t.lines.length)E(n,'要有 lines');else t.lines.forEach((x,j)=>{const q=n+' 第 '+(j+1)+' 句';if(!obj(x)||!str(x.text))return E(q,'要有 text');when(q,x.when)});break;
       case'ending':if(!ends.has(t.id))E(n,`結局「${t.id}」不在 endings 裡`)}

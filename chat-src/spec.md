@@ -86,7 +86,7 @@
 - 顯示或隱藏聊天室：`{"type":"room","id":"a2","hidden":false}`
 
 主動找人
-- `{"type":"free","title":"休息時間，沒有人找你","limit":2,"people":[{"room":"a2","options":[{"text":"玩家先傳的話","then":[ 步驟 ]}],"set":{"asked":"yes"},"then":[ 步驟 ],"last":true}],"none":{"set":{},"then":[ 步驟 ]}}`
+- `{"type":"free","limit":2,"people":[{"room":"a2","options":[{"text":"玩家先傳的話","then":[ 步驟 ]}],"set":{"asked":"yes"},"then":[ 步驟 ],"last":true}],"none":{"set":{},"then":[ 步驟 ]}}`
   options 是玩家可以先傳的話，1 到 3 句。then 是不管傳哪句都會發生的事。last 代表聊完這個人就結束。none 是誰都沒找時發生的事。
 
 見面
