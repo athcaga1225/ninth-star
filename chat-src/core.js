@@ -48,7 +48,7 @@ function drawBox(){sbs();const r=R[cur];if(!r)return;const d=r.d,f=$('field'),L=
     if(choice.alts.length>1)b('換一句','swap','chg');
     if(choice.down)b('放下手機','down','down')}
   b('送出','send','go');
-  const p=$('pillR');p.hidden=!pillFn;if(pillFn){p.textContent=pillFn}if(low)L.scrollTop=L.scrollHeight}
+  if(low)L.scrollTop=L.scrollHeight}
 let topRoom='';
 function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${freeOn.left} 個人`:'';$('rooms').innerHTML='';
   Object.entries(R).filter(([k,r])=>freeOn?freeOn.who.includes(k):!r.hide&&(r.m.some(x=>x.k!=='sys')||r.d)).sort((a,b)=>freeOn?0:b[1].t-a[1].t).forEach(([k,r])=>{
@@ -58,10 +58,10 @@ function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${f
     b.innerHTML=`${faces(k)}<span class="tx"><b>${esc(r.n)}</b><span class="pv">${pv}</span></span><span class="sd">${m?esc(whenOf(r,m)):''}${r.u?`<span class="badge">${r.u}</span>`:''}</span>`;
     b.onclick=()=>open(k);$('rooms').append(b)});
   const top=($('rooms').firstElementChild||{}).textContent;if(top!==topRoom){topRoom=top;$('rooms').scrollTop=0}
-  if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
-  const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
+  if(pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
+  $('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);}
 const draw=pop=>cur?drawRoom(pop):drawList();
-function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(needK&&needK!==k);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
+function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(needK&&needK!==k||pillFn&&!freeOn);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
 function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;hint(false);$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();$('rooms').scrollTop=0;if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
 const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
@@ -96,7 +96,7 @@ async function ask(k,alts,down,hold){await need(k);const a=again();if(a){if(a[0]
 let backHint=false;
 const hint=(on,wait)=>{backHint=!!(on&&wait);$('back').classList.toggle('hint',!!on)};
 async function goBack(){if(turbo)return;hint(true,true);if(!$('bn').hidden&&!$('bn').classList.contains('stay')){const id=run;setTimeout(()=>{if(id===run&&backHint)$('bn').hidden=true},900)}/* 通知不要一直蓋著返回鍵 */await on('pill');hint(false);yes=true}
-async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
+async function pill(t){if(cur&&!turbo){await goBack();toList()}/* 換場按鈕只放在聊天列表 */pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
 async function need(k){if(turbo&&cur!==k)open(k);needK=k;if(cur!==k){draw();if(cur&&$('bn').hidden)hint(true)}while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */
 const APP={cal:['#ffe27a','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],sun:['#a2d7ed','M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7'],time:['#c7dc93','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],pen:['#ffb9d0','M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'],mom:['#f5d3a7','M4 11h16a8 8 0 0 1-16 0zM8 7V4M12 7V3M16 7V4']};
@@ -111,13 +111,15 @@ async function lock(at,where,notes){loc=at;sbs();if(mode!=='meet')strips();const
   await on('card');const h=$('nts').lastChild.getBoundingClientRect();c.hidden=true;yes=false;return h}
 
 /* 見面：點一下看下一句 */
-function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};{const id=run;turbo?strips():setTimeout(()=>{if(id===run)strips()},620)}$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep)$('ml').innerHTML='';$('mf').innerHTML='';if($('meet').fadeEnd)$('meet').fadeEnd();$('meet').hidden=false}
+function face2(at,title,cast,keep){loc=at;crowd={at,who:cast};{const id=run;turbo?strips():setTimeout(()=>{if(id===run)strips()},620)}$('mp').innerHTML=pic(at);$('mt').textContent=title;$('mc').className='cast '+(cast.length>4?'many':'two');$('mc').innerHTML=cast.map(k=>EM[k]).join('');if(!keep){$('ml').innerHTML='';$('ml').style.paddingBottom=''}$('mf').innerHTML='';if($('meet').fadeEnd)$('meet').fadeEnd();$('meet').hidden=false}
 /* 新的一句往上推時平順捲動，不要瞬間跳 */
-const down=()=>{const L=$('ml');L.scrollTo({top:L.scrollHeight,behavior:calm()?'auto':'smooth'})};
+/* 選項收掉後，上面的對話留在原位：少掉的高度先用空白補著，下一句出來再吃掉 */
+const hold2=st=>{const L=$('ml');L.style.paddingBottom='';const base=parseFloat(getComputedStyle(L).paddingBottom),e=L.lastElementChild,n=e&&st>0?st+L.clientHeight-Math.ceil(parseFloat(getComputedStyle(e).marginBottom)+e.getBoundingClientRect().bottom-L.getBoundingClientRect().top+L.scrollTop+base):0;if(n>0)L.style.paddingBottom=base+n+2+'px';L.scrollTop=st};
+const down=()=>{const L=$('ml');if(L.scrollHeight-L.clientHeight-L.scrollTop<5)return;L.scrollTo({top:L.scrollHeight,behavior:calm()?'auto':'smooth'})};
 async function beat(w,t,label,ring){yes=false;
   const L=$('ml'),e=document.createElement('div');
   if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w===ME;e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${ln(t)}</div></div>`}
-  L.append(e);down();$('mf').innerHTML='';const ms=ring?3000/SP:900+t.length*95;
+  {const st=L.scrollTop;L.append(e);hold2(st)}down();$('mf').innerHTML='';const ms=ring?3000/SP:900+t.length*95;
   if(label){await sleep(500);await nextBtn(label);return}
   $('meet').onclick=()=>fire('next');await onAuto('next',ms);$('meet').onclick=null;if(ring)yes=true}
 async function nextBtn(t){const b=document.createElement('button');b.className='next';b.textContent=t;b.onclick=()=>fire('next');$('mf').replaceChildren(b);down();await on('next');b.remove();yes=true}
@@ -126,7 +128,7 @@ async function gate(t){if(turbo||$('app').classList.contains('down'))return;if(!
 async function scene(...a){for(let i=0;i<a.length;i+=2)await beat(a[i],a[i+1])}
 async function pick(o){{const a=again();if(a)return a}const L=$('ml'),w=document.createElement('div');w.className='ch pop';L.onclick=null;$('mf').innerHTML='';
   o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<i>${i+1}</i><span>${ln(t)}</span>`;b.onclick=e=>{e.stopPropagation();fire('c'+i)};w.append(b)});
-  L.append(w);$('meet').classList.add('picking');down();const v=noted(await on('c0','c1','c2','c3'));[...w.children].forEach((b,i)=>b.classList.add('c'+i===v?'sel':'dim'));await sleep(380);if(!calm()){const h=w.offsetHeight;w.style.overflow='hidden';w.animate([{opacity:1,height:h+'px',marginTop:'18px'},{opacity:0,height:h+'px',marginTop:'18px',offset:.45},{opacity:0,height:0,marginTop:0}],{duration:420,easing:'ease-out',fill:'forwards'});await sleep(430,1)}w.remove();$('meet').classList.remove('picking');return v}
+  {const st=L.scrollTop;L.append(w);$('meet').classList.add('picking');hold2(st)}down();const v=noted(await on('c0','c1','c2','c3'));[...w.children].forEach((b,i)=>b.classList.add('c'+i===v?'sel':'dim'));await sleep(380);const st=L.scrollTop;if(!calm()){w.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});await sleep(330,1)}w.remove();$('meet').classList.remove('picking');hold2(st);return v}
 
 /* 通話：來電滑動接聽，接通後逐字打出，講完由玩家掛斷 */
 const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.200-2.200c.3-.3.7-.4 1-.2 1.1.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.4 0 .7-.2 1z"/></svg>';
@@ -135,7 +137,7 @@ function answerBar(){const b=document.createElement('button');b.className='ans';
   b.onpointerdown=e=>{x0=e.clientX;d=0;k.style.transition='none';try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointermove=e=>{if(x0==null||done)return;d=Math.max(0,Math.min(max(),e.clientX-x0));k.style.transform=`translateX(${d}px)`;b.lastChild.style.opacity=1-d/max()*1.6};
   b.onpointerup=b.onpointercancel=()=>{if(x0==null||done)return;x0=null;if(d>max()*.55)go();else if(d>6){k.style.transition='transform .3s '+IOS;k.style.transform='';b.lastChild.style.opacity=''}};
   b.onclick=()=>{if(d<=6)go()};$('cb').replaceChildren(b)}
-async function call(w,at,lines,out){const c=$('call'),id=run;c.classList.remove('on');sbs();
+async function call(w,at,lines,out){const c=$('call'),id=run;c.classList.remove('on');navEnd();sbs();
   $('cw').textContent=P[w][0];$('cs').textContent=out?'撥號中…':'來電';$('ci').innerHTML=EM[w];c.style.setProperty('--c',P[w][1]);$('cp').innerHTML=pic(at);$('cl').innerHTML='';$('cb').innerHTML='';if(!out)answerBar();
   await toPhone(()=>{c.hidden=false});c.hidden=false;await(out?onAuto('ans',2200):on('ans'));
   c.classList.add('on');const h=document.createElement('button');h.className='hang';h.disabled=true;h.innerHTML=`<i>${TEL}</i><span>掛斷</span>`;h.onclick=()=>fire('hang');$('cb').replaceChildren(h);

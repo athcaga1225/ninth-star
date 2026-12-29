@@ -21,7 +21,7 @@ function navApp(app,from,back,under){const b=from.getBoundingClientRect?(from.qu
 function fadeOut(v,ms=320){if(calm()||!v.getClientRects().length){v.hidden=true;return}v.hidden=true;v.classList.add('leave','fade');const a=v.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease',fill:'both'}),e=()=>{v.classList.remove('leave','fade');a.cancel()};a.finished.then(e,()=>{});v.fadeEnd=e}
 /* 拿起手機、放下手機 */
 const phones=()=>[...document.querySelectorAll('#app>.ph,#sbar')].filter(v=>v.getClientRects().length&&getComputedStyle(v).visibility!=='hidden');
-function slide(up){if(calm())return[];const l=phones(),h=Math.max(0,...l.map(v=>v.offsetHeight)),k=[{transform:`translateY(${h+20}px)`},{transform:'none'}];return l.map(v=>v.animate(up?k:k.reverse(),{duration:dur(up?'--t-up':'--t-down'),easing:up?IOS:'cubic-bezier(.4,0,.6,1)',fill:up?'none':'forwards'}))}
+function slide(up){if(calm())return[];const l=phones(),h=Math.max(0,...l.map(v=>v.offsetHeight)),low={transform:`translateY(${h+20}px)`},top={transform:'none'},k=up?[low,top]:[top,low];return l.map(v=>v.animate(k,{duration:dur(up?'--t-up':'--t-down'),easing:up?IOS:'cubic-bezier(.4,0,.6,1)',fill:up?'none':'forwards'}))}
 /* 手勢：聊天室、關係頁往右滑返回；行事曆左右滑換月 */
 function swipe(v,right,left){let s=null;v.addEventListener('touchstart',e=>{const p=e.touches[0];s=e.touches.length>1||e.target.closest('#bn,input,textarea')?null:[p.clientX,p.clientY]},{passive:true});v.addEventListener('touchcancel',()=>s=null);
   v.addEventListener('touchend',e=>{if(!s)return;const p=e.changedTouches[0],x=p.clientX-s[0],y=p.clientY-s[1];s=null;if(Math.abs(x)<70||Math.abs(y)>Math.abs(x)*.6)return;const b=$(x>0?right:left);if(b&&!b.disabled&&!b.hidden)b.click()})}

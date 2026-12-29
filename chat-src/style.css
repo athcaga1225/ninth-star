@@ -123,7 +123,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .cast.many .em{width:40px}.cast.many .em+.em{margin-left:-5px}.cast.two{gap:6px}
 .shead .cap{padding:17px 16px 9px;font-weight:900;font-size:20px;line-height:1.3}
 #ml{flex:1;overflow:auto;background:#fff;border:3px solid var(--line);border-radius:22px;padding:16px 13px;overscroll-behavior:contain}
-.nar{text-wrap:balance;text-align:center;color:#75304f;font-size:16.5px;line-height:1.7;padding:0 6px;margin-top:15px}.nar:first-child{margin-top:0}
+.nar{text-align:center;color:#75304f;font-size:16.5px;line-height:1.7;padding:0 6px;margin-top:15px}.nar:first-child{margin-top:0}
 #mf{flex:none;min-height:54px;display:grid;gap:10px;align-items:center}
 .next{justify-self:center;background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:8px 26px;font-weight:900;color:var(--pink);box-shadow:var(--sh)}
 .next.buzz{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:wig .45s ease-in-out infinite}
@@ -351,3 +351,4 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #back.hint{animation:glow 1.7s ease-out infinite}@keyframes glow{from{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}75%,to{box-shadow:0 3px 0 #f5a3c0,0 0 0 11px #ff7fab00}}
 /* 選項：按下只下移，不變色不縮放；其他選項淡掉，再一起收起來 */
 #ml .opt{transition:translate .1s,opacity .22s}#ml .opt.dim{opacity:0}#ml .opt.sel{background:#fff;animation:none}
+#ml .ch{margin-top:12px;gap:9px}

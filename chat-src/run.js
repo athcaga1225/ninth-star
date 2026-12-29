@@ -30,7 +30,7 @@ async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(
   const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':false);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
 const DO={
-  time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);draw()},
+  time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);if(!(mode==='phone'&&/^(meet|talk|choice)$/.test(after)))draw()},
   place:s=>{loc=s.id;crowd=null;strips()},
   set:s=>{put(s.values);bump(s.add)},
   relation:s=>{relate(s);draw()},
@@ -84,10 +84,10 @@ async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.te
   const id=run;freeOn={t,left:n,who:keys,used};toList();
   while(used.length<n){let v=again();if(v){if(v!=='pill')open(v.slice(5))}else{pillFn=putDown?'不找了，放下手機':'不找了';draw();tools();freeOn_wait=true;try{v=noted(await on('pill',...keys.filter(k=>!used.includes(k)).map(k=>'open:'+k)))}finally{if(id===run)freeOn_wait=false}}pillFn=null;yes=true;
     if(v==='pill')break;const k=v.slice(5);draw();if(await who[k]()===false){toList();continue}
-    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;if(end&&putDown)await pill('放下手機');else{await goBack();toList()}}
+    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;if(end&&putDown){await goBack();freeOn=null;toList();await pill('放下手機')}else{await goBack();toList()}}
   freeOn=null;pillFn=null;keys.forEach(k=>{if(!R[k].m.length)R[k].hide=1});draw();return used}
 /* 沒有送出的話：淡出，切到對方的手機，看完再回來。主角不知道這一段 */
-async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tools();
+async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tools();navEnd();
   const last=lastStep===s,who=P[s.phone],nm=who?who[0]:s.owner||'對方',k=s.room&&R[s.room]?s.room:null,me=P[ME][0];
   if(s.hint&&k&&who&&mode==='phone'&&cur===k)await dots(k,s.phone,2000);
   const e=$('peek');e.style.setProperty('--c',who?who[1]:'#ff7fab');e.className='view in';e.innerHTML=`<div class="pt">${who?face(s.phone):''}<small>${esc(s.when_text||'同一時間')}</small><b>${esc(nm)}${who?'的手機':''}</b></div>`;e.hidden=false;tools();
@@ -172,7 +172,7 @@ function migrate(){try{const t=localStorage.getItem(SKEY);if(t){const s=JSON.par
 const resume=()=>{const v=load(),i=ST.chapters.findIndex(c=>c.id===v.now),rz=v.res&&v.res.c===v.now&&v.res.sig===sig()&&v.res.pos>1?v.res:null;return i>0||i===0&&rz?{i,rz}:null};
 /* ===== 選擇角色 ===== */
 let wk='',WL=[];
-function openWho(){fadeOut($('start'),180);const l=lib().list,src=mineScript()?[[cid,RAW],...Object.entries(l).filter(([i])=>i!==cid)]:[['demo',DEMO]];WL=src.map(([id,s])=>({id,d:dress(s)}));wk=ST.player;lk='';$('we').innerHTML='';$('wg').hidden=true;$('ws').replaceChildren();$('who').hidden=false;$('who').scrollTop=0;$('wl').dataset.k='';drawWho(true);tools()}
+function openWho(){warmFont();fadeOut($('start'),180);const l=lib().list,src=mineScript()?[[cid,RAW],...Object.entries(l).filter(([i])=>i!==cid)]:[['demo',DEMO]];WL=src.map(([id,s])=>({id,d:dress(s)}));wk=ST.player;lk='';$('we').innerHTML='';$('wg').hidden=true;$('ws').replaceChildren();$('who').hidden=false;$('who').scrollTop=0;$('wl').dataset.k='';drawWho(true);tools()}
 function drawWho(first){if(first)WL=WL.map(x=>({id:x.id,d:dress(x.id==='demo'?DEMO:lib().list[x.id])}));const M=new Map();WL.forEach(({d})=>Object.entries(d.cast).forEach(([k,c])=>{if(!c.npc&&!M.has(k))M.set(k,c)}));const of=k=>WL.filter(x=>x.d.player===k);
   /* 換顏色、圖案、名字時只更新內容，卡片不重畫，才不會重播進場動畫 */
   const ks=[...M.keys()].join(),same=first&&$('wl').dataset.k===ks;if(first)$('wl').dataset.k=ks;
@@ -217,7 +217,10 @@ function menu(){const v=load(),n=Math.max(0,ST.chapters.findIndex(c=>c.id===v.no
   const r=resume();$('go').textContent=r?'接著玩 '+ST.chapters[r.i].title:'開始遊戲';$('go').onclick=()=>r?begin(r.i,false,r.rz):openWho();$('fresh').hidden=!r;speed(getSp());
   $('src').textContent=mineScript()?'現在是你匯入的劇本':'現在是示範劇本'}
 /* 從某一年開始：用上次走到那裡的紀錄，沒有就用劇本的預設值 */
-function begin(i,jump,rz){run++;needK=null;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
+/* 字體是分批下載的：先把這份劇本用到的字載好，免得字出來後寬度改變、換行跳動 */
+let fontKey='';
+function warmFont(){if(!document.fonts||!document.fonts.load||fontKey===sig())return;fontKey=sig();const t=[...new Set(JSON.stringify(RAW)+document.body.textContent.slice(0,4000))].join('');[500,700,900].forEach(w=>document.fonts.load(w+' 16px "Chiron GoRound TC"',t).catch(()=>{}))}
+function begin(i,jump,rz){warmFont();run++;needK=null;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
   F={...F,...(i?(v.at||{})[ST.chapters[i].id]:{})};if(jump&&i)(ST.routes||[]).forEach((r,ri)=>{const o=r.options[(v.way||{})[ri]];if(o){quiet=true;gain(o);quiet=false}});
   {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
   strips();['start','end','call','card','meet','imp','peek','cal','who','rel','dbg','open'].forEach(x=>$(x).hidden=true);toList();navEnd();story(i).catch(e=>{if(e!==DEAD)throw e})}
@@ -341,7 +344,7 @@ $('im').onclick=()=>{closeSet();home();openTools()};$('ih').onclick=home;addEven
 $('if').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){imp(await f.text());if($('ir').classList.contains('no'))break}};$('ic').onclick=()=>$('if').click();
 $('cf').onclick=()=>copy(SPEC,$('cf'));
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download=ST.title.replace(/[^\p{L}\p{N}]/gu,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('back').onclick=()=>{if(backHint&&wants.includes('pill'))return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
+$('back').onclick=()=>{if(backHint&&wants.includes('pill'))return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
 {const b=$('bn');let y0=null,dy=0;b.onpointerdown=e=>{y0=e.clientY;dy=0;b.moved=false;try{b.setPointerCapture(e.pointerId)}catch(x){}};
 b.onpointermove=e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>6)b.moved=true;if(b.moved)b.style.cssText=`animation:none;transform:translateY(${dy<0?dy:dy*.2}px)`};
 b.onpointerup=b.onpointercancel=()=>{if(y0==null)return;y0=null;if(!b.moved)return;const m=b.innerHTML;if(dy<-22){b.style.cssText='animation:none;transition:transform .2s,opacity .2s;transform:translateY(-130px);opacity:0';setTimeout(()=>{if(b.innerHTML===m)b.hidden=true;b.style.cssText=''},200)}else b.style.cssText='animation:none;transition:transform .2s;transform:none'}}

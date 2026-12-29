@@ -39,10 +39,21 @@ async def run(p, mode):
         await pg.wait_for_timeout(500);await pg.screenshot(path=f'{SHOT}/list.png');await ev("open('an')");await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{SHOT}/room.png');await ev('toList()')
     # 放得下就要在同一行；放不下只在標點後換行
     ls=await ev("""()=>{const d=document.createElement('div');d.className='nar';d.style.width='340px';$('app').append(d);const n=t=>{d.innerHTML=ln(t);return new Set([...d.children].map(e=>Math.round(e.getBoundingClientRect().top))).size};const r=[n('她蹲著，一層一層地找。'),n('你們找到一包過期的起司。沒有布丁。然後大家都安靜了下來。')];d.remove();return r}""");assert ls==[1,2],('換行不對',ls)
+    # 放下手機：手機和狀態列要一起往下，拿起來一起往上
+    if mode=='正常':
+        for up in (0,1):
+            r=await ev("up=>{const l=slide(!!up),r=l.map(a=>a.effect.getKeyframes().map(k=>k.transform));l.forEach(a=>a.cancel());return r}",up);assert len(r)>=2 and len({str(x) for x in r})==1 and ('none' in r[0][0])!=bool(up),('手機和狀態列方向不同',r)
     # 手勢：右滑返回；直向捲動不能誤觸
     S="(id,x0,y0,x1,y1)=>{const v=document.getElementById(id),T=(x,y)=>new Touch({identifier:1,target:v,clientX:x,clientY:y});v.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[T(x0,y0)],changedTouches:[T(x0,y0)]}));v.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[T(x1,y1)]}))}"
     await ev("open('an')");await pg.wait_for_timeout(500);await ev(f"({S})('vRoom',60,300,150,600)");assert await ev('cur')=='an';await ev(f"({S})('vRoom',60,400,220,410)");assert await ev('cur') is None,'右滑沒有返回'
     await pg.wait_for_timeout(500);await ev('openCal()');m=await pg.inner_text('#cy');await ev(f"({S})('cal',300,400,100,410)");assert m!=await pg.inner_text('#cy'),'左滑沒有換月';await ev('closeCal()')
+    # 選項收掉、下一句出來時，上面的對話不能移動（矮螢幕也一樣）
+    if mode=='正常':
+        await pg.set_viewport_size({'width':395,'height':560})
+        for _ in range(2500):
+            if await ev("document.querySelectorAll('#ml .opt').length"): break
+            await test.play(pg,dict(o=0,r='send',f=['an','lu']),limit=1)
+        await pg.wait_for_timeout(900);d=await ev("()=>new Promise(r=>{const e=$('ml').querySelector('.m .bb'),y=()=>e.getBoundingClientRect().top,a=y();let d=0;document.querySelector('.opt').click();const t=performance.now(),f=()=>{d=Math.max(d,Math.abs(y()-a));performance.now()-t<1700?requestAnimationFrame(f):r(d)};f()})");assert d<1.5,('對話位移',d)
     assert not er,er;print(mode,'通過');await b.close()
 async def main():
     async with async_playwright() as p:
