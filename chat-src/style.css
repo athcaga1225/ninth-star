@@ -22,7 +22,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .rooms{flex:1;overflow:auto;padding:18px 16px 110px;display:flex;flex-direction:column;gap:14px}
 .room{display:flex;gap:12px;align-items:center;width:100%;padding:11px 14px;text-align:left;border-radius:18px;border:2.5px solid var(--line);background:#fff;box-shadow:var(--sh);transition:translate .1s,box-shadow .1s;flex:none}
 .room.new{border-color:var(--pink);background:#ffe6ee;box-shadow:0 4px 0 var(--pink)}
-.room:active,.btn:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0!important}
+.room:active,.btn:active{translate:0 4px}
 .room .tx{flex:1}.room b{display:block;font-size:18px;font-weight:900;line-height:1.35}
 .room .pv{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .room .pv i{font-style:normal;color:var(--pink);font-weight:900}
@@ -58,7 +58,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .field em{font-style:normal;color:#a86483}
 .acts{display:flex;gap:9px}.acts:not(:empty){margin-top:11px}
 .btn,.acts button,.pill,.cb button{min-height:48px;padding:8px 16px;border-radius:999px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh);font-weight:700;transition:translate .1s,box-shadow .1s}
-.acts button:active,.pill:active,.cb button:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0}
+.acts button:active,.pill:active,.cb button:active{translate:0 4px}
 .acts button{flex:1;padding:8px 6px}
 .acts .go,.big{background:var(--pink)!important;border-color:var(--pink)!important;color:#fff;box-shadow:0 4px 0 #9c1645!important;font-weight:900!important}
 .pill{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;color:var(--pink);font-weight:900}
@@ -127,7 +127,7 @@ header small{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 #mf{flex:none;min-height:54px;display:grid;gap:10px;align-items:center}
 .next{justify-self:center;background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:8px 26px;font-weight:900;color:var(--pink);box-shadow:var(--sh)}
 .next.buzz{background:var(--gold);border-color:var(--ink);color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:wig .45s ease-in-out infinite}
-.ch{display:grid;gap:11px;margin-top:18px}.opt{display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 15px 8px 10px;text-align:left;font-weight:700;font-size:17px;line-height:1.4;border-radius:18px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh)}.opt i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px;font-weight:900;color:var(--pink)}.opt:active{translate:0 4px;box-shadow:0 0 0 #f5a3c0}
+.ch{display:grid;gap:11px;margin-top:18px}.opt{display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 15px 8px 10px;text-align:left;font-weight:700;font-size:17px;line-height:1.4;border-radius:18px;border:2.5px solid var(--candy);background:#fff;box-shadow:var(--sh)}.opt i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px;font-weight:900;color:var(--pink)}.opt:active{translate:0 4px}
 .picking #mf{display:none}
 /* 輸入框和按鈕收在同一個框 */
 #box{margin:12px 14px calc(14px + env(safe-area-inset-bottom));padding:12px 12px 16px;background:#fff;border:3px solid var(--line);border-radius:22px}
@@ -205,7 +205,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #hd{position:absolute;z-index:18;left:0;right:0;top:0;height:var(--hh);padding:env(safe-area-inset-top) 12px 0 14px;display:flex;align-items:center;gap:7px;background:var(--soft);border-bottom:3px dashed #fff}
 #hm{flex:none;max-width:40%;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 2px 0 0;font-weight:900;font-size:20px;color:var(--pink);background:none;border:0}#hm svg{flex:none;width:20px;height:20px;fill:var(--pink)}#hl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #hc{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb{flex:none;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:3px 12px;min-height:38px;line-height:1;box-shadow:0 3px 0 #f5a3c0}.hb:active{translate:0 3px;box-shadow:none}#tk{background:var(--gold);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.hb{flex:none;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:2.5px solid var(--candy);border-radius:999px;padding:3px 12px;min-height:38px;line-height:1;box-shadow:0 3px 0 #f5a3c0}.hb:active{translate:0 4px}#tk{background:var(--gold);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 #app.hh .view:not(.ph):not(#peek):not(#start){top:var(--hh)}#app.hh #stage{top:var(--hh)}#app.hh .ph{top:calc(var(--top) + var(--hh))}#app.hh #peek .ph{top:calc(var(--top) + 40px)}
 #app.hh .iv,#app.hh #meet{padding-top:14px}#app.hh #end .pad{padding-top:20px}#app.hh #stage>b{top:10px}#meet>button{display:none}
 /* 檢查結局 */
@@ -298,7 +298,8 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .fade,.fade *{animation-play-state:paused}
 .slide{background:none!important;z-index:3}.zoom{z-index:9;border-color:transparent!important;background-clip:padding-box!important;box-shadow:none!important;border-radius:44px!important}
 #app.down .ph{visibility:hidden}
-.btn,.pill,.next,.room{transition:translate .16s cubic-bezier(.3,1.4,.5,1),box-shadow .16s,scale .16s}.btn.pr,.pill.pr,.next.pr{translate:0 4px;box-shadow:0 0 0 #f5a3c0!important}#rooms .room.pr{background:var(--soft)}
+/* 按下：和 v1 一樣整顆連陰影往下移，不壓扁、不回彈 */
+.btn,.pill,.next,.opt,.hb{transition:translate .1s}.btn.pr,.pill.pr,.next.pr,.opt.pr,.hb.pr{translate:0 4px}#rooms .room.pr{background:var(--soft)}
 /* 開頭 */
 #open{top:calc(var(--top) + var(--hh))!important;z-index:7;align-items:center;justify-content:center;gap:10px;padding:0 24px calc(40px + env(safe-area-inset-bottom));text-align:center;background:var(--cream)}#open small{font-size:15px;font-weight:700;color:var(--mute)}#open h1{font-size:34px;font-weight:900;line-height:1.3;color:var(--pink)}#open p{font-size:17px;line-height:1.7;color:var(--note)}#open .btn{width:min(100%,280px);margin-top:26px}#open>*{animation:hup .6s var(--p2) backwards}#open h1{animation-delay:.12s}#open p{animation-delay:.24s}#open .btn{animation-delay:.36s}
 /* 來電：比照手機的通話畫面 */
