@@ -10,7 +10,12 @@ async function toPhone(show){const a=$('app');if(mode!=='meet'&&!a.classList.con
 /* 收手機：手機往下滑走，露出現場 */
 async function away(){if(turbo||!$('meet').hidden||!$('end').hidden)return;if($('app').classList.contains('down')){fadeOut($('open'),600);return}const id=run,s=slide(false);try{await sleep(400,1)}finally{setTimeout(()=>s.forEach(x=>x.cancel()),id===run?900:0)}}
 const leave=async t=>{await gate(t||(mode==='meet'?'繼續':'放下手機'));await away()};
-async function toMeet(){if(mode!=='meet'){await leave();mode='meet';meetLoc=loc;face2(loc,LN[loc],[ME])}else if(meetLoc!==loc){meetLoc=loc;$('mp').innerHTML=pic(loc);$('mt').textContent=LN[loc]}}
+/* 到現場。who 是這一段會說話的人：換了地點就整個換場（背景、名稱、頭像一起換），同一場只補上新出現的人 */
+async function toMeet(who){const c=[...new Set(who||[])].filter(k=>P[k]),new2=()=>face2(loc,LN[loc],c.length?c:[ME]);
+  if(mode!=='meet'){await leave();mode='meet';const s=stageNow;if(s&&s.at===loc)face2(loc,s.title,[...s.who,...c.filter(k=>k!==ME&&!s.who.includes(k))]);else new2()}
+  else if(meetLoc!==loc){await leave();new2()}
+  else{const add=c.filter(k=>k!==ME&&!stageNow.who.includes(k));if(add.length)castRow([...stageNow.who,...add])}
+  meetLoc=loc}
 let meetLoc='';
 async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=true;
   const got=R[k].m.filter(m=>m.nt);
@@ -19,19 +24,21 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
     if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await sleep(500);continue}await goRoom(k)}await sleep(350)}
     if(w==='note'){sys(k,t);await sleep(1300)}else if(w==='typing')await dots(k,t,1700);
     else if(w==='recall'){const m=[...R[k].m].reverse().find(x=>x.w);if(m)m.k='gone';draw();await sleep(1000)}
-    else if(w===ME){await need(k);mine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
+    else if(w===ME){await sendMine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
 /* 換到別的聊天室一定由玩家按，遊戲不自己跳走 */
 async function goRoom(k){R[k].hide=0;await need(k);yes=false}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
 let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
 function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},stay?6000:3800)}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
-async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],end=i===l.length-1,ring=end&&after==='call';await beat(w,l[i][1],end&&!ring&&label||'',ring)}}
+/* 現場的台詞。最後一句依下一段決定：接按鈕步驟就用它的字，接來電就等電話響，要用手機才寫「拿起手機」，換場寫「繼續」，同一場就自動往下 */
+async function lines(l,label){for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],k=i===l.length-1?ahead(true):null,ring=k==='call';
+  await beat(w,l[i][1],k===null||ring||k==='button'?'':label||(PHONE.test(k)?'拿起手機':/^(meet|ending|)$/.test(k)?'繼續':''),ring,k==='button')}}
 async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
   const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':false);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
   const r=v==='leave'?s.hold:v==='down'?s.meet:o[+v[1]];gain(r);await play(r.then);return v}
 const DO={
-  time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);if(!(mode==='phone'&&/^(meet|talk|choice)$/.test(after)))draw()},
-  place:s=>{loc=s.id;crowd=null;strips()},
+  time:s=>{if(s.date)setDate(s.date);if(s.value)setNow(s.value);if(!(mode==='phone'&&/^(meet|talk|choice)$/.test(ahead(true))))draw()},
+  place:s=>{loc=s.id;strips()},
   set:s=>{put(s.values);bump(s.add)},
   relation:s=>{relate(s);draw()},
   rename:s=>{R[s.room].n=s.name;draw()},
@@ -41,30 +48,45 @@ const DO={
     const gap=t0&&now?(mins(now)-mins(t0)+1440)%1440:1440,big=!used||nd||gap>=120&&gap<1380,full=s.show==='always'||s.show!=='never'&&big;
     const n=s.notes.filter(x=>ok(x.when)),z=n[n.length-1];if(!n.length)return;const kOf=x=>P[x.from]&&(x===z&&s.room||x.room);
     const add=x=>{const k=kOf(x);if(!k)return;R[k].hide=0;touch(k);R[k].m.push({w:x.from,t:x.text,at:now,nt:1});if(cur!==k)R[k].u++};
-    if(s.place){loc=s.place;crowd=null}
+    if(s.place)loc=s.place
     if(!full){await toPhone();used=true;strips();draw();for(const x of n){const k=kOf(x);add(x);draw(cur===k);if(x===z&&k&&s.room){if(cur!==k){if(cur)banner(k,x.text,true);await need(k)}await sleep(500)}else{if(k)banner(k,x.text);else pop(ico(x.from),x.title,x.text);await sleep(1900)}}return}
     const still=mode==='phone'&&!$('app').classList.contains('down');used=true;if(still&&!turbo&&!yes)await pill('鎖上螢幕');$('card').classList.toggle('still',still);if(cur)toList();navEnd();
     const from=await lock(loc,s.date,n.map(x=>{const k=kOf(x);return k?['room:'+k,R[k].n,(R[k].c?P[x.from][0]+'：':'')+x.text]:[x.from,x.title,x.text]}));
     n.forEach(add);if(s.room&&kOf(z)){open(s.room,from);await sleep(500)}else{fadeOut($('card'),320);draw()}},
   event:s=>{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='change')o.p={...(o.p||{}),...pickEv(s)};if(s.do==='add')o.s='on';else if(s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';
     const e=evGet(s.id);if(!s.quiet&&e&&s.do!=='remove'){calNew=true;draw();if(mode==='phone')pop(ico('app:cal'),'行事曆',({add:'新增：',unlock:'新增：',change:'已更改：',cancel:'已取消：'})[s.do]+e.title)}},
-  chat:s=>chat(s.room,L(s.lines)),
+  chat:s=>{const l=L(s.lines);return l.length?chat(s.room,l):0},
   notice:async s=>{const k=s.room;R[k].hide=0;if(s.read){if(cur===k)put(s.read);else R[k].read=s.read}for(const[w,t]of L(s.lines)){if(cur===k)await say(k,w,t);else{push(k,{w,t});if(cur)banner(k,t);await sleep(700)}}},
-  button:async s=>{await toPhone();await pill(s.text)},
+  /* 人在現場就直接在場景底部放按鈕；在手機裡才放在聊天列表 */
+  button:async s=>{if(mode!=='meet'){if(!$('app').classList.contains('down'))return pill(s.text);if(PHONE.test(ahead())){await toPhone();return pill(s.text)}await toMeet()}await nextBtn(s.text)},
   reply:async s=>{await toPhone();await answer(s.room,s)},
-  meet:async s=>{await leave();mode='meet';meetLoc=s.place;if(s.time)setNow(s.time);face2(s.place,s.title,s.cast);await lines(s.lines,s.button)},
-  talk:async s=>{await toMeet();return lines(s.lines,s.button)},
+  meet:async s=>{await leave();mode='meet';meetLoc=s.place;if(s.time)setNow(s.time);face2(s.place,s.title,s.cast);await lines(L(s.lines),s.button)},
+  talk:async s=>{const l=L(s.lines);if(!l.length)return;await toMeet(l.map(x=>x[0]));await lines(l,s.button)},
   choice:async s=>{await toMeet();const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false)),v=await pick(o.map(x=>x.text)),r=o[+v[1]];gain(r);await play(r.then)},
   call:async s=>{await call(s.with,s.place||loc,L(s.lines).flat(),s.outgoing)},
-  free:async s=>{await toPhone();const who={};let last=null;s.people.filter(p=>ok(p.when)).forEach(p=>who[p.room]=async()=>{const v=await answer(p.room,{...p,hold:p.hold||{},free:!p.hold});if(v==='leave')return false;gain(p);await play(p.then);if(p.last)last=p.room});
+  free:async s=>{await toPhone();const who={};let last=null;s.people.filter(p=>ok(p.when)).forEach(p=>who[p.room]=async()=>{freeOn.now=p;const v=await answer(p.room,{...p,hold:p.hold||{},free:!p.hold});if(v==='leave')return false;gain(p);freeOn.now=null;freeOn.more=!p.last&&freeOn.left>1;await play(p.then);if(p.last)last=p.room});
     const used=await free(s.title,s.limit||2,who,s.people.filter(p=>p.last).map(p=>p.room));if(!used.length&&s.none){gain(s.none);await play(s.none.then)}},
   if:s=>play(ok(s.test)?s.then:s.else),
   unsent:s=>unsent(s),
   ending:async s=>{here=false;land();tools();await leave();fin(s.id);throw END}
 };
-/* after：這一步演完接著是什麼，選項裡的步驟演完就看外面那層 */
-let after='';
-async function play(a){const up=after;for(const[i,s]of(a||[]).entries())if(!ok(s.when))missed(s,NM[s.type]||s.type);else{const id=SID.get(s);if(turbo===1&&s.type!=='if'&&!seen.has(id))land();here=seen.has(id);tools();mark();{const n=a.slice(i+1).find(x=>/^(chat|notice|lock|reply|button|call|free|meet|talk|choice|ending|unsent)$/.test(x.type)&&ok(x.when));after=n?n.type==='call'&&n.outgoing?'dial':n.type:up}await DO[s.type](s);if(!seen.has(id)){seen.add(id);keep()}}}
+/* 往後看：下一段真正會演的是什麼。照目前的狀態走過 set、if、time 這些不演出的步驟，只看不改。
+   stop：碰到 button 就停。回傳步驟種類；換了地點的 talk、choice 算 meet；主動打出去的電話算 dial；這一章沒有了回傳空字串 */
+const PHONE=/^(chat|lock|reply|call|dial|free)$/;
+let trail=[];
+function ahead(stop){const keep=[F,EV,quiet,relNew];F={...F};EV=cp(EV);quiet=true;let at=mode==='meet'?meetLoc:loc,now=loc;const has1=a=>(a||[]).some(x=>Array.isArray(x)||ok(x.when)),near=k=>now===at?k:'meet';
+  const scan=(a,i)=>{for(const s of(a||[]).slice(i)){if(!ok(s.when))continue;switch(s.type){
+    case'set':put(s.values);bump(s.add);break;case'relation':relate(s);break;case'place':now=s.id;break;
+    case'event':{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';break}
+    case'if':{const k=scan(ok(s.test)?s.then:s.else,0);if(k)return k;break}
+    case'button':if(stop)return'button';break;
+    case'chat':if(has1(s.lines))return'chat';break;case'lock':if(has1(s.notes))return'lock';break;
+    case'talk':if(has1(s.lines))return near('talk');break;case'choice':return near('choice');
+    case'call':return s.outgoing?'dial':'call';case'reply':case'free':case'meet':case'ending':case'unsent':return s.type}}return''};
+  try{for(let d=trail.length-1;d>=0;d--){const{a,i}=trail[d];let k='';
+    if(d<trail.length-1&&a[i].type==='free'&&freeOn){const p=freeOn.now;if(p){gain(p);k=scan(p.then,0)}if(k)return k;if(p?!p.last&&freeOn.left>1:freeOn.more)return'free'}
+    if(k=scan(a,i+1))return k}return''}finally{[F,EV,quiet,relNew]=keep}}
+async function play(a){const T=trail,f={a:a||[],i:0};T.push(f);try{for(const[i,s]of f.a.entries()){f.i=i;if(!ok(s.when))missed(s,NM[s.type]||s.type);else{const id=SID.get(s);if(turbo===1&&s.type!=='if'&&!seen.has(id))land();here=seen.has(id);tools();mark();await DO[s.type](s);if(!seen.has(id)){seen.add(id);keep()}}}}finally{T.pop()}}
 /* 進度：記住這一章做過的決定和走到第幾句，回來時照著重走一次 */
 let SID=new Map(),seen=new Set(),here=false,beats=0,target=0,chap='',reads=[],back=null;
 function number(){SID=new Map();ST.chapters.forEach(c=>{let n=0;const w=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o)&&FIELDS[o.type])SID.set(o,c.id+':'+n++);Object.values(o).forEach(w)};w(c.steps)})}
@@ -80,11 +102,11 @@ function tools(){const on=i=>!$(i).hidden,play=!on('start')&&!on('imp')&&!on('wh
   $('st').hidden=on('imp')||on('end');$('dc').hidden=!on('who')||WL.length<2;$('tk').hidden=!play||!here||!!turbo||deciding;$('dg').hidden=!play||!dbgOn()}
 
 /* 自己的時間 */
-async function free(t,n,who,last){const putDown=/^(meet|talk|choice|ending)$/.test(after);const used=[],keys=Object.keys(who);if(cur&&!yes)await goBack();n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
+async function free(t,n,who,last){const putDown=()=>/^(meet|talk|choice|ending)$/.test(ahead(true));const used=[],keys=Object.keys(who);if(cur&&!yes)await goBack();n=Math.min(n,keys.length);keys.forEach(k=>R[k].hide=0);
   const id=run;freeOn={t,left:n,who:keys,used};toList();
-  while(used.length<n){let v=again();if(v){if(v!=='pill')open(v.slice(5))}else{pillFn=putDown?'不找了，放下手機':'不找了';draw();tools();freeOn_wait=true;try{v=noted(await on('pill',...keys.filter(k=>!used.includes(k)).map(k=>'open:'+k)))}finally{if(id===run)freeOn_wait=false}}pillFn=null;yes=true;
+  while(used.length<n){let v=again();if(v){if(v!=='pill')open(v.slice(5))}else{pillFn=putDown()?'不找了，放下手機':'不找了';draw();tools();freeOn_wait=true;try{v=noted(await on('pill',...keys.filter(k=>!used.includes(k)).map(k=>'open:'+k)))}finally{if(id===run)freeOn_wait=false}}pillFn=null;yes=true;
     if(v==='pill')break;const k=v.slice(5);draw();if(await who[k]()===false){toList();continue}
-    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;if(end&&putDown){await goBack();freeOn=null;toList();await pill('放下手機')}else{await goBack();toList()}}
+    used.push(k);freeOn.left--;if(last.includes(k))break;const end=used.length>=n;if(mode==='meet'){/* 聊到一半出去見面了：還能找人才回到手機 */if(!end)await toPhone(toList);continue}if(end&&putDown()){await goBack();freeOn=null;toList();await pill('放下手機')}else{await goBack();toList()}}
   freeOn=null;pillFn=null;keys.forEach(k=>{if(!R[k].m.length)R[k].hide=1});draw();return used}
 /* 沒有送出的話：淡出，切到對方的手機，看完再回來。主角不知道這一段 */
 async function unsent(s){if(turbo===2)return;const id=run;here=false;land();tools();navEnd();
@@ -144,14 +166,14 @@ async function story(i){try{for(;i<ST.chapters.length;i++){const c=ST.chapters[i
     const v=load(),at=v.at||{};F={...strs(c.defaults),...F};at[c.id]={...F};const rz=back,prevDay=gdate;back=null;if(c.date)setDate(c.date);const evs=v.evs||{},gd=v.gd||{};evs[c.id]=cp(EV);gd[c.id]=gdate;save({now:c.id,at,evs,gd});if(!rz)save({dl:DL.slice(0,120)});lastDate='';lastStep=c.steps[c.steps.length-1];chap=c.id;beats=0;log=[];li=0;reads=[];target=0;
     clockNew=true;const pv=ST.chapters[i-1];if(pv)Object.values(R).forEach(r=>{if(r.m.length){if(!r.day){const m=[...r.m].reverse().find(x=>x.at);r.day=dayOf(m&&m.at,prevDay||pv.date||'')}r.old=[pv.short||pv.title,dateText(c.date).replace(/^\d+ 年 /,'')||c.title];r.u=0}});
     if(rz){if(rz.rooms)for(const k in rz.rooms)if(R[k])Object.assign(R[k],rz.rooms[k]);seq=1e4;log=rz.log;target=rz.pos;reads=rz.reads||[];turbo=2}else save({rooms:JSON.parse(JSON.stringify(R)),res:null});tools();
-    shown=false;used=false;mode='phone';$('app').classList.add('down');if(rz)$('open').hidden=true;else await cover(c,i);after='';await play(c.steps);
+    shown=false;used=false;mode='phone';$('app').classList.add('down');if(rz)$('open').hidden=true;else await cover(c,i);trail=[];stageNow=null;await play(c.steps);
     land();if(!shown&&nextTitle){await leave();fadeOut($('meet'),500);toList();navEnd()}else if(!shown){await leave();$('meet').hidden=true;mode='phone';const e=$('end');e.innerHTML=`<div class="pad"><div class="paper"><b>${esc(c.title)}</b><h1>這一章結束了</h1></div><button class="btn big" id="nx">${esc(nextTitle||'回首頁')}</button></div>`;e.hidden=false;$('nx').onclick=()=>fire('nx');await on('nx');fadeOut(e,360);toList();navEnd()}}
     home()}catch(e){if(e!==END)throw e}}
 
 /* 開頭：先看到地點、日期和這一章的名字，按了才開始 */
 const dateText=d=>{const m=/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?$/.exec(d||'');return m?`${m[1]} 年`+(m[2]?` ${+m[2]} 月`:'')+(m[3]?` ${+m[3]} 日`:''):''};
 const placeOf=a=>{for(const s of a||[]){if(s.type==='place')return s.id;if(s.place&&/^(lock|meet)$/.test(s.type))return s.place;if(s.type==='talk'||s.type==='choice')break}return null};
-async function cover(c,i){const p=placeOf(c.steps);if(p){loc=p;crowd=null;strips()}const d=dateText(c.date),o=[].concat(c.opening||[]),e=$('open');if(e.fadeEnd)e.fadeEnd();
+async function cover(c,i){const p=placeOf(c.steps);if(p){loc=p;strips()}const d=dateText(c.date),o=[].concat(c.opening||[]),e=$('open');if(e.fadeEnd)e.fadeEnd();
   e.innerHTML=`${d&&d!==c.title?`<small>${d}</small>`:''}<h1>${esc(c.title)}</h1>${o.map(x=>`<p>${ln(x)}</p>`).join('')}<button class="btn big" id="ob">開始</button>`;e.hidden=false;tools();if(!$('peek').hidden){$('peek').innerHTML='';fadeOut($('peek'),700)}$('ob').onclick=()=>fire('ob');await on('ob');yes=true;$('ob').disabled=true;await sleep(250)}
 
 /* 進度 */
@@ -169,7 +191,7 @@ const mineScript=()=>Object.keys(lib().list).length>0;
 function useStory(id){const s=lib().list[id];cid=s?id:'demo';if(s&&LB.cur!==id){LB.cur=id;setLib()}use(s||DEMO);menu();fit()}
 /* 舊版只存一份：搬進劇本庫，進度一起帶走 */
 function migrate(){try{const t=localStorage.getItem(SKEY);if(t){const s=JSON.parse(t),id=sidOf(s);lib().list[id]=s;LB.cur=id;if(setLib()){const r=localStorage.getItem('ninth-star-run');if(r){localStorage.setItem('ninth-star-run:'+id,r);const sp=JSON.parse(r).sp;if(sp!=null)setSp(sp)}localStorage.removeItem(SKEY);localStorage.removeItem('ninth-star-run')}}}catch(e){}}
-const resume=()=>{const v=load(),i=ST.chapters.findIndex(c=>c.id===v.now),rz=v.res&&v.res.c===v.now&&v.res.sig===sig()&&v.res.pos>1?v.res:null;return i>0||i===0&&rz?{i,rz}:null};
+const resume=()=>{const v=load(),i=ST.chapters.findIndex(c=>c.id===v.now),rz=v.res&&v.res.c===v.now&&v.res.sig===sig()&&(v.res.pos>1||(v.res.log||[]).length)?v.res:null;return i>0||i===0&&rz?{i,rz}:null};
 /* ===== 選擇角色 ===== */
 let wk='',WL=[];
 function openWho(){warmFont();fadeOut($('start'),180);const l=lib().list,src=mineScript()?[[cid,RAW],...Object.entries(l).filter(([i])=>i!==cid)]:[['demo',DEMO]];WL=src.map(([id,s])=>({id,d:dress(s)}));wk=ST.player;lk='';$('we').innerHTML='';$('wg').hidden=true;$('ws').replaceChildren();$('who').hidden=false;$('who').scrollTop=0;$('wl').dataset.k='';drawWho(true);tools()}
@@ -222,7 +244,7 @@ let fontKey='';
 function warmFont(){if(!document.fonts||!document.fonts.load||fontKey===sig())return;fontKey=sig();const t=[...new Set(JSON.stringify(RAW)+document.body.textContent.slice(0,4000))].join('');[500,700,900].forEach(w=>document.fonts.load(w+' 16px "Chiron GoRound TC"',t).catch(()=>{}))}
 function begin(i,jump,rz){warmFont();run++;needK=null;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
   F={...F,...(i?(v.at||{})[ST.chapters[i].id]:{})};if(jump&&i)(ST.routes||[]).forEach((r,ri)=>{const o=r.options[(v.way||{})[ri]];if(o){quiet=true;gain(o);quiet=false}});
-  {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
+  {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};/* 章節一開頭就離開：前一章還沒讀的訊息紀錄要留著 */if(i&&!jump&&!rz&&v.now===id&&v.rooms)for(const k in v.rooms)if(R[k]&&v.rooms[k].read)R[k].read=v.rooms[k].read;gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
   strips();['start','end','call','card','meet','imp','peek','cal','who','rel','dbg','open'].forEach(x=>$(x).hidden=true);toList();navEnd();story(i).catch(e=>{if(e!==DEAD)throw e})}
 
 /* ===== 匯入 ===== */
@@ -334,7 +356,7 @@ function imp(t){let s;try{s=parse(t)}catch(e){return report('no','讀不懂這�
   if(r.er.length)return report('no',`有 ${r.er.length} 個問題，還沒有匯入`,r.er);
   const id=sidOf(s);lib().list[id]=s;LB.cur=id;const kept=setLib();
   try{localStorage.removeItem('ninth-star-run:'+id)}catch(e){}
-  {const l=leftover(s);if(l.length)r.wa.unshift(`還留著 ${l.length} 處示範劇本的內容，可能是照抄範例，請 GPT 換掉：${l.slice(0,6).map(x=>'「'+x+'」').join('、')}${l.length>6?'…':''}`)}useStory(id);drawLib();$('ao').hidden=$('ac').hidden=true;$('ao').innerHTML='';$('au').textContent='開始檢查';report('yes','匯入成功：'+P[ME][0]+'，共 '+s.chapters.length+' 章'+(kept?'':'（這個瀏覽器不能存檔，關掉就要重新匯入）'),r.wa);$('it').value='';$('ih').hidden=false}
+  {const l=leftover(s);if(l.length)r.wa.unshift(`還留著 ${l.length} 處示範劇本的內容，可能是照抄範例，請 GPT 換掉：${l.slice(0,6).map(x=>'「'+x+'」').join('、')}${l.length>6?'…':''}`)}useStory(id);drawLib();$('ao').hidden=$('ac').hidden=$('so').hidden=$('sc').hidden=true;$('sa').textContent='開始檢查';$('ao').innerHTML='';$('au').textContent='開始檢查';report('yes','匯入成功：'+P[ME][0]+'，共 '+s.chapters.length+' 章'+(kept?'':'（這個瀏覽器不能存檔，關掉就要重新匯入）'),r.wa);$('it').value='';$('ih').hidden=false}
 async function copy(t,b){const o=b.textContent;let y=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();y=document.execCommand('copy');a.remove()}b.textContent=y?'已複製':'複製失敗';setTimeout(()=>b.textContent=o,1600)}
 /* 設定：打開時劇情停住 */
 let setHeld=false;
@@ -342,7 +364,7 @@ let setFrom=null;
 function openSet(){setFrom=document.activeElement;setHeld=!calOpen;calOpen=true;speed(getSp());$('set').hidden=false;$('sx').focus({preventScroll:true})}
 function closeSet(){if($('set').hidden)return;$('set').hidden=true;if(setFrom&&setFrom.focus)setFrom.focus({preventScroll:true});if(setHeld&&$('cal').hidden&&$('rel').hidden){calOpen=false;const h=held;held=[];h.forEach(f=>f())}setHeld=false}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeSet();closeDbg()}});
-const openTools=()=>{$('ir').className='ir';$('ir').textContent='';$('ce').hidden=$('ih').hidden=true;$('start').hidden=true;$('imp').hidden=false;$('imp').scrollTop=0;drawLib();lk='';$('ao').hidden=$('ac').hidden=true;$('au').textContent='開始檢查';tools()};
+const openTools=()=>{$('ir').className='ir';$('ir').textContent='';$('ce').hidden=$('ih').hidden=true;$('start').hidden=true;$('imp').hidden=false;$('imp').scrollTop=0;drawLib();lk='';$('ao').hidden=$('ac').hidden=$('so').hidden=$('sc').hidden=true;$('sa').textContent='開始檢查';$('au').textContent='開始檢查';tools()};
 $('im').onclick=()=>{closeSet();home();openTools()};$('ih').onclick=home;addEventListener('hashchange',()=>{if(location.hash==='#tools'){home();openTools()}else if(!$('start').hidden)menu()});$('ig').onclick=()=>$('it').value.trim()?imp($('it').value):report('no','還沒有貼上內容',[]);
 $('if').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){imp(await f.text());if($('ir').classList.contains('no'))break}};$('ic').onclick=()=>$('if').click();
 $('cf').onclick=()=>copy(SPEC,$('cf'));

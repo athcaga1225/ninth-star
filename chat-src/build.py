@@ -15,7 +15,7 @@ sample = demo_text.strip()
 for a, b in {'第九封訊息': '（劇本名稱）', '示範劇本': '（副標題）', 'LUMI': '（團名）', '星奈': '角色甲', '白露': '角色乙', '安芮': '角色丙', '夏凜': '角色丁', '南喬': '角色戊'}.items():
     sample = sample.replace(a, b)
 spec = read('spec.md') + '\n## 格式範例\n\n**只用來看格式。角色、團名、台詞、行程和劇情都不可以沿用**，要全部換成自己的內容；輸出前請確認沒有留下範例的任何一句話。\n\n```json\n' + sample + '\n```\n'
-code = ''.join(read(f) for f in ('core.js', 'nav.js', 'rel.js', 'audit.js', 'run.js'))
+code = ''.join(read(f) for f in ('core.js', 'nav.js', 'rel.js', 'audit.js', 'speech.js', 'run.js'))
 consts = {
     'ICON': data('icons.json'),          # 大頭圖案
     'INAME': data('icon-names.json'),    # 圖案的中文名稱

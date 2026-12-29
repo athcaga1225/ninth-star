@@ -13,6 +13,8 @@ python3 test_calendar.py     # 行事曆與暫停
 python3 test_choose.py       # 選角色、多份劇本、外觀
 python3 test_endings.py      # 檢查結局
 python3 test_relations.py    # 關係與數值
+python3 test_scene.py        # 見面、手機、群組、私訊、結局之間的轉場與接回
+python3 test_speech.py       # 檢查口語
 python3 check_ui.py          # 四種尺寸的版面檢查
 ```
 
@@ -26,6 +28,7 @@ python3 check_ui.py          # 四種尺寸的版面檢查
 | `nav.js` | 拿起放下手機、頁面切換動畫與滑動手勢 |
 | `rel.js` | 關係頁、除錯 |
 | `audit.js` | 結局檢查 |
+| `speech.js` | 口語檢查，規則都在 `SAY`，不連任何服務 |
 | `run.js` | 劇本執行、匯入檢查、首頁與設定 |
 | `spec.md` | 給劇本作者的 JSON 格式說明 |
 | `data/` | 大頭圖案、場景插圖、示範劇本（虛構測試角色） |
