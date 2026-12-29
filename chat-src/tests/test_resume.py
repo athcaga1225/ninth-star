@@ -30,5 +30,9 @@ async def main():
             await ev("()=>new Promise((ok,no)=>{const t0=Date.now(),h=setInterval(()=>{if(chap==='2016'&&!$('open').hidden){clearInterval(h);ok()}else if(Date.now()-t0>25000){clearInterval(h);no(Error('走不到下一章'))}else if(fast)fast()},1)})")
             await pg.wait_for_timeout(1200);assert await pg.is_visible('#ob') and await ev("$('peek').hidden"),('下一章開頭沒出現',ms)
             await ev("d=>{home();localStorage.setItem(PKEY(),d);menu()}",d);await test.start(pg)
+        # 返回鍵：提示返回時回首頁再重玩，仍然要能按；通知不能一直蓋著它
+        await ev("home();localStorage.removeItem(PKEY());menu()");await test.start(pg);await until("backHint");await ev("home();localStorage.removeItem(PKEY());menu()");await test.start(pg)
+        await until("cur==='all'&&R.all.m.length>2");await pg.click('#back',timeout=5000);await pg.wait_for_function("!cur",timeout=3000)
+        await ev("open('all')");await until("backHint");await pg.wait_for_timeout(1300);await pg.click('#back',timeout=1500);await pg.wait_for_function("!cur",timeout=3000)
         assert not er,er;print('通過')
 if __name__=='__main__': asyncio.run(main())

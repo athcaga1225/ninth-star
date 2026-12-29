@@ -59,8 +59,8 @@ function drawList(){sbs();$('clock').innerHTML=freeOn?`還可以傳訊息給 ${f
   if(freeOn&&pillFn){const e=document.createElement('button');e.className='btn stop';e.textContent=pillFn;e.onclick=()=>fire('pill');$('fs').replaceChildren(e)}else $('fs').replaceChildren();
   const p=$('pillL');$('dk').hidden=!!pillFn&&!freeOn;$('dv').classList.toggle('new',calNew);$('dr').hidden=!ST.relations;$('dr').classList.toggle('new',relNew);p.hidden=!pillFn||!!freeOn;if(pillFn){p.textContent=pillFn}}
 const draw=pop=>cur?drawRoom(pop):drawList();
-function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
-function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
+function open(k,from){const mv=!from&&!turbo&&seenNow($('vList'));cur=k;R[k].u=0;if(!backHint)hint(false);$('bn').hidden=true;if(R[k].read){put(R[k].read);R[k].read=null;if(turbo!==2){reads.push([beats,k]);keep()}}$('vList').hidden=true;$('vRoom').hidden=false;drawRoom();if(mv)navPush($('vRoom'),$('vList'));if(from)navApp($('vRoom'),from,false,$('card'));fire('open:'+k)}
+function toList(){const mv=!turbo&&seenNow($('vRoom'));cur=null;hint(false);$('bn').hidden=true;$('vRoom').hidden=true;$('vList').hidden=false;drawList();if(mv)navPush($('vRoom'),$('vList'),true)}
 /* 時間：訊息一則一則往前走，大約每 8 秒的對話過一分鐘 */
 const dot=()=>{const n=Object.entries(R).reduce((s,[k,r])=>s+(k!==cur&&!r.hide?+r.u||0:0),0),b=$('back');b.classList.toggle('new',n>0);b.dataset.n=n>99?'99+':n;b.setAttribute('aria-label','回聊天列表'+(n?`，${n} 則未讀`:''))};
 let seq=0,drift=0,acc=0,clockNew=true;
@@ -86,7 +86,8 @@ async function ask(k,alts,down,hold){await need(k);const a=again();if(a){if(a[0]
   wantOut=false;asking=hold==='free'?k:null;await draft(k,alts[0]);if(wantOut){wantOut=false;asking=null;return noted('leave')}choice={room:k,alts,i:0,down,hold};draw();const v=noted(await on('c0','c1','c2','leave','down'));asking=null;return v}
 /* 看完了等玩家自己按左上角返回（或往右滑），返回鍵會輕輕提示 */
 let backHint=false;
-async function goBack(){if(turbo)return;backHint=true;$('back').classList.add('hint');try{await on('pill')}finally{backHint=false;$('back').classList.remove('hint')}yes=true}
+const hint=(on,wait)=>{backHint=!!(on&&wait);$('back').classList.toggle('hint',!!on)};
+async function goBack(){if(turbo)return;hint(true,true);if(!$('bn').hidden&&!$('bn').classList.contains('stay')){const id=run;setTimeout(()=>{if(id===run&&backHint)$('bn').hidden=true},900)}/* 通知不要一直蓋著返回鍵 */await on('pill');hint(false);yes=true}
 async function pill(t){pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
 async function need(k){if(turbo&&cur!==k)open(k);needK=k;while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */

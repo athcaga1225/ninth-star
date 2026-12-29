@@ -323,7 +323,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #app.down #sbar,#app:has(:is(#start,#who,#imp,#end,#meet,#peek,#open):not([hidden])) #sbar{visibility:hidden}#app:has(#call:not([hidden])) #sbar .sb{color:#fff}#app:has(#call:not([hidden])) #sbar .sb i{background:#170512}
 #back.hint{animation:hint 1.5s ease-in-out infinite}@keyframes hint{0%,100%{box-shadow:0 3px 0 #f5a3c0,0 0 0 0 #ff7fab99}60%{box-shadow:0 3px 0 #f5a3c0,0 0 0 11px #ff7fab00}}
 /* 不找了：固定在下方選單上面，不跟著列表跑 */
-#fs:empty{display:none}#fs{flex:none;padding:10px 16px 12px;background:var(--cream);border-top:2px solid var(--line)}#fs .stop{width:100%;margin:0;display:block}
+#fs:empty{display:none}#fs{flex:none;padding:8px 16px 14px;background:var(--cream)}#fs .stop{width:100%;margin:0;display:block}
 /* 接通後只留名字和時間；講完才出現掛斷 */
 #call.on #ci{display:none}#cb .hang:disabled{visibility:hidden}#call.on #cl{margin-top:26px}
 .pe{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}.pe .btn{width:min(100%,280px);animation:fadein .6s .15s backwards}
@@ -337,3 +337,5 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #ml .m.pop,#ml .nar.pop{animation:mlin .4s ease-out backwards}@keyframes mlin{from{opacity:0}}
 #peek.in .pt{animation:none;position:absolute;left:0;right:0;top:36%}.pt .pf .em{width:62px;height:62px}#peek.leave[hidden]{display:block!important}
 #vList header h1{flex:1;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap}#clock:not(:empty){margin:0;text-align:right;white-space:normal;font-size:13.5px}
+/* 隔線只留在兩個人之間，細一點 */
+#rooms .room::after,#rb li::after{height:1px;left:16px;right:16px}#rooms .room:last-of-type::after,#rb li:last-child::after{display:none}#dk{border-top-width:1px}

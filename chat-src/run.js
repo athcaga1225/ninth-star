@@ -24,7 +24,7 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
 async function goRoom(k){if(!turbo)await pill(`打開「${R[k].n}」`);yes=false;open(k)}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
 let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
-function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);if(!stay)bt=setTimeout(()=>b.hidden=true,3800)}
+function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},stay?6000:3800)}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
 async function lines(a,label){const l=L(a);for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],z=i===l.length-1&&label;await beat(w,l[i][1],z||'')}}
 async function answer(k,s){R[k].hide=0;const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false));if(cur!==k){R[k].d=null;await goRoom(k)}
   const v=await ask(k,o.map(x=>x.text),!!s.meet,s.free?'free':false);R[k].d=null;if(v!=='down'&&!(s.free&&v==='leave')){draw();await sleep(700)}
@@ -200,7 +200,7 @@ function drawLib(){const l=lib().list,k=Object.keys(l);$('sl').replaceChildren(.
   const x=btn('刪除',()=>{if(!x.dataset.y){x.dataset.y=1;x.textContent='確定刪除';return}delete l[id];if(LB.cur===id)LB.cur=Object.keys(l)[0]||'';setLib();try{localStorage.removeItem('ninth-star-run:'+id)}catch(z){}useStory(LB.cur);lk='';drawLib()},'btn sb2 sd');e.append(x);return e}))}
 
 
-function home(){run++;navEnd();turbo=0;here=false;chap='';freeOn_wait=false;calOpen=false;held=[];clearTimeout(bt);$('bn').hidden=true;$('peek').innerHTML='';['end','call','card','meet','imp','peek','cal','who','set','rel','dbg','open'].forEach(i=>$(i).hidden=true);menu();$('start').hidden=false;$('start').scrollTop=0;fit();tools()}
+function home(){run++;navEnd();hint(false);asking=null;wantOut=false;turbo=0;here=false;chap='';freeOn_wait=false;calOpen=false;held=[];clearTimeout(bt);$('bn').hidden=true;$('peek').innerHTML='';['end','call','card','meet','imp','peek','cal','who','set','rel','dbg','open'].forEach(i=>$(i).hidden=true);menu();$('start').hidden=false;$('start').scrollTop=0;fit();tools()}
 function fin(id){$('meet').hidden=true;const E=ST.endings,e=E.find(x=>x.id===id),seen=[...new Set([...(load().ends||[]),id])];save({ends:seen,now:'',res:null});chap='';
   $('end').innerHTML=`<div class="pad"><div class="paper"><b>${esc(e.tag||'結局')}</b><h1>${esc(e.title)}</h1><p class="txt">${esc(e.text)}</p></div><h2>看過的結局 ${seen.filter(i=>E.some(x=>x.id===i)).length} / ${E.length}</h2><ul>${E.map(x=>`<li><div>${seen.includes(x.id)?esc(x.title):'？？？'}<small>${esc(seen.includes(x.id)?x.tag||'':x.hint||'')}</small></div></li>`).join('')}</ul><button class="btn big" id="again">回首頁</button></div>`;
   $('end').hidden=false;$('end').scrollTop=0;tools();$('again').onclick=home}
@@ -216,7 +216,7 @@ function menu(){const v=load(),n=Math.max(0,ST.chapters.findIndex(c=>c.id===v.no
   const r=resume();$('go').textContent=r?'接著玩 '+ST.chapters[r.i].title:'開始遊戲';$('go').onclick=()=>r?begin(r.i,false,r.rz):openWho();$('fresh').hidden=!r;speed(getSp());
   $('src').textContent=mineScript()?'現在是你匯入的劇本':'現在是示範劇本'}
 /* 從某一年開始：用上次走到那裡的紀錄，沒有就用劇本的預設值 */
-function begin(i,jump,rz){run++;asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
+function begin(i,jump,rz){run++;hint(false);asking=null;wantOut=false;$('peek').innerHTML='';used=false;turbo=0;deciding=here=false;back=rz?{...rz,rooms:load().rooms}:null;seen=new Set(load().seen||[]);['start','who','end'].forEach(x=>{if(!$(x).hidden)fadeOut($(x),360)});$('bn').hidden=true;fresh();yes=false;relNew=false;DM=[];const v=load();DL=i||rz?v.dl||[]:[];F=relStart();for(let k=0;k<=i;k++)F={...F,...strs(ST.chapters[k].defaults)};
   F={...F,...(i?(v.at||{})[ST.chapters[i].id]:{})};if(jump&&i)(ST.routes||[]).forEach((r,ri)=>{const o=r.options[(v.way||{})[ri]];if(o){quiet=true;gain(o);quiet=false}});
   {const id=ST.chapters[i].id,e=(v.evs||{})[id];EV=i&&e?cp(e):{o:{}};gdate=i&&(v.gd||{})[id]||'';calNew=calOpen=false;held=[];if(i&&!e)turbo=2,(ST.chapters[i].startEvents||[]).forEach(x=>DO.event({...x,quiet:true})),turbo=0}
   strips();['start','end','call','card','meet','imp','peek','cal','who','rel','dbg','open'].forEach(x=>$(x).hidden=true);toList();navEnd();story(i).catch(e=>{if(e!==DEAD)throw e})}
@@ -340,7 +340,7 @@ $('im').onclick=()=>{closeSet();home();openTools()};$('ih').onclick=home;addEven
 $('if').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){imp(await f.text());if($('ir').classList.contains('no'))break}};$('ic').onclick=()=>$('if').click();
 $('cf').onclick=()=>copy(SPEC,$('cf'));
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download=ST.title.replace(/[^\p{L}\p{N}]/gu,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('back').onclick=()=>{if(backHint)return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
+$('back').onclick=()=>{if(backHint&&wants.includes('pill'))return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('pillL').onclick=$('pillR').onclick=()=>fire('pill');$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
 {const b=$('bn');let y0=null,dy=0;b.onpointerdown=e=>{y0=e.clientY;dy=0;b.moved=false;try{b.setPointerCapture(e.pointerId)}catch(x){}};
 b.onpointermove=e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>6)b.moved=true;if(b.moved)b.style.cssText=`animation:none;transform:translateY(${dy<0?dy:dy*.2}px)`};
 b.onpointerup=b.onpointercancel=()=>{if(y0==null)return;y0=null;if(!b.moved)return;const m=b.innerHTML;if(dy<-22){b.style.cssText='animation:none;transition:transform .2s,opacity .2s;transform:translateY(-130px);opacity:0';setTimeout(()=>{if(b.innerHTML===m)b.hidden=true;b.style.cssText=''},200)}else b.style.cssText='animation:none;transition:transform .2s;transform:none'}}
