@@ -42,9 +42,9 @@
  "dorm3": "三人房",
  "dorm3@night": "三人房",
  "dorm3@off": "三人房",
- "dorm1b": "另一間單人房",
- "dorm1b@night": "另一間單人房",
- "dorm1b@off": "另一間單人房",
+ "dorm1b": "隔間單人房",
+ "dorm1b@night": "隔間單人房",
+ "dorm1b@off": "隔間單人房",
  "kitchen1": "舊宿舍廚房",
  "kitchen3": "新家廚房",
  "dorm6": "練習生宿舍",
@@ -88,5 +88,8 @@
  "street@rain": "街上",
  "street@day-rain": "街上",
  "stage@rehearsal": "舞台",
- "concert@rehearsal": "演唱會"
+ "concert@rehearsal": "演唱會",
+ "dorm1c": "單人房",
+ "dorm1c@night": "單人房",
+ "dorm1c@off": "單人房"
 }
