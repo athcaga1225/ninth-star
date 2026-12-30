@@ -220,7 +220,9 @@ async function dice(){if(rolling)return;rolling=1;const b=[...$('wl').children],
 /* 劇本工具裡的清單 */
 function drawLib(){const l=lib().list,k=Object.keys(l);$('sl').replaceChildren(...k.map(id=>{const d=dress(l[id]),c=d.cast[d.player],e=document.createElement('div');e.className='sr';e.innerHTML=`<span class="pf" style="--c:${c.color}">${icSvg(c.icon,c.color)}</span><div><b>${esc((d.title||'').trim()||c.name)}</b><small>${k.filter(z=>l[z].title===l[id].title).length>1?esc(c.name)+'・':''}${d.chapters.length} 章${id===cid?'・使用中':''}</small></div>`;
   if(id!==cid)e.append(btn('使用',()=>{useStory(id);lk='';drawLib();tools()},'btn sb2'));
-  const x=btn('刪除',()=>{if(!x.dataset.y){x.dataset.y=1;x.textContent='確定刪除';return}delete l[id];if(LB.cur===id)LB.cur=Object.keys(l)[0]||'';setLib();try{localStorage.removeItem('ninth-star-run:'+id)}catch(z){}useStory(LB.cur);lk='';drawLib()},'btn sb2 sd');e.append(x);return e}))}
+  const x=btn('刪除',()=>{if(!x.dataset.y){/* 先變紅色；四秒沒按或點了別的地方就取消，連點太快也不算 */
+    x.dataset.y=performance.now();x.textContent='確定刪除';x.classList.add('del');const off=e=>{if(e&&x.contains(e.target))return;clearTimeout(t);removeEventListener('pointerdown',off,true);delete x.dataset.y;x.textContent='刪除';x.classList.remove('del')},t=setTimeout(off,4000);addEventListener('pointerdown',off,true);return}
+    if(performance.now()-x.dataset.y<400)return;delete l[id];if(LB.cur===id)LB.cur=Object.keys(l)[0]||'';setLib();try{localStorage.removeItem('ninth-star-run:'+id)}catch(z){}useStory(LB.cur);lk='';drawLib()},'btn sb2 sd');e.append(x);return e}))}
 
 
 function home(){run++;if(location.hash==='#tools')history.replaceState(null,'',location.pathname+location.search);navEnd();hint(false);asking=null;wantOut=false;turbo=0;here=false;chap='';freeOn_wait=false;calOpen=false;held=[];clearTimeout(bt);$('bn').hidden=true;$('peek').innerHTML='';['end','call','card','meet','imp','peek','cal','who','set','rel','dbg','open'].forEach(i=>$(i).hidden=true);menu();$('start').hidden=false;$('start').scrollTop=0;fit();tools()}
