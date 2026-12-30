@@ -82,6 +82,14 @@ async def main():
         await pg.click('#sc')
         cp = await ev("CP")
         assert '我無法告訴你' in cp and '第一章' in cp and '只要回有改的句子' in cp, cp[:300]
+        async with pg.expect_download() as d:
+            await pg.click('#sm')
+        f = await d.value
+        md = open(await f.path(), encoding='utf-8').read()
+        assert f.suggested_filename == '口語測試_口語檢查.md' and md.startswith('# 口語測試') and '\n## 怎麼改\n' in md and '  - 原句：我無法告訴你' in md and '```json' in md, (f.suggested_filename, md[:400])
+        async with pg.expect_download() as d:
+            await pg.click('#dl')
+        json.load(open(await (await d.value).path(), encoding='utf-8'))
         await ev("document.getElementById('sa').scrollIntoView()")
         await pg.wait_for_timeout(200)
         await pg.screenshot(path=TMP + '/speech.png')
