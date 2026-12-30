@@ -16,6 +16,7 @@ python3 test_relations.py    # 關係與數值
 python3 test_scene.py        # 見面、手機、群組、私訊、結局之間的轉場與接回
 python3 test_speech.py       # 檢查口語
 python3 test_tap.py          # 按鈕點一下就有反應
+python3 test_acted.py        # 見面選項選完演出、場景不放自己
 python3 test_fix.py          # 只換台詞、略過句子、重新匯入保留進度
 python3 check_ui.py          # 四種尺寸的版面檢查
 ```

@@ -114,7 +114,8 @@ async function lock(at,where,notes){loc=at;sbs();if(mode!=='meet')strips();const
   await on('card');const h=$('nts').lastChild.getBoundingClientRect();c.hidden=true;yes=false;return h}
 
 /* 見面：點一下看下一句 */
-function castRow(who){stageNow.who=who;$('mc').className='cast '+(who.length>4?'many':'two');$('mc').innerHTML=who.map(k=>EM[k]).join('')}
+/* 場景上只放玩家看得到的人，不放自己 */
+function castRow(who){stageNow.who=who;who=who.filter(k=>k!==ME);$('mc').className='cast '+(who.length>4?'many':'two');$('mc').innerHTML=who.map(k=>EM[k]).join('')}
 function face2(at,title,cast,keep){const was=!$('meet').hidden;loc=at;stageNow={at,title,who:cast};{const id=run;turbo||was?strips():setTimeout(()=>{if(id===run)strips()},620)}$('mp').innerHTML=pic(at);$('mt').textContent=title;castRow(cast);
   if(was&&!calm())['mp','mt','mc'].forEach(i=>$(i).animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'}));if(!keep){$('ml').innerHTML='';$('ml').style.paddingBottom=''}$('mf').innerHTML='';if($('meet').fadeEnd)$('meet').fadeEnd();$('meet').hidden=false}
 /* 新的一句往上推時平順捲動，不要瞬間跳 */
@@ -123,7 +124,7 @@ const hold2=st=>{const L=$('ml');L.style.paddingBottom='';const base=parseFloat(
 const down=()=>{const L=$('ml');if(L.scrollHeight-L.clientHeight-L.scrollTop<5)return;L.scrollTo({top:L.scrollHeight,behavior:calm()?'auto':'smooth'})};
 async function beat(w,t,label,ring,quick){yes=false;
   const L=$('ml'),e=document.createElement('div');
-  if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w===ME;e.className='m pop'+(me?' me':'');e.innerHTML=`${face(w)}<div class="bd" style="--c:${P[w][1]}"><div class="nm">${P[w][0]}</div><div class="bb">${ln(t)}</div></div>`}
+  if(w==='n'){e.className='nar pop';e.innerHTML=ln(t)}else{const me=w===ME;e.className='m pop'+(me?' me':'');/* 自己的話只有右邊的對話框，和手機裡一樣 */e.innerHTML=`${me?'':face(w)}<div class="bd" style="--c:${P[w][1]}">${me?'':`<div class="nm">${P[w][0]}</div>`}<div class="bb">${ln(t)}</div></div>`}
   {const st=L.scrollTop;L.append(e);hold2(st)}down();$('mf').innerHTML='';const ms=ring?3000/SP:900+t.length*95;
   if(label){await sleep(500);await nextBtn(label);return}
   if(quick){await sleep(500);return}

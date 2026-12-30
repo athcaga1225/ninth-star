@@ -4,6 +4,13 @@ const sys=(k,t)=>{R[k].m.push({k:'sys',t});draw(cur===k)};
 const has=(v,x)=>Array.isArray(x)?x.map(String).includes(v):x&&typeof x==='object'?(x.min==null||+v>=x.min)&&(x.max==null||+v<=x.max)&&(x.not==null||!has(v,x.not))&&(x.min==null&&x.max==null||v!==''):v===String(x);
 const ok=w=>!w||Object.entries(w).every(([k,x])=>has(k.startsWith('event:')?evState(k.slice(6)):F[k]==null?'':String(F[k]),x));
 const L=a=>(a||[]).filter(x=>Array.isArray(x)||ok(x.when)||(missed(x,'台詞「'+x.text+'」'),false)).map(x=>Array.isArray(x)?x:[x.who,x.text]);
+/* 見面時選了選項，先把它演出來：「」裡是說出口的話，放進玩家的對話框；其他是動作，用一句描述帶過。
+   劇本後面已經自己寫了同一句就不重複 */
+const TALK=/^[我妳]|[？！?!]$|[啊啦喔哦欸吧嗎呢耶嘛唷呀][。…~～]*$/;
+function actedParts(t){const out=[],say=x=>out.push([ME,x]),act=x=>{x=x.replace(/^[\s，、：:]+|[\s，、：:]+$/g,'');if(!x||/^[。…！？!?.]+$/.test(x))return;/「|」/.test(x)||!TALK.test(x)?out.push(['n',(/^你/.test(x)?'':'你')+x+(/[。！？…!?～~]$/.test(x)?'':'。')]):say(x)};
+  String(t).split(/(「[^」]*」)/).forEach(x=>/^「[^」]+」$/.test(x)?say(x.slice(1,-1)):act(x));return out}
+function acted(o){const f=[];for(const s of o.then||[]){if(!ok(s.when))continue;if(s.type==='talk')f.push(...L(s.lines).slice(0,2));else if(/^(set|time|event|relation)$/.test(s.type))continue;break}
+  const N=x=>x.replace(/[\s，。、！？…!?～~「」]/g,'');return actedParts(o.text).filter(([w,t])=>!f.some(([k,x])=>w===ME?k===ME&&N(x)===N(t):k==='note'&&/^你/.test(x)&&N(x).slice(0,3)===N(t).slice(0,3)))}
 const END={};let nextTitle='';
 /* 拿出手機：從現場拿起來要玩家自己按；show 可以先放好鎖定畫面或來電，讓手機一次滑上來 */
 async function toPhone(show){const a=$('app');if(mode!=='meet'&&!a.classList.contains('down'))return;await gate('拿起手機');mode='phone';a.classList.remove('down');if(show)show();fadeOut($('meet'),420);fadeOut($('open'),700);slide(true);await sleep(520,1)}
@@ -62,7 +69,7 @@ const DO={
   reply:async s=>{await toPhone();await answer(s.room,s)},
   meet:async s=>{await leave();mode='meet';meetLoc=s.place;if(s.time)setNow(s.time);face2(s.place,s.title,s.cast);await lines(L(s.lines),s.button)},
   talk:async s=>{const l=L(s.lines);if(!l.length)return;await toMeet(l.map(x=>x[0]));await lines(l,s.button)},
-  choice:async s=>{await toMeet();const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false)),v=await pick(o.map(x=>x.text)),r=o[+v[1]];gain(r);await play(r.then)},
+  choice:async s=>{await toMeet();const o=s.options.filter(x=>ok(x.when)||(missed(x,'選項「'+x.text+'」'),false)),v=await pick(o.map(x=>x.text)),r=o[+v[1]];gain(r);for(const[w,t]of acted(r))await beat(w,t);await play(r.then)},
   call:async s=>{await call(s.with,s.place||loc,L(s.lines).flat(),s.outgoing)},
   free:async s=>{await toPhone();const who={};let last=null;s.people.filter(p=>ok(p.when)).forEach(p=>who[p.room]=async()=>{freeOn.now=p;const v=await answer(p.room,{...p,hold:p.hold||{},free:!p.hold});if(v==='leave')return false;gain(p);freeOn.now=null;freeOn.more=!p.last&&freeOn.left>1;await play(p.then);if(p.last)last=p.room});
     const used=await free(s.title,s.limit||2,who,s.people.filter(p=>p.last).map(p=>p.room));if(!used.length&&s.none){gain(s.none);await play(s.none.then)}},
@@ -219,8 +226,8 @@ async function dice(){if(rolling)return;rolling=1;const b=[...$('wl').children],
   rolling=0;if($('who').hidden)return;wk='';pickWho(b[end%b.length].dataset.k);cheer(b[end%b.length],P[ME][1])}
 /* 劇本工具裡的清單 */
 function drawLib(){const l=lib().list,k=Object.keys(l);$('sl').replaceChildren(...k.map(id=>{const d=dress(l[id]),c=d.cast[d.player],e=document.createElement('div');e.className='sr';e.innerHTML=`<span class="pf" style="--c:${c.color}">${icSvg(c.icon,c.color)}</span><div><b>${esc((d.title||'').trim()||c.name)}</b><small>${k.filter(z=>l[z].title===l[id].title).length>1?esc(c.name)+'・':''}${d.chapters.length} 章${id===cid?'・使用中':''}</small></div>`;
-  if(id!==cid)e.append(btn('使用',()=>{useStory(id);lk='';drawLib();tools()},'btn sb2'));
-  const x=btn('移除',()=>{delete l[id];if(LB.cur===id)LB.cur=Object.keys(l)[0]||'';setLib();try{localStorage.removeItem('ninth-star-run:'+id)}catch(z){}useStory(LB.cur);lk='';drawLib()},'btn sb2 sd low');e.append(x);return e}))}
+  if(id!==cid)e.append(btn('使用',()=>{$('ir').className='ir';$('ir').textContent='';$('ce').hidden=$('ud').hidden=$('ih').hidden=true;lk='';refresh(id);tools()},'btn sb2'));
+  const x=btn('移除',()=>{delete l[id];if(LB.cur===id)LB.cur=Object.keys(l)[0]||'';setLib();try{localStorage.removeItem('ninth-star-run:'+id)}catch(z){}/* 上一份的提示、檢查結果都不留 */$('ir').className='ir';$('ir').textContent='';$('ce').hidden=$('ud').hidden=$('ih').hidden=true;UNDO=null;lk='';refresh(LB.cur)},'btn sb2 sd low');e.append(x);return e}))}
 
 
 function home(){run++;if(location.hash==='#tools')history.replaceState(null,'',location.pathname+location.search);navEnd();hint(false);asking=null;wantOut=false;turbo=0;here=false;chap='';freeOn_wait=false;calOpen=false;held=[];clearTimeout(bt);$('bn').hidden=true;$('peek').innerHTML='';['end','call','card','meet','imp','peek','cal','who','set','rel','dbg','open'].forEach(i=>$(i).hidden=true);menu();$('start').hidden=false;$('start').scrollTop=0;fit();tools()}
@@ -286,7 +293,7 @@ function check(s){const er=[],wa=[],E=(w,t)=>er.push(w+'：'+t),W=(w,t)=>wa.push
       case'chat':room(n,t.room);lin(n,t.lines,1);break;case'notice':room(n,t.room);lin(n,t.lines,1);set(n+' read',t.read);if(arr(t.lines)&&t.lines.some(l=>['typing','recall','note'].includes(arr(l)?l[0]:l&&l.who)))E(n,'notice 只能放角色傳的訊息');break;case'button':if(!str(t.text))E(n,'要有 text');break;
       case'reply':room(n,t.room);opt(n,t.options,1,3);side(n+' hold',t.hold);side(n+' meet',t.meet);break;
       case'meet':plc(n,t.place);if(!str(t.title))E(n,'要有 title');if(!arr(t.cast)||t.cast.some(c=>!cast[c]))E(n,'cast 要是角色代號清單');lin(n,t.lines);break;case'talk':lin(n,t.lines);break;
-      case'choice':opt(n,t.options,2,4);break;case'call':if(!cast[t.with])E(n,`with「${t.with}」不存在`);if(t.place)plc(n,t.place);lin(n,t.lines);break;
+      case'choice':opt(n,t.options,2,4);(arr(t.options)?t.options:[]).forEach(o=>{if(obj(o)&&str(o.text)&&!/「/.test(o.text)&&TALK.test(o.text))W(n,`選項「${o.text}」看起來是說出口的話，要用「」包起來；如果是動作，不要用「我」開頭`)});break;case'call':if(!cast[t.with])E(n,`with「${t.with}」不存在`);if(t.place)plc(n,t.place);lin(n,t.lines);break;
       case'free':if(t.title!=null&&!str(t.title))E(n,'title 要是文字');if(!arr(t.people)||!t.people.length)E(n,'要有 people');else t.people.forEach((p,j)=>{const q=n+' 第 '+(j+1)+' 個人';if(!obj(p))return E(q,'格式不對');room(q,p.room);when(q,p.when);opt(q,p.options,1,3);side(q,p)});side(n+' none',t.none);break;
       case'if':if(!obj(t.test))E(n,'要有 test');when(n,t.test);steps(n+' then',t.then);steps(n+' else',t.else);break;
       case'unsent':if(t.phone?!cast[t.phone]:!str(t.owner))E(n,'要有 phone（誰的手機，寫角色代號）');if(t.room)room(n,t.room);if(!arr(t.lines)||!t.lines.length)E(n,'要有 lines');else t.lines.forEach((x,j)=>{const q=n+' 第 '+(j+1)+' 句';if(!obj(x)||!str(x.text))return E(q,'要有 text');when(q,x.when)});break;

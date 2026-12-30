@@ -128,6 +128,13 @@ async def main():
         assert await pg.locator('#sl .sd').inner_text() == '移除'
         await pg.click('#sl .sd')
         assert await pg.locator('#sl .sd').count() == 0 and await ev("k=>localStorage.getItem(k)", key) is None and not er, er
+        # 移除後不留上一份的提示、按鈕和檢查結果
+        await go(s2); await pg.click('#sa'); await pg.wait_for_timeout(300)
+        assert await pg.is_visible('#ih') and await pg.is_visible('#so')
+        await pg.click('#sl .sd'); await pg.wait_for_timeout(100)
+        for k in ('ir', 'ih', 'ud', 'ce', 'so', 'sc', 'ao', 'ac'):
+            assert not await pg.is_visible('#' + k), k
+        assert not er, er
         print('通過 左右排、移除')
         await b.close()
 

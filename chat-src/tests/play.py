@@ -38,13 +38,13 @@ async def play(pg,pl,tag=None,limit=3000):
             k=[x for x in pl['f'] if x in st['who'] and x not in st['used']]
             await (pg.evaluate("k=>open(k)",k[0]) if k else pg.click('.stop'))
         elif st['pill']: await pg.evaluate("fire('pill')")
-        elif st['un'] and st['room'] and await pg.is_visible('#bn.stay'): await pg.click('#bn',force=True)
+        elif st['un'] and st['room'] and await pg.is_visible('#bn.stay'): await pg.evaluate("$('bn').click()")
         elif await pg.evaluate("!!needK&&cur!==needK&&!R[needK].u"): await pg.evaluate("cur?$('back').click():[...document.querySelectorAll('#rooms .room')].find(e=>e.classList.contains('want')).click()")
         elif st['un'] and st['room'] and await pg.evaluate("!backHint&&!fast&&$('back').classList.contains('hint')"): await pg.evaluate("$('back').click()")
         elif st['un'] and not st['room']: await pg.evaluate("k=>open(k)",st['un'][0])
         else: await pg.evaluate("fast&&fast()")
         await pg.wait_for_timeout(15)
-    return 'LIMIT' if limit<3000 else 'STUCK '+str(st)
+    return 'LIMIT' if limit<3000 else 'STUCK '+str(st)+str(await pg.evaluate("[beats,mode,wants,turbo,calOpen,$('set').hidden,$('cal').hidden]"))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();c=await b.new_context(viewport={'width':390,'height':760});pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

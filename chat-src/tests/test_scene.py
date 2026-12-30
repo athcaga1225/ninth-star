@@ -41,7 +41,7 @@ CASES={
 }
 WATCH="""()=>{window.LOG=[];window.BAD=[];let last='',t0=0;setInterval(()=>{const vis=i=>!$(i).hidden,ph=mode==='phone'&&!$('app').classList.contains('down')&&!vis('start')&&!vis('who')&&!vis('end')&&!vis('imp');
  if(ph&&!LOG.includes('手機'))LOG.push('手機');
- if(mode==='meet'&&vis('meet')){const k=$('mt').textContent;if(k!==last){last=k;t0=performance.now()}else if(performance.now()-t0>800){const d=document.createElement('div');d.innerHTML=pic(loc);const a=$('mp').innerHTML,b=d.innerHTML,st=$('stage').querySelector('b').textContent;if(a!==b||st!==LN[loc]||$('mc').children.length!==stageNow.who.length)BAD.push([k,st,loc])}}},25)}"""
+ if(mode==='meet'&&vis('meet')){const k=$('mt').textContent;if(k!==last){last=k;t0=performance.now()}else if(performance.now()-t0>800){const d=document.createElement('div');d.innerHTML=pic(loc);const a=$('mp').innerHTML,b=d.innerHTML,st=$('stage').querySelector('b').textContent;if(a!==b||st!==LN[loc]||$('mc').innerHTML!==(d.innerHTML=stageNow.who.filter(k=>k!==ME).map(k=>EM[k]).join(''),d.innerHTML))BAD.push([k,st,loc])}}},25)}"""
 async def go(pg,steps,want,phone,name):
     ev=pg.evaluate;er=[];h=lambda e:er.append(str(e));pg.on('pageerror',h)
     await pg.goto(URL);await pg.wait_for_timeout(250);await ev("s=>{openTools();imp(s)}",json.dumps(script(steps),ensure_ascii=False));assert 'yes' in await ev("$('ir').className"),await pg.inner_text('#ir')
