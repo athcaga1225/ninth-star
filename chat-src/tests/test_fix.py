@@ -115,21 +115,20 @@ async def main():
         assert not er, er
         print('通過 保留進度')
 
-        # 刪除：先變紅，連點、點別處、放著不管都不會刪
+        # 成對的按鈕左右排、等寬、字不換行；移除一次就好
+        for w in (320, 393, 1280):
+            await pg.set_viewport_size({'width': w, 'height': 760})
+            await go(s2); await go({'fix': [{'old': '嗨', 'new': '嗨嗨'}]}); await pg.click('#sa'); await pg.wait_for_timeout(300)
+            for x, y in (('ud', 'ih'), ('sc', 'sm'), ('db', 'cf')):
+                a, c = [await pg.locator('#' + k).bounding_box() for k in (x, y)]
+                assert abs(a['y'] - c['y']) < 1 and abs(a['width'] - c['width']) < 1 and abs(a['height'] - c['height']) < 1 and 44 <= a['height'] < 64 and c['x'] - a['x'] - a['width'] >= 8, (w, x, a, c)
+        await pg.set_viewport_size({'width': 393, 'height': 760})
+        await ev("document.getElementById('sm').scrollIntoView({block:'center'})"); await pg.screenshot(path=TMP + '/row.png'); print(TMP + '/row.png')
         await ev("home();openTools()")
-        sd = pg.locator('#sl .sd')
-        red = "getComputedStyle(document.querySelector('#sl .sd')).backgroundColor==='rgb(200, 32, 60)'"
-        await sd.dblclick()
-        await pg.wait_for_timeout(400)
-        assert await sd.inner_text() == '確定刪除' and await ev(red)
-        await pg.screenshot(path=TMP + '/del.png'); print(TMP + '/del.png')
-        await pg.click('#src')
-        assert await sd.inner_text() == '刪除' and not await ev(red)
-        await sd.click(); await pg.wait_for_timeout(4300)
-        assert await sd.inner_text() == '刪除'
-        await sd.click(); await pg.wait_for_timeout(500); await sd.click()
-        assert await sd.count() == 0 and not er, er
-        print('通過 刪除確認')
+        assert await pg.locator('#sl .sd').inner_text() == '移除'
+        await pg.click('#sl .sd')
+        assert await pg.locator('#sl .sd').count() == 0 and await ev("k=>localStorage.getItem(k)", key) is None and not er, er
+        print('通過 左右排、移除')
         await b.close()
 
 

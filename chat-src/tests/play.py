@@ -105,6 +105,6 @@ async def main():
         await start(pg);await pg.wait_for_timeout(300);await pg.evaluate("home()")
         await pg.evaluate('openTools()');n=await pg.locator('.sr').count()
         for _ in range(n):
-            print('清單',await pg.evaluate("[...document.querySelectorAll('.sd')].map(e=>{const r=e.getBoundingClientRect();return[e.tagName,e.className,Math.round(r.top),Math.round(r.height),e.textContent,document.getElementById('imp').scrollTop]})"));await pg.screenshot(path=TMP+'/sd.png');await pg.click('#sl .sd >> nth=0');await pg.click('#sl .sd >> nth=0')
+            print('清單',await pg.evaluate("[...document.querySelectorAll('.sd')].map(e=>{const r=e.getBoundingClientRect();return[e.tagName,e.className,Math.round(r.top),Math.round(r.height),e.textContent,document.getElementById('imp').scrollTop]})"));await pg.screenshot(path=TMP+'/sd.png');left=await pg.locator('.sr').count();await pg.click('#sl .sd >> nth=0');assert await pg.locator('.sr').count()==left-1
         await pg.click('#hm');print(8,await pg.inner_text('#ht'),errs);await b.close()
 if __name__=='__main__': asyncio.run(main())
