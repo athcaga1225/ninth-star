@@ -28,7 +28,7 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
   const got=R[k].m.filter(m=>m.nt);
   for(const[w,t]of lines){mark();
     if(got.length&&got[0].w===w&&got[0].t===t){got.shift();first=false;if(cur!==k){if(cur)banner(k,t,true);await need(k)}continue}got.length=0;
-    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await sleep(500);continue}await goRoom(k)}await sleep(350)}
+    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await pause(t);continue}await goRoom(k)}await sleep(350)}
     if(w==='note'){sys(k,t);await sleep(1300)}else if(w==='typing')await dots(k,t,1700);
     else if(w==='recall'){const m=[...R[k].m].reverse().find(x=>x.w);if(m)m.k='gone';draw();await sleep(1000)}
     else if(w===ME){await sendMine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
@@ -63,7 +63,7 @@ const DO={
   event:s=>{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='change')o.p={...(o.p||{}),...pickEv(s)};if(s.do==='add')o.s='on';else if(s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';
     const e=evGet(s.id);if(!s.quiet&&e&&s.do!=='remove'){calNew=true;draw();if(mode==='phone')pop(ico('app:cal'),'行事曆',({add:'新增：',unlock:'新增：',change:'已更改：',cancel:'已取消：'})[s.do]+e.title)}},
   chat:s=>{const l=L(s.lines);return l.length?chat(s.room,l):0},
-  notice:async s=>{const k=s.room;R[k].hide=0;if(s.read){if(cur===k)put(s.read);else R[k].read=s.read}for(const[w,t]of L(s.lines)){if(cur===k)await say(k,w,t);else{push(k,{w,t});if(cur)banner(k,t);await sleep(700)}}},
+  notice:async s=>{const k=s.room;R[k].hide=0;if(s.read){if(cur===k)put(s.read);else R[k].read=s.read}for(const[w,t]of L(s.lines)){if(cur===k)await say(k,w,t);else{push(k,{w,t});if(cur)banner(k,t);await pause(t)}}},
   /* 人在現場就直接在場景底部放按鈕；在手機裡才放在聊天列表 */
   button:async s=>{if(mode!=='meet'){if(!$('app').classList.contains('down'))return pill(s.text);if(PHONE.test(ahead())){await toPhone();return pill(s.text)}await toMeet()}await nextBtn(s.text)},
   reply:async s=>{await toPhone();await answer(s.room,s)},

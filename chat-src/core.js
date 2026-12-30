@@ -80,7 +80,9 @@ function dayOf(at,base){if(!base||base.length!==10)return base;const w='日一�
 function touch(k){const r=R[k];r.day=gdate;r.t=++seq;if(r.old){r.m.push({k:'sys',t:r.old[1]});r.old=null}}
 function push(k,m){if(mode==='phone')yes=false;const r=R[k];touch(k);r.m.push({at:now,...m});if(cur!==k&&!m.k&&m.w!=='me')r.u++;draw(cur===k)}
 const untype=k=>{R[k].m=R[k].m.filter(x=>x.k!=='type');draw()};
-async function say(k,w,t){tick(1000+t.length*60);push(k,{w,k:'type'});await sleep(Math.min(1700,520+t.length*42));R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,sw:1});await sleep(480)}
+/* 對方的訊息：字越多，打字越久，出現後也留越久讓人看完 */
+const pause=t=>sleep(Math.min(1800,600+t.length*45));
+async function say(k,w,t){tick(1000+t.length*60);push(k,{w,k:'type'});await sleep(Math.min(2400,700+t.length*55));R[k].m=R[k].m.filter(x=>x.k!=='type');push(k,{w,t,sw:1});await pause(t)}
 async function talk(k,...a){for(let i=0;i<a.length;i+=2)await say(k,a[i],a[i+1])}
 async function dots(k,w,ms){tick(ms+2500);push(k,{w,k:'type'});await sleep(ms);untype(k);await sleep(700)}
 async function draft(k,t){const d=R[k].d={t:'',busy:1};for(const c of t){if(wantOut)break;d.t+=c;if(cur===k)drawBox();await sleep(80)}d.busy=0;draw()}
