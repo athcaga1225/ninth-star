@@ -73,10 +73,14 @@ async def main():
         n = await ev("speech().hit.length")
         assert await ev("speech().hit.find(h=>h.who==='b'&&h.text==='因此我先走了').n") == 2
         await pg.click('#so summary')
+        await pg.locator('#so li:has-text("因此我先走了") .okb').first.scroll_into_view_if_needed()
+        # 按之前量位置（要先捲到按鈕，否則測試工具自己會捲）；內容變短時最多只能捲到新的底
         top = await ev("document.getElementById('imp').scrollTop")
         await pg.click('#so li:has-text("因此我先走了") .okb')
         assert await ev("speech().hit.length") == n - 1 and await ev("!!document.querySelector('#so details[open]')")
-        assert abs(await ev("document.getElementById('imp').scrollTop") - top) < 60
+        now, most = await ev("(()=>{const i=document.getElementById('imp');return[i.scrollTop,i.scrollHeight-i.clientHeight]})()")
+        print('捲動', top, now, most)
+        assert abs(now - min(top, most)) < 3
         await pg.reload(); await pg.wait_for_timeout(300)
         assert await ev("speech().hit.length") == n - 1
         await ev("window.navigator.clipboard.writeText=t=>{window.CP=t;return Promise.resolve()}")

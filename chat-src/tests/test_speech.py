@@ -87,9 +87,15 @@ async def main():
         f = await d.value
         md = open(await f.path(), encoding='utf-8').read()
         assert f.suggested_filename == '口語測試_口語檢查.md' and md.startswith('# 口語測試') and '\n## 怎麼改\n' in md and '  - 原句：我無法告訴你' in md and '```json' in md, (f.suggested_filename, md[:400])
-        async with pg.expect_download() as d:
-            await pg.click('#dl')
-        json.load(open(await (await d.value).path(), encoding='utf-8'))
+        # 收合列連點也不會選到文字；每個人也能收合
+        for s in await pg.query_selector_all('#so summary'):
+            await s.dblclick(); await s.click(click_count=3)
+            assert await ev("String(getSelection())") == ''
+        who = '#so details[data-k=who]'
+        await ev("w=>{document.querySelector(w).open=false}", who)
+        assert not await pg.is_visible(who + ' ul')
+        await pg.click(who + ' summary')
+        assert await pg.is_visible(who + ' ul')
         await ev("document.getElementById('sa').scrollIntoView()")
         await pg.wait_for_timeout(200)
         await pg.screenshot(path=TMP + '/speech.png')

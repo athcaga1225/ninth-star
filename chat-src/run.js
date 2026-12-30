@@ -379,7 +379,6 @@ $('im').onclick=()=>{closeSet();home();openTools()};$('ih').onclick=home;addEven
 $('if').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){imp(await f.text());if($('ir').classList.contains('no'))break}};$('ic').onclick=()=>$('if').click();
 $('cf').onclick=()=>copy(SPEC,$('cf'));
 function saveFile(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('dl').onclick=()=>saveFile(ST.title.replace(/[^\p{L}\p{N}]/gu,'')+'.json',JSON.stringify(ST,null,1),'application/json');
 $('back').onclick=()=>{if(backHint&&wants.includes('pill'))return fire('pill');if(asking===cur&&cur){if(choice&&!R[cur].d.busy)return act('leave');wantOut=true}toList()};$('log').onclick=()=>{if(fast)fast()};/* 通知往上滑掉 */
 {const b=$('bn');let y0=null,dy=0;b.onpointerdown=e=>{y0=e.clientY;dy=0;b.moved=false;try{b.setPointerCapture(e.pointerId)}catch(x){}};
 b.onpointermove=e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>6)b.moved=true;if(b.moved)b.style.cssText=`animation:none;transform:translateY(${dy<0?dy:dy*.2}px)`};
