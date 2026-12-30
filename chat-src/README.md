@@ -15,6 +15,7 @@ python3 test_endings.py      # 檢查結局
 python3 test_relations.py    # 關係與數值
 python3 test_scene.py        # 見面、手機、群組、私訊、結局之間的轉場與接回
 python3 test_speech.py       # 檢查口語
+python3 test_tap.py          # 按鈕點一下就有反應
 python3 check_ui.py          # 四種尺寸的版面檢查
 ```
 

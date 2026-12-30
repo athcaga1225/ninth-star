@@ -299,7 +299,7 @@ body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 .slide{background:none!important;z-index:3}.zoom{z-index:9;border-color:transparent!important;background-clip:padding-box!important;box-shadow:none!important;border-radius:44px!important}
 #app.down .ph{visibility:hidden}
 /* 按下：和 v1 一樣整顆連陰影往下移，不壓扁、不回彈 */
-.btn,.pill,.next,.opt,.hb{transition:translate .1s}.btn.pr,.pill.pr,.next.pr,.opt.pr,.hb.pr{translate:0 4px}
+.btn,.pill,.next,.opt,.hb{transition:translate .1s}.btn.pr,.pill.pr,.next.pr,.opt.pr,.hb.pr{translate:0 4px}/* 按鈕下移後，手指按的上緣仍算在按鈕上，否則那一下會不算 */:is(.btn,.pill,.next,.opt,.hb).tp::before{content:'';position:absolute;inset:-7px 0 0}
 /* 開頭 */
 #open{top:calc(var(--top) + var(--hh))!important;z-index:7;align-items:center;justify-content:center;gap:10px;padding:0 24px calc(40px + env(safe-area-inset-bottom));text-align:center;background:var(--cream)}#open small{font-size:15px;font-weight:700;color:var(--mute)}#open h1{font-size:34px;font-weight:900;line-height:1.3;color:var(--pink)}#open p{font-size:17px;line-height:1.7;color:var(--note)}#open .btn{width:min(100%,280px);margin-top:26px}#open>*{animation:hup .6s var(--p2) backwards}#open h1{animation-delay:.12s}#open p{animation-delay:.24s}#open .btn{animation-delay:.36s}
 /* 來電：比照手機的通話畫面 */
