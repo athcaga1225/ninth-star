@@ -29,7 +29,7 @@
 |---|---|
 | 技術架構與 Node 版本（CODE-P1） | 純 HTML／CSS／JavaScript 單一檔案，沒有框架；建置只用 Python 3 內建功能；不需要 Node |
 | 安裝／啟動／測試／建置（CODE-P2） | 安裝：無。建置：`python3 chat-src/build.py`。啟動：直接開 `chat/index.html`。測試：見 `chat-src/README.md` |
-| 資料儲存與資料版本（CODE-P3） | localStorage。聊天版：`ninth-star-lib`（劇本）、`ninth-star-run:<劇本代號>`（進度）、`ninth-star-calendar`、`ninth-star-look`、`ninth-star-speed`、`ninth-star-debug`；舊鍵 `ninth-star-script`、`ninth-star-run` 會自動搬移。v1：`ninthstar-` 開頭，`SCHEMA=1`、`ENGINE=1.35.0` |
+| 資料儲存與資料版本（CODE-P3） | localStorage。聊天版：`ninth-star-lib`（劇本）、`ninth-star-run:<劇本代號>`（進度）、`ninth-star-calendar`、`ninth-star-look`、`ninth-star-speed`、`ninth-star-debug`、`ninth-star-okay`（口語檢查略過的句子）；舊鍵 `ninth-star-script`、`ninth-star-run` 會自動搬移。v1：`ninthstar-` 開頭，`SCHEMA=1`、`ENGINE=1.35.0` |
 | 部署平台與方式（DEP-P1） | GitHub Pages，推送 `main` 根目錄即發布；聊天版以 `chat/version.txt` 提示玩家更新 |
 | 個資與後端（SEC-P1） | 沒有後端、帳號或分析工具；劇本與進度只存在玩家的瀏覽器 |
 

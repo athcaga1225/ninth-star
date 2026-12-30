@@ -78,7 +78,7 @@ async def main():
             await pg.set_viewport_size({'width': 393, 'height': 760})
         await pg.click('#sc')
         cp = await ev("CP")
-        assert '我無法告訴你' in cp and '第一章' in cp and '只改台詞的文字' in cp, cp[:300]
+        assert '我無法告訴你' in cp and '第一章' in cp and '只要回有改的句子' in cp, cp[:300]
         await ev("document.getElementById('sa').scrollIntoView()")
         await pg.wait_for_timeout(200)
         await pg.screenshot(path=TMP + '/speech.png')
