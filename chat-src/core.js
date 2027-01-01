@@ -100,7 +100,7 @@ async function sendMine(k,t){await need(k);if(!turbo){await draft(k,t);if(!turbo
 /* 看完了等玩家自己按左上角返回（或往右滑），返回鍵會輕輕提示 */
 let backHint=false;
 const hint=(on,wait)=>{backHint=!!(on&&wait);$('back').classList.toggle('hint',!!on)};
-async function goBack(){if(turbo)return;hint(true,true);if(!$('bn').hidden&&!$('bn').classList.contains('stay')){const id=run;setTimeout(()=>{if(id===run&&backHint)$('bn').hidden=true},900)}/* 通知不要一直蓋著返回鍵 */await on('pill');hint(false);yes=true}
+async function goBack(){if(turbo)return;hint(true,true);if(!$('bn').hidden&&!$('bn').classList.contains('stay')){const id=run;const at=popAt;setTimeout(()=>{if(id===run&&backHint&&at===popAt)$('bn').hidden=true},Math.max(900,popLeft()))}/* 通知不要一直蓋著返回鍵，但至少要讓人看完 */await on('pill');hint(false);yes=true}
 async function pill(t){if(cur&&!turbo){await goBack();toList()}/* 換場按鈕只放在聊天列表 */pillFn=t;draw();await on('pill');pillFn=null;yes=true;draw()}
 async function need(k){if(turbo&&cur!==k)open(k);needK=k;if(cur!==k){draw();if(cur&&$('bn').hidden)hint(true)}while(cur!==k)await until();needK=null}
 /* 鎖定畫面：通知一則一則跳出來，點最後一則打開 */

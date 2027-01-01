@@ -28,15 +28,18 @@ async function chat(k,lines){await toPhone();used=true;R[k].hide=0;let first=tru
   const got=R[k].m.filter(m=>m.nt);
   for(const[w,t]of lines){mark();
     if(got.length&&got[0].w===w&&got[0].t===t){got.shift();first=false;if(cur!==k){if(cur)banner(k,t,true);await need(k)}continue}got.length=0;
-    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await pause(t);continue}await goRoom(k)}await sleep(350)}
+    if(first){first=false;if(cur!==k){if(w!==ME&&P[w]){if(cur)await settle();push(k,{w,t});if(cur&&!turbo)banner(k,t,true);await need(k);await pause(t);continue}await goRoom(k)}await sleep(350)}
     if(w==='note'){sys(k,t);await sleep(1300)}else if(w==='typing')await dots(k,t,1700);
     else if(w==='recall'){const m=[...R[k].m].reverse().find(x=>x.w);if(m)m.k='gone';draw();await sleep(1000)}
     else if(w===ME){await sendMine(k,t);await sleep(1300)}else await say(k,w,t)}R[k].m.forEach(m=>delete m.nt)}
 /* 換到別的聊天室一定由玩家按，遊戲不自己跳走 */
 async function goRoom(k){R[k].hide=0;await need(k);yes=false}
 /* 在別的聊天室時，上方跳出通知，可點可不點 */
-let bt;function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
-function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},stay?6000:3800)}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
+/* 通知依字數停留。popLeft：還差多久才算看得完；settle：下一則要等這一則看得完才能蓋過去 */
+let bt,popAt=0,popMin=0;const popLeft=()=>$('bn').hidden?0:Math.max(0,popAt+popMin-Date.now());
+async function settle(){if(!$('bn').classList.contains('stay')&&popLeft())await sleep(popLeft(),1)}
+function banner(k,t,stay){pop(faces(k),R[k].n,(R[k].c&&P[(R[k].m[R[k].m.length-1]||{}).w]?P[R[k].m[R[k].m.length-1].w][0]+'：':'')+t,stay,()=>open(k))}
+function pop(ic,h,t,stay,go){if(turbo)return;dot();const b=$('bn');b.innerHTML=`${ic}<span><b>${esc(h)}</b>${esc(t)}</span>`;b.hidden=true;void b.offsetWidth;b.hidden=false;b.style.cssText='';b.onclick=()=>{if(b.moved)return;b.hidden=true;if(go)go()};clearTimeout(bt);b.classList.toggle('stay',!!stay);const n=String(t).length,slow=SP/1.25;popAt=Date.now();popMin=Math.min(4500,2000+n*75)*slow;bt=setTimeout(()=>{b.hidden=true;if(stay&&cur&&!backHint)hint(true)},(Math.min(9000,5000+n*100)+(stay?3000:0))*Math.max(1,slow))}/* 沒點通知也會收起來，改由返回鍵提示有人找 */
 /* 現場的台詞。最後一句依下一段決定：接按鈕步驟就用它的字，接來電就等電話響，要用手機才寫「拿起手機」，換場寫「繼續」，同一場就自動往下 */
 async function lines(l,label){for(let i=0;i<l.length;i++){mark();const w=l[i][0]==='note'?'n':l[i][0],k=i===l.length-1?ahead(true):null,ring=k==='call';
   await beat(w,l[i][1],k===null||ring||k==='button'?'':label||(PHONE.test(k)?'拿起手機':/^(meet|ending|)$/.test(k)?'繼續':''),ring,k==='button')}}
@@ -51,19 +54,19 @@ const DO={
   rename:s=>{R[s.room].n=s.name;draw()},
   room:s=>{R[s.id].hide=!!s.hidden;draw()},
   /* 鎖定畫面：隔了兩小時以上、換了日期、或這一章第一次拿出手機才顯示；其餘時候手機不動，通知從上方跳出來 */
-  lock:async s=>{const t0=now,ch=s.date!==lastDate,dd=s.day||toDate(s.date),nd=dd?setDate(dd):ch;lastDate=s.date;if(s.time)setNow(s.time);
+  lock:async s=>{if(cur)await settle();const t0=now,ch=s.date!==lastDate,dd=s.day||toDate(s.date),nd=dd?setDate(dd):ch;lastDate=s.date;if(s.time)setNow(s.time);
     const gap=t0&&now?(mins(now)-mins(t0)+1440)%1440:1440,big=!used||nd||gap>=120&&gap<1380,full=s.show==='always'||s.show!=='never'&&big;
     const n=s.notes.filter(x=>ok(x.when)),z=n[n.length-1];if(!n.length)return;const kOf=x=>P[x.from]&&(x===z&&s.room||x.room);
     const add=x=>{const k=kOf(x);if(!k)return;R[k].hide=0;touch(k);R[k].m.push({w:x.from,t:x.text,at:now,nt:1});if(cur!==k)R[k].u++};
     if(s.place)loc=s.place
-    if(!full){await toPhone();used=true;strips();draw();for(const x of n){const k=kOf(x);add(x);draw(cur===k);if(x===z&&k&&s.room){if(cur!==k){if(cur)banner(k,x.text,true);await need(k)}await sleep(500)}else{if(k)banner(k,x.text);else pop(ico(x.from),x.title,x.text);await sleep(1900)}}return}
+    if(!full){await toPhone();used=true;strips();draw();for(const x of n){const k=kOf(x);add(x);draw(cur===k);if(x===z&&k&&s.room){if(cur!==k){if(cur)banner(k,x.text,true);await need(k)}await sleep(500)}else{if(k)banner(k,x.text);else pop(ico(x.from),x.title,x.text);await sleep(1900);await settle()}}return}
     const still=mode==='phone'&&!$('app').classList.contains('down');used=true;if(still&&!turbo&&!yes)await pill('鎖上螢幕');$('card').classList.toggle('still',still);if(cur)toList();navEnd();
     const from=await lock(loc,s.date,n.map(x=>{const k=kOf(x);return k?['room:'+k,R[k].n,(R[k].c?P[x.from][0]+'：':'')+x.text]:[x.from,x.title,x.text]}));
     n.forEach(add);if(s.room&&kOf(z)){open(s.room,from);await sleep(500)}else{fadeOut($('card'),320);draw()}},
-  event:s=>{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='change')o.p={...(o.p||{}),...pickEv(s)};if(s.do==='add')o.s='on';else if(s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';
-    const e=evGet(s.id);if(!s.quiet&&e&&s.do!=='remove'){calNew=true;draw();if(mode==='phone')pop(ico('app:cal'),'行事曆',({add:'新增：',unlock:'新增：',change:'已更改：',cancel:'已取消：'})[s.do]+e.title)}},
+  event:async s=>{const o=EV.o[s.id]||(EV.o[s.id]={});if(s.do==='add'||s.do==='change')o.p={...(o.p||{}),...pickEv(s)};if(s.do==='add')o.s='on';else if(s.do==='unlock')o.s='on';else if(s.do==='cancel')o.s='cancel';else if(s.do==='remove')o.s='none';
+    const e=evGet(s.id);if(!s.quiet&&e&&s.do!=='remove'){calNew=true;draw();if(mode==='phone'){await settle();pop(ico('app:cal'),'行事曆',({add:'新增：',unlock:'新增：',change:'已更改：',cancel:'已取消：'})[s.do]+e.title)}}},
   chat:s=>{const l=L(s.lines);return l.length?chat(s.room,l):0},
-  notice:async s=>{const k=s.room;R[k].hide=0;if(s.read){if(cur===k)put(s.read);else R[k].read=s.read}for(const[w,t]of L(s.lines)){if(cur===k)await say(k,w,t);else{push(k,{w,t});if(cur)banner(k,t);await pause(t)}}},
+  notice:async s=>{const k=s.room;R[k].hide=0;if(s.read){if(cur===k)put(s.read);else R[k].read=s.read}for(const[w,t]of L(s.lines)){if(cur===k)await say(k,w,t);else{if(cur)await settle();push(k,{w,t});if(cur)banner(k,t);await pause(t)}}},
   /* 人在現場就直接在場景底部放按鈕；在手機裡才放在聊天列表 */
   button:async s=>{if(mode!=='meet'){if(!$('app').classList.contains('down'))return pill(s.text);if(PHONE.test(ahead())){await toPhone();return pill(s.text)}await toMeet()}await nextBtn(s.text)},
   reply:async s=>{await toPhone();await answer(s.room,s)},

@@ -17,6 +17,7 @@ python3 test_scene.py        # 見面、手機、群組、私訊、結局之間�
 python3 test_speech.py       # 檢查口語
 python3 test_tap.py          # 按鈕點一下就有反應
 python3 test_acted.py        # 見面選項選完演出、場景不放自己
+python3 test_notice.py       # 通知依字數停留、不會提早被蓋掉
 python3 test_fix.py          # 只換台詞、略過句子、重新匯入保留進度
 python3 check_ui.py          # 四種尺寸的版面檢查
 python3 check_mobile.py      # 手機版：320～430 寬、九個人與長訊息、切字、對比、同類按鈕是否一致
